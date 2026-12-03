@@ -40,6 +40,8 @@ export const FailureReason = {
     TransactionRejected: 'TRANSACTION_REJECTED',
     TransactionBlocked: 'TRANSACTION_BLOCKED',
     ProviderInternalError: 'PROVIDER_INTERNAL_ERROR',
+    UnsupportedBaseAsset: 'UNSUPPORTED_BASE_ASSET',
+    UnsupportedQuoteAsset: 'UNSUPPORTED_QUOTE_ASSET',
     UnsupportedSourceAsset: 'UNSUPPORTED_SOURCE_ASSET',
     UnsupportedDestinationAsset: 'UNSUPPORTED_DESTINATION_ASSET',
     AmountBelowMinimum: 'AMOUNT_BELOW_MINIMUM',
@@ -54,7 +56,13 @@ export const FailureReason = {
     QuoteExpired: 'QUOTE_EXPIRED',
     DeskRejected: 'DESK_REJECTED',
     RequoteWorsePrice: 'REQUOTE_WORSE_PRICE',
-    FokKilled: 'FOK_KILLED'
+    FokKilled: 'FOK_KILLED',
+    BlockchainRejected: 'BLOCKCHAIN_REJECTED',
+    BlockchainDropped: 'BLOCKCHAIN_DROPPED',
+    SmartContractExecutionFailed: 'SMART_CONTRACT_EXECUTION_FAILED',
+    SigningFailed: 'SIGNING_FAILED',
+    InsufficientFundsForFee: 'INSUFFICIENT_FUNDS_FOR_FEE',
+    InternalError: 'INTERNAL_ERROR'
 } as const;
 
 export type FailureReason = typeof FailureReason[keyof typeof FailureReason];

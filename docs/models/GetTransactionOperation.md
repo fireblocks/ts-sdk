@@ -29,6 +29,8 @@
 
 * `SorobanCall` (value: `'SOROBAN_CALL'`)
 
+* `CantonCall` (value: `'CANTON_CALL'`)
+
 
 
 [[Back to top]](#) [[Back to API list]](../../README.md#documentation-for-api-endpoints) [[Back to Model list]](../../README.md#documentation-for-models) [[Back to README]](../../README.md)

@@ -48,13 +48,13 @@ export interface CreateWebhookRequest {
      */
     'enabled'?: boolean;
     /**
-     * The id of the mTLS configuration this webhook presents when delivering, from `/v1/webhooks_settings/mtls`. Several webhooks may share one configuration, so replacing its certificate covers all of them at once. Send `null` to stop using mTLS for this webhook. Requires advanced webhook controls to be enabled for the workspace (`403` otherwise).
+     * The id of the mTLS configuration this webhook presents when delivering, from `/v1/webhooks_settings/mtls`. Several webhooks may share one configuration, so replacing its certificate covers all of them at once. Send `null` to stop using mTLS for this webhook. Requires advanced webhook controls to be enabled for the workspace (`403` otherwise). An unknown id, or one belonging to another workspace, is a `404`.
      * @type {string}
      * @memberof CreateWebhookRequest
      */
     'webhookMtlsId'?: string | null;
     /**
-     * The id of the OAuth credentials this webhook authenticates with, from `/v1/webhooks_settings/oauth`. Several webhooks may share one credential set, so rotating its client secret covers all of them at once. Send `null` to stop using OAuth for this webhook. When the webhook has OAuth credentials, Fireblocks sends its own `Authorization` header (the bearer token), and a custom `Authorization` header from the attached set is not sent. Requires advanced webhook controls to be enabled for the workspace (`403` otherwise).
+     * The id of the OAuth credentials this webhook authenticates with, from `/v1/webhooks_settings/oauth`. Several webhooks may share one credential set, so rotating its client secret covers all of them at once. Send `null` to stop using OAuth for this webhook. When the webhook has OAuth credentials, Fireblocks sends its own `Authorization` header (the bearer token), and a custom `Authorization` header from the attached set is not sent. Requires advanced webhook controls to be enabled for the workspace (`403` otherwise). An unknown id, or one belonging to another workspace, is a `404`.
      * @type {string}
      * @memberof CreateWebhookRequest
      */

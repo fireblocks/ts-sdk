@@ -15,19 +15,22 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { AddressesFilters } from './addresses-filters';
-// May contain unused imports in some cases
-// @ts-ignore
 import { CreateAddressesReportRequest } from './create-addresses-report-request';
 // May contain unused imports in some cases
 // @ts-ignore
+import { CreateVaultAccountsReportRequest } from './create-vault-accounts-report-request';
+// May contain unused imports in some cases
+// @ts-ignore
 import { ReportOutputFormat } from './report-output-format';
+// May contain unused imports in some cases
+// @ts-ignore
+import { VaultAccountsFilters } from './vault-accounts-filters';
 
 /**
  * @type CreateReportRequest
  * Request body for creating a new asynchronous report job
  * @export
  */
-export type CreateReportRequest = { reportType: 'ADDRESSES' } & CreateAddressesReportRequest;
+export type CreateReportRequest = { reportType: 'ADDRESSES' } & CreateAddressesReportRequest | { reportType: 'VAULT_ACCOUNTS' } & CreateVaultAccountsReportRequest;
 
 

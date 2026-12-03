@@ -6,14 +6,14 @@
 |------------ | ------------- | ------------- | -------------|
 |**reportType** | **string** | The type of report to generate. | [default to undefined]|
 |**outputFormat** | [**ReportOutputFormat**](ReportOutputFormat.md) |  | [default to undefined]|
-|**compress** | **boolean** | Gzip the output file. Defaults to true. | [optional] [default to false]|
-|**filters** | [**AddressesFilters**](AddressesFilters.md) |  | [optional] [default to undefined]|
+|**compress** | **boolean** | Gzip the output file. Defaults to false. | [optional] [default to false]|
+|**filters** | [**VaultAccountsFilters**](VaultAccountsFilters.md) |  | [optional] [default to undefined]|
 
 
 ## Enum: CreateReportRequestReportTypeEnum
 
 
-* `Addresses` (value: `'ADDRESSES'`)
+* `VaultAccounts` (value: `'VAULT_ACCOUNTS'`)
 
 
 

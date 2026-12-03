@@ -16,6 +16,7 @@ Method | HTTP request | Description
 [**setConfirmationThresholdByTransactionHash**](#setConfirmationThresholdByTransactionHash) | **POST** /txHash/{txHash}/set_confirmation_threshold | Set confirmation threshold by transaction hash
 [**setTransactionConfirmationThreshold**](#setTransactionConfirmationThreshold) | **POST** /transactions/{txId}/set_confirmation_threshold | Set confirmation threshold by Fireblocks Transaction ID
 [**unfreezeTransaction**](#unfreezeTransaction) | **POST** /transactions/{txId}/unfreeze | Unfreeze a transaction
+[**utxoBoostTransaction**](#utxoBoostTransaction) | **POST** /transactions/{txId}/utxo/boost | Boost a stuck UTXO transaction
 [**validateAddress**](#validateAddress) | **GET** /transactions/validate_address/{assetId}/{address} | Validate destination address
 
 
@@ -828,6 +829,73 @@ No authorization required
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | Unfreeze response |  * X-Request-ID -  <br>  |
+
+[[Back to top]](#) [[Back to API list]](../../README.md#documentation-for-api-endpoints) [[Back to Model list]](../../README.md#documentation-for-models) [[Back to README]](../../README.md)
+
+# **utxoBoostTransaction**
+> UtxoBoostTransactionResponse utxoBoostTransaction()
+
+Accelerates a stuck UTXO transaction using CPFP (Child-Pays-For-Parent): a second, small transaction is created that spends the original\'s change output and carries a fee large enough to pull the original into a block alongside it. The original transaction is left untouched - same hash, same recipients - so recipients who have already seen it are unaffected. Supported for BTC, LTC and BTC_SIGNET_TEST. Other assets are refused with UTXO_BOOST_STATUS_UNSUPPORTED_ASSET. Requires the transaction to have left an unconfirmed change output to spend. If it did not, the boost is refused with UTXO_BOOST_STATUS_NO_CHANGE_OUTPUT. Fees are in satoshi. **Note:** This endpoint is in Early Availability (EA). Endpoint Permission: Admin, Non-Signing Admin, Signer, Editor.
+
+### Example
+
+
+```typescript
+import { readFileSync } from 'fs';
+import { Fireblocks, BasePath } from '@fireblocks/ts-sdk';
+import type { FireblocksResponse, TransactionsApiUtxoBoostTransactionRequest, UtxoBoostTransactionResponse } from '@fireblocks/ts-sdk';
+
+// Set the environment variables for authentication
+process.env.FIREBLOCKS_BASE_PATH = BasePath.Sandbox; // or assign directly to "https://sandbox-api.fireblocks.io/v1"
+process.env.FIREBLOCKS_API_KEY = "my-api-key";
+process.env.FIREBLOCKS_SECRET_KEY = readFileSync("./fireblocks_secret.key", "utf8");
+
+const fireblocks = new Fireblocks();
+
+let body: TransactionsApiUtxoBoostTransactionRequest = {
+  // string | The ID of the transaction to boost
+  txId: txId_example,
+  // UtxoBoostTransactionRequest (optional)
+  utxoBoostTransactionRequest: param_value,
+  // string | A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours. (optional)
+  idempotencyKey: idempotencyKey_example,
+};
+
+fireblocks.transactions.utxoBoostTransaction(body).then((res: FireblocksResponse<UtxoBoostTransactionResponse>) => {
+  console.log('API called successfully. Returned data: ' + JSON.stringify(res, null, 2));
+}).catch((error:any) => console.error(error));
+```
+
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **utxoBoostTransactionRequest** | **[UtxoBoostTransactionRequest](../models/UtxoBoostTransactionRequest.md)**|  |
+ **txId** | [**string**] | The ID of the transaction to boost | defaults to undefined
+ **idempotencyKey** | [**string**] | A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours. | (optional) defaults to undefined
+
+
+### Return type
+
+**[UtxoBoostTransactionResponse](../models/UtxoBoostTransactionResponse.md)**
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Operation completed successfully |  * X-Request-ID -  <br>  |
+**400** | The boost was refused (boostStatus says why, with the figures needed to retry), or the request was malformed (a message, with no boostStatus). |  * X-Request-ID -  <br>  |
+**0** | Error Response |  * X-Request-ID -  <br>  |
 
 [[Back to top]](#) [[Back to API list]](../../README.md#documentation-for-api-endpoints) [[Back to Model list]](../../README.md#documentation-for-models) [[Back to README]](../../README.md)
 

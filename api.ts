@@ -20,6 +20,7 @@ export * from './api/audit-logs-api';
 export * from './api/blockchain-link-api';
 export * from './api/blockchains-assets-api';
 export * from './api/canton-api';
+export * from './api/canton-beta-api';
 export * from './api/compliance-api';
 export * from './api/compliance-orchestrator-api';
 export * from './api/compliance-screening-configuration-api';

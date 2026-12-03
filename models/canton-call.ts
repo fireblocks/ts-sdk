@@ -15,9 +15,6 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { AllowListPayload } from './allow-list-payload';
-// May contain unused imports in some cases
-// @ts-ignore
 import { CantonCallAllowListAdd } from './canton-call-allow-list-add';
 // May contain unused imports in some cases
 // @ts-ignore
@@ -33,12 +30,18 @@ import { CantonCallEndInvestorInviteCancel } from './canton-call-end-investor-in
 import { CantonCallEndInvestorOffboard } from './canton-call-end-investor-offboard';
 // May contain unused imports in some cases
 // @ts-ignore
+import { CantonCallGeneric } from './canton-call-generic';
+// May contain unused imports in some cases
+// @ts-ignore
+import { CantonCallGenericPayload } from './canton-call-generic-payload';
+// May contain unused imports in some cases
+// @ts-ignore
 import { CantonCallParticipantOnboarding } from './canton-call-participant-onboarding';
 
 /**
  * @type CantonCall
  * @export
  */
-export type CantonCall = { type: 'DTCC_ALLOW_LIST_ADD' } & CantonCallAllowListAdd | { type: 'DTCC_ALLOW_LIST_REMOVE' } & CantonCallAllowListRemove | { type: 'DTCC_END_INVESTOR_INVITE' } & CantonCallEndInvestorInvite | { type: 'DTCC_END_INVESTOR_INVITE_CANCEL' } & CantonCallEndInvestorInviteCancel | { type: 'DTCC_END_INVESTOR_OFFBOARD' } & CantonCallEndInvestorOffboard | { type: 'DTCC_PARTICIPANT_ONBOARDING' } & CantonCallParticipantOnboarding;
+export type CantonCall = { type: 'DTCC_ALLOW_LIST_ADD' } & CantonCallAllowListAdd | { type: 'DTCC_ALLOW_LIST_REMOVE' } & CantonCallAllowListRemove | { type: 'DTCC_END_INVESTOR_INVITE' } & CantonCallEndInvestorInvite | { type: 'DTCC_END_INVESTOR_INVITE_CANCEL' } & CantonCallEndInvestorInviteCancel | { type: 'DTCC_END_INVESTOR_OFFBOARD' } & CantonCallEndInvestorOffboard | { type: 'DTCC_PARTICIPANT_ONBOARDING' } & CantonCallParticipantOnboarding | { type: 'GENERIC_CANTON_CALL' } & CantonCallGeneric;
 
 
