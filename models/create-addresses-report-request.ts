@@ -39,7 +39,7 @@ export interface CreateAddressesReportRequest {
      */
     'outputFormat': ReportOutputFormat;
     /**
-     * Gzip the output file. Defaults to true.
+     * Gzip the output file. Defaults to false.
      * @type {boolean}
      * @memberof CreateAddressesReportRequest
      */

@@ -21,6 +21,7 @@
 |**note** | **string** | Optional note for the Order | [optional] [default to undefined]|
 |**expiresAt** | **string** |  | [optional] [default to undefined]|
 |**failure** | [**Failure**](Failure.md) |  | [optional] [default to undefined]|
+|**providerOrderId** | **string** | The order\&#39;s own identifier at the provider, when the provider supplies one | [optional] [default to undefined]|
 
 
 

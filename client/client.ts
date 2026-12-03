@@ -18,6 +18,7 @@ import { ApiUserApi,
          BlockchainLinkApi, 
          BlockchainsAssetsApi, 
          CantonApi, 
+         CantonBetaApi, 
          ComplianceApi, 
          ComplianceOrchestratorApi, 
          ComplianceScreeningConfigurationApi, 
@@ -81,6 +82,7 @@ export class Fireblocks {
     private _blockchainLink?: BlockchainLinkApi;
     private _blockchainsAssets?: BlockchainsAssetsApi;
     private _canton?: CantonApi;
+    private _cantonBeta?: CantonBetaApi;
     private _compliance?: ComplianceApi;
     private _complianceOrchestrator?: ComplianceOrchestratorApi;
     private _complianceScreeningConfiguration?: ComplianceScreeningConfigurationApi;
@@ -169,6 +171,9 @@ export class Fireblocks {
     }
     get canton(): CantonApi {
         return this._canton ?? new CantonApi(this.config, undefined, this.axiosManager.axios);
+    }
+    get cantonBeta(): CantonBetaApi {
+        return this._cantonBeta ?? new CantonBetaApi(this.config, undefined, this.axiosManager.axios);
     }
     get compliance(): ComplianceApi {
         return this._compliance ?? new ComplianceApi(this.config, undefined, this.axiosManager.axios);

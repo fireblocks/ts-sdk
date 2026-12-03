@@ -55,6 +55,12 @@ import { TransactionResponse } from '../models';
 // @ts-ignore
 import { UnfreezeTransactionResponse } from '../models';
 // @ts-ignore
+import { UtxoBoostErrorResponse } from '../models';
+// @ts-ignore
+import { UtxoBoostTransactionRequest } from '../models';
+// @ts-ignore
+import { UtxoBoostTransactionResponse } from '../models';
+// @ts-ignore
 import { ValidateAddressResponse } from '../models';
 /**
  * TransactionsApi - axios parameter creator
@@ -666,6 +672,52 @@ export const TransactionsApiAxiosParamCreator = function (configuration?: Config
             };
         },
         /**
+         * Accelerates a stuck UTXO transaction using CPFP (Child-Pays-For-Parent): a second, small transaction is created that spends the original\'s change output and carries a fee large enough to pull the original into a block alongside it. The original transaction is left untouched - same hash, same recipients - so recipients who have already seen it are unaffected. Supported for BTC, LTC and BTC_SIGNET_TEST. Other assets are refused with UTXO_BOOST_STATUS_UNSUPPORTED_ASSET. Requires the transaction to have left an unconfirmed change output to spend. If it did not, the boost is refused with UTXO_BOOST_STATUS_NO_CHANGE_OUTPUT. Fees are in satoshi. **Note:** This endpoint is in Early Availability (EA). Endpoint Permission: Admin, Non-Signing Admin, Signer, Editor.
+         * @summary Boost a stuck UTXO transaction
+         * @param {string} txId The ID of the transaction to boost
+         * @param {UtxoBoostTransactionRequest} [utxoBoostTransactionRequest] 
+         * @param {string} [idempotencyKey] A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        utxoBoostTransaction: async (txId: string, utxoBoostTransactionRequest?: UtxoBoostTransactionRequest, idempotencyKey?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            assertParamExistsAndNotEmpty('utxoBoostTransaction', 'txId', txId)
+            const localVarPath = `/transactions/{txId}/utxo/boost`
+                .replace(`{${"txId"}}`, encodeURIComponent(String(txId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            // Stamped onto the request config (not the headers, so it never goes on
+            // the wire) so the response interceptor can name the operation in the
+            // lifecycle warning. Key must match OPERATION_ID_CONFIG_KEY in utils/lifecycleWarning.
+            (localVarRequestOptions as any).fireblocksOperationId = 'utxoBoostTransaction';
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            if (idempotencyKey != null) {
+                localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
+            }
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(utxoBoostTransactionRequest, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
          * Checks if an address is valid and active (for XRP, DOT, XLM, and EOS). Endpoint Permission: Admin, Non-Signing Admin, Signer, Approver, Editor.
          * @summary Validate destination address
          * @param {string} assetId The asset of the address
@@ -903,6 +955,21 @@ export const TransactionsApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, operationBasePath || basePath);
         },
         /**
+         * Accelerates a stuck UTXO transaction using CPFP (Child-Pays-For-Parent): a second, small transaction is created that spends the original\'s change output and carries a fee large enough to pull the original into a block alongside it. The original transaction is left untouched - same hash, same recipients - so recipients who have already seen it are unaffected. Supported for BTC, LTC and BTC_SIGNET_TEST. Other assets are refused with UTXO_BOOST_STATUS_UNSUPPORTED_ASSET. Requires the transaction to have left an unconfirmed change output to spend. If it did not, the boost is refused with UTXO_BOOST_STATUS_NO_CHANGE_OUTPUT. Fees are in satoshi. **Note:** This endpoint is in Early Availability (EA). Endpoint Permission: Admin, Non-Signing Admin, Signer, Editor.
+         * @summary Boost a stuck UTXO transaction
+         * @param {string} txId The ID of the transaction to boost
+         * @param {UtxoBoostTransactionRequest} [utxoBoostTransactionRequest] 
+         * @param {string} [idempotencyKey] A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async utxoBoostTransaction(txId: string, utxoBoostTransactionRequest?: UtxoBoostTransactionRequest, idempotencyKey?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<UtxoBoostTransactionResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.utxoBoostTransaction(txId, utxoBoostTransactionRequest, idempotencyKey, options);
+            const index = configuration?.serverIndex ?? 0;
+            const operationBasePath = operationServerMap['TransactionsApi.utxoBoostTransaction']?.[index]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, operationBasePath || basePath);
+        },
+        /**
          * Checks if an address is valid and active (for XRP, DOT, XLM, and EOS). Endpoint Permission: Admin, Non-Signing Admin, Signer, Approver, Editor.
          * @summary Validate destination address
          * @param {string} assetId The asset of the address
@@ -1045,6 +1112,16 @@ export const TransactionsApiFactory = function (configuration?: Configuration, b
          */
         unfreezeTransaction(requestParameters: TransactionsApiUnfreezeTransactionRequest, options?: RawAxiosRequestConfig): AxiosPromise<UnfreezeTransactionResponse> {
             return localVarFp.unfreezeTransaction(requestParameters.txId, requestParameters.xEndUserWalletId, requestParameters.idempotencyKey, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Accelerates a stuck UTXO transaction using CPFP (Child-Pays-For-Parent): a second, small transaction is created that spends the original\'s change output and carries a fee large enough to pull the original into a block alongside it. The original transaction is left untouched - same hash, same recipients - so recipients who have already seen it are unaffected. Supported for BTC, LTC and BTC_SIGNET_TEST. Other assets are refused with UTXO_BOOST_STATUS_UNSUPPORTED_ASSET. Requires the transaction to have left an unconfirmed change output to spend. If it did not, the boost is refused with UTXO_BOOST_STATUS_NO_CHANGE_OUTPUT. Fees are in satoshi. **Note:** This endpoint is in Early Availability (EA). Endpoint Permission: Admin, Non-Signing Admin, Signer, Editor.
+         * @summary Boost a stuck UTXO transaction
+         * @param {TransactionsApiUtxoBoostTransactionRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        utxoBoostTransaction(requestParameters: TransactionsApiUtxoBoostTransactionRequest, options?: RawAxiosRequestConfig): AxiosPromise<UtxoBoostTransactionResponse> {
+            return localVarFp.utxoBoostTransaction(requestParameters.txId, requestParameters.utxoBoostTransactionRequest, requestParameters.idempotencyKey, options).then((request) => request(axios, basePath));
         },
         /**
          * Checks if an address is valid and active (for XRP, DOT, XLM, and EOS). Endpoint Permission: Admin, Non-Signing Admin, Signer, Approver, Editor.
@@ -1445,6 +1522,34 @@ export interface TransactionsApiUnfreezeTransactionRequest {
 }
 
 /**
+ * Request parameters for utxoBoostTransaction operation in TransactionsApi.
+ * @export
+ * @interface TransactionsApiUtxoBoostTransactionRequest
+ */
+export interface TransactionsApiUtxoBoostTransactionRequest {
+    /**
+     * The ID of the transaction to boost
+     * @type {string}
+     * @memberof TransactionsApiUtxoBoostTransaction
+     */
+    readonly txId: string
+
+    /**
+     * 
+     * @type {UtxoBoostTransactionRequest}
+     * @memberof TransactionsApiUtxoBoostTransaction
+     */
+    readonly utxoBoostTransactionRequest?: UtxoBoostTransactionRequest
+
+    /**
+     * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
+     * @type {string}
+     * @memberof TransactionsApiUtxoBoostTransaction
+     */
+    readonly idempotencyKey?: string
+}
+
+/**
  * Request parameters for validateAddress operation in TransactionsApi.
  * @export
  * @interface TransactionsApiValidateAddressRequest
@@ -1614,6 +1719,18 @@ export class TransactionsApi extends BaseAPI {
      */
     public unfreezeTransaction(requestParameters: TransactionsApiUnfreezeTransactionRequest) {
         return TransactionsApiFp(this.configuration).unfreezeTransaction(requestParameters.txId, requestParameters.xEndUserWalletId, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
+    }
+
+    /**
+     * Accelerates a stuck UTXO transaction using CPFP (Child-Pays-For-Parent): a second, small transaction is created that spends the original\'s change output and carries a fee large enough to pull the original into a block alongside it. The original transaction is left untouched - same hash, same recipients - so recipients who have already seen it are unaffected. Supported for BTC, LTC and BTC_SIGNET_TEST. Other assets are refused with UTXO_BOOST_STATUS_UNSUPPORTED_ASSET. Requires the transaction to have left an unconfirmed change output to spend. If it did not, the boost is refused with UTXO_BOOST_STATUS_NO_CHANGE_OUTPUT. Fees are in satoshi. **Note:** This endpoint is in Early Availability (EA). Endpoint Permission: Admin, Non-Signing Admin, Signer, Editor.
+     * @summary Boost a stuck UTXO transaction
+     * @param {TransactionsApiUtxoBoostTransactionRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof TransactionsApi
+     */
+    public utxoBoostTransaction(requestParameters: TransactionsApiUtxoBoostTransactionRequest) {
+        return TransactionsApiFp(this.configuration).utxoBoostTransaction(requestParameters.txId, requestParameters.utxoBoostTransactionRequest, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
     }
 
     /**

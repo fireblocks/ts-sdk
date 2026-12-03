@@ -168,7 +168,7 @@ No authorization required
 # **createWebhookMtlsConfig**
 > WebhookMtlsConfig createWebhookMtlsConfig(createWebhookMtlsConfigRequest)
 
-Stores a certificate signed against the CSR from `GET /v1/webhooks_settings/mtls_csr` and returns its id, which is then set as `webhookMtlsId` on a webhook or on OAuth credentials. The private key the certificate was issued for is derived from the certificate, so it is never named by the caller.  Re-uploading a certificate already stored returns the existing id rather than creating a second configuration, so several webhooks and OAuth credentials can share one certificate.  A certificate that was not issued for a private key this workspace holds is rejected with a `400`.  **Endpoint Permissions:** Owner, Admin, Non-Signing Admin. 
+Stores a certificate signed against the CSR from `GET /v1/webhooks_settings/mtls_csr` and returns its id, which is then set as `webhookMtlsId` on a webhook or on OAuth credentials. The private key the certificate was issued for is derived from the certificate, so it is never named by the caller.  Re-uploading a certificate already stored returns the existing id rather than creating a second configuration, so several webhooks and OAuth credentials can share one certificate.  The certificate is rejected with a `400` when it is not valid PEM, is expired or not yet valid, uses an unsupported signature algorithm, or was not issued for a private key this workspace holds.  **Endpoint Permissions:** Owner, Admin, Non-Signing Admin. 
 
 ### Example
 
@@ -1757,7 +1757,7 @@ No authorization required
 # **revokeWebhookOauthKey**
 > RevokeWebhookOauthKeyResponse revokeWebhookOauthKey()
 
-Deletes a key of OAuth credentials at once, for when a key may have leaked: it drops out of the published set immediately rather than being kept for 30 days. Revoking never causes an outage.  Without a `kid`, revokes the key Fireblocks is signing with: signing switches to the successor, which your authorization server already holds, and a new successor is generated. A cached access token is discarded, so the next delivery fetches a new one.  With the successor\'s `kid`, deletes the successor and generates a new one; signing is unchanged. With the `kid` of a key rotated out by `rotate_key` and still published, deletes that key, and a cached access token is discarded as well. Keys left behind by a `signingAlg` change drop out of the published set after 5 minutes but are kept for 30 days, and can be revoked by `kid` until then. Credentials using `private_key_jwt` always keep a key to sign with.  On credentials that no longer use `private_key_jwt`, whose keys stay published for 30 days after the switch, a `kid` is required: that key is deleted and nothing is generated. The last key they hold can be revoked too, leaving an empty set.  Returns the `kid` of the key revoked, which without a `kid` in the request is the key Fireblocks was signing with. The public keys are at the `jwksUri` of the credentials: fetch them again, or register the new successor with your authorization server. Use `rotate_key` for a routine rotation, which keeps the replaced key published for 30 days.  **Endpoint Permissions:** Owner, Admin, Non-Signing Admin. 
+Deletes a key of OAuth credentials at once, for when a key may have leaked: it drops out of the published set immediately rather than being kept for 30 days. Revoking never causes an outage.  Without a `kid`, revokes the key Fireblocks is signing with: signing switches to the successor, which your authorization server already holds, and a new successor is generated. A cached access token is discarded, so the next delivery fetches a new one.  With the successor\'s `kid`, deletes the successor and generates a new one; signing is unchanged. With the `kid` of a key rotated out by `rotate_key` and still published, deletes that key, and a cached access token is discarded as well. Credentials using `private_key_jwt` always keep a key to sign with.  Returns the `kid` of the key revoked, which without a `kid` in the request is the key Fireblocks was signing with. The public keys are at the `jwksUri` of the credentials: fetch them again, or register the new successor with your authorization server. Use `rotate_key` for a routine rotation, which keeps the replaced key published for 30 days.  **Endpoint Permissions:** Owner, Admin, Non-Signing Admin. 
 
 ### Example
 
@@ -1816,8 +1816,8 @@ No authorization required
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | The key was revoked; the &#x60;kid&#x60; of the key revoked |  * X-Request-ID -  <br>  |
-**400** | The request cannot be applied: &#x60;kid&#x60; is &#x60;null&#x60;, empty or longer than 64 characters, or no &#x60;kid&#x60; was sent for credentials that no longer use &#x60;private_key_jwt&#x60;. |  * X-Request-ID -  <br>  |
-**404** | No such OAuth credentials in this workspace, or they hold no key with this &#x60;kid&#x60;. A key already deleted, by a revoke or at the end of its 30 days, is not found. |  * X-Request-ID -  <br>  |
+**400** | The request cannot be applied: &#x60;kid&#x60; is &#x60;null&#x60;, empty or longer than 64 characters. |  * X-Request-ID -  <br>  |
+**404** | No such OAuth credentials in this workspace, or they hold no key with this &#x60;kid&#x60;. A key already deleted is not found. |  * X-Request-ID -  <br>  |
 **0** | Error Response |  * X-Request-ID -  <br>  |
 
 [[Back to top]](#) [[Back to API list]](../../README.md#documentation-for-api-endpoints) [[Back to Model list]](../../README.md#documentation-for-models) [[Back to README]](../../README.md)
@@ -2017,7 +2017,7 @@ No authorization required
 # **updateWebhookMtlsConfig**
 > WebhookMtlsConfig updateWebhookMtlsConfig(updateWebhookMtlsConfigRequest, )
 
-Renames a configuration, replaces its certificate, or both. Only the fields present in the request are changed; anything omitted is left as it is, and a request with neither field is rejected with a `400`.  Replacing `signedCert` switches every webhook and OAuth credentials set using this configuration over to the new certificate in one write, and the private key it was issued for is re-derived from the certificate. A replacement that was not issued for a private key this workspace holds is rejected with a `400`.  Sending `name: null` removes the label.  **Endpoint Permissions:** Owner, Admin, Non-Signing Admin. 
+Renames a configuration, replaces its certificate, or both. Only the fields present in the request are changed; anything omitted is left as it is, and a request with neither field is rejected with a `400`.  Replacing `signedCert` switches every webhook and OAuth credentials set using this configuration over to the new certificate in one write, and the private key it was issued for is re-derived from the certificate. A replacement is rejected with a `400` when it is not valid PEM, is expired or not yet valid, uses an unsupported signature algorithm, or was not issued for a private key this workspace holds.  Sending `name: null` removes the label.  **Endpoint Permissions:** Owner, Admin, Non-Signing Admin. 
 
 ### Example
 

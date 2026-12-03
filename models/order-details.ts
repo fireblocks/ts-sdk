@@ -152,6 +152,12 @@ export interface OrderDetails {
      * @memberof OrderDetails
      */
     'failure'?: Failure;
+    /**
+     * The order\'s own identifier at the provider, when the provider supplies one
+     * @type {string}
+     * @memberof OrderDetails
+     */
+    'providerOrderId'?: string;
 }
 
 

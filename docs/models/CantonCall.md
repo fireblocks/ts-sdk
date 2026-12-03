@@ -7,23 +7,25 @@
 |**type** | **string** | Which call to make. Selects the shape of &#x60;payload&#x60;. | [default to undefined]|
 |**vaultAccountId** | **string** | The vault account whose Canton wallet makes this call. | [default to undefined]|
 |**blockchainId** | **string** | The blockchain the vault account\&#39;s Canton party is connected to — &#x60;CANTON&#x60; or &#x60;CANTON_TEST&#x60;. | [default to undefined]|
-|**payload** | [**AllowListPayload**](AllowListPayload.md) |  | [default to undefined]|
+|**payload** | [**CantonCallGenericPayload**](CantonCallGenericPayload.md) |  | [default to undefined]|
 
 
 ## Enum: CantonCallTypeEnum
 
 
-* `ParticipantOnboarding` (value: `'DTCC_PARTICIPANT_ONBOARDING'`)
+* `DtccParticipantOnboarding` (value: `'DTCC_PARTICIPANT_ONBOARDING'`)
 
-* `EndInvestorInvite` (value: `'DTCC_END_INVESTOR_INVITE'`)
+* `DtccEndInvestorInvite` (value: `'DTCC_END_INVESTOR_INVITE'`)
 
-* `EndInvestorInviteCancel` (value: `'DTCC_END_INVESTOR_INVITE_CANCEL'`)
+* `DtccEndInvestorInviteCancel` (value: `'DTCC_END_INVESTOR_INVITE_CANCEL'`)
 
-* `EndInvestorOffboard` (value: `'DTCC_END_INVESTOR_OFFBOARD'`)
+* `DtccEndInvestorOffboard` (value: `'DTCC_END_INVESTOR_OFFBOARD'`)
 
-* `AllowListAdd` (value: `'DTCC_ALLOW_LIST_ADD'`)
+* `DtccAllowListAdd` (value: `'DTCC_ALLOW_LIST_ADD'`)
 
-* `AllowListRemove` (value: `'DTCC_ALLOW_LIST_REMOVE'`)
+* `DtccAllowListRemove` (value: `'DTCC_ALLOW_LIST_REMOVE'`)
+
+* `GenericCantonCall` (value: `'GENERIC_CANTON_CALL'`)
 
 
 

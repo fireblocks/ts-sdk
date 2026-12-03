@@ -41,6 +41,10 @@
 
 * `ProviderInternalError` (value: `'PROVIDER_INTERNAL_ERROR'`)
 
+* `UnsupportedBaseAsset` (value: `'UNSUPPORTED_BASE_ASSET'`)
+
+* `UnsupportedQuoteAsset` (value: `'UNSUPPORTED_QUOTE_ASSET'`)
+
 * `UnsupportedSourceAsset` (value: `'UNSUPPORTED_SOURCE_ASSET'`)
 
 * `UnsupportedDestinationAsset` (value: `'UNSUPPORTED_DESTINATION_ASSET'`)
@@ -70,6 +74,18 @@
 * `RequoteWorsePrice` (value: `'REQUOTE_WORSE_PRICE'`)
 
 * `FokKilled` (value: `'FOK_KILLED'`)
+
+* `BlockchainRejected` (value: `'BLOCKCHAIN_REJECTED'`)
+
+* `BlockchainDropped` (value: `'BLOCKCHAIN_DROPPED'`)
+
+* `SmartContractExecutionFailed` (value: `'SMART_CONTRACT_EXECUTION_FAILED'`)
+
+* `SigningFailed` (value: `'SIGNING_FAILED'`)
+
+* `InsufficientFundsForFee` (value: `'INSUFFICIENT_FUNDS_FOR_FEE'`)
+
+* `InternalError` (value: `'INTERNAL_ERROR'`)
 
 
 

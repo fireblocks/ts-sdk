@@ -7,6 +7,7 @@
 |**offerResponse** | [**CantonOfferResponseDetails**](CantonOfferResponseDetails.md) |  | [optional] [default to undefined]|
 |**call** | [**CantonCallDetails**](CantonCallDetails.md) |  | [optional] [default to undefined]|
 |**settlement** | [**CantonSettlementDetails**](CantonSettlementDetails.md) |  | [optional] [default to undefined]|
+|**genericCall** | [**CantonGenericCallDetails**](CantonGenericCallDetails.md) |  | [optional] [default to undefined]|
 
 
 

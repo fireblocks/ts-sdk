@@ -54,15 +54,15 @@ export interface UpdateWebhookOauthRequest {
      */
     'url'?: string;
     /**
-     * `client_secret_basic`, `client_secret_post`, `client_secret_jwt` or `private_key_jwt`. Omit to leave it unchanged — it does not revert to the default.  Switching to `private_key_jwt` brings back the key pairs these credentials held before, if they are still kept, and otherwise generates a signing key and its successor. Either way the first assertion names a `kid` your authorization server may not hold yet, so it fetches the JWKS again. Switching away from `private_key_jwt` empties `signingAlg`, and keeps the key pairs published for 30 days before deleting them, so switching back within that time restores them; it needs a `clientSecret`, either sent here or still stored.
+     * `client_secret_basic`, `client_secret_post`, `client_secret_jwt` or `private_key_jwt`. Omit to leave it unchanged — it does not revert to the default.  Switching to `private_key_jwt` gives these credentials a signing key and its successor. The first assertion names a `kid` your authorization server may not hold yet; it needs to fetch the JWKS from `jwksUri` again to verify it. Switching away from `private_key_jwt` empties `signingAlg` and needs a `clientSecret`, either sent here or still stored.
      * @type {string}
      * @memberof UpdateWebhookOauthRequest
      */
     'authMethod'?: string;
     /**
-     * A new algorithm for the key pairs of `private_key_jwt` credentials. Omit to leave it unchanged. A value is only valid when the resulting `authMethod` is `private_key_jwt` (`400` otherwise); a switch to `private_key_jwt` that omits it uses `RS256`, or the algorithm of the key pairs it brings back. `null` means no algorithm, and is accepted only when the resulting method is `client_secret_basic`, `client_secret_post` or `client_secret_jwt`; with `private_key_jwt` it is a `400`.
+     * A new algorithm for the key pairs of `private_key_jwt` credentials. Omit to leave it unchanged. A value is only valid when the resulting `authMethod` is `private_key_jwt` (`400` otherwise); a switch to `private_key_jwt` that omits it uses `RS256`. `null` means no algorithm, and is accepted only when the resulting method is `client_secret_basic`, `client_secret_post` or `client_secret_jwt`; with `private_key_jwt` it is a `400`.
 
-A change generates a new signing key and successor in the new algorithm, and signing switches to them at once. The previous keys stay published for 5 minutes and are kept for 30 days: changing back within that time restores them, with their original expiry, instead of generating new ones, and `revoke_key` can delete them by `kid` until then.
+A change generates a new signing key and successor in the new algorithm, and signing switches to them at once. The previous keys stay published for 5 minutes.
      * @type {WebhookOauthSigningAlg}
      * @memberof UpdateWebhookOauthRequest
      */
