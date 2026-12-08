@@ -188,7 +188,7 @@ export const ApprovalsApiAxiosParamCreator = function (configuration?: Configura
             };
         },
         /**
-         * Retrieve full detail for a single approval request by ID, including the payload to sign and, when requested, the request\'s `quorumStatus`.  Because this endpoint addresses one request, it accepts `quorumStatusMode=FULL`, which adds the participating approvers and their individual approval state.  `userStatus` reflects the authenticated user by default. Pass `userId` to report it for another user instead.  Endpoint Permission: Owner, Admin, Non-Signing Admin, Approver, Signer, Security Admin, Security Auditor.
+         * Retrieve full detail for a single approval request by ID, including the payload to sign and, when requested, the request\'s `quorumStatus`.  Because this endpoint addresses one request, it accepts `quorumStatusMode=FULL`, which adds the participating approvers and their individual approval state.  `userStatus` reflects the authenticated user by default. Pass `userId` to report it for another user instead.  Endpoint Permission: Owner, Admin, Non-Signing Admin, Approver, Signer, Security Admin, Security Auditor, Editor, Viewer, Auditor, NCW Signer, NCW Admin, Collaterals Signer.
          * @summary Get a single approval request
          * @param {string} requestId The approval request ID.
          * @param {string} [userId] Report &#x60;userStatus&#x60; for this user instead of the authenticated user. This selects whose approval state is returned; it does not change which requests can be fetched. Requires an Admin, Non-Signing Admin, Security Admin or Security Auditor role; other roles are rejected with 403.
@@ -235,7 +235,7 @@ export const ApprovalsApiAxiosParamCreator = function (configuration?: Configura
             };
         },
         /**
-         * List the approval public keys registered for the specified API user.  Endpoint Permission: Owner, Admin, Non-Signing Admin, Approver, Signer, Security Admin, Security Auditor.
+         * List the approval public keys registered for the specified API user.  Endpoint Permission: Owner, Admin, Non-Signing Admin, Approver, Signer, Security Admin, Security Auditor, Editor, Viewer, Auditor, NCW Signer, NCW Admin, Collaterals Signer.
          * @summary List approval keys
          * @param {string} userId The ID of the API user whose approval keys to list.
          * @param {number} [pageSize] Number of results per page. Maximum 15. Defaults to 10.
@@ -282,14 +282,14 @@ export const ApprovalsApiAxiosParamCreator = function (configuration?: Configura
             };
         },
         /**
-         * Retrieve the pending approval requests the authenticated API user is eligible to act on, including requests the user has already approved that are still pending overall.  The response is scoped to the authenticated user by default. Pass `userId` to read another user\'s queue, or `includeAllUsers=true` to read every pending request in the workspace. Both require an Admin, Non-Signing Admin, Security Admin or Security Auditor role and are rejected with 403 otherwise.  Set `quorumStatusMode=SUMMARY` to include each request\'s approval thresholds and counts. The per-approver breakdown is available only when fetching a single request — see `GET /approvals/{requestId}`.  Endpoint Permission: Owner, Admin, Non-Signing Admin, Approver, Signer, Security Admin, Security Auditor.
+         * Retrieve the pending approval requests the authenticated API user is eligible to act on, including requests the user has already approved that are still pending overall.  The response is scoped to the authenticated user by default. Pass `userId` to read another user\'s queue, or `includeAllUsers=true` to read every pending request in the workspace. Both require an Admin, Non-Signing Admin, Security Admin or Security Auditor role and are rejected with 403 otherwise.  Set `quorumStatusMode=SUMMARY` to include each request\'s approval thresholds and counts. The per-approver breakdown is available only when fetching a single request — see `GET /approvals/{requestId}`.  Endpoint Permission: Owner, Admin, Non-Signing Admin, Approver, Signer, Security Admin, Security Auditor, Editor, Viewer, Auditor, NCW Signer, NCW Admin, Collaterals Signer.
          * @summary List approval requests
          * @param {boolean} [includeUserApproved] When true, also include requests the authenticated user has already approved that are still pending overall. Defaults to false (only requests the user has not yet acted on).
          * @param {string} [userId] Return the pending requests for this user instead of the authenticated user. Requires an Admin, Non-Signing Admin, Security Admin or Security Auditor role; other roles are rejected with 403. Cannot be combined with &#x60;includeAllUsers&#x3D;true&#x60; — sending both is rejected with 400.
          * @param {boolean} [includeAllUsers] When true, return every pending request in the workspace instead of a single user\&#39;s queue. Defaults to false. Requires an Admin, Non-Signing Admin, Security Admin or Security Auditor role; other roles are rejected with 403. In this mode &#x60;userStatus&#x60; is always &#x60;USER_STATUS_NOT_APPLICABLE&#x60;, because the response is not scoped to one user, and &#x60;includeUserApproved&#x60; has no effect. Cannot be combined with &#x60;userId&#x60;.
          * @param {GetApprovalsQuorumStatusModeEnum} [quorumStatusMode] How much quorum detail to include in each request\&#39;s &#x60;quorumStatus&#x60;. &#x60;NONE&#x60; (the default) returns it as &#x60;null&#x60;. &#x60;SUMMARY&#x60; returns the approval thresholds, current counts and status. &#x60;FULL&#x60; is rejected with 400 on this endpoint because the per-approver breakdown requires a single request — use &#x60;GET /approvals/{requestId}&#x60; for it. Any other value is rejected with 400; the parameter is case-sensitive.
          * @param {number} [pageSize] Number of results per page. Maximum 30. Defaults to 20.
-         * @param {string} [pageCursor] Cursor returned from the previous response (the &#x60;next&#x60; field) to fetch the next page.
+         * @param {string} [pageCursor] Cursor from a previous response. Pass the &#x60;next&#x60; value to fetch the next page, or the &#x60;prev&#x60; value to fetch the previous page. Omit it for the first page.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
@@ -443,7 +443,7 @@ export const ApprovalsApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, operationBasePath || basePath);
         },
         /**
-         * Retrieve full detail for a single approval request by ID, including the payload to sign and, when requested, the request\'s `quorumStatus`.  Because this endpoint addresses one request, it accepts `quorumStatusMode=FULL`, which adds the participating approvers and their individual approval state.  `userStatus` reflects the authenticated user by default. Pass `userId` to report it for another user instead.  Endpoint Permission: Owner, Admin, Non-Signing Admin, Approver, Signer, Security Admin, Security Auditor.
+         * Retrieve full detail for a single approval request by ID, including the payload to sign and, when requested, the request\'s `quorumStatus`.  Because this endpoint addresses one request, it accepts `quorumStatusMode=FULL`, which adds the participating approvers and their individual approval state.  `userStatus` reflects the authenticated user by default. Pass `userId` to report it for another user instead.  Endpoint Permission: Owner, Admin, Non-Signing Admin, Approver, Signer, Security Admin, Security Auditor, Editor, Viewer, Auditor, NCW Signer, NCW Admin, Collaterals Signer.
          * @summary Get a single approval request
          * @param {string} requestId The approval request ID.
          * @param {string} [userId] Report &#x60;userStatus&#x60; for this user instead of the authenticated user. This selects whose approval state is returned; it does not change which requests can be fetched. Requires an Admin, Non-Signing Admin, Security Admin or Security Auditor role; other roles are rejected with 403.
@@ -458,7 +458,7 @@ export const ApprovalsApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, operationBasePath || basePath);
         },
         /**
-         * List the approval public keys registered for the specified API user.  Endpoint Permission: Owner, Admin, Non-Signing Admin, Approver, Signer, Security Admin, Security Auditor.
+         * List the approval public keys registered for the specified API user.  Endpoint Permission: Owner, Admin, Non-Signing Admin, Approver, Signer, Security Admin, Security Auditor, Editor, Viewer, Auditor, NCW Signer, NCW Admin, Collaterals Signer.
          * @summary List approval keys
          * @param {string} userId The ID of the API user whose approval keys to list.
          * @param {number} [pageSize] Number of results per page. Maximum 15. Defaults to 10.
@@ -473,14 +473,14 @@ export const ApprovalsApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, operationBasePath || basePath);
         },
         /**
-         * Retrieve the pending approval requests the authenticated API user is eligible to act on, including requests the user has already approved that are still pending overall.  The response is scoped to the authenticated user by default. Pass `userId` to read another user\'s queue, or `includeAllUsers=true` to read every pending request in the workspace. Both require an Admin, Non-Signing Admin, Security Admin or Security Auditor role and are rejected with 403 otherwise.  Set `quorumStatusMode=SUMMARY` to include each request\'s approval thresholds and counts. The per-approver breakdown is available only when fetching a single request — see `GET /approvals/{requestId}`.  Endpoint Permission: Owner, Admin, Non-Signing Admin, Approver, Signer, Security Admin, Security Auditor.
+         * Retrieve the pending approval requests the authenticated API user is eligible to act on, including requests the user has already approved that are still pending overall.  The response is scoped to the authenticated user by default. Pass `userId` to read another user\'s queue, or `includeAllUsers=true` to read every pending request in the workspace. Both require an Admin, Non-Signing Admin, Security Admin or Security Auditor role and are rejected with 403 otherwise.  Set `quorumStatusMode=SUMMARY` to include each request\'s approval thresholds and counts. The per-approver breakdown is available only when fetching a single request — see `GET /approvals/{requestId}`.  Endpoint Permission: Owner, Admin, Non-Signing Admin, Approver, Signer, Security Admin, Security Auditor, Editor, Viewer, Auditor, NCW Signer, NCW Admin, Collaterals Signer.
          * @summary List approval requests
          * @param {boolean} [includeUserApproved] When true, also include requests the authenticated user has already approved that are still pending overall. Defaults to false (only requests the user has not yet acted on).
          * @param {string} [userId] Return the pending requests for this user instead of the authenticated user. Requires an Admin, Non-Signing Admin, Security Admin or Security Auditor role; other roles are rejected with 403. Cannot be combined with &#x60;includeAllUsers&#x3D;true&#x60; — sending both is rejected with 400.
          * @param {boolean} [includeAllUsers] When true, return every pending request in the workspace instead of a single user\&#39;s queue. Defaults to false. Requires an Admin, Non-Signing Admin, Security Admin or Security Auditor role; other roles are rejected with 403. In this mode &#x60;userStatus&#x60; is always &#x60;USER_STATUS_NOT_APPLICABLE&#x60;, because the response is not scoped to one user, and &#x60;includeUserApproved&#x60; has no effect. Cannot be combined with &#x60;userId&#x60;.
          * @param {GetApprovalsQuorumStatusModeEnum} [quorumStatusMode] How much quorum detail to include in each request\&#39;s &#x60;quorumStatus&#x60;. &#x60;NONE&#x60; (the default) returns it as &#x60;null&#x60;. &#x60;SUMMARY&#x60; returns the approval thresholds, current counts and status. &#x60;FULL&#x60; is rejected with 400 on this endpoint because the per-approver breakdown requires a single request — use &#x60;GET /approvals/{requestId}&#x60; for it. Any other value is rejected with 400; the parameter is case-sensitive.
          * @param {number} [pageSize] Number of results per page. Maximum 30. Defaults to 20.
-         * @param {string} [pageCursor] Cursor returned from the previous response (the &#x60;next&#x60; field) to fetch the next page.
+         * @param {string} [pageCursor] Cursor from a previous response. Pass the &#x60;next&#x60; value to fetch the next page, or the &#x60;prev&#x60; value to fetch the previous page. Omit it for the first page.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
@@ -545,7 +545,7 @@ export const ApprovalsApiFactory = function (configuration?: Configuration, base
             return localVarFp.deleteApprovalKey(requestParameters.userId, requestParameters.keyId, requestParameters.idempotencyKey, options).then((request) => request(axios, basePath));
         },
         /**
-         * Retrieve full detail for a single approval request by ID, including the payload to sign and, when requested, the request\'s `quorumStatus`.  Because this endpoint addresses one request, it accepts `quorumStatusMode=FULL`, which adds the participating approvers and their individual approval state.  `userStatus` reflects the authenticated user by default. Pass `userId` to report it for another user instead.  Endpoint Permission: Owner, Admin, Non-Signing Admin, Approver, Signer, Security Admin, Security Auditor.
+         * Retrieve full detail for a single approval request by ID, including the payload to sign and, when requested, the request\'s `quorumStatus`.  Because this endpoint addresses one request, it accepts `quorumStatusMode=FULL`, which adds the participating approvers and their individual approval state.  `userStatus` reflects the authenticated user by default. Pass `userId` to report it for another user instead.  Endpoint Permission: Owner, Admin, Non-Signing Admin, Approver, Signer, Security Admin, Security Auditor, Editor, Viewer, Auditor, NCW Signer, NCW Admin, Collaterals Signer.
          * @summary Get a single approval request
          * @param {ApprovalsApiGetApprovalByIdRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
@@ -555,7 +555,7 @@ export const ApprovalsApiFactory = function (configuration?: Configuration, base
             return localVarFp.getApprovalById(requestParameters.requestId, requestParameters.userId, requestParameters.quorumStatusMode, options).then((request) => request(axios, basePath));
         },
         /**
-         * List the approval public keys registered for the specified API user.  Endpoint Permission: Owner, Admin, Non-Signing Admin, Approver, Signer, Security Admin, Security Auditor.
+         * List the approval public keys registered for the specified API user.  Endpoint Permission: Owner, Admin, Non-Signing Admin, Approver, Signer, Security Admin, Security Auditor, Editor, Viewer, Auditor, NCW Signer, NCW Admin, Collaterals Signer.
          * @summary List approval keys
          * @param {ApprovalsApiGetApprovalKeysRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
@@ -565,7 +565,7 @@ export const ApprovalsApiFactory = function (configuration?: Configuration, base
             return localVarFp.getApprovalKeys(requestParameters.userId, requestParameters.pageSize, requestParameters.pageCursor, options).then((request) => request(axios, basePath));
         },
         /**
-         * Retrieve the pending approval requests the authenticated API user is eligible to act on, including requests the user has already approved that are still pending overall.  The response is scoped to the authenticated user by default. Pass `userId` to read another user\'s queue, or `includeAllUsers=true` to read every pending request in the workspace. Both require an Admin, Non-Signing Admin, Security Admin or Security Auditor role and are rejected with 403 otherwise.  Set `quorumStatusMode=SUMMARY` to include each request\'s approval thresholds and counts. The per-approver breakdown is available only when fetching a single request — see `GET /approvals/{requestId}`.  Endpoint Permission: Owner, Admin, Non-Signing Admin, Approver, Signer, Security Admin, Security Auditor.
+         * Retrieve the pending approval requests the authenticated API user is eligible to act on, including requests the user has already approved that are still pending overall.  The response is scoped to the authenticated user by default. Pass `userId` to read another user\'s queue, or `includeAllUsers=true` to read every pending request in the workspace. Both require an Admin, Non-Signing Admin, Security Admin or Security Auditor role and are rejected with 403 otherwise.  Set `quorumStatusMode=SUMMARY` to include each request\'s approval thresholds and counts. The per-approver breakdown is available only when fetching a single request — see `GET /approvals/{requestId}`.  Endpoint Permission: Owner, Admin, Non-Signing Admin, Approver, Signer, Security Admin, Security Auditor, Editor, Viewer, Auditor, NCW Signer, NCW Admin, Collaterals Signer.
          * @summary List approval requests
          * @param {ApprovalsApiGetApprovalsRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
@@ -769,7 +769,7 @@ export interface ApprovalsApiGetApprovalsRequest {
     readonly pageSize?: number
 
     /**
-     * Cursor returned from the previous response (the &#x60;next&#x60; field) to fetch the next page.
+     * Cursor from a previous response. Pass the &#x60;next&#x60; value to fetch the next page, or the &#x60;prev&#x60; value to fetch the previous page. Omit it for the first page.
      * @type {string}
      * @memberof ApprovalsApiGetApprovals
      */
@@ -841,7 +841,7 @@ export class ApprovalsApi extends BaseAPI {
     }
 
     /**
-     * Retrieve full detail for a single approval request by ID, including the payload to sign and, when requested, the request\'s `quorumStatus`.  Because this endpoint addresses one request, it accepts `quorumStatusMode=FULL`, which adds the participating approvers and their individual approval state.  `userStatus` reflects the authenticated user by default. Pass `userId` to report it for another user instead.  Endpoint Permission: Owner, Admin, Non-Signing Admin, Approver, Signer, Security Admin, Security Auditor.
+     * Retrieve full detail for a single approval request by ID, including the payload to sign and, when requested, the request\'s `quorumStatus`.  Because this endpoint addresses one request, it accepts `quorumStatusMode=FULL`, which adds the participating approvers and their individual approval state.  `userStatus` reflects the authenticated user by default. Pass `userId` to report it for another user instead.  Endpoint Permission: Owner, Admin, Non-Signing Admin, Approver, Signer, Security Admin, Security Auditor, Editor, Viewer, Auditor, NCW Signer, NCW Admin, Collaterals Signer.
      * @summary Get a single approval request
      * @param {ApprovalsApiGetApprovalByIdRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -853,7 +853,7 @@ export class ApprovalsApi extends BaseAPI {
     }
 
     /**
-     * List the approval public keys registered for the specified API user.  Endpoint Permission: Owner, Admin, Non-Signing Admin, Approver, Signer, Security Admin, Security Auditor.
+     * List the approval public keys registered for the specified API user.  Endpoint Permission: Owner, Admin, Non-Signing Admin, Approver, Signer, Security Admin, Security Auditor, Editor, Viewer, Auditor, NCW Signer, NCW Admin, Collaterals Signer.
      * @summary List approval keys
      * @param {ApprovalsApiGetApprovalKeysRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -865,7 +865,7 @@ export class ApprovalsApi extends BaseAPI {
     }
 
     /**
-     * Retrieve the pending approval requests the authenticated API user is eligible to act on, including requests the user has already approved that are still pending overall.  The response is scoped to the authenticated user by default. Pass `userId` to read another user\'s queue, or `includeAllUsers=true` to read every pending request in the workspace. Both require an Admin, Non-Signing Admin, Security Admin or Security Auditor role and are rejected with 403 otherwise.  Set `quorumStatusMode=SUMMARY` to include each request\'s approval thresholds and counts. The per-approver breakdown is available only when fetching a single request — see `GET /approvals/{requestId}`.  Endpoint Permission: Owner, Admin, Non-Signing Admin, Approver, Signer, Security Admin, Security Auditor.
+     * Retrieve the pending approval requests the authenticated API user is eligible to act on, including requests the user has already approved that are still pending overall.  The response is scoped to the authenticated user by default. Pass `userId` to read another user\'s queue, or `includeAllUsers=true` to read every pending request in the workspace. Both require an Admin, Non-Signing Admin, Security Admin or Security Auditor role and are rejected with 403 otherwise.  Set `quorumStatusMode=SUMMARY` to include each request\'s approval thresholds and counts. The per-approver breakdown is available only when fetching a single request — see `GET /approvals/{requestId}`.  Endpoint Permission: Owner, Admin, Non-Signing Admin, Approver, Signer, Security Admin, Security Auditor, Editor, Viewer, Auditor, NCW Signer, NCW Admin, Collaterals Signer.
      * @summary List approval requests
      * @param {ApprovalsApiGetApprovalsRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.

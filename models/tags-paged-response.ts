@@ -35,5 +35,11 @@ export interface TagsPagedResponse {
      * @memberof TagsPagedResponse
      */
     'next': string | null;
+    /**
+     * Cursor to the previous page. Pass it as `pageCursor` to get that page. Null on the first page.
+     * @type {string}
+     * @memberof TagsPagedResponse
+     */
+    'prev'?: string | null;
 }
 

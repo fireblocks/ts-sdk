@@ -17,7 +17,6 @@ AuditLogsApi,
 BlockchainLinkApi, 
 BlockchainsAssetsApi, 
 CantonApi, 
-CantonBetaApi, 
 ComplianceApi, 
 ComplianceOrchestratorApi, 
 ComplianceScreeningConfigurationApi, 
@@ -79,7 +78,6 @@ let mockAuditLogsApi: jest.Mock;
 let mockBlockchainLinkApi: jest.Mock;
 let mockBlockchainsAssetsApi: jest.Mock;
 let mockCantonApi: jest.Mock;
-let mockCantonBetaApi: jest.Mock;
 let mockComplianceApi: jest.Mock;
 let mockComplianceOrchestratorApi: jest.Mock;
 let mockComplianceScreeningConfigurationApi: jest.Mock;
@@ -138,7 +136,6 @@ jest.mock('../api', () => {
     mockBlockchainLinkApi = jest.fn();
     mockBlockchainsAssetsApi = jest.fn();
     mockCantonApi = jest.fn();
-    mockCantonBetaApi = jest.fn();
     mockComplianceApi = jest.fn();
     mockComplianceOrchestratorApi = jest.fn();
     mockComplianceScreeningConfigurationApi = jest.fn();
@@ -198,7 +195,6 @@ jest.mock('../api', () => {
         BlockchainLinkApi: mockBlockchainLinkApi,
         BlockchainsAssetsApi: mockBlockchainsAssetsApi,
         CantonApi: mockCantonApi,
-        CantonBetaApi: mockCantonBetaApi,
         ComplianceApi: mockComplianceApi,
         ComplianceOrchestratorApi: mockComplianceOrchestratorApi,
         ComplianceScreeningConfigurationApi: mockComplianceScreeningConfigurationApi,
@@ -351,10 +347,6 @@ describe("Fireblocks Client Tests", () => {
         it('Should return CantonApi', async () => {
             expect(fireblocks.canton).toBeInstanceOf(CantonApi);
             expect(mockCantonApi).toHaveBeenCalledWith(expectedConfig, undefined, mockAxios);
-        });
-        it('Should return CantonBetaApi', async () => {
-            expect(fireblocks.cantonBeta).toBeInstanceOf(CantonBetaApi);
-            expect(mockCantonBetaApi).toHaveBeenCalledWith(expectedConfig, undefined, mockAxios);
         });
         it('Should return ComplianceApi', async () => {
             expect(fireblocks.compliance).toBeInstanceOf(ComplianceApi);

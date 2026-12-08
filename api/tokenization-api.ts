@@ -87,6 +87,8 @@ import { LinkedTokensCount } from '../models';
 // @ts-ignore
 import { NotFoundException } from '../models';
 // @ts-ignore
+import { OnchainEventsPagedResponse } from '../models';
+// @ts-ignore
 import { OnchainTransactionsPagedResponse } from '../models';
 // @ts-ignore
 import { OnchainTransfersPagedResponse } from '../models';
@@ -598,15 +600,17 @@ export const TokenizationApiAxiosParamCreator = function (configuration?: Config
             };
         },
         /**
-         * Return all linked tokens (paginated)
+         * Return all linked tokens (paginated).  ## Finding the token link ID for a contract  The `/tokenization` endpoints identify a token by its token link ID (`{id}`). If you only have the base asset ID and contract address used by the deprecated `/onchain_data` endpoints, find the ID as follows:  1. Call this endpoint with `baseAssetId` set to the base asset ID and `search` set to the contract address, for example `GET /v1/tokenization/tokens?baseAssetId=ETH&search=0xC2c4e1Db41F0bB97996D0eD0542D2170d146FB66`. Keep only items whose `tokenMetadata.contractAddress` equals the address, compared by the blockchain\'s address rules: case-insensitively for EVM blockchains, where letter case is only a checksum, and exactly (case-sensitive) for blockchains with case-sensitive addresses, such as Solana. The `search` filter itself ignores case, so on those blockchains it can also return addresses that differ only by case. The address match is applied to each page after it is fetched, so a page can be empty or partial while more results remain: keep requesting pages with `pageCursor` set to `next` until `next` is null. If exactly one item remains, use its `id`; the `baseAssetId` filter already confirms its blockchain. 2. If nothing matches, repeat step 1 without `baseAssetId`. Some older links have no stored base asset ID and are excluded by that filter. Because this search is not limited to one blockchain, the same contract address can match links on different blockchains. Before using an `id`, confirm that the link is on the original blockchain:    - If the link has a `baseAssetId`, use the link only if its `baseAssetId` equals the original      base asset ID. If it differs, the link is on another blockchain: discard it.    - If the link has no `baseAssetId`, verify the blockchain from its type:       - `TOKEN_UTILITY`: call         [Return deployed contract data](https://developers.fireblocks.com/api-reference/deployed-contracts/return-deployed-contract-data)         (`GET /v1/tokenization/contracts/{assetId}/{contractAddress}`) with the original base         asset ID and contract address. The link is on the original blockchain only if its         `refId` equals the returned `id`. This match is exact, because a deployed contract ID         belongs to one blockchain.       - `FUNGIBLE_TOKEN`: the link is on the original blockchain only if         `tokenMetadata.blockchain` equals the original base asset ID.       - `NON_FUNGIBLE_TOKEN`: the link is on the original blockchain only if         `tokenMetadata.blockchainDescriptor` identifies the original blockchain.     Then:       - If exactly one link is confirmed on the original blockchain, use its `id`.       - If this search returns no link with the contract address, or every link it returns is         confirmed to be on a different blockchain, go to step 3.       - Otherwise the match is ambiguous: some links could not be confirmed, or more than one         was. Do not pick one, because the wrong `id` returns data for a different token.         Contact Fireblocks support with the base asset ID and contract address.  3. If there is still no match, no completed link exists for the contract. Link it with [Link a contract](https://developers.fireblocks.com/api-reference/tokenization/link-a-contract) (`POST /v1/tokenization/tokens/link`) using `type`, `baseAssetId` and `contractAddress`; the `id` in the response is the token link ID. If that call returns `409`, a completed link already exists but was not found by the steps above, typically because its blockchain could not be confirmed. The error body does not include its ID; contact Fireblocks support with the base asset ID and contract address.  This endpoint returns only `COMPLETED` links by default. A token issued through Fireblocks has a `PENDING` link until its deployment completes, and a `PENDING` link has no token metadata or contract address yet, so the searches above cannot match it even with `status=PENDING`. Wait for the deployment to complete and the link to become `COMPLETED`, then repeat the lookup.  For an access registry, use the access registry address as the contract address. Its token link ID is the `{id}` for the `/tokenization/access_registries/{id}` endpoints.
          * @summary List all linked tokens
          * @param {string} [pageCursor] Page cursor to get the next page
          * @param {number} [pageSize] Number of items per page, requesting more then max will return max items
          * @param {any} [status] A comma separated list of statuses to filter. Default is \&quot;COMPLETED\&quot;
+         * @param {Array<string>} [baseAssetId] Filter by blockchain base asset ID. Repeat the key to match any of several base assets, for example &#x60;baseAssetId&#x3D;ETH&amp;baseAssetId&#x3D;MATIC&#x60;. Links created before the base asset ID was stored may be excluded by this filter.
+         * @param {Array<string>} [search] Case-insensitive substring search over display name, contract address, and, for fungible and non-fungible tokens, name and symbol. Because matching ignores case, results can include contract addresses that differ only by case, which are distinct addresses on blockchains with case-sensitive addresses, such as Solana. Repeat the key to require all terms to match. Contract address matching is applied to each page after it is fetched, so a page can contain fewer than &#x60;pageSize&#x60; results while &#x60;next&#x60; is still set.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getLinkedTokens: async (pageCursor?: string, pageSize?: number, status?: any, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        getLinkedTokens: async (pageCursor?: string, pageSize?: number, status?: any, baseAssetId?: Array<string>, search?: Array<string>, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             const localVarPath = `/tokenization/tokens`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -635,6 +639,14 @@ export const TokenizationApiAxiosParamCreator = function (configuration?: Config
                 for (const [key, value] of Object.entries(status)) {
                     localVarQueryParameter[key] = value;
                 }
+            }
+
+            if (baseAssetId) {
+                localVarQueryParameter['baseAssetId'] = baseAssetId;
+            }
+
+            if (search) {
+                localVarQueryParameter['search'] = search;
             }
 
 
@@ -977,6 +989,77 @@ export const TokenizationApiAxiosParamCreator = function (configuration?: Config
             (localVarRequestOptions as any).fireblocksOperationId = 'getTokenContractSummary';
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Returns a paginated list of onchain events emitted by the token contract, optionally filtered by date range.  When both `startDate` and `endDate` are omitted, events from the token\'s entire history are returned. If only one is set, the range is open-ended on the other side. Both bounds are inclusive and apply to the block timestamp.  Events are sorted by `blockTimestamp` in descending order (newest first) by default; set `order=ASC` for oldest first. Each page returns up to 100 events; set `pageSize` to return fewer.
+         * @summary Get onchain events for a token
+         * @param {string} id The token link id
+         * @param {string} [startDate] Start date of the time range in ISO 8601 format
+         * @param {string} [endDate] End date of the time range in ISO 8601 format
+         * @param {string} [pageCursor] Page cursor to get the next page
+         * @param {number} [pageSize] Number of items per page (max 100), requesting more than 100 will return 100 items
+         * @param {GetTokenEventsSortByEnum} [sortBy] Sorting field for events
+         * @param {GetTokenEventsOrderEnum} [order] ASC / DESC ordering (default DESC)
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getTokenEvents: async (id: string, startDate?: string, endDate?: string, pageCursor?: string, pageSize?: number, sortBy?: GetTokenEventsSortByEnum, order?: GetTokenEventsOrderEnum, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            assertParamExistsAndNotEmpty('getTokenEvents', 'id', id)
+            const localVarPath = `/tokenization/tokens/{id}/events`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            // Stamped onto the request config (not the headers, so it never goes on
+            // the wire) so the response interceptor can name the operation in the
+            // lifecycle warning. Key must match OPERATION_ID_CONFIG_KEY in utils/lifecycleWarning.
+            (localVarRequestOptions as any).fireblocksOperationId = 'getTokenEvents';
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            if (startDate !== undefined) {
+                localVarQueryParameter['startDate'] = (startDate as any instanceof Date) ?
+                    (startDate as any).toISOString() :
+                    startDate;
+            }
+
+            if (endDate !== undefined) {
+                localVarQueryParameter['endDate'] = (endDate as any instanceof Date) ?
+                    (endDate as any).toISOString() :
+                    endDate;
+            }
+
+            if (pageCursor !== undefined) {
+                localVarQueryParameter['pageCursor'] = pageCursor;
+            }
+
+            if (pageSize !== undefined) {
+                localVarQueryParameter['pageSize'] = pageSize;
+            }
+
+            if (sortBy !== undefined) {
+                localVarQueryParameter['sortBy'] = sortBy;
+            }
+
+            if (order !== undefined) {
+                localVarQueryParameter['order'] = order;
+            }
 
 
     
@@ -1896,16 +1979,18 @@ export const TokenizationApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, operationBasePath || basePath);
         },
         /**
-         * Return all linked tokens (paginated)
+         * Return all linked tokens (paginated).  ## Finding the token link ID for a contract  The `/tokenization` endpoints identify a token by its token link ID (`{id}`). If you only have the base asset ID and contract address used by the deprecated `/onchain_data` endpoints, find the ID as follows:  1. Call this endpoint with `baseAssetId` set to the base asset ID and `search` set to the contract address, for example `GET /v1/tokenization/tokens?baseAssetId=ETH&search=0xC2c4e1Db41F0bB97996D0eD0542D2170d146FB66`. Keep only items whose `tokenMetadata.contractAddress` equals the address, compared by the blockchain\'s address rules: case-insensitively for EVM blockchains, where letter case is only a checksum, and exactly (case-sensitive) for blockchains with case-sensitive addresses, such as Solana. The `search` filter itself ignores case, so on those blockchains it can also return addresses that differ only by case. The address match is applied to each page after it is fetched, so a page can be empty or partial while more results remain: keep requesting pages with `pageCursor` set to `next` until `next` is null. If exactly one item remains, use its `id`; the `baseAssetId` filter already confirms its blockchain. 2. If nothing matches, repeat step 1 without `baseAssetId`. Some older links have no stored base asset ID and are excluded by that filter. Because this search is not limited to one blockchain, the same contract address can match links on different blockchains. Before using an `id`, confirm that the link is on the original blockchain:    - If the link has a `baseAssetId`, use the link only if its `baseAssetId` equals the original      base asset ID. If it differs, the link is on another blockchain: discard it.    - If the link has no `baseAssetId`, verify the blockchain from its type:       - `TOKEN_UTILITY`: call         [Return deployed contract data](https://developers.fireblocks.com/api-reference/deployed-contracts/return-deployed-contract-data)         (`GET /v1/tokenization/contracts/{assetId}/{contractAddress}`) with the original base         asset ID and contract address. The link is on the original blockchain only if its         `refId` equals the returned `id`. This match is exact, because a deployed contract ID         belongs to one blockchain.       - `FUNGIBLE_TOKEN`: the link is on the original blockchain only if         `tokenMetadata.blockchain` equals the original base asset ID.       - `NON_FUNGIBLE_TOKEN`: the link is on the original blockchain only if         `tokenMetadata.blockchainDescriptor` identifies the original blockchain.     Then:       - If exactly one link is confirmed on the original blockchain, use its `id`.       - If this search returns no link with the contract address, or every link it returns is         confirmed to be on a different blockchain, go to step 3.       - Otherwise the match is ambiguous: some links could not be confirmed, or more than one         was. Do not pick one, because the wrong `id` returns data for a different token.         Contact Fireblocks support with the base asset ID and contract address.  3. If there is still no match, no completed link exists for the contract. Link it with [Link a contract](https://developers.fireblocks.com/api-reference/tokenization/link-a-contract) (`POST /v1/tokenization/tokens/link`) using `type`, `baseAssetId` and `contractAddress`; the `id` in the response is the token link ID. If that call returns `409`, a completed link already exists but was not found by the steps above, typically because its blockchain could not be confirmed. The error body does not include its ID; contact Fireblocks support with the base asset ID and contract address.  This endpoint returns only `COMPLETED` links by default. A token issued through Fireblocks has a `PENDING` link until its deployment completes, and a `PENDING` link has no token metadata or contract address yet, so the searches above cannot match it even with `status=PENDING`. Wait for the deployment to complete and the link to become `COMPLETED`, then repeat the lookup.  For an access registry, use the access registry address as the contract address. Its token link ID is the `{id}` for the `/tokenization/access_registries/{id}` endpoints.
          * @summary List all linked tokens
          * @param {string} [pageCursor] Page cursor to get the next page
          * @param {number} [pageSize] Number of items per page, requesting more then max will return max items
          * @param {any} [status] A comma separated list of statuses to filter. Default is \&quot;COMPLETED\&quot;
+         * @param {Array<string>} [baseAssetId] Filter by blockchain base asset ID. Repeat the key to match any of several base assets, for example &#x60;baseAssetId&#x3D;ETH&amp;baseAssetId&#x3D;MATIC&#x60;. Links created before the base asset ID was stored may be excluded by this filter.
+         * @param {Array<string>} [search] Case-insensitive substring search over display name, contract address, and, for fungible and non-fungible tokens, name and symbol. Because matching ignores case, results can include contract addresses that differ only by case, which are distinct addresses on blockchains with case-sensitive addresses, such as Solana. Repeat the key to require all terms to match. Contract address matching is applied to each page after it is fetched, so a page can contain fewer than &#x60;pageSize&#x60; results while &#x60;next&#x60; is still set.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async getLinkedTokens(pageCursor?: string, pageSize?: number, status?: any, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<TokensPaginatedResponse>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.getLinkedTokens(pageCursor, pageSize, status, options);
+        async getLinkedTokens(pageCursor?: string, pageSize?: number, status?: any, baseAssetId?: Array<string>, search?: Array<string>, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<TokensPaginatedResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getLinkedTokens(pageCursor, pageSize, status, baseAssetId, search, options);
             const index = configuration?.serverIndex ?? 0;
             const operationBasePath = operationServerMap['TokenizationApi.getLinkedTokens']?.[index]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, operationBasePath || basePath);
@@ -2015,6 +2100,25 @@ export const TokenizationApiFp = function(configuration?: Configuration) {
             const localVarAxiosArgs = await localVarAxiosParamCreator.getTokenContractSummary(id, options);
             const index = configuration?.serverIndex ?? 0;
             const operationBasePath = operationServerMap['TokenizationApi.getTokenContractSummary']?.[index]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, operationBasePath || basePath);
+        },
+        /**
+         * Returns a paginated list of onchain events emitted by the token contract, optionally filtered by date range.  When both `startDate` and `endDate` are omitted, events from the token\'s entire history are returned. If only one is set, the range is open-ended on the other side. Both bounds are inclusive and apply to the block timestamp.  Events are sorted by `blockTimestamp` in descending order (newest first) by default; set `order=ASC` for oldest first. Each page returns up to 100 events; set `pageSize` to return fewer.
+         * @summary Get onchain events for a token
+         * @param {string} id The token link id
+         * @param {string} [startDate] Start date of the time range in ISO 8601 format
+         * @param {string} [endDate] End date of the time range in ISO 8601 format
+         * @param {string} [pageCursor] Page cursor to get the next page
+         * @param {number} [pageSize] Number of items per page (max 100), requesting more than 100 will return 100 items
+         * @param {GetTokenEventsSortByEnum} [sortBy] Sorting field for events
+         * @param {GetTokenEventsOrderEnum} [order] ASC / DESC ordering (default DESC)
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getTokenEvents(id: string, startDate?: string, endDate?: string, pageCursor?: string, pageSize?: number, sortBy?: GetTokenEventsSortByEnum, order?: GetTokenEventsOrderEnum, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<OnchainEventsPagedResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getTokenEvents(id, startDate, endDate, pageCursor, pageSize, sortBy, order, options);
+            const index = configuration?.serverIndex ?? 0;
+            const operationBasePath = operationServerMap['TokenizationApi.getTokenEvents']?.[index]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, operationBasePath || basePath);
         },
         /**
@@ -2365,14 +2469,14 @@ export const TokenizationApiFactory = function (configuration?: Configuration, b
             return localVarFp.getLinkedToken(requestParameters.id, options).then((request) => request(axios, basePath));
         },
         /**
-         * Return all linked tokens (paginated)
+         * Return all linked tokens (paginated).  ## Finding the token link ID for a contract  The `/tokenization` endpoints identify a token by its token link ID (`{id}`). If you only have the base asset ID and contract address used by the deprecated `/onchain_data` endpoints, find the ID as follows:  1. Call this endpoint with `baseAssetId` set to the base asset ID and `search` set to the contract address, for example `GET /v1/tokenization/tokens?baseAssetId=ETH&search=0xC2c4e1Db41F0bB97996D0eD0542D2170d146FB66`. Keep only items whose `tokenMetadata.contractAddress` equals the address, compared by the blockchain\'s address rules: case-insensitively for EVM blockchains, where letter case is only a checksum, and exactly (case-sensitive) for blockchains with case-sensitive addresses, such as Solana. The `search` filter itself ignores case, so on those blockchains it can also return addresses that differ only by case. The address match is applied to each page after it is fetched, so a page can be empty or partial while more results remain: keep requesting pages with `pageCursor` set to `next` until `next` is null. If exactly one item remains, use its `id`; the `baseAssetId` filter already confirms its blockchain. 2. If nothing matches, repeat step 1 without `baseAssetId`. Some older links have no stored base asset ID and are excluded by that filter. Because this search is not limited to one blockchain, the same contract address can match links on different blockchains. Before using an `id`, confirm that the link is on the original blockchain:    - If the link has a `baseAssetId`, use the link only if its `baseAssetId` equals the original      base asset ID. If it differs, the link is on another blockchain: discard it.    - If the link has no `baseAssetId`, verify the blockchain from its type:       - `TOKEN_UTILITY`: call         [Return deployed contract data](https://developers.fireblocks.com/api-reference/deployed-contracts/return-deployed-contract-data)         (`GET /v1/tokenization/contracts/{assetId}/{contractAddress}`) with the original base         asset ID and contract address. The link is on the original blockchain only if its         `refId` equals the returned `id`. This match is exact, because a deployed contract ID         belongs to one blockchain.       - `FUNGIBLE_TOKEN`: the link is on the original blockchain only if         `tokenMetadata.blockchain` equals the original base asset ID.       - `NON_FUNGIBLE_TOKEN`: the link is on the original blockchain only if         `tokenMetadata.blockchainDescriptor` identifies the original blockchain.     Then:       - If exactly one link is confirmed on the original blockchain, use its `id`.       - If this search returns no link with the contract address, or every link it returns is         confirmed to be on a different blockchain, go to step 3.       - Otherwise the match is ambiguous: some links could not be confirmed, or more than one         was. Do not pick one, because the wrong `id` returns data for a different token.         Contact Fireblocks support with the base asset ID and contract address.  3. If there is still no match, no completed link exists for the contract. Link it with [Link a contract](https://developers.fireblocks.com/api-reference/tokenization/link-a-contract) (`POST /v1/tokenization/tokens/link`) using `type`, `baseAssetId` and `contractAddress`; the `id` in the response is the token link ID. If that call returns `409`, a completed link already exists but was not found by the steps above, typically because its blockchain could not be confirmed. The error body does not include its ID; contact Fireblocks support with the base asset ID and contract address.  This endpoint returns only `COMPLETED` links by default. A token issued through Fireblocks has a `PENDING` link until its deployment completes, and a `PENDING` link has no token metadata or contract address yet, so the searches above cannot match it even with `status=PENDING`. Wait for the deployment to complete and the link to become `COMPLETED`, then repeat the lookup.  For an access registry, use the access registry address as the contract address. Its token link ID is the `{id}` for the `/tokenization/access_registries/{id}` endpoints.
          * @summary List all linked tokens
          * @param {TokenizationApiGetLinkedTokensRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
         getLinkedTokens(requestParameters: TokenizationApiGetLinkedTokensRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<TokensPaginatedResponse> {
-            return localVarFp.getLinkedTokens(requestParameters.pageCursor, requestParameters.pageSize, requestParameters.status, options).then((request) => request(axios, basePath));
+            return localVarFp.getLinkedTokens(requestParameters.pageCursor, requestParameters.pageSize, requestParameters.status, requestParameters.baseAssetId, requestParameters.search, options).then((request) => request(axios, basePath));
         },
         /**
          * Get the total count of linked tokens
@@ -2442,6 +2546,16 @@ export const TokenizationApiFactory = function (configuration?: Configuration, b
          */
         getTokenContractSummary(requestParameters: TokenizationApiGetTokenContractSummaryRequest, options?: RawAxiosRequestConfig): AxiosPromise<TokenContractSummaryResponse> {
             return localVarFp.getTokenContractSummary(requestParameters.id, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Returns a paginated list of onchain events emitted by the token contract, optionally filtered by date range.  When both `startDate` and `endDate` are omitted, events from the token\'s entire history are returned. If only one is set, the range is open-ended on the other side. Both bounds are inclusive and apply to the block timestamp.  Events are sorted by `blockTimestamp` in descending order (newest first) by default; set `order=ASC` for oldest first. Each page returns up to 100 events; set `pageSize` to return fewer.
+         * @summary Get onchain events for a token
+         * @param {TokenizationApiGetTokenEventsRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getTokenEvents(requestParameters: TokenizationApiGetTokenEventsRequest, options?: RawAxiosRequestConfig): AxiosPromise<OnchainEventsPagedResponse> {
+            return localVarFp.getTokenEvents(requestParameters.id, requestParameters.startDate, requestParameters.endDate, requestParameters.pageCursor, requestParameters.pageSize, requestParameters.sortBy, requestParameters.order, options).then((request) => request(axios, basePath));
         },
         /**
          * Returns a list of currently active roles for the token contract.
@@ -2846,6 +2960,20 @@ export interface TokenizationApiGetLinkedTokensRequest {
      * @memberof TokenizationApiGetLinkedTokens
      */
     readonly status?: any
+
+    /**
+     * Filter by blockchain base asset ID. Repeat the key to match any of several base assets, for example &#x60;baseAssetId&#x3D;ETH&amp;baseAssetId&#x3D;MATIC&#x60;. Links created before the base asset ID was stored may be excluded by this filter.
+     * @type {Array<string>}
+     * @memberof TokenizationApiGetLinkedTokens
+     */
+    readonly baseAssetId?: Array<string>
+
+    /**
+     * Case-insensitive substring search over display name, contract address, and, for fungible and non-fungible tokens, name and symbol. Because matching ignores case, results can include contract addresses that differ only by case, which are distinct addresses on blockchains with case-sensitive addresses, such as Solana. Repeat the key to require all terms to match. Contract address matching is applied to each page after it is fetched, so a page can contain fewer than &#x60;pageSize&#x60; results while &#x60;next&#x60; is still set.
+     * @type {Array<string>}
+     * @memberof TokenizationApiGetLinkedTokens
+     */
+    readonly search?: Array<string>
 }
 
 /**
@@ -3049,6 +3177,62 @@ export interface TokenizationApiGetTokenContractSummaryRequest {
      * @memberof TokenizationApiGetTokenContractSummary
      */
     readonly id: string
+}
+
+/**
+ * Request parameters for getTokenEvents operation in TokenizationApi.
+ * @export
+ * @interface TokenizationApiGetTokenEventsRequest
+ */
+export interface TokenizationApiGetTokenEventsRequest {
+    /**
+     * The token link id
+     * @type {string}
+     * @memberof TokenizationApiGetTokenEvents
+     */
+    readonly id: string
+
+    /**
+     * Start date of the time range in ISO 8601 format
+     * @type {string}
+     * @memberof TokenizationApiGetTokenEvents
+     */
+    readonly startDate?: string
+
+    /**
+     * End date of the time range in ISO 8601 format
+     * @type {string}
+     * @memberof TokenizationApiGetTokenEvents
+     */
+    readonly endDate?: string
+
+    /**
+     * Page cursor to get the next page
+     * @type {string}
+     * @memberof TokenizationApiGetTokenEvents
+     */
+    readonly pageCursor?: string
+
+    /**
+     * Number of items per page (max 100), requesting more than 100 will return 100 items
+     * @type {number}
+     * @memberof TokenizationApiGetTokenEvents
+     */
+    readonly pageSize?: number
+
+    /**
+     * Sorting field for events
+     * @type {'blockTimestamp'}
+     * @memberof TokenizationApiGetTokenEvents
+     */
+    readonly sortBy?: GetTokenEventsSortByEnum
+
+    /**
+     * ASC / DESC ordering (default DESC)
+     * @type {'ASC' | 'DESC'}
+     * @memberof TokenizationApiGetTokenEvents
+     */
+    readonly order?: GetTokenEventsOrderEnum
 }
 
 /**
@@ -3625,7 +3809,7 @@ export class TokenizationApi extends BaseAPI {
     }
 
     /**
-     * Return all linked tokens (paginated)
+     * Return all linked tokens (paginated).  ## Finding the token link ID for a contract  The `/tokenization` endpoints identify a token by its token link ID (`{id}`). If you only have the base asset ID and contract address used by the deprecated `/onchain_data` endpoints, find the ID as follows:  1. Call this endpoint with `baseAssetId` set to the base asset ID and `search` set to the contract address, for example `GET /v1/tokenization/tokens?baseAssetId=ETH&search=0xC2c4e1Db41F0bB97996D0eD0542D2170d146FB66`. Keep only items whose `tokenMetadata.contractAddress` equals the address, compared by the blockchain\'s address rules: case-insensitively for EVM blockchains, where letter case is only a checksum, and exactly (case-sensitive) for blockchains with case-sensitive addresses, such as Solana. The `search` filter itself ignores case, so on those blockchains it can also return addresses that differ only by case. The address match is applied to each page after it is fetched, so a page can be empty or partial while more results remain: keep requesting pages with `pageCursor` set to `next` until `next` is null. If exactly one item remains, use its `id`; the `baseAssetId` filter already confirms its blockchain. 2. If nothing matches, repeat step 1 without `baseAssetId`. Some older links have no stored base asset ID and are excluded by that filter. Because this search is not limited to one blockchain, the same contract address can match links on different blockchains. Before using an `id`, confirm that the link is on the original blockchain:    - If the link has a `baseAssetId`, use the link only if its `baseAssetId` equals the original      base asset ID. If it differs, the link is on another blockchain: discard it.    - If the link has no `baseAssetId`, verify the blockchain from its type:       - `TOKEN_UTILITY`: call         [Return deployed contract data](https://developers.fireblocks.com/api-reference/deployed-contracts/return-deployed-contract-data)         (`GET /v1/tokenization/contracts/{assetId}/{contractAddress}`) with the original base         asset ID and contract address. The link is on the original blockchain only if its         `refId` equals the returned `id`. This match is exact, because a deployed contract ID         belongs to one blockchain.       - `FUNGIBLE_TOKEN`: the link is on the original blockchain only if         `tokenMetadata.blockchain` equals the original base asset ID.       - `NON_FUNGIBLE_TOKEN`: the link is on the original blockchain only if         `tokenMetadata.blockchainDescriptor` identifies the original blockchain.     Then:       - If exactly one link is confirmed on the original blockchain, use its `id`.       - If this search returns no link with the contract address, or every link it returns is         confirmed to be on a different blockchain, go to step 3.       - Otherwise the match is ambiguous: some links could not be confirmed, or more than one         was. Do not pick one, because the wrong `id` returns data for a different token.         Contact Fireblocks support with the base asset ID and contract address.  3. If there is still no match, no completed link exists for the contract. Link it with [Link a contract](https://developers.fireblocks.com/api-reference/tokenization/link-a-contract) (`POST /v1/tokenization/tokens/link`) using `type`, `baseAssetId` and `contractAddress`; the `id` in the response is the token link ID. If that call returns `409`, a completed link already exists but was not found by the steps above, typically because its blockchain could not be confirmed. The error body does not include its ID; contact Fireblocks support with the base asset ID and contract address.  This endpoint returns only `COMPLETED` links by default. A token issued through Fireblocks has a `PENDING` link until its deployment completes, and a `PENDING` link has no token metadata or contract address yet, so the searches above cannot match it even with `status=PENDING`. Wait for the deployment to complete and the link to become `COMPLETED`, then repeat the lookup.  For an access registry, use the access registry address as the contract address. Its token link ID is the `{id}` for the `/tokenization/access_registries/{id}` endpoints.
      * @summary List all linked tokens
      * @param {TokenizationApiGetLinkedTokensRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -3633,7 +3817,7 @@ export class TokenizationApi extends BaseAPI {
      * @memberof TokenizationApi
      */
     public getLinkedTokens(requestParameters: TokenizationApiGetLinkedTokensRequest = {}) {
-        return TokenizationApiFp(this.configuration).getLinkedTokens(requestParameters.pageCursor, requestParameters.pageSize, requestParameters.status).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
+        return TokenizationApiFp(this.configuration).getLinkedTokens(requestParameters.pageCursor, requestParameters.pageSize, requestParameters.status, requestParameters.baseAssetId, requestParameters.search).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
     }
 
     /**
@@ -3717,6 +3901,18 @@ export class TokenizationApi extends BaseAPI {
      */
     public getTokenContractSummary(requestParameters: TokenizationApiGetTokenContractSummaryRequest) {
         return TokenizationApiFp(this.configuration).getTokenContractSummary(requestParameters.id).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
+    }
+
+    /**
+     * Returns a paginated list of onchain events emitted by the token contract, optionally filtered by date range.  When both `startDate` and `endDate` are omitted, events from the token\'s entire history are returned. If only one is set, the range is open-ended on the other side. Both bounds are inclusive and apply to the block timestamp.  Events are sorted by `blockTimestamp` in descending order (newest first) by default; set `order=ASC` for oldest first. Each page returns up to 100 events; set `pageSize` to return fewer.
+     * @summary Get onchain events for a token
+     * @param {TokenizationApiGetTokenEventsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof TokenizationApi
+     */
+    public getTokenEvents(requestParameters: TokenizationApiGetTokenEventsRequest) {
+        return TokenizationApiFp(this.configuration).getTokenEvents(requestParameters.id, requestParameters.startDate, requestParameters.endDate, requestParameters.pageCursor, requestParameters.pageSize, requestParameters.sortBy, requestParameters.order).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
     }
 
     /**
@@ -3957,6 +4153,21 @@ export const GetTokenBalancesOrderEnum = {
     Desc: 'DESC'
 } as const;
 export type GetTokenBalancesOrderEnum = typeof GetTokenBalancesOrderEnum[keyof typeof GetTokenBalancesOrderEnum];
+/**
+ * @export
+ */
+export const GetTokenEventsSortByEnum = {
+    BlockTimestamp: 'blockTimestamp'
+} as const;
+export type GetTokenEventsSortByEnum = typeof GetTokenEventsSortByEnum[keyof typeof GetTokenEventsSortByEnum];
+/**
+ * @export
+ */
+export const GetTokenEventsOrderEnum = {
+    Asc: 'ASC',
+    Desc: 'DESC'
+} as const;
+export type GetTokenEventsOrderEnum = typeof GetTokenEventsOrderEnum[keyof typeof GetTokenEventsOrderEnum];
 /**
  * @export
  */

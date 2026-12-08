@@ -35,5 +35,11 @@ export interface ListApprovalsResponse {
      * @memberof ListApprovalsResponse
      */
     'next'?: string;
+    /**
+     * Cursor for the previous page of results. Pass it back as the `pageCursor` query param to fetch the previous page. Empty or absent on the first page.
+     * @type {string}
+     * @memberof ListApprovalsResponse
+     */
+    'prev'?: string;
 }
 

@@ -216,7 +216,7 @@ No authorization required
 # **getApprovalById**
 > ApprovalRequestItem getApprovalById()
 
-Retrieve full detail for a single approval request by ID, including the payload to sign and, when requested, the request\'s `quorumStatus`.  Because this endpoint addresses one request, it accepts `quorumStatusMode=FULL`, which adds the participating approvers and their individual approval state.  `userStatus` reflects the authenticated user by default. Pass `userId` to report it for another user instead.  Endpoint Permission: Owner, Admin, Non-Signing Admin, Approver, Signer, Security Admin, Security Auditor.
+Retrieve full detail for a single approval request by ID, including the payload to sign and, when requested, the request\'s `quorumStatus`.  Because this endpoint addresses one request, it accepts `quorumStatusMode=FULL`, which adds the participating approvers and their individual approval state.  `userStatus` reflects the authenticated user by default. Pass `userId` to report it for another user instead.  Endpoint Permission: Owner, Admin, Non-Signing Admin, Approver, Signer, Security Admin, Security Auditor, Editor, Viewer, Auditor, NCW Signer, NCW Admin, Collaterals Signer.
 
 ### Example
 
@@ -282,7 +282,7 @@ No authorization required
 # **getApprovalKeys**
 > ListApprovalApiKeysResponse getApprovalKeys()
 
-List the approval public keys registered for the specified API user.  Endpoint Permission: Owner, Admin, Non-Signing Admin, Approver, Signer, Security Admin, Security Auditor.
+List the approval public keys registered for the specified API user.  Endpoint Permission: Owner, Admin, Non-Signing Admin, Approver, Signer, Security Admin, Security Auditor, Editor, Viewer, Auditor, NCW Signer, NCW Admin, Collaterals Signer.
 
 ### Example
 
@@ -348,7 +348,7 @@ No authorization required
 # **getApprovals**
 > ListApprovalsResponse getApprovals()
 
-Retrieve the pending approval requests the authenticated API user is eligible to act on, including requests the user has already approved that are still pending overall.  The response is scoped to the authenticated user by default. Pass `userId` to read another user\'s queue, or `includeAllUsers=true` to read every pending request in the workspace. Both require an Admin, Non-Signing Admin, Security Admin or Security Auditor role and are rejected with 403 otherwise.  Set `quorumStatusMode=SUMMARY` to include each request\'s approval thresholds and counts. The per-approver breakdown is available only when fetching a single request — see `GET /approvals/{requestId}`.  Endpoint Permission: Owner, Admin, Non-Signing Admin, Approver, Signer, Security Admin, Security Auditor.
+Retrieve the pending approval requests the authenticated API user is eligible to act on, including requests the user has already approved that are still pending overall.  The response is scoped to the authenticated user by default. Pass `userId` to read another user\'s queue, or `includeAllUsers=true` to read every pending request in the workspace. Both require an Admin, Non-Signing Admin, Security Admin or Security Auditor role and are rejected with 403 otherwise.  Set `quorumStatusMode=SUMMARY` to include each request\'s approval thresholds and counts. The per-approver breakdown is available only when fetching a single request — see `GET /approvals/{requestId}`.  Endpoint Permission: Owner, Admin, Non-Signing Admin, Approver, Signer, Security Admin, Security Auditor, Editor, Viewer, Auditor, NCW Signer, NCW Admin, Collaterals Signer.
 
 ### Example
 
@@ -376,7 +376,7 @@ let body: ApprovalsApiGetApprovalsRequest = {
   quorumStatusMode: quorumStatusMode_example,
   // number | Number of results per page. Maximum 30. Defaults to 20. (optional)
   pageSize: 56,
-  // string | Cursor returned from the previous response (the `next` field) to fetch the next page. (optional)
+  // string | Cursor from a previous response. Pass the `next` value to fetch the next page, or the `prev` value to fetch the previous page. Omit it for the first page. (optional)
   pageCursor: pageCursor_example,
 };
 
@@ -395,7 +395,7 @@ Name | Type | Description  | Notes
  **includeAllUsers** | [**boolean**] | When true, return every pending request in the workspace instead of a single user\&#39;s queue. Defaults to false. Requires an Admin, Non-Signing Admin, Security Admin or Security Auditor role; other roles are rejected with 403. In this mode &#x60;userStatus&#x60; is always &#x60;USER_STATUS_NOT_APPLICABLE&#x60;, because the response is not scoped to one user, and &#x60;includeUserApproved&#x60; has no effect. Cannot be combined with &#x60;userId&#x60;. | (optional) defaults to false
  **quorumStatusMode** | [**&#39;NONE&#39; | &#39;SUMMARY&#39;**]**Array<&#39;NONE&#39; &#124; &#39;SUMMARY&#39;>** | How much quorum detail to include in each request\&#39;s &#x60;quorumStatus&#x60;. &#x60;NONE&#x60; (the default) returns it as &#x60;null&#x60;. &#x60;SUMMARY&#x60; returns the approval thresholds, current counts and status. &#x60;FULL&#x60; is rejected with 400 on this endpoint because the per-approver breakdown requires a single request — use &#x60;GET /approvals/{requestId}&#x60; for it. Any other value is rejected with 400; the parameter is case-sensitive. | (optional) defaults to 'NONE'
  **pageSize** | [**number**] | Number of results per page. Maximum 30. Defaults to 20. | (optional) defaults to 20
- **pageCursor** | [**string**] | Cursor returned from the previous response (the &#x60;next&#x60; field) to fetch the next page. | (optional) defaults to undefined
+ **pageCursor** | [**string**] | Cursor from a previous response. Pass the &#x60;next&#x60; value to fetch the next page, or the &#x60;prev&#x60; value to fetch the previous page. Omit it for the first page. | (optional) defaults to undefined
 
 
 ### Return type

@@ -187,8 +187,8 @@ Class | Method | HTTP request | Description
 *BlockchainsAssetsApi* | [**setAssetPrice**](docs/apis/BlockchainsAssetsApi.md#setAssetPrice) | **POST** /assets/prices/{id} | Set asset price
 *BlockchainsAssetsApi* | [**updateAssetUserMetadata**](docs/apis/BlockchainsAssetsApi.md#updateAssetUserMetadata) | **PATCH** /assets/{id} | Update the user’s metadata for an asset
 *CantonApi* | [**createCantonCall**](docs/apis/CantonApi.md#createCantonCall) | **POST** /operations/canton/calls | Make a Canton call
+*CantonApi* | [**getCantonActiveContracts**](docs/apis/CantonApi.md#getCantonActiveContracts) | **POST** /operations/canton/active_contracts | Get active Canton contracts
 *CantonApi* | [**respondToCantonOffer**](docs/apis/CantonApi.md#respondToCantonOffer) | **POST** /operations/canton/offers/{offerId}/responses | Answer an offer
-*CantonBetaApi* | [**getCantonActiveContracts**](docs/apis/CantonBetaApi.md#getCantonActiveContracts) | **POST** /operations/canton/active_contracts | Get active Canton contracts
 *ComplianceApi* | [**activateArsConfig**](docs/apis/ComplianceApi.md#activateArsConfig) | **POST** /screening/ars/config/activate | Activate ARS (Address Registry Screening)
 *ComplianceApi* | [**activateByorkConfig**](docs/apis/ComplianceApi.md#activateByorkConfig) | **POST** /screening/byork/config/activate | Activate BYORK Light
 *ComplianceApi* | [**addAddressRegistryVaultOptOuts**](docs/apis/ComplianceApi.md#addAddressRegistryVaultOptOuts) | **POST** /address_registry/vaults | Add vault accounts to the address registry opt-out list
@@ -519,6 +519,7 @@ Class | Method | HTTP request | Description
 *TokenizationApi* | [**getTokenBalanceHistory**](docs/apis/TokenizationApi.md#getTokenBalanceHistory) | **GET** /tokenization/tokens/{id}/balances/{accountAddress}/history | Get balance history for a specific account
 *TokenizationApi* | [**getTokenBalances**](docs/apis/TokenizationApi.md#getTokenBalances) | **GET** /tokenization/tokens/{id}/balances | Get latest balances for all holders of a token
 *TokenizationApi* | [**getTokenContractSummary**](docs/apis/TokenizationApi.md#getTokenContractSummary) | **GET** /tokenization/tokens/{id}/summary | Get onchain summary for a token
+*TokenizationApi* | [**getTokenEvents**](docs/apis/TokenizationApi.md#getTokenEvents) | **GET** /tokenization/tokens/{id}/events | Get onchain events for a token
 *TokenizationApi* | [**getTokenRbac**](docs/apis/TokenizationApi.md#getTokenRbac) | **GET** /tokenization/tokens/{id}/rbac | Get active RBAC roles for a token
 *TokenizationApi* | [**getTokenTotalSupply**](docs/apis/TokenizationApi.md#getTokenTotalSupply) | **GET** /tokenization/tokens/{id}/total_supply | Get historical total supply for a token
 *TokenizationApi* | [**getTokenTransactions**](docs/apis/TokenizationApi.md#getTokenTransactions) | **GET** /tokenization/tokens/{id}/transactions | Get onchain transactions for a token
@@ -1072,6 +1073,7 @@ Class | Method | HTTP request | Description
  - [DVPSettlement](docs/models/DVPSettlement.md)
  - [DVPSettlementType](docs/models/DVPSettlementType.md)
  - [DecodedLog](docs/models/DecodedLog.md)
+ - [DecodedLog2](docs/models/DecodedLog2.md)
  - [DefaultNetworkRoutingDest](docs/models/DefaultNetworkRoutingDest.md)
  - [Delegation](docs/models/Delegation.md)
  - [DelegationBlockchainPositionInfo](docs/models/DelegationBlockchainPositionInfo.md)
@@ -1396,7 +1398,10 @@ Class | Method | HTTP request | Description
  - [OfferResponseTransferWithdraw](docs/models/OfferResponseTransferWithdraw.md)
  - [OffersResponse](docs/models/OffersResponse.md)
  - [OmnibusAddress](docs/models/OmnibusAddress.md)
+ - [OnchainEvent](docs/models/OnchainEvent.md)
+ - [OnchainEventsPagedResponse](docs/models/OnchainEventsPagedResponse.md)
  - [OnchainTransaction](docs/models/OnchainTransaction.md)
+ - [OnchainTransaction2](docs/models/OnchainTransaction2.md)
  - [OnchainTransactionsPagedResponse](docs/models/OnchainTransactionsPagedResponse.md)
  - [OnchainTransactionsPagedResponse2](docs/models/OnchainTransactionsPagedResponse2.md)
  - [OnchainTransferEvent](docs/models/OnchainTransferEvent.md)
@@ -1869,6 +1874,7 @@ Class | Method | HTTP request | Description
  - [TradingAccountType](docs/models/TradingAccountType.md)
  - [TradingErrorSchema](docs/models/TradingErrorSchema.md)
  - [TradingPair](docs/models/TradingPair.md)
+ - [TradingPairAggregation](docs/models/TradingPairAggregation.md)
  - [TradingPairSide](docs/models/TradingPairSide.md)
  - [TradingPairsListPage](docs/models/TradingPairsListPage.md)
  - [TradingProvider](docs/models/TradingProvider.md)

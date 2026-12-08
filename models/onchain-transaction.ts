@@ -118,7 +118,7 @@ export interface OnchainTransaction {
      * @type {DecodedLog}
      * @memberof OnchainTransaction
      */
-    'decodedLogs'?: DecodedLog;
+    'decodedLogs'?: DecodedLog | null;
     /**
      * Address that received the transaction
      * @type {string}

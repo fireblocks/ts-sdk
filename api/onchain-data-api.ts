@@ -51,7 +51,7 @@ import { TotalSupplyPagedResponse2 } from '../models';
 export const OnchainDataApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
         /**
-         * Returns the current state of addresses in the specified access registry. Only addresses that are currently active (added but not removed) are included.
+         * DEPRECATED - Please use the `/tokenization/access_registries/{id}/addresses` endpoint. To find the token link ID (`{id}`) from a base asset ID and contract address, see [Finding the token link ID for a contract](https://developers.fireblocks.com/api-reference/tokenization/list-all-linked-tokens). Returns the current state of addresses in the specified access registry. Only addresses that are currently active (added but not removed) are included.
          * @summary Get the current state of addresses in an access registry
          * @param {string} baseAssetId The blockchain base assetId
          * @param {string} accessRegistryAddress The access registry address
@@ -60,6 +60,7 @@ export const OnchainDataApiAxiosParamCreator = function (configuration?: Configu
          * @param {GetAccessRegistryCurrentStateSortByEnum} [sortBy] Sorting field (enum).
          * @param {GetAccessRegistryCurrentStateOrderEnum} [order] ASC / DESC ordering (default DESC)
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         getAccessRegistryCurrentState: async (baseAssetId: string, accessRegistryAddress: string, pageCursor?: string, pageSize?: number, sortBy?: GetAccessRegistryCurrentStateSortByEnum, order?: GetAccessRegistryCurrentStateOrderEnum, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
@@ -111,11 +112,12 @@ export const OnchainDataApiAxiosParamCreator = function (configuration?: Configu
             };
         },
         /**
-         * Returns a summary of the current state of the access registry for the specified baseAssetId and accessRegistryAddress.
+         * DEPRECATED - Please use the `/tokenization/access_registries/{id}/summary` endpoint. To find the token link ID (`{id}`) from a base asset ID and contract address, see [Finding the token link ID for a contract](https://developers.fireblocks.com/api-reference/tokenization/list-all-linked-tokens). Returns a summary of the current state of the access registry for the specified baseAssetId and accessRegistryAddress.
          * @summary Summary of access registry state
          * @param {string} baseAssetId The blockchain base assetId
          * @param {string} accessRegistryAddress The access registry address
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         getAccessRegistrySummary: async (baseAssetId: string, accessRegistryAddress: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
@@ -151,11 +153,12 @@ export const OnchainDataApiAxiosParamCreator = function (configuration?: Configu
             };
         },
         /**
-         * Returns a list of currently active roles for the specified baseAssetId and contractAddress.
+         * DEPRECATED - Please use the `/tokenization/tokens/{id}/rbac` endpoint. To find the token link ID (`{id}`) from a base asset ID and contract address, see [Finding the token link ID for a contract](https://developers.fireblocks.com/api-reference/tokenization/list-all-linked-tokens). Returns a list of currently active roles for the specified baseAssetId and contractAddress.
          * @summary List of active roles for a given contract address and base asset ID
          * @param {string} baseAssetId The blockchain base assetId
          * @param {string} contractAddress The contract address
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         getActiveRolesForContract: async (baseAssetId: string, contractAddress: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
@@ -191,7 +194,7 @@ export const OnchainDataApiAxiosParamCreator = function (configuration?: Configu
             };
         },
         /**
-         * Returns the paginated balance history of the specified account in a contract with optional date range and interval filtering.
+         * DEPRECATED - Please use the `/tokenization/tokens/{id}/balances/{accountAddress}/history` endpoint. To find the token link ID (`{id}`) from a base asset ID and contract address, see [Finding the token link ID for a contract](https://developers.fireblocks.com/api-reference/tokenization/list-all-linked-tokens). Returns the paginated balance history of the specified account in a contract with optional date range and interval filtering.
          * @summary Get historical balance data for a specific account in a contract
          * @param {string} baseAssetId The blockchain base assetId
          * @param {string} contractAddress The contract address
@@ -204,6 +207,7 @@ export const OnchainDataApiAxiosParamCreator = function (configuration?: Configu
          * @param {GetContractBalanceHistorySortByEnum} [sortBy] Sorting field (enum). Sorting only supported by \&#39;blockTimestamp\&#39;
          * @param {GetContractBalanceHistoryOrderEnum} [order] ASC / DESC ordering (default DESC)
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         getContractBalanceHistory: async (baseAssetId: string, contractAddress: string, accountAddress: string, startDate?: string, endDate?: string, interval?: GetContractBalanceHistoryIntervalEnum, pageCursor?: string, pageSize?: number, sortBy?: GetContractBalanceHistorySortByEnum, order?: GetContractBalanceHistoryOrderEnum, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
@@ -273,11 +277,12 @@ export const OnchainDataApiAxiosParamCreator = function (configuration?: Configu
             };
         },
         /**
-         * Returns the total number of unique addresses holding balances and the total supply for the specified contract.
+         * DEPRECATED - Please use the `/tokenization/tokens/{id}/summary` endpoint. To find the token link ID (`{id}`) from a base asset ID and contract address, see [Finding the token link ID for a contract](https://developers.fireblocks.com/api-reference/tokenization/list-all-linked-tokens). Returns the total number of unique addresses holding balances and the total supply for the specified contract.
          * @summary Get summary for the token contract
          * @param {string} baseAssetId The blockchain base assetId
          * @param {string} contractAddress The contract address
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         getContractBalancesSummary: async (baseAssetId: string, contractAddress: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
@@ -313,7 +318,7 @@ export const OnchainDataApiAxiosParamCreator = function (configuration?: Configu
             };
         },
         /**
-         * Returns the paginated total supply history of the specified contract with optional date range and interval filtering.
+         * DEPRECATED - Please use the `/tokenization/tokens/{id}/total_supply` endpoint. To find the token link ID (`{id}`) from a base asset ID and contract address, see [Finding the token link ID for a contract](https://developers.fireblocks.com/api-reference/tokenization/list-all-linked-tokens). Returns the paginated total supply history of the specified contract with optional date range and interval filtering.
          * @summary Get historical total supply data for a contract
          * @param {string} baseAssetId The blockchain base assetId
          * @param {string} contractAddress The contract address
@@ -325,6 +330,7 @@ export const OnchainDataApiAxiosParamCreator = function (configuration?: Configu
          * @param {GetContractTotalSupplySortByEnum} [sortBy] Sorting field (enum). Sorting only supported by \&#39;blockTimestamp\&#39;
          * @param {GetContractTotalSupplyOrderEnum} [order] ASC / DESC ordering (default DESC)
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         getContractTotalSupply: async (baseAssetId: string, contractAddress: string, startDate?: string, endDate?: string, interval?: GetContractTotalSupplyIntervalEnum, pageCursor?: string, pageSize?: number, sortBy?: GetContractTotalSupplySortByEnum, order?: GetContractTotalSupplyOrderEnum, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
@@ -392,7 +398,7 @@ export const OnchainDataApiAxiosParamCreator = function (configuration?: Configu
             };
         },
         /**
-         * Returns the latest balance for each unique address with support for numeric balance sorting. The `prev` cursor is reserved for future support.
+         * DEPRECATED - Please use the `/tokenization/tokens/{id}/balances` endpoint. If you filter by `accountAddress`, use the `/tokenization/tokens/{id}/balances/{accountAddress}` endpoint instead. To find the token link ID (`{id}`) from a base asset ID and contract address, see [Finding the token link ID for a contract](https://developers.fireblocks.com/api-reference/tokenization/list-all-linked-tokens). Returns the latest balance for each unique address with support for numeric balance sorting. The `prev` cursor is reserved for future support.
          * @summary Get latest balances for all addresses holding tokens from a contract
          * @param {string} baseAssetId The blockchain base assetId
          * @param {string} contractAddress The contract address
@@ -402,6 +408,7 @@ export const OnchainDataApiAxiosParamCreator = function (configuration?: Configu
          * @param {GetLatestBalancesForContractSortByEnum} [sortBy] Sorting field for balances
          * @param {GetLatestBalancesForContractOrderEnum} [order] ASC / DESC ordering (default DESC)
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         getLatestBalancesForContract: async (baseAssetId: string, contractAddress: string, accountAddress?: string, pageCursor?: string, pageSize?: number, sortBy?: GetLatestBalancesForContractSortByEnum, order?: GetLatestBalancesForContractOrderEnum, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
@@ -457,7 +464,7 @@ export const OnchainDataApiAxiosParamCreator = function (configuration?: Configu
             };
         },
         /**
-         * Returns a paginated list of onchain transactions for the specified contract address and base asset ID, optionally filtered by date range.
+         * DEPRECATED - Please use the `/tokenization/tokens/{id}/transactions` endpoint. To find the token link ID (`{id}`) from a base asset ID and contract address, see [Finding the token link ID for a contract](https://developers.fireblocks.com/api-reference/tokenization/list-all-linked-tokens). Returns a paginated list of onchain transactions for the specified contract address and base asset ID, optionally filtered by date range.
          * @summary Fetch onchain transactions for a contract
          * @param {string} baseAssetId The blockchain base assetId
          * @param {string} contractAddress The contract address
@@ -468,6 +475,7 @@ export const OnchainDataApiAxiosParamCreator = function (configuration?: Configu
          * @param {GetOnchainTransactionsSortByEnum} [sortBy] Sorting field (enum).
          * @param {GetOnchainTransactionsOrderEnum} [order] ASC / DESC ordering (default DESC)
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         getOnchainTransactions: async (baseAssetId: string, contractAddress: string, startDate?: string, endDate?: string, pageCursor?: string, pageSize?: number, sortBy?: GetOnchainTransactionsSortByEnum, order?: GetOnchainTransactionsOrderEnum, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
@@ -541,7 +549,7 @@ export const OnchainDataApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = OnchainDataApiAxiosParamCreator(configuration)
     return {
         /**
-         * Returns the current state of addresses in the specified access registry. Only addresses that are currently active (added but not removed) are included.
+         * DEPRECATED - Please use the `/tokenization/access_registries/{id}/addresses` endpoint. To find the token link ID (`{id}`) from a base asset ID and contract address, see [Finding the token link ID for a contract](https://developers.fireblocks.com/api-reference/tokenization/list-all-linked-tokens). Returns the current state of addresses in the specified access registry. Only addresses that are currently active (added but not removed) are included.
          * @summary Get the current state of addresses in an access registry
          * @param {string} baseAssetId The blockchain base assetId
          * @param {string} accessRegistryAddress The access registry address
@@ -550,6 +558,7 @@ export const OnchainDataApiFp = function(configuration?: Configuration) {
          * @param {GetAccessRegistryCurrentStateSortByEnum} [sortBy] Sorting field (enum).
          * @param {GetAccessRegistryCurrentStateOrderEnum} [order] ASC / DESC ordering (default DESC)
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         async getAccessRegistryCurrentState(baseAssetId: string, accessRegistryAddress: string, pageCursor?: string, pageSize?: number, sortBy?: GetAccessRegistryCurrentStateSortByEnum, order?: GetAccessRegistryCurrentStateOrderEnum, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AccessRegistryCurrentStateResponse2>> {
@@ -559,11 +568,12 @@ export const OnchainDataApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, operationBasePath || basePath);
         },
         /**
-         * Returns a summary of the current state of the access registry for the specified baseAssetId and accessRegistryAddress.
+         * DEPRECATED - Please use the `/tokenization/access_registries/{id}/summary` endpoint. To find the token link ID (`{id}`) from a base asset ID and contract address, see [Finding the token link ID for a contract](https://developers.fireblocks.com/api-reference/tokenization/list-all-linked-tokens). Returns a summary of the current state of the access registry for the specified baseAssetId and accessRegistryAddress.
          * @summary Summary of access registry state
          * @param {string} baseAssetId The blockchain base assetId
          * @param {string} accessRegistryAddress The access registry address
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         async getAccessRegistrySummary(baseAssetId: string, accessRegistryAddress: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AccessRegistrySummaryResponse>> {
@@ -573,11 +583,12 @@ export const OnchainDataApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, operationBasePath || basePath);
         },
         /**
-         * Returns a list of currently active roles for the specified baseAssetId and contractAddress.
+         * DEPRECATED - Please use the `/tokenization/tokens/{id}/rbac` endpoint. To find the token link ID (`{id}`) from a base asset ID and contract address, see [Finding the token link ID for a contract](https://developers.fireblocks.com/api-reference/tokenization/list-all-linked-tokens). Returns a list of currently active roles for the specified baseAssetId and contractAddress.
          * @summary List of active roles for a given contract address and base asset ID
          * @param {string} baseAssetId The blockchain base assetId
          * @param {string} contractAddress The contract address
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         async getActiveRolesForContract(baseAssetId: string, contractAddress: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ActiveRolesResponse2>> {
@@ -587,7 +598,7 @@ export const OnchainDataApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, operationBasePath || basePath);
         },
         /**
-         * Returns the paginated balance history of the specified account in a contract with optional date range and interval filtering.
+         * DEPRECATED - Please use the `/tokenization/tokens/{id}/balances/{accountAddress}/history` endpoint. To find the token link ID (`{id}`) from a base asset ID and contract address, see [Finding the token link ID for a contract](https://developers.fireblocks.com/api-reference/tokenization/list-all-linked-tokens). Returns the paginated balance history of the specified account in a contract with optional date range and interval filtering.
          * @summary Get historical balance data for a specific account in a contract
          * @param {string} baseAssetId The blockchain base assetId
          * @param {string} contractAddress The contract address
@@ -600,6 +611,7 @@ export const OnchainDataApiFp = function(configuration?: Configuration) {
          * @param {GetContractBalanceHistorySortByEnum} [sortBy] Sorting field (enum). Sorting only supported by \&#39;blockTimestamp\&#39;
          * @param {GetContractBalanceHistoryOrderEnum} [order] ASC / DESC ordering (default DESC)
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         async getContractBalanceHistory(baseAssetId: string, contractAddress: string, accountAddress: string, startDate?: string, endDate?: string, interval?: GetContractBalanceHistoryIntervalEnum, pageCursor?: string, pageSize?: number, sortBy?: GetContractBalanceHistorySortByEnum, order?: GetContractBalanceHistoryOrderEnum, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<BalanceHistoryPagedResponse2>> {
@@ -609,11 +621,12 @@ export const OnchainDataApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, operationBasePath || basePath);
         },
         /**
-         * Returns the total number of unique addresses holding balances and the total supply for the specified contract.
+         * DEPRECATED - Please use the `/tokenization/tokens/{id}/summary` endpoint. To find the token link ID (`{id}`) from a base asset ID and contract address, see [Finding the token link ID for a contract](https://developers.fireblocks.com/api-reference/tokenization/list-all-linked-tokens). Returns the total number of unique addresses holding balances and the total supply for the specified contract.
          * @summary Get summary for the token contract
          * @param {string} baseAssetId The blockchain base assetId
          * @param {string} contractAddress The contract address
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         async getContractBalancesSummary(baseAssetId: string, contractAddress: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<TokenContractSummaryResponse>> {
@@ -623,7 +636,7 @@ export const OnchainDataApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, operationBasePath || basePath);
         },
         /**
-         * Returns the paginated total supply history of the specified contract with optional date range and interval filtering.
+         * DEPRECATED - Please use the `/tokenization/tokens/{id}/total_supply` endpoint. To find the token link ID (`{id}`) from a base asset ID and contract address, see [Finding the token link ID for a contract](https://developers.fireblocks.com/api-reference/tokenization/list-all-linked-tokens). Returns the paginated total supply history of the specified contract with optional date range and interval filtering.
          * @summary Get historical total supply data for a contract
          * @param {string} baseAssetId The blockchain base assetId
          * @param {string} contractAddress The contract address
@@ -635,6 +648,7 @@ export const OnchainDataApiFp = function(configuration?: Configuration) {
          * @param {GetContractTotalSupplySortByEnum} [sortBy] Sorting field (enum). Sorting only supported by \&#39;blockTimestamp\&#39;
          * @param {GetContractTotalSupplyOrderEnum} [order] ASC / DESC ordering (default DESC)
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         async getContractTotalSupply(baseAssetId: string, contractAddress: string, startDate?: string, endDate?: string, interval?: GetContractTotalSupplyIntervalEnum, pageCursor?: string, pageSize?: number, sortBy?: GetContractTotalSupplySortByEnum, order?: GetContractTotalSupplyOrderEnum, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<TotalSupplyPagedResponse2>> {
@@ -644,7 +658,7 @@ export const OnchainDataApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, operationBasePath || basePath);
         },
         /**
-         * Returns the latest balance for each unique address with support for numeric balance sorting. The `prev` cursor is reserved for future support.
+         * DEPRECATED - Please use the `/tokenization/tokens/{id}/balances` endpoint. If you filter by `accountAddress`, use the `/tokenization/tokens/{id}/balances/{accountAddress}` endpoint instead. To find the token link ID (`{id}`) from a base asset ID and contract address, see [Finding the token link ID for a contract](https://developers.fireblocks.com/api-reference/tokenization/list-all-linked-tokens). Returns the latest balance for each unique address with support for numeric balance sorting. The `prev` cursor is reserved for future support.
          * @summary Get latest balances for all addresses holding tokens from a contract
          * @param {string} baseAssetId The blockchain base assetId
          * @param {string} contractAddress The contract address
@@ -654,6 +668,7 @@ export const OnchainDataApiFp = function(configuration?: Configuration) {
          * @param {GetLatestBalancesForContractSortByEnum} [sortBy] Sorting field for balances
          * @param {GetLatestBalancesForContractOrderEnum} [order] ASC / DESC ordering (default DESC)
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         async getLatestBalancesForContract(baseAssetId: string, contractAddress: string, accountAddress?: string, pageCursor?: string, pageSize?: number, sortBy?: GetLatestBalancesForContractSortByEnum, order?: GetLatestBalancesForContractOrderEnum, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AddressBalancePagedResponse2>> {
@@ -663,7 +678,7 @@ export const OnchainDataApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, operationBasePath || basePath);
         },
         /**
-         * Returns a paginated list of onchain transactions for the specified contract address and base asset ID, optionally filtered by date range.
+         * DEPRECATED - Please use the `/tokenization/tokens/{id}/transactions` endpoint. To find the token link ID (`{id}`) from a base asset ID and contract address, see [Finding the token link ID for a contract](https://developers.fireblocks.com/api-reference/tokenization/list-all-linked-tokens). Returns a paginated list of onchain transactions for the specified contract address and base asset ID, optionally filtered by date range.
          * @summary Fetch onchain transactions for a contract
          * @param {string} baseAssetId The blockchain base assetId
          * @param {string} contractAddress The contract address
@@ -674,6 +689,7 @@ export const OnchainDataApiFp = function(configuration?: Configuration) {
          * @param {GetOnchainTransactionsSortByEnum} [sortBy] Sorting field (enum).
          * @param {GetOnchainTransactionsOrderEnum} [order] ASC / DESC ordering (default DESC)
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         async getOnchainTransactions(baseAssetId: string, contractAddress: string, startDate?: string, endDate?: string, pageCursor?: string, pageSize?: number, sortBy?: GetOnchainTransactionsSortByEnum, order?: GetOnchainTransactionsOrderEnum, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<OnchainTransactionsPagedResponse2>> {
@@ -693,80 +709,88 @@ export const OnchainDataApiFactory = function (configuration?: Configuration, ba
     const localVarFp = OnchainDataApiFp(configuration)
     return {
         /**
-         * Returns the current state of addresses in the specified access registry. Only addresses that are currently active (added but not removed) are included.
+         * DEPRECATED - Please use the `/tokenization/access_registries/{id}/addresses` endpoint. To find the token link ID (`{id}`) from a base asset ID and contract address, see [Finding the token link ID for a contract](https://developers.fireblocks.com/api-reference/tokenization/list-all-linked-tokens). Returns the current state of addresses in the specified access registry. Only addresses that are currently active (added but not removed) are included.
          * @summary Get the current state of addresses in an access registry
          * @param {OnchainDataApiGetAccessRegistryCurrentStateRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         getAccessRegistryCurrentState(requestParameters: OnchainDataApiGetAccessRegistryCurrentStateRequest, options?: RawAxiosRequestConfig): AxiosPromise<AccessRegistryCurrentStateResponse2> {
             return localVarFp.getAccessRegistryCurrentState(requestParameters.baseAssetId, requestParameters.accessRegistryAddress, requestParameters.pageCursor, requestParameters.pageSize, requestParameters.sortBy, requestParameters.order, options).then((request) => request(axios, basePath));
         },
         /**
-         * Returns a summary of the current state of the access registry for the specified baseAssetId and accessRegistryAddress.
+         * DEPRECATED - Please use the `/tokenization/access_registries/{id}/summary` endpoint. To find the token link ID (`{id}`) from a base asset ID and contract address, see [Finding the token link ID for a contract](https://developers.fireblocks.com/api-reference/tokenization/list-all-linked-tokens). Returns a summary of the current state of the access registry for the specified baseAssetId and accessRegistryAddress.
          * @summary Summary of access registry state
          * @param {OnchainDataApiGetAccessRegistrySummaryRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         getAccessRegistrySummary(requestParameters: OnchainDataApiGetAccessRegistrySummaryRequest, options?: RawAxiosRequestConfig): AxiosPromise<AccessRegistrySummaryResponse> {
             return localVarFp.getAccessRegistrySummary(requestParameters.baseAssetId, requestParameters.accessRegistryAddress, options).then((request) => request(axios, basePath));
         },
         /**
-         * Returns a list of currently active roles for the specified baseAssetId and contractAddress.
+         * DEPRECATED - Please use the `/tokenization/tokens/{id}/rbac` endpoint. To find the token link ID (`{id}`) from a base asset ID and contract address, see [Finding the token link ID for a contract](https://developers.fireblocks.com/api-reference/tokenization/list-all-linked-tokens). Returns a list of currently active roles for the specified baseAssetId and contractAddress.
          * @summary List of active roles for a given contract address and base asset ID
          * @param {OnchainDataApiGetActiveRolesForContractRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         getActiveRolesForContract(requestParameters: OnchainDataApiGetActiveRolesForContractRequest, options?: RawAxiosRequestConfig): AxiosPromise<ActiveRolesResponse2> {
             return localVarFp.getActiveRolesForContract(requestParameters.baseAssetId, requestParameters.contractAddress, options).then((request) => request(axios, basePath));
         },
         /**
-         * Returns the paginated balance history of the specified account in a contract with optional date range and interval filtering.
+         * DEPRECATED - Please use the `/tokenization/tokens/{id}/balances/{accountAddress}/history` endpoint. To find the token link ID (`{id}`) from a base asset ID and contract address, see [Finding the token link ID for a contract](https://developers.fireblocks.com/api-reference/tokenization/list-all-linked-tokens). Returns the paginated balance history of the specified account in a contract with optional date range and interval filtering.
          * @summary Get historical balance data for a specific account in a contract
          * @param {OnchainDataApiGetContractBalanceHistoryRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         getContractBalanceHistory(requestParameters: OnchainDataApiGetContractBalanceHistoryRequest, options?: RawAxiosRequestConfig): AxiosPromise<BalanceHistoryPagedResponse2> {
             return localVarFp.getContractBalanceHistory(requestParameters.baseAssetId, requestParameters.contractAddress, requestParameters.accountAddress, requestParameters.startDate, requestParameters.endDate, requestParameters.interval, requestParameters.pageCursor, requestParameters.pageSize, requestParameters.sortBy, requestParameters.order, options).then((request) => request(axios, basePath));
         },
         /**
-         * Returns the total number of unique addresses holding balances and the total supply for the specified contract.
+         * DEPRECATED - Please use the `/tokenization/tokens/{id}/summary` endpoint. To find the token link ID (`{id}`) from a base asset ID and contract address, see [Finding the token link ID for a contract](https://developers.fireblocks.com/api-reference/tokenization/list-all-linked-tokens). Returns the total number of unique addresses holding balances and the total supply for the specified contract.
          * @summary Get summary for the token contract
          * @param {OnchainDataApiGetContractBalancesSummaryRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         getContractBalancesSummary(requestParameters: OnchainDataApiGetContractBalancesSummaryRequest, options?: RawAxiosRequestConfig): AxiosPromise<TokenContractSummaryResponse> {
             return localVarFp.getContractBalancesSummary(requestParameters.baseAssetId, requestParameters.contractAddress, options).then((request) => request(axios, basePath));
         },
         /**
-         * Returns the paginated total supply history of the specified contract with optional date range and interval filtering.
+         * DEPRECATED - Please use the `/tokenization/tokens/{id}/total_supply` endpoint. To find the token link ID (`{id}`) from a base asset ID and contract address, see [Finding the token link ID for a contract](https://developers.fireblocks.com/api-reference/tokenization/list-all-linked-tokens). Returns the paginated total supply history of the specified contract with optional date range and interval filtering.
          * @summary Get historical total supply data for a contract
          * @param {OnchainDataApiGetContractTotalSupplyRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         getContractTotalSupply(requestParameters: OnchainDataApiGetContractTotalSupplyRequest, options?: RawAxiosRequestConfig): AxiosPromise<TotalSupplyPagedResponse2> {
             return localVarFp.getContractTotalSupply(requestParameters.baseAssetId, requestParameters.contractAddress, requestParameters.startDate, requestParameters.endDate, requestParameters.interval, requestParameters.pageCursor, requestParameters.pageSize, requestParameters.sortBy, requestParameters.order, options).then((request) => request(axios, basePath));
         },
         /**
-         * Returns the latest balance for each unique address with support for numeric balance sorting. The `prev` cursor is reserved for future support.
+         * DEPRECATED - Please use the `/tokenization/tokens/{id}/balances` endpoint. If you filter by `accountAddress`, use the `/tokenization/tokens/{id}/balances/{accountAddress}` endpoint instead. To find the token link ID (`{id}`) from a base asset ID and contract address, see [Finding the token link ID for a contract](https://developers.fireblocks.com/api-reference/tokenization/list-all-linked-tokens). Returns the latest balance for each unique address with support for numeric balance sorting. The `prev` cursor is reserved for future support.
          * @summary Get latest balances for all addresses holding tokens from a contract
          * @param {OnchainDataApiGetLatestBalancesForContractRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         getLatestBalancesForContract(requestParameters: OnchainDataApiGetLatestBalancesForContractRequest, options?: RawAxiosRequestConfig): AxiosPromise<AddressBalancePagedResponse2> {
             return localVarFp.getLatestBalancesForContract(requestParameters.baseAssetId, requestParameters.contractAddress, requestParameters.accountAddress, requestParameters.pageCursor, requestParameters.pageSize, requestParameters.sortBy, requestParameters.order, options).then((request) => request(axios, basePath));
         },
         /**
-         * Returns a paginated list of onchain transactions for the specified contract address and base asset ID, optionally filtered by date range.
+         * DEPRECATED - Please use the `/tokenization/tokens/{id}/transactions` endpoint. To find the token link ID (`{id}`) from a base asset ID and contract address, see [Finding the token link ID for a contract](https://developers.fireblocks.com/api-reference/tokenization/list-all-linked-tokens). Returns a paginated list of onchain transactions for the specified contract address and base asset ID, optionally filtered by date range.
          * @summary Fetch onchain transactions for a contract
          * @param {OnchainDataApiGetOnchainTransactionsRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         getOnchainTransactions(requestParameters: OnchainDataApiGetOnchainTransactionsRequest, options?: RawAxiosRequestConfig): AxiosPromise<OnchainTransactionsPagedResponse2> {
@@ -1161,10 +1185,11 @@ export interface OnchainDataApiGetOnchainTransactionsRequest {
  */
 export class OnchainDataApi extends BaseAPI {
     /**
-     * Returns the current state of addresses in the specified access registry. Only addresses that are currently active (added but not removed) are included.
+     * DEPRECATED - Please use the `/tokenization/access_registries/{id}/addresses` endpoint. To find the token link ID (`{id}`) from a base asset ID and contract address, see [Finding the token link ID for a contract](https://developers.fireblocks.com/api-reference/tokenization/list-all-linked-tokens). Returns the current state of addresses in the specified access registry. Only addresses that are currently active (added but not removed) are included.
      * @summary Get the current state of addresses in an access registry
      * @param {OnchainDataApiGetAccessRegistryCurrentStateRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
+     * @deprecated
      * @throws {RequiredError}
      * @memberof OnchainDataApi
      */
@@ -1173,10 +1198,11 @@ export class OnchainDataApi extends BaseAPI {
     }
 
     /**
-     * Returns a summary of the current state of the access registry for the specified baseAssetId and accessRegistryAddress.
+     * DEPRECATED - Please use the `/tokenization/access_registries/{id}/summary` endpoint. To find the token link ID (`{id}`) from a base asset ID and contract address, see [Finding the token link ID for a contract](https://developers.fireblocks.com/api-reference/tokenization/list-all-linked-tokens). Returns a summary of the current state of the access registry for the specified baseAssetId and accessRegistryAddress.
      * @summary Summary of access registry state
      * @param {OnchainDataApiGetAccessRegistrySummaryRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
+     * @deprecated
      * @throws {RequiredError}
      * @memberof OnchainDataApi
      */
@@ -1185,10 +1211,11 @@ export class OnchainDataApi extends BaseAPI {
     }
 
     /**
-     * Returns a list of currently active roles for the specified baseAssetId and contractAddress.
+     * DEPRECATED - Please use the `/tokenization/tokens/{id}/rbac` endpoint. To find the token link ID (`{id}`) from a base asset ID and contract address, see [Finding the token link ID for a contract](https://developers.fireblocks.com/api-reference/tokenization/list-all-linked-tokens). Returns a list of currently active roles for the specified baseAssetId and contractAddress.
      * @summary List of active roles for a given contract address and base asset ID
      * @param {OnchainDataApiGetActiveRolesForContractRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
+     * @deprecated
      * @throws {RequiredError}
      * @memberof OnchainDataApi
      */
@@ -1197,10 +1224,11 @@ export class OnchainDataApi extends BaseAPI {
     }
 
     /**
-     * Returns the paginated balance history of the specified account in a contract with optional date range and interval filtering.
+     * DEPRECATED - Please use the `/tokenization/tokens/{id}/balances/{accountAddress}/history` endpoint. To find the token link ID (`{id}`) from a base asset ID and contract address, see [Finding the token link ID for a contract](https://developers.fireblocks.com/api-reference/tokenization/list-all-linked-tokens). Returns the paginated balance history of the specified account in a contract with optional date range and interval filtering.
      * @summary Get historical balance data for a specific account in a contract
      * @param {OnchainDataApiGetContractBalanceHistoryRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
+     * @deprecated
      * @throws {RequiredError}
      * @memberof OnchainDataApi
      */
@@ -1209,10 +1237,11 @@ export class OnchainDataApi extends BaseAPI {
     }
 
     /**
-     * Returns the total number of unique addresses holding balances and the total supply for the specified contract.
+     * DEPRECATED - Please use the `/tokenization/tokens/{id}/summary` endpoint. To find the token link ID (`{id}`) from a base asset ID and contract address, see [Finding the token link ID for a contract](https://developers.fireblocks.com/api-reference/tokenization/list-all-linked-tokens). Returns the total number of unique addresses holding balances and the total supply for the specified contract.
      * @summary Get summary for the token contract
      * @param {OnchainDataApiGetContractBalancesSummaryRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
+     * @deprecated
      * @throws {RequiredError}
      * @memberof OnchainDataApi
      */
@@ -1221,10 +1250,11 @@ export class OnchainDataApi extends BaseAPI {
     }
 
     /**
-     * Returns the paginated total supply history of the specified contract with optional date range and interval filtering.
+     * DEPRECATED - Please use the `/tokenization/tokens/{id}/total_supply` endpoint. To find the token link ID (`{id}`) from a base asset ID and contract address, see [Finding the token link ID for a contract](https://developers.fireblocks.com/api-reference/tokenization/list-all-linked-tokens). Returns the paginated total supply history of the specified contract with optional date range and interval filtering.
      * @summary Get historical total supply data for a contract
      * @param {OnchainDataApiGetContractTotalSupplyRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
+     * @deprecated
      * @throws {RequiredError}
      * @memberof OnchainDataApi
      */
@@ -1233,10 +1263,11 @@ export class OnchainDataApi extends BaseAPI {
     }
 
     /**
-     * Returns the latest balance for each unique address with support for numeric balance sorting. The `prev` cursor is reserved for future support.
+     * DEPRECATED - Please use the `/tokenization/tokens/{id}/balances` endpoint. If you filter by `accountAddress`, use the `/tokenization/tokens/{id}/balances/{accountAddress}` endpoint instead. To find the token link ID (`{id}`) from a base asset ID and contract address, see [Finding the token link ID for a contract](https://developers.fireblocks.com/api-reference/tokenization/list-all-linked-tokens). Returns the latest balance for each unique address with support for numeric balance sorting. The `prev` cursor is reserved for future support.
      * @summary Get latest balances for all addresses holding tokens from a contract
      * @param {OnchainDataApiGetLatestBalancesForContractRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
+     * @deprecated
      * @throws {RequiredError}
      * @memberof OnchainDataApi
      */
@@ -1245,10 +1276,11 @@ export class OnchainDataApi extends BaseAPI {
     }
 
     /**
-     * Returns a paginated list of onchain transactions for the specified contract address and base asset ID, optionally filtered by date range.
+     * DEPRECATED - Please use the `/tokenization/tokens/{id}/transactions` endpoint. To find the token link ID (`{id}`) from a base asset ID and contract address, see [Finding the token link ID for a contract](https://developers.fireblocks.com/api-reference/tokenization/list-all-linked-tokens). Returns a paginated list of onchain transactions for the specified contract address and base asset ID, optionally filtered by date range.
      * @summary Fetch onchain transactions for a contract
      * @param {OnchainDataApiGetOnchainTransactionsRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
+     * @deprecated
      * @throws {RequiredError}
      * @memberof OnchainDataApi
      */

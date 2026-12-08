@@ -54,6 +54,12 @@ export interface TokenLinkDto {
      */
     'displayName'?: string;
     /**
+     * The base asset ID of the blockchain the token is on. Omitted for some older links whose base asset ID was never stored.
+     * @type {string}
+     * @memberof TokenLinkDto
+     */
+    'baseAssetId'?: string;
+    /**
      * 
      * @type {TokenLinkDtoTokenMetadata}
      * @memberof TokenLinkDto

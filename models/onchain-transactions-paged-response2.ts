@@ -15,7 +15,7 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { OnchainTransaction } from './onchain-transaction';
+import { OnchainTransaction2 } from './onchain-transaction2';
 
 /**
  * 
@@ -25,10 +25,10 @@ import { OnchainTransaction } from './onchain-transaction';
 export interface OnchainTransactionsPagedResponse2 {
     /**
      * Array of onchain transactions
-     * @type {Array<OnchainTransaction>}
+     * @type {Array<OnchainTransaction2>}
      * @memberof OnchainTransactionsPagedResponse2
      */
-    'data': Array<OnchainTransaction>;
+    'data': Array<OnchainTransaction2>;
     /**
      * Cursor for next page
      * @type {string}
