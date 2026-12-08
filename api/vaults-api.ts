@@ -213,7 +213,7 @@ export const VaultsApiAxiosParamCreator = function (configuration?: Configuratio
             };
         },
         /**
-         * Attach or detach one or more tags from the requested vault accounts. Endpoint Permission: For protected tags: Owner, Admin, Non-Signing Admin. For non protected tags: Owner, Admin, Non-Signing Admin, Signer, Editor, Approver.
+         * Attach or detach one or more tags from the requested vault accounts. Endpoint Permission: For protected tags: Owner, Admin, Non-Signing Admin, Editor. For non protected tags: Owner, Admin, Non-Signing Admin, Signer, Editor, Approver.
          * @summary Attach or detach tags from vault accounts
          * @param {VaultAccountsTagAttachmentOperationsRequest} vaultAccountsTagAttachmentOperationsRequest 
          * @param {string} [idempotencyKey] A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
@@ -2202,7 +2202,7 @@ export const VaultsApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, operationBasePath || basePath);
         },
         /**
-         * Attach or detach one or more tags from the requested vault accounts. Endpoint Permission: For protected tags: Owner, Admin, Non-Signing Admin. For non protected tags: Owner, Admin, Non-Signing Admin, Signer, Editor, Approver.
+         * Attach or detach one or more tags from the requested vault accounts. Endpoint Permission: For protected tags: Owner, Admin, Non-Signing Admin, Editor. For non protected tags: Owner, Admin, Non-Signing Admin, Signer, Editor, Approver.
          * @summary Attach or detach tags from vault accounts
          * @param {VaultAccountsTagAttachmentOperationsRequest} vaultAccountsTagAttachmentOperationsRequest 
          * @param {string} [idempotencyKey] A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
@@ -2859,7 +2859,7 @@ export const VaultsApiFactory = function (configuration?: Configuration, basePat
             return localVarFp.activateUsdcGatewayWalletBeta(requestParameters.vaultAccountId, requestParameters.idempotencyKey, options).then((request) => request(axios, basePath));
         },
         /**
-         * Attach or detach one or more tags from the requested vault accounts. Endpoint Permission: For protected tags: Owner, Admin, Non-Signing Admin. For non protected tags: Owner, Admin, Non-Signing Admin, Signer, Editor, Approver.
+         * Attach or detach one or more tags from the requested vault accounts. Endpoint Permission: For protected tags: Owner, Admin, Non-Signing Admin, Editor. For non protected tags: Owner, Admin, Non-Signing Admin, Signer, Editor, Approver.
          * @summary Attach or detach tags from vault accounts
          * @param {VaultsApiAttachOrDetachTagsFromVaultAccountsRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
@@ -4579,7 +4579,7 @@ export class VaultsApi extends BaseAPI {
     }
 
     /**
-     * Attach or detach one or more tags from the requested vault accounts. Endpoint Permission: For protected tags: Owner, Admin, Non-Signing Admin. For non protected tags: Owner, Admin, Non-Signing Admin, Signer, Editor, Approver.
+     * Attach or detach one or more tags from the requested vault accounts. Endpoint Permission: For protected tags: Owner, Admin, Non-Signing Admin, Editor. For non protected tags: Owner, Admin, Non-Signing Admin, Signer, Editor, Approver.
      * @summary Attach or detach tags from vault accounts
      * @param {VaultsApiAttachOrDetachTagsFromVaultAccountsRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.

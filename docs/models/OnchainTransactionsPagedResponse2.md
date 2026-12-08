@@ -4,7 +4,7 @@
 
 |Name | Type | Description | Notes|
 |------------ | ------------- | ------------- | -------------|
-|**data** | [**Array&lt;OnchainTransaction&gt;**](OnchainTransaction.md) | Array of onchain transactions | [default to undefined]|
+|**data** | [**Array&lt;OnchainTransaction2&gt;**](OnchainTransaction2.md) | Array of onchain transactions | [default to undefined]|
 |**next** | **string** | Cursor for next page | [optional] [default to undefined]|
 |**prev** | **string** | Cursor for previous page | [optional] [default to undefined]|
 |**total** | **number** | Total count of items | [optional] [default to undefined]|

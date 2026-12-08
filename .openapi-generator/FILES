@@ -218,7 +218,6 @@ CallbackHandler.md
 CallbackHandlerRequest.md
 CancelTransactionResponse.md
 CantonApi.md
-CantonBetaApi.md
 CantonCall.md
 CantonCallAllowListAdd.md
 CantonCallAllowListRemove.md
@@ -419,6 +418,7 @@ DAppAddressConfig.md
 DVPSettlement.md
 DVPSettlementType.md
 DecodedLog.md
+DecodedLog2.md
 DefaultNetworkRoutingDest.md
 Delegation.md
 DelegationBlockchainPositionInfo.md
@@ -760,7 +760,10 @@ OfferResponseTransferWithdraw.md
 OffersResponse.md
 OmnibusAddress.md
 OnchainDataApi.md
+OnchainEvent.md
+OnchainEventsPagedResponse.md
 OnchainTransaction.md
+OnchainTransaction2.md
 OnchainTransactionsPagedResponse.md
 OnchainTransactionsPagedResponse2.md
 OnchainTransferEvent.md
@@ -1246,6 +1249,7 @@ TradingAccountType.md
 TradingApi.md
 TradingErrorSchema.md
 TradingPair.md
+TradingPairAggregation.md
 TradingPairSide.md
 TradingPairsListPage.md
 TradingProvider.md
@@ -1478,7 +1482,6 @@ api/audit-logs-api.ts
 api/blockchain-link-api.ts
 api/blockchains-assets-api.ts
 api/canton-api.ts
-api/canton-beta-api.ts
 api/compliance-api.ts
 api/compliance-orchestrator-api.ts
 api/compliance-screening-configuration-api.ts
@@ -1936,6 +1939,7 @@ models/create-workflow-execution-request-params-inner.ts
 models/custom-routing-dest.ts
 models/dapp-address-config.ts
 models/decoded-log.ts
+models/decoded-log2.ts
 models/default-network-routing-dest.ts
 models/delegation-blockchain-position-info.ts
 models/delegation-summary.ts
@@ -2263,7 +2267,10 @@ models/offer-response.ts
 models/offer.ts
 models/offers-response.ts
 models/omnibus-address.ts
+models/onchain-event.ts
+models/onchain-events-paged-response.ts
 models/onchain-transaction.ts
+models/onchain-transaction2.ts
 models/onchain-transactions-paged-response.ts
 models/onchain-transactions-paged-response2.ts
 models/onchain-transfer-event.ts
@@ -2641,6 +2648,7 @@ models/total-supply-paged-response2.ts
 models/trade-class.ts
 models/trading-account-type.ts
 models/trading-error-schema.ts
+models/trading-pair-aggregation.ts
 models/trading-pair-side.ts
 models/trading-pair.ts
 models/trading-pairs-list-page.ts

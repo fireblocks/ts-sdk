@@ -275,7 +275,7 @@ process.env.FIREBLOCKS_SECRET_KEY = readFileSync("./fireblocks_secret.key", "utf
 const fireblocks = new Fireblocks();
 
 let body: TagsApiGetTagsRequest = {
-  // string | Page cursor to get the next page. (optional)
+  // string | Page cursor to get the next page. Pass the `next` value of a page to get the page after it, or the `prev` value of a page to get the page before it, in the same order. A cursor only works with the same filters that returned it. (optional)
   pageCursor: MjAyMy0xMi0xMyAyMDozNjowOC4zMDI=:MTEwMA==,
   // number | Maximum number of items in the page (optional)
   pageSize: 8.14,
@@ -303,7 +303,7 @@ fireblocks.tags.getTags(body).then((res: FireblocksResponse<TagsPagedResponse>) 
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **pageCursor** | [**string**] | Page cursor to get the next page. | (optional) defaults to undefined
+ **pageCursor** | [**string**] | Page cursor to get the next page. Pass the &#x60;next&#x60; value of a page to get the page after it, or the &#x60;prev&#x60; value of a page to get the page before it, in the same order. A cursor only works with the same filters that returned it. | (optional) defaults to undefined
  **pageSize** | [**number**] | Maximum number of items in the page | (optional) defaults to 100
  **label** | [**string**] | Label prefix to filter by. | (optional) defaults to undefined
  **tagIds** | **Array&lt;string&gt;** | List of tag IDs to filter by. | (optional) defaults to undefined

@@ -59,6 +59,8 @@ import { TradeClass } from '../models';
 // @ts-ignore
 import { TradingErrorSchema } from '../models';
 // @ts-ignore
+import { TradingPairAggregation } from '../models';
+// @ts-ignore
 import { TradingPairSide } from '../models';
 // @ts-ignore
 import { TradingPairsListPage } from '../models';
@@ -403,12 +405,14 @@ export const TradingApiAxiosParamCreator = function (configuration?: Configurati
             };
         },
         /**
-         * Retrieve the base/quote trading pairs supported by the tenant\'s trading providers. All filters are optional and combined with AND.  A provider can return several rows for one pair, one per side and per connected account, each with its own `tradeClass`. Rows may use the wildcard `*` asset ID or the `BOTH` side and are returned unexpanded (see the `baseAsset`, `side` and `baseChain` filters for how they match).  **Examples**   - Which providers support ETH/USDC: `?baseAsset=ETH&quoteAsset=USDC`. Add `providerId` to check one provider; an empty `data` array means it does not support the pair.   - All pairs of one account: `?providerId=ACME&accountId=<ACCOUNT_ID>`. Page through large results with `pageSize` and `pageCursor`.   - Everything you can buy with euro: `?baseAsset=EUR&tradeClass=ON_RAMP`.  **Endpoint Permission:** Owner, Admin, Non-Signing Admin, Signer, Approver, Editor, Viewer.  For detailed information about error codes and troubleshooting, please refer to our [API Error Codes documentation](https://developers.fireblocks.com/reference/api-error-codes). 
+         * Retrieve the base/quote trading pairs supported by the tenant\'s trading providers. All filters are optional and combined with AND.  A provider can return several rows for one pair, one per side and per connected account, each with its own `tradeClass`. Rows may use the wildcard `*` asset ID or the `BOTH` side and are returned unexpanded (see the `baseAsset`, `side` and `baseChain` filters for how they match).  **Examples**   - Which providers support ETH/USDC: `?baseAsset=ETH&quoteAsset=USDC`. Add `providerId` to check one provider; an empty `data` array means it does not support the pair.   - All pairs of one account: `?providerId=ACME&accountId=<ACCOUNT_ID>`. Page through large results with `pageSize` and `pageCursor`.   - Everything you can buy with euro: `?baseAsset=EUR&tradeClass=ON_RAMP`.   - Symbol pairs for OTC across all accounts: `?tradeClass=OTC&aggregateBy=PROVIDER&aggregateBy=BASE_ASSET&aggregateBy=QUOTE_ASSET`.   - Accounts supporting a symbol pair: `?tradeClass=OTC&baseSymbol=BTC&quoteSymbol=USD`.  **Aggregation:** `aggregateBy` collapses rows into one entry per distinct pair. On an aggregated field the response value is `~` (\"some\") when the group spans more than one distinct value, and the real value when it spans exactly one. `~` is output-only and is never a valid filter value.  **Endpoint Permission:** Owner, Admin, Non-Signing Admin, Signer, Approver, Editor, Viewer.  For detailed information about error codes and troubleshooting, please refer to our [API Error Codes documentation](https://developers.fireblocks.com/reference/api-error-codes). 
          * @summary Get trading pairs
          * @param {string} [baseAsset] Filter by base asset ID. Also matches &#x60;*&#x60; rows on the chain of this asset.
          * @param {string} [quoteAsset] Filter by quote asset ID. Also matches &#x60;*&#x60; rows on the chain of this asset.
          * @param {string} [baseChain] Filter by base asset blockchain &#x60;legacyId&#x60; (e.g. &#x60;ETH&#x60;, &#x60;BASECHAIN_ETH&#x60;, &#x60;SOL&#x60;). Matches both concrete-asset rows and &#x60;*&#x60; rows on that chain.
          * @param {string} [quoteChain] Filter by quote asset blockchain &#x60;legacyId&#x60; (e.g. &#x60;ETH&#x60;, &#x60;BASECHAIN_ETH&#x60;, &#x60;SOL&#x60;). Matches both concrete-asset rows and &#x60;*&#x60; rows on that chain.
+         * @param {string} [baseSymbol] Filter by base asset display symbol (exact match, case-sensitive). &#x60;~&#x60; and &#x60;*&#x60; are not valid filter values.
+         * @param {string} [quoteSymbol] Filter by quote asset display symbol (exact match, case-sensitive). &#x60;~&#x60; and &#x60;*&#x60; are not valid filter values.
          * @param {TransferRail} [baseRail] Filter by base asset transfer rail.
          * @param {TransferRail} [quoteRail] Filter by quote asset transfer rail.
          * @param {TradingPairSide} [side] Filter by trading side. &#x60;BUY&#x60; or &#x60;SELL&#x60; also matches rows whose side is &#x60;BOTH&#x60;; &#x60;BOTH&#x60; matches rows of any side.
@@ -418,12 +422,13 @@ export const TradingApiAxiosParamCreator = function (configuration?: Configurati
          * @param {boolean} [prefunded] Filter by whether the pair requires prefunding.
          * @param {string} [min] An order-size filter, not a bound on the result. Only returns pairs whose own &#x60;min&#x60; field (the smallest base-asset amount the pair accepts) is at most this value, i.e. pairs that can serve an order of this size. For example, &#x60;min&#x3D;10&#x60; returns pairs with a &#x60;min&#x60; of 10 or less.
          * @param {string} [max] An order-size filter, not a bound on the result. Only returns pairs whose own &#x60;max&#x60; field (the largest base-asset amount the pair accepts) is at least this value. For example, &#x60;max&#x3D;1000&#x60; returns pairs with a &#x60;max&#x60; of 1000 or more.
+         * @param {Array<TradingPairAggregation>} [aggregateBy] Collapse results into one entry per distinct pair along the given dimensions. Repeat the parameter to combine dimensions. See &#x60;TradingPairAggregation&#x60;. The returned cursor is bound to the aggregation mode; a cursor used with a different &#x60;aggregateBy&#x60; is rejected.
          * @param {number} [pageSize] Page size for pagination.
          * @param {string} [pageCursor] Page cursor for pagination.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getTradingPairs: async (baseAsset?: string, quoteAsset?: string, baseChain?: string, quoteChain?: string, baseRail?: TransferRail, quoteRail?: TransferRail, side?: TradingPairSide, tradeClass?: TradeClass, providerId?: Array<string>, accountId?: Array<string>, prefunded?: boolean, min?: string, max?: string, pageSize?: number, pageCursor?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        getTradingPairs: async (baseAsset?: string, quoteAsset?: string, baseChain?: string, quoteChain?: string, baseSymbol?: string, quoteSymbol?: string, baseRail?: TransferRail, quoteRail?: TransferRail, side?: TradingPairSide, tradeClass?: TradeClass, providerId?: Array<string>, accountId?: Array<string>, prefunded?: boolean, min?: string, max?: string, aggregateBy?: Array<TradingPairAggregation>, pageSize?: number, pageCursor?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             const localVarPath = `/trading/pairs`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -454,6 +459,14 @@ export const TradingApiAxiosParamCreator = function (configuration?: Configurati
 
             if (quoteChain !== undefined) {
                 localVarQueryParameter['quoteChain'] = quoteChain;
+            }
+
+            if (baseSymbol !== undefined) {
+                localVarQueryParameter['baseSymbol'] = baseSymbol;
+            }
+
+            if (quoteSymbol !== undefined) {
+                localVarQueryParameter['quoteSymbol'] = quoteSymbol;
             }
 
             if (baseRail !== undefined) {
@@ -490,6 +503,10 @@ export const TradingApiAxiosParamCreator = function (configuration?: Configurati
 
             if (max !== undefined) {
                 localVarQueryParameter['max'] = max;
+            }
+
+            if (aggregateBy) {
+                localVarQueryParameter['aggregateBy'] = aggregateBy;
             }
 
             if (pageSize !== undefined) {
@@ -811,12 +828,14 @@ export const TradingApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, operationBasePath || basePath);
         },
         /**
-         * Retrieve the base/quote trading pairs supported by the tenant\'s trading providers. All filters are optional and combined with AND.  A provider can return several rows for one pair, one per side and per connected account, each with its own `tradeClass`. Rows may use the wildcard `*` asset ID or the `BOTH` side and are returned unexpanded (see the `baseAsset`, `side` and `baseChain` filters for how they match).  **Examples**   - Which providers support ETH/USDC: `?baseAsset=ETH&quoteAsset=USDC`. Add `providerId` to check one provider; an empty `data` array means it does not support the pair.   - All pairs of one account: `?providerId=ACME&accountId=<ACCOUNT_ID>`. Page through large results with `pageSize` and `pageCursor`.   - Everything you can buy with euro: `?baseAsset=EUR&tradeClass=ON_RAMP`.  **Endpoint Permission:** Owner, Admin, Non-Signing Admin, Signer, Approver, Editor, Viewer.  For detailed information about error codes and troubleshooting, please refer to our [API Error Codes documentation](https://developers.fireblocks.com/reference/api-error-codes). 
+         * Retrieve the base/quote trading pairs supported by the tenant\'s trading providers. All filters are optional and combined with AND.  A provider can return several rows for one pair, one per side and per connected account, each with its own `tradeClass`. Rows may use the wildcard `*` asset ID or the `BOTH` side and are returned unexpanded (see the `baseAsset`, `side` and `baseChain` filters for how they match).  **Examples**   - Which providers support ETH/USDC: `?baseAsset=ETH&quoteAsset=USDC`. Add `providerId` to check one provider; an empty `data` array means it does not support the pair.   - All pairs of one account: `?providerId=ACME&accountId=<ACCOUNT_ID>`. Page through large results with `pageSize` and `pageCursor`.   - Everything you can buy with euro: `?baseAsset=EUR&tradeClass=ON_RAMP`.   - Symbol pairs for OTC across all accounts: `?tradeClass=OTC&aggregateBy=PROVIDER&aggregateBy=BASE_ASSET&aggregateBy=QUOTE_ASSET`.   - Accounts supporting a symbol pair: `?tradeClass=OTC&baseSymbol=BTC&quoteSymbol=USD`.  **Aggregation:** `aggregateBy` collapses rows into one entry per distinct pair. On an aggregated field the response value is `~` (\"some\") when the group spans more than one distinct value, and the real value when it spans exactly one. `~` is output-only and is never a valid filter value.  **Endpoint Permission:** Owner, Admin, Non-Signing Admin, Signer, Approver, Editor, Viewer.  For detailed information about error codes and troubleshooting, please refer to our [API Error Codes documentation](https://developers.fireblocks.com/reference/api-error-codes). 
          * @summary Get trading pairs
          * @param {string} [baseAsset] Filter by base asset ID. Also matches &#x60;*&#x60; rows on the chain of this asset.
          * @param {string} [quoteAsset] Filter by quote asset ID. Also matches &#x60;*&#x60; rows on the chain of this asset.
          * @param {string} [baseChain] Filter by base asset blockchain &#x60;legacyId&#x60; (e.g. &#x60;ETH&#x60;, &#x60;BASECHAIN_ETH&#x60;, &#x60;SOL&#x60;). Matches both concrete-asset rows and &#x60;*&#x60; rows on that chain.
          * @param {string} [quoteChain] Filter by quote asset blockchain &#x60;legacyId&#x60; (e.g. &#x60;ETH&#x60;, &#x60;BASECHAIN_ETH&#x60;, &#x60;SOL&#x60;). Matches both concrete-asset rows and &#x60;*&#x60; rows on that chain.
+         * @param {string} [baseSymbol] Filter by base asset display symbol (exact match, case-sensitive). &#x60;~&#x60; and &#x60;*&#x60; are not valid filter values.
+         * @param {string} [quoteSymbol] Filter by quote asset display symbol (exact match, case-sensitive). &#x60;~&#x60; and &#x60;*&#x60; are not valid filter values.
          * @param {TransferRail} [baseRail] Filter by base asset transfer rail.
          * @param {TransferRail} [quoteRail] Filter by quote asset transfer rail.
          * @param {TradingPairSide} [side] Filter by trading side. &#x60;BUY&#x60; or &#x60;SELL&#x60; also matches rows whose side is &#x60;BOTH&#x60;; &#x60;BOTH&#x60; matches rows of any side.
@@ -826,13 +845,14 @@ export const TradingApiFp = function(configuration?: Configuration) {
          * @param {boolean} [prefunded] Filter by whether the pair requires prefunding.
          * @param {string} [min] An order-size filter, not a bound on the result. Only returns pairs whose own &#x60;min&#x60; field (the smallest base-asset amount the pair accepts) is at most this value, i.e. pairs that can serve an order of this size. For example, &#x60;min&#x3D;10&#x60; returns pairs with a &#x60;min&#x60; of 10 or less.
          * @param {string} [max] An order-size filter, not a bound on the result. Only returns pairs whose own &#x60;max&#x60; field (the largest base-asset amount the pair accepts) is at least this value. For example, &#x60;max&#x3D;1000&#x60; returns pairs with a &#x60;max&#x60; of 1000 or more.
+         * @param {Array<TradingPairAggregation>} [aggregateBy] Collapse results into one entry per distinct pair along the given dimensions. Repeat the parameter to combine dimensions. See &#x60;TradingPairAggregation&#x60;. The returned cursor is bound to the aggregation mode; a cursor used with a different &#x60;aggregateBy&#x60; is rejected.
          * @param {number} [pageSize] Page size for pagination.
          * @param {string} [pageCursor] Page cursor for pagination.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async getTradingPairs(baseAsset?: string, quoteAsset?: string, baseChain?: string, quoteChain?: string, baseRail?: TransferRail, quoteRail?: TransferRail, side?: TradingPairSide, tradeClass?: TradeClass, providerId?: Array<string>, accountId?: Array<string>, prefunded?: boolean, min?: string, max?: string, pageSize?: number, pageCursor?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<TradingPairsListPage>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.getTradingPairs(baseAsset, quoteAsset, baseChain, quoteChain, baseRail, quoteRail, side, tradeClass, providerId, accountId, prefunded, min, max, pageSize, pageCursor, options);
+        async getTradingPairs(baseAsset?: string, quoteAsset?: string, baseChain?: string, quoteChain?: string, baseSymbol?: string, quoteSymbol?: string, baseRail?: TransferRail, quoteRail?: TransferRail, side?: TradingPairSide, tradeClass?: TradeClass, providerId?: Array<string>, accountId?: Array<string>, prefunded?: boolean, min?: string, max?: string, aggregateBy?: Array<TradingPairAggregation>, pageSize?: number, pageCursor?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<TradingPairsListPage>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getTradingPairs(baseAsset, quoteAsset, baseChain, quoteChain, baseSymbol, quoteSymbol, baseRail, quoteRail, side, tradeClass, providerId, accountId, prefunded, min, max, aggregateBy, pageSize, pageCursor, options);
             const index = configuration?.serverIndex ?? 0;
             const operationBasePath = operationServerMap['TradingApi.getTradingPairs']?.[index]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, operationBasePath || basePath);
@@ -976,14 +996,14 @@ export const TradingApiFactory = function (configuration?: Configuration, basePa
             return localVarFp.getOrders(requestParameters.pageSize, requestParameters.pageCursor, requestParameters.order, requestParameters.accountId, requestParameters.providerId, requestParameters.statuses, requestParameters.startTime, requestParameters.endTime, requestParameters.assetConversionType, options).then((request) => request(axios, basePath));
         },
         /**
-         * Retrieve the base/quote trading pairs supported by the tenant\'s trading providers. All filters are optional and combined with AND.  A provider can return several rows for one pair, one per side and per connected account, each with its own `tradeClass`. Rows may use the wildcard `*` asset ID or the `BOTH` side and are returned unexpanded (see the `baseAsset`, `side` and `baseChain` filters for how they match).  **Examples**   - Which providers support ETH/USDC: `?baseAsset=ETH&quoteAsset=USDC`. Add `providerId` to check one provider; an empty `data` array means it does not support the pair.   - All pairs of one account: `?providerId=ACME&accountId=<ACCOUNT_ID>`. Page through large results with `pageSize` and `pageCursor`.   - Everything you can buy with euro: `?baseAsset=EUR&tradeClass=ON_RAMP`.  **Endpoint Permission:** Owner, Admin, Non-Signing Admin, Signer, Approver, Editor, Viewer.  For detailed information about error codes and troubleshooting, please refer to our [API Error Codes documentation](https://developers.fireblocks.com/reference/api-error-codes). 
+         * Retrieve the base/quote trading pairs supported by the tenant\'s trading providers. All filters are optional and combined with AND.  A provider can return several rows for one pair, one per side and per connected account, each with its own `tradeClass`. Rows may use the wildcard `*` asset ID or the `BOTH` side and are returned unexpanded (see the `baseAsset`, `side` and `baseChain` filters for how they match).  **Examples**   - Which providers support ETH/USDC: `?baseAsset=ETH&quoteAsset=USDC`. Add `providerId` to check one provider; an empty `data` array means it does not support the pair.   - All pairs of one account: `?providerId=ACME&accountId=<ACCOUNT_ID>`. Page through large results with `pageSize` and `pageCursor`.   - Everything you can buy with euro: `?baseAsset=EUR&tradeClass=ON_RAMP`.   - Symbol pairs for OTC across all accounts: `?tradeClass=OTC&aggregateBy=PROVIDER&aggregateBy=BASE_ASSET&aggregateBy=QUOTE_ASSET`.   - Accounts supporting a symbol pair: `?tradeClass=OTC&baseSymbol=BTC&quoteSymbol=USD`.  **Aggregation:** `aggregateBy` collapses rows into one entry per distinct pair. On an aggregated field the response value is `~` (\"some\") when the group spans more than one distinct value, and the real value when it spans exactly one. `~` is output-only and is never a valid filter value.  **Endpoint Permission:** Owner, Admin, Non-Signing Admin, Signer, Approver, Editor, Viewer.  For detailed information about error codes and troubleshooting, please refer to our [API Error Codes documentation](https://developers.fireblocks.com/reference/api-error-codes). 
          * @summary Get trading pairs
          * @param {TradingApiGetTradingPairsRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
         getTradingPairs(requestParameters: TradingApiGetTradingPairsRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<TradingPairsListPage> {
-            return localVarFp.getTradingPairs(requestParameters.baseAsset, requestParameters.quoteAsset, requestParameters.baseChain, requestParameters.quoteChain, requestParameters.baseRail, requestParameters.quoteRail, requestParameters.side, requestParameters.tradeClass, requestParameters.providerId, requestParameters.accountId, requestParameters.prefunded, requestParameters.min, requestParameters.max, requestParameters.pageSize, requestParameters.pageCursor, options).then((request) => request(axios, basePath));
+            return localVarFp.getTradingPairs(requestParameters.baseAsset, requestParameters.quoteAsset, requestParameters.baseChain, requestParameters.quoteChain, requestParameters.baseSymbol, requestParameters.quoteSymbol, requestParameters.baseRail, requestParameters.quoteRail, requestParameters.side, requestParameters.tradeClass, requestParameters.providerId, requestParameters.accountId, requestParameters.prefunded, requestParameters.min, requestParameters.max, requestParameters.aggregateBy, requestParameters.pageSize, requestParameters.pageCursor, options).then((request) => request(axios, basePath));
         },
         /**
          * Retrieve a single provider by ID.  **Endpoint Permission:** Owner, Admin, Non-Signing Admin, Signer, Approver, Editor, Viewer.  For detailed information about error codes and troubleshooting, please refer to our [API Error Codes documentation](https://developers.fireblocks.com/reference/api-error-codes). 
@@ -1245,6 +1265,20 @@ export interface TradingApiGetTradingPairsRequest {
     readonly quoteChain?: string
 
     /**
+     * Filter by base asset display symbol (exact match, case-sensitive). &#x60;~&#x60; and &#x60;*&#x60; are not valid filter values.
+     * @type {string}
+     * @memberof TradingApiGetTradingPairs
+     */
+    readonly baseSymbol?: string
+
+    /**
+     * Filter by quote asset display symbol (exact match, case-sensitive). &#x60;~&#x60; and &#x60;*&#x60; are not valid filter values.
+     * @type {string}
+     * @memberof TradingApiGetTradingPairs
+     */
+    readonly quoteSymbol?: string
+
+    /**
      * Filter by base asset transfer rail.
      * @type {TransferRail}
      * @memberof TradingApiGetTradingPairs
@@ -1306,6 +1340,13 @@ export interface TradingApiGetTradingPairsRequest {
      * @memberof TradingApiGetTradingPairs
      */
     readonly max?: string
+
+    /**
+     * Collapse results into one entry per distinct pair along the given dimensions. Repeat the parameter to combine dimensions. See &#x60;TradingPairAggregation&#x60;. The returned cursor is bound to the aggregation mode; a cursor used with a different &#x60;aggregateBy&#x60; is rejected.
+     * @type {Array<TradingPairAggregation>}
+     * @memberof TradingApiGetTradingPairs
+     */
+    readonly aggregateBy?: Array<TradingPairAggregation>
 
     /**
      * Page size for pagination.
@@ -1512,7 +1553,7 @@ export class TradingApi extends BaseAPI {
     }
 
     /**
-     * Retrieve the base/quote trading pairs supported by the tenant\'s trading providers. All filters are optional and combined with AND.  A provider can return several rows for one pair, one per side and per connected account, each with its own `tradeClass`. Rows may use the wildcard `*` asset ID or the `BOTH` side and are returned unexpanded (see the `baseAsset`, `side` and `baseChain` filters for how they match).  **Examples**   - Which providers support ETH/USDC: `?baseAsset=ETH&quoteAsset=USDC`. Add `providerId` to check one provider; an empty `data` array means it does not support the pair.   - All pairs of one account: `?providerId=ACME&accountId=<ACCOUNT_ID>`. Page through large results with `pageSize` and `pageCursor`.   - Everything you can buy with euro: `?baseAsset=EUR&tradeClass=ON_RAMP`.  **Endpoint Permission:** Owner, Admin, Non-Signing Admin, Signer, Approver, Editor, Viewer.  For detailed information about error codes and troubleshooting, please refer to our [API Error Codes documentation](https://developers.fireblocks.com/reference/api-error-codes). 
+     * Retrieve the base/quote trading pairs supported by the tenant\'s trading providers. All filters are optional and combined with AND.  A provider can return several rows for one pair, one per side and per connected account, each with its own `tradeClass`. Rows may use the wildcard `*` asset ID or the `BOTH` side and are returned unexpanded (see the `baseAsset`, `side` and `baseChain` filters for how they match).  **Examples**   - Which providers support ETH/USDC: `?baseAsset=ETH&quoteAsset=USDC`. Add `providerId` to check one provider; an empty `data` array means it does not support the pair.   - All pairs of one account: `?providerId=ACME&accountId=<ACCOUNT_ID>`. Page through large results with `pageSize` and `pageCursor`.   - Everything you can buy with euro: `?baseAsset=EUR&tradeClass=ON_RAMP`.   - Symbol pairs for OTC across all accounts: `?tradeClass=OTC&aggregateBy=PROVIDER&aggregateBy=BASE_ASSET&aggregateBy=QUOTE_ASSET`.   - Accounts supporting a symbol pair: `?tradeClass=OTC&baseSymbol=BTC&quoteSymbol=USD`.  **Aggregation:** `aggregateBy` collapses rows into one entry per distinct pair. On an aggregated field the response value is `~` (\"some\") when the group spans more than one distinct value, and the real value when it spans exactly one. `~` is output-only and is never a valid filter value.  **Endpoint Permission:** Owner, Admin, Non-Signing Admin, Signer, Approver, Editor, Viewer.  For detailed information about error codes and troubleshooting, please refer to our [API Error Codes documentation](https://developers.fireblocks.com/reference/api-error-codes). 
      * @summary Get trading pairs
      * @param {TradingApiGetTradingPairsRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -1520,7 +1561,7 @@ export class TradingApi extends BaseAPI {
      * @memberof TradingApi
      */
     public getTradingPairs(requestParameters: TradingApiGetTradingPairsRequest = {}) {
-        return TradingApiFp(this.configuration).getTradingPairs(requestParameters.baseAsset, requestParameters.quoteAsset, requestParameters.baseChain, requestParameters.quoteChain, requestParameters.baseRail, requestParameters.quoteRail, requestParameters.side, requestParameters.tradeClass, requestParameters.providerId, requestParameters.accountId, requestParameters.prefunded, requestParameters.min, requestParameters.max, requestParameters.pageSize, requestParameters.pageCursor).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
+        return TradingApiFp(this.configuration).getTradingPairs(requestParameters.baseAsset, requestParameters.quoteAsset, requestParameters.baseChain, requestParameters.quoteChain, requestParameters.baseSymbol, requestParameters.quoteSymbol, requestParameters.baseRail, requestParameters.quoteRail, requestParameters.side, requestParameters.tradeClass, requestParameters.providerId, requestParameters.accountId, requestParameters.prefunded, requestParameters.min, requestParameters.max, requestParameters.aggregateBy, requestParameters.pageSize, requestParameters.pageCursor).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
     }
 
     /**

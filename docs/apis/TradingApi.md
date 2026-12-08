@@ -512,7 +512,7 @@ No authorization required
 # **getTradingPairs**
 > TradingPairsListPage getTradingPairs()
 
-Retrieve the base/quote trading pairs supported by the tenant\'s trading providers. All filters are optional and combined with AND.  A provider can return several rows for one pair, one per side and per connected account, each with its own `tradeClass`. Rows may use the wildcard `*` asset ID or the `BOTH` side and are returned unexpanded (see the `baseAsset`, `side` and `baseChain` filters for how they match).  **Examples**   - Which providers support ETH/USDC: `?baseAsset=ETH&quoteAsset=USDC`. Add `providerId` to check one provider; an empty `data` array means it does not support the pair.   - All pairs of one account: `?providerId=ACME&accountId=<ACCOUNT_ID>`. Page through large results with `pageSize` and `pageCursor`.   - Everything you can buy with euro: `?baseAsset=EUR&tradeClass=ON_RAMP`.  **Endpoint Permission:** Owner, Admin, Non-Signing Admin, Signer, Approver, Editor, Viewer.  For detailed information about error codes and troubleshooting, please refer to our [API Error Codes documentation](https://developers.fireblocks.com/reference/api-error-codes). 
+Retrieve the base/quote trading pairs supported by the tenant\'s trading providers. All filters are optional and combined with AND.  A provider can return several rows for one pair, one per side and per connected account, each with its own `tradeClass`. Rows may use the wildcard `*` asset ID or the `BOTH` side and are returned unexpanded (see the `baseAsset`, `side` and `baseChain` filters for how they match).  **Examples**   - Which providers support ETH/USDC: `?baseAsset=ETH&quoteAsset=USDC`. Add `providerId` to check one provider; an empty `data` array means it does not support the pair.   - All pairs of one account: `?providerId=ACME&accountId=<ACCOUNT_ID>`. Page through large results with `pageSize` and `pageCursor`.   - Everything you can buy with euro: `?baseAsset=EUR&tradeClass=ON_RAMP`.   - Symbol pairs for OTC across all accounts: `?tradeClass=OTC&aggregateBy=PROVIDER&aggregateBy=BASE_ASSET&aggregateBy=QUOTE_ASSET`.   - Accounts supporting a symbol pair: `?tradeClass=OTC&baseSymbol=BTC&quoteSymbol=USD`.  **Aggregation:** `aggregateBy` collapses rows into one entry per distinct pair. On an aggregated field the response value is `~` (\"some\") when the group spans more than one distinct value, and the real value when it spans exactly one. `~` is output-only and is never a valid filter value.  **Endpoint Permission:** Owner, Admin, Non-Signing Admin, Signer, Approver, Editor, Viewer.  For detailed information about error codes and troubleshooting, please refer to our [API Error Codes documentation](https://developers.fireblocks.com/reference/api-error-codes). 
 
 ### Example
 
@@ -538,6 +538,10 @@ let body: TradingApiGetTradingPairsRequest = {
   baseChain: baseChain_example,
   // string | Filter by quote asset blockchain `legacyId` (e.g. `ETH`, `BASECHAIN_ETH`, `SOL`). Matches both concrete-asset rows and `*` rows on that chain. (optional)
   quoteChain: quoteChain_example,
+  // string | Filter by base asset display symbol (exact match, case-sensitive). `~` and `*` are not valid filter values. (optional)
+  baseSymbol: baseSymbol_example,
+  // string | Filter by quote asset display symbol (exact match, case-sensitive). `~` and `*` are not valid filter values. (optional)
+  quoteSymbol: quoteSymbol_example,
   // TransferRail | Filter by base asset transfer rail. (optional)
   baseRail: param_value,
   // TransferRail | Filter by quote asset transfer rail. (optional)
@@ -556,6 +560,8 @@ let body: TradingApiGetTradingPairsRequest = {
   min: min_example,
   // string | An order-size filter, not a bound on the result. Only returns pairs whose own `max` field (the largest base-asset amount the pair accepts) is at least this value. For example, `max=1000` returns pairs with a `max` of 1000 or more. (optional)
   max: max_example,
+  // Array<TradingPairAggregation> | Collapse results into one entry per distinct pair along the given dimensions. Repeat the parameter to combine dimensions. See `TradingPairAggregation`. The returned cursor is bound to the aggregation mode; a cursor used with a different `aggregateBy` is rejected. (optional)
+  aggregateBy: param_value,
   // number | Page size for pagination. (optional)
   pageSize: 56,
   // string | Page cursor for pagination. (optional)
@@ -576,6 +582,8 @@ Name | Type | Description  | Notes
  **quoteAsset** | [**string**] | Filter by quote asset ID. Also matches &#x60;*&#x60; rows on the chain of this asset. | (optional) defaults to undefined
  **baseChain** | [**string**] | Filter by base asset blockchain &#x60;legacyId&#x60; (e.g. &#x60;ETH&#x60;, &#x60;BASECHAIN_ETH&#x60;, &#x60;SOL&#x60;). Matches both concrete-asset rows and &#x60;*&#x60; rows on that chain. | (optional) defaults to undefined
  **quoteChain** | [**string**] | Filter by quote asset blockchain &#x60;legacyId&#x60; (e.g. &#x60;ETH&#x60;, &#x60;BASECHAIN_ETH&#x60;, &#x60;SOL&#x60;). Matches both concrete-asset rows and &#x60;*&#x60; rows on that chain. | (optional) defaults to undefined
+ **baseSymbol** | [**string**] | Filter by base asset display symbol (exact match, case-sensitive). &#x60;~&#x60; and &#x60;*&#x60; are not valid filter values. | (optional) defaults to undefined
+ **quoteSymbol** | [**string**] | Filter by quote asset display symbol (exact match, case-sensitive). &#x60;~&#x60; and &#x60;*&#x60; are not valid filter values. | (optional) defaults to undefined
  **baseRail** | **TransferRail** | Filter by base asset transfer rail. | (optional) defaults to undefined
  **quoteRail** | **TransferRail** | Filter by quote asset transfer rail. | (optional) defaults to undefined
  **side** | **TradingPairSide** | Filter by trading side. &#x60;BUY&#x60; or &#x60;SELL&#x60; also matches rows whose side is &#x60;BOTH&#x60;; &#x60;BOTH&#x60; matches rows of any side. | (optional) defaults to undefined
@@ -585,6 +593,7 @@ Name | Type | Description  | Notes
  **prefunded** | [**boolean**] | Filter by whether the pair requires prefunding. | (optional) defaults to undefined
  **min** | [**string**] | An order-size filter, not a bound on the result. Only returns pairs whose own &#x60;min&#x60; field (the smallest base-asset amount the pair accepts) is at most this value, i.e. pairs that can serve an order of this size. For example, &#x60;min&#x3D;10&#x60; returns pairs with a &#x60;min&#x60; of 10 or less. | (optional) defaults to undefined
  **max** | [**string**] | An order-size filter, not a bound on the result. Only returns pairs whose own &#x60;max&#x60; field (the largest base-asset amount the pair accepts) is at least this value. For example, &#x60;max&#x3D;1000&#x60; returns pairs with a &#x60;max&#x60; of 1000 or more. | (optional) defaults to undefined
+ **aggregateBy** | **Array&lt;TradingPairAggregation&gt;** | Collapse results into one entry per distinct pair along the given dimensions. Repeat the parameter to combine dimensions. See &#x60;TradingPairAggregation&#x60;. The returned cursor is bound to the aggregation mode; a cursor used with a different &#x60;aggregateBy&#x60; is rejected. | (optional) defaults to undefined
  **pageSize** | [**number**] | Page size for pagination. | (optional) defaults to 100
  **pageCursor** | [**string**] | Page cursor for pagination. | (optional) defaults to undefined
 

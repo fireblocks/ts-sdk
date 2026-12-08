@@ -27,6 +27,10 @@ import { assertParamExistsAndNotEmpty } from '../utils/validation_utils';
 // @ts-ignore
 import { BASE_PATH, COLLECTION_FORMATS, RequestArgs, BaseAPI, RequiredError, operationServerMap } from '../base';
 // @ts-ignore
+import { ActiveContractsRequest } from '../models';
+// @ts-ignore
+import { ActiveContractsResponse } from '../models';
+// @ts-ignore
 import { CallAccepted } from '../models';
 // @ts-ignore
 import { CantonCall } from '../models';
@@ -80,6 +84,50 @@ export const CantonApiAxiosParamCreator = function (configuration?: Configuratio
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
             localVarRequestOptions.data = serializeDataIfNeeded(cantonCall, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Reads the active contracts of a vault account\'s Canton wallet. The body mirrors Canton\'s `POST /v2/state/active-contracts` `eventFormat`, see https://cantonfoundation.mintlify.app/reference/json-api-reference/post-v2stateactive-contracts  - `filtersByParty` must hold exactly one key, and it must be the vault account\'s own Canton party. Get it from the vault\'s Canton deposit address. `filtersForAnyParty`, `activeAtOffset` and paging are not supported. - `cumulative` holds 1 to 20 filters. - Template and interface ids are in package-name form, `#package-name:Module:Entity`. - The read is at the current ledger end. No ledger offset, `hasMore` or page token is returned. - At most 1000 contracts, about 3 MiB in total, are returned. There is no paging yet. When more than 1000 contracts match, or the matching contracts are larger than about 3 MiB in total, the answer is 400: narrow the filter. - A filter that names a template or interface id the ledger does not know is a 400: check the ids. - `createArgument` is free-form and depends on the template.
+         * @summary Get active Canton contracts
+         * @param {ActiveContractsRequest} activeContractsRequest 
+         * @param {string} [idempotencyKey] A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getCantonActiveContracts: async (activeContractsRequest: ActiveContractsRequest, idempotencyKey?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            assertParamExists('getCantonActiveContracts', 'activeContractsRequest', activeContractsRequest)
+            const localVarPath = `/operations/canton/active_contracts`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            // Stamped onto the request config (not the headers, so it never goes on
+            // the wire) so the response interceptor can name the operation in the
+            // lifecycle warning. Key must match OPERATION_ID_CONFIG_KEY in utils/lifecycleWarning.
+            (localVarRequestOptions as any).fireblocksOperationId = 'getCantonActiveContracts';
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            if (idempotencyKey != null) {
+                localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
+            }
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(activeContractsRequest, localVarRequestOptions, configuration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -158,6 +206,20 @@ export const CantonApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, operationBasePath || basePath);
         },
         /**
+         * Reads the active contracts of a vault account\'s Canton wallet. The body mirrors Canton\'s `POST /v2/state/active-contracts` `eventFormat`, see https://cantonfoundation.mintlify.app/reference/json-api-reference/post-v2stateactive-contracts  - `filtersByParty` must hold exactly one key, and it must be the vault account\'s own Canton party. Get it from the vault\'s Canton deposit address. `filtersForAnyParty`, `activeAtOffset` and paging are not supported. - `cumulative` holds 1 to 20 filters. - Template and interface ids are in package-name form, `#package-name:Module:Entity`. - The read is at the current ledger end. No ledger offset, `hasMore` or page token is returned. - At most 1000 contracts, about 3 MiB in total, are returned. There is no paging yet. When more than 1000 contracts match, or the matching contracts are larger than about 3 MiB in total, the answer is 400: narrow the filter. - A filter that names a template or interface id the ledger does not know is a 400: check the ids. - `createArgument` is free-form and depends on the template.
+         * @summary Get active Canton contracts
+         * @param {ActiveContractsRequest} activeContractsRequest 
+         * @param {string} [idempotencyKey] A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getCantonActiveContracts(activeContractsRequest: ActiveContractsRequest, idempotencyKey?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ActiveContractsResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getCantonActiveContracts(activeContractsRequest, idempotencyKey, options);
+            const index = configuration?.serverIndex ?? 0;
+            const operationBasePath = operationServerMap['CantonApi.getCantonActiveContracts']?.[index]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, operationBasePath || basePath);
+        },
+        /**
          * Responds to an incoming Canton offer. Set `responseType` to one of the values in the offer transaction\'s `cantonDetails.offerResponse.availableResponses`.
          * @summary Answer an offer
          * @param {OfferResponse} offerResponse 
@@ -193,6 +255,16 @@ export const CantonApiFactory = function (configuration?: Configuration, basePat
             return localVarFp.createCantonCall(requestParameters.cantonCall, requestParameters.idempotencyKey, options).then((request) => request(axios, basePath));
         },
         /**
+         * Reads the active contracts of a vault account\'s Canton wallet. The body mirrors Canton\'s `POST /v2/state/active-contracts` `eventFormat`, see https://cantonfoundation.mintlify.app/reference/json-api-reference/post-v2stateactive-contracts  - `filtersByParty` must hold exactly one key, and it must be the vault account\'s own Canton party. Get it from the vault\'s Canton deposit address. `filtersForAnyParty`, `activeAtOffset` and paging are not supported. - `cumulative` holds 1 to 20 filters. - Template and interface ids are in package-name form, `#package-name:Module:Entity`. - The read is at the current ledger end. No ledger offset, `hasMore` or page token is returned. - At most 1000 contracts, about 3 MiB in total, are returned. There is no paging yet. When more than 1000 contracts match, or the matching contracts are larger than about 3 MiB in total, the answer is 400: narrow the filter. - A filter that names a template or interface id the ledger does not know is a 400: check the ids. - `createArgument` is free-form and depends on the template.
+         * @summary Get active Canton contracts
+         * @param {CantonApiGetCantonActiveContractsRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getCantonActiveContracts(requestParameters: CantonApiGetCantonActiveContractsRequest, options?: RawAxiosRequestConfig): AxiosPromise<ActiveContractsResponse> {
+            return localVarFp.getCantonActiveContracts(requestParameters.activeContractsRequest, requestParameters.idempotencyKey, options).then((request) => request(axios, basePath));
+        },
+        /**
          * Responds to an incoming Canton offer. Set `responseType` to one of the values in the offer transaction\'s `cantonDetails.offerResponse.availableResponses`.
          * @summary Answer an offer
          * @param {CantonApiRespondToCantonOfferRequest} requestParameters Request parameters.
@@ -222,6 +294,27 @@ export interface CantonApiCreateCantonCallRequest {
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
      * @type {string}
      * @memberof CantonApiCreateCantonCall
+     */
+    readonly idempotencyKey?: string
+}
+
+/**
+ * Request parameters for getCantonActiveContracts operation in CantonApi.
+ * @export
+ * @interface CantonApiGetCantonActiveContractsRequest
+ */
+export interface CantonApiGetCantonActiveContractsRequest {
+    /**
+     * 
+     * @type {ActiveContractsRequest}
+     * @memberof CantonApiGetCantonActiveContracts
+     */
+    readonly activeContractsRequest: ActiveContractsRequest
+
+    /**
+     * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
+     * @type {string}
+     * @memberof CantonApiGetCantonActiveContracts
      */
     readonly idempotencyKey?: string
 }
@@ -271,6 +364,18 @@ export class CantonApi extends BaseAPI {
      */
     public createCantonCall(requestParameters: CantonApiCreateCantonCallRequest) {
         return CantonApiFp(this.configuration).createCantonCall(requestParameters.cantonCall, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
+    }
+
+    /**
+     * Reads the active contracts of a vault account\'s Canton wallet. The body mirrors Canton\'s `POST /v2/state/active-contracts` `eventFormat`, see https://cantonfoundation.mintlify.app/reference/json-api-reference/post-v2stateactive-contracts  - `filtersByParty` must hold exactly one key, and it must be the vault account\'s own Canton party. Get it from the vault\'s Canton deposit address. `filtersForAnyParty`, `activeAtOffset` and paging are not supported. - `cumulative` holds 1 to 20 filters. - Template and interface ids are in package-name form, `#package-name:Module:Entity`. - The read is at the current ledger end. No ledger offset, `hasMore` or page token is returned. - At most 1000 contracts, about 3 MiB in total, are returned. There is no paging yet. When more than 1000 contracts match, or the matching contracts are larger than about 3 MiB in total, the answer is 400: narrow the filter. - A filter that names a template or interface id the ledger does not know is a 400: check the ids. - `createArgument` is free-form and depends on the template.
+     * @summary Get active Canton contracts
+     * @param {CantonApiGetCantonActiveContractsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof CantonApi
+     */
+    public getCantonActiveContracts(requestParameters: CantonApiGetCantonActiveContractsRequest) {
+        return CantonApiFp(this.configuration).getCantonActiveContracts(requestParameters.activeContractsRequest, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
     }
 
     /**

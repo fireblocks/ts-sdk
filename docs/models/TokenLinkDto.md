@@ -9,6 +9,7 @@
 |**type** | **string** | The type of token | [optional] [default to undefined]|
 |**refId** | **string** | The Fireblocks\&#39; reference id | [optional] [default to undefined]|
 |**displayName** | **string** | The token display name. If was not provided, would be taken from the contract template | [optional] [default to undefined]|
+|**baseAssetId** | **string** | The base asset ID of the blockchain the token is on. Omitted for some older links whose base asset ID was never stored. | [optional] [default to undefined]|
 |**tokenMetadata** | [**TokenLinkDtoTokenMetadata**](TokenLinkDtoTokenMetadata.md) |  | [optional] [default to undefined]|
 
 
