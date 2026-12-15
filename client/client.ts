@@ -139,8 +139,16 @@ export class Fireblocks {
             throw new Error("apiKey is required either in the configuration or as environment variable FIREBLOCKS_API_KEY");
         }
 
-        let secretKey = conf.secretKey || process.env.FIREBLOCKS_SECRET_KEY;
-        if (!secretKey ) {
+        if (conf.apiAuthJwtSigner != null && typeof conf.apiAuthJwtSigner !== "function") {
+            throw new Error("apiAuthJwtSigner must be a function");
+        }
+        if (conf.secretKey && conf.apiAuthJwtSigner) {
+            throw new Error("Use secretKey or apiAuthJwtSigner, not both");
+        }
+        const apiAuthJwtSigner = conf.apiAuthJwtSigner;
+        // With an external signer the PEM key is never read, not even from the environment.
+        const secretKey = apiAuthJwtSigner ? undefined : (conf.secretKey || process.env.FIREBLOCKS_SECRET_KEY);
+        if (!secretKey && !apiAuthJwtSigner) {
             throw new Error("secretKey is required either in the configuration or as environment variable FIREBLOCKS_SECRET_KEY");
         }
 
@@ -149,7 +157,7 @@ export class Fireblocks {
             throw new Error("basePath is required either in the configuration or as environment variable FIREBLOCKS_BASE_PATH");
         }
         this.config = new Configuration({ basePath, baseOptions: conf.additionalOptions?.baseOptions });
-        this.axiosManager = new AxiosManager(apiKey, secretKey, conf?.additionalOptions);
+        this.axiosManager = new AxiosManager(apiKey, { secretKey, apiAuthJwtSigner }, conf?.additionalOptions);
     }
 
     get apiUser(): ApiUserApi {

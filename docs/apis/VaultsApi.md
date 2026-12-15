@@ -22,6 +22,7 @@ Method | HTTP request | Description
 [**getMaxBipIndexUsed**](#getMaxBipIndexUsed) | **GET** /vault/accounts/{vaultAccountId}/{assetId}/max_bip44_index_used | Get maximum BIP44 index used
 [**getMaxSpendableAmount**](#getMaxSpendableAmount) | **GET** /vault/accounts/{vaultAccountId}/{assetId}/max_spendable_amount | Get max spendable amount in a transaction
 [**getOmnibusAddresses**](#getOmnibusAddresses) | **GET** /vault/accounts/{vaultAccountId}/omnibus/{protocol}/{assetId}/addresses | List omnibus deposit addresses
+[**getOmnibusBalances**](#getOmnibusBalances) | **GET** /vault/accounts/{vaultAccountId}/omnibus/EVM/{assetId}/balances | List omnibus deposit address balances
 [**getPagedVaultAccounts**](#getPagedVaultAccounts) | **GET** /vault/accounts_paged | Get vault accounts (Paginated)
 [**getPublicKeyInfo**](#getPublicKeyInfo) | **GET** /vault/public_key_info | Get the public key for a derivation path
 [**getPublicKeyInfoForAddress**](#getPublicKeyInfoForAddress) | **GET** /vault/accounts/{vaultAccountId}/{assetId}/{change}/{addressIndex}/public_key_info | Get an asset\&#39;s public key
@@ -42,7 +43,9 @@ Method | HTTP request | Description
 [**setUsdcGatewayDepositAutomationBeta**](#setUsdcGatewayDepositAutomationBeta) | **POST** /vault/accounts/{vaultAccountId}/virtual_asset_wallet/usdc_gateway/deposit_automation | Set up a USDC Gateway deposit automation for a vault account
 [**setVaultAccountAutoFuel**](#setVaultAccountAutoFuel) | **POST** /vault/accounts/{vaultAccountId}/set_auto_fuel | Set auto fueling to on or off
 [**setVaultAccountCustomerRefId**](#setVaultAccountCustomerRefId) | **POST** /vault/accounts/{vaultAccountId}/set_customer_ref_id | Set an AML/KYT ID for a vault account
+[**triggerOmnibusSweep**](#triggerOmnibusSweep) | **POST** /vault/accounts/{vaultAccountId}/omnibus/EVM/{assetId}/sweep | Sweep omnibus deposit addresses
 [**unhideVaultAccount**](#unhideVaultAccount) | **POST** /vault/accounts/{vaultAccountId}/unhide | Unhide a vault account in the console
+[**updateOmnibusAddressDescription**](#updateOmnibusAddressDescription) | **PATCH** /vault/accounts/{vaultAccountId}/omnibus/{protocol}/{assetId}/addresses/{addressIndex} | Update an omnibus deposit address description
 [**updateUsdcGatewayDepositAutomationBeta**](#updateUsdcGatewayDepositAutomationBeta) | **PATCH** /vault/accounts/{vaultAccountId}/virtual_asset_wallet/usdc_gateway/deposit_automation/{automationId} | Change a USDC Gateway deposit automation
 [**updateVaultAccount**](#updateVaultAccount) | **PUT** /vault/accounts/{vaultAccountId} | Rename a vault account
 [**updateVaultAccountAssetAddress**](#updateVaultAccountAssetAddress) | **PUT** /vault/accounts/{vaultAccountId}/{assetId}/addresses/{addressId} | Update address description
@@ -1257,6 +1260,84 @@ No authorization required
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | A page of deposit addresses |  * X-Request-ID -  <br>  |
+**0** | Error Response |  * X-Request-ID -  <br>  |
+
+[[Back to top]](#) [[Back to API list]](../../README.md#documentation-for-api-endpoints) [[Back to Model list]](../../README.md#documentation-for-models) [[Back to README]](../../README.md)
+
+# **getOmnibusBalances**
+> GetOmnibusBalancesResponse getOmnibusBalances()
+
+Returns a page of the per-address balances of the asset in the EVM omnibus account of the given vault account. Without `sortBy` and `excludeZeroBalances`, addresses are ordered by index, highest first. Every address in the page is returned, including zero balances, unless `excludeZeroBalances` is set. **Note:** This endpoint is currently in early availability and might be subject to changes. Endpoint Permission: Admin, Non-Signing Admin, Signer, Approver, Editor, Viewer.
+
+### Example
+
+
+```typescript
+import { readFileSync } from 'fs';
+import { Fireblocks, BasePath } from '@fireblocks/ts-sdk';
+import type { FireblocksResponse, VaultsApiGetOmnibusBalancesRequest, GetOmnibusBalancesResponse } from '@fireblocks/ts-sdk';
+
+// Set the environment variables for authentication
+process.env.FIREBLOCKS_BASE_PATH = BasePath.Sandbox; // or assign directly to "https://sandbox-api.fireblocks.io/v1"
+process.env.FIREBLOCKS_API_KEY = "my-api-key";
+process.env.FIREBLOCKS_SECRET_KEY = readFileSync("./fireblocks_secret.key", "utf8");
+
+const fireblocks = new Fireblocks();
+
+let body: VaultsApiGetOmnibusBalancesRequest = {
+  // string | The ID of the omnibus vault account
+  vaultAccountId: vaultAccountId_example,
+  // string | The ID of the asset
+  assetId: assetId_example,
+  // string | Return only addresses that start with this value (case-insensitive). Surrounding whitespace is ignored. Without `sortBy` and `excludeZeroBalances`, pages line up with the deposit addresses list: the same `search`, `pageSize` and `pageCursor` return the balances of the addresses on that list\'s page. (optional)
+  search: search_example,
+  // boolean | Omit addresses whose available balance is 0. Pages are still filled up to `pageSize`; a page comes back short only on the last page or when a request reaches its scan limit, in which case `next` resumes the scan. (optional)
+  excludeZeroBalances: true,
+  // 'LAST_DEPOSIT_AT' | 'AVAILABLE_BALANCE' | Sort descending only: `LAST_DEPOSIT_AT` puts the newest deposit first, `AVAILABLE_BALANCE` the highest available balance first. Every other address follows by index, highest first. With `excludeZeroBalances`, only addresses with an available balance are listed; without it, `LAST_DEPOSIT_AT` lists every address with a recorded deposit first, whatever its balance. When omitted, `excludeZeroBalances` orders by newest deposit first. A `pageCursor` is valid only with the same `sortBy` and `excludeZeroBalances` it was returned for. (optional)
+  sortBy: sortBy_example,
+  // string | The cursor returned in `next` of the previous page. Omit for the first page. (optional)
+  pageCursor: pageCursor_example,
+  // number | The number of addresses per page. (optional)
+  pageSize: 56,
+};
+
+fireblocks.vaults.getOmnibusBalances(body).then((res: FireblocksResponse<GetOmnibusBalancesResponse>) => {
+  console.log('API called successfully. Returned data: ' + JSON.stringify(res, null, 2));
+}).catch((error:any) => console.error(error));
+```
+
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **vaultAccountId** | [**string**] | The ID of the omnibus vault account | defaults to undefined
+ **assetId** | [**string**] | The ID of the asset | defaults to undefined
+ **search** | [**string**] | Return only addresses that start with this value (case-insensitive). Surrounding whitespace is ignored. Without &#x60;sortBy&#x60; and &#x60;excludeZeroBalances&#x60;, pages line up with the deposit addresses list: the same &#x60;search&#x60;, &#x60;pageSize&#x60; and &#x60;pageCursor&#x60; return the balances of the addresses on that list\&#39;s page. | (optional) defaults to undefined
+ **excludeZeroBalances** | [**boolean**] | Omit addresses whose available balance is 0. Pages are still filled up to &#x60;pageSize&#x60;; a page comes back short only on the last page or when a request reaches its scan limit, in which case &#x60;next&#x60; resumes the scan. | (optional) defaults to false
+ **sortBy** | [**&#39;LAST_DEPOSIT_AT&#39; | &#39;AVAILABLE_BALANCE&#39;**]**Array<&#39;LAST_DEPOSIT_AT&#39; &#124; &#39;AVAILABLE_BALANCE&#39;>** | Sort descending only: &#x60;LAST_DEPOSIT_AT&#x60; puts the newest deposit first, &#x60;AVAILABLE_BALANCE&#x60; the highest available balance first. Every other address follows by index, highest first. With &#x60;excludeZeroBalances&#x60;, only addresses with an available balance are listed; without it, &#x60;LAST_DEPOSIT_AT&#x60; lists every address with a recorded deposit first, whatever its balance. When omitted, &#x60;excludeZeroBalances&#x60; orders by newest deposit first. A &#x60;pageCursor&#x60; is valid only with the same &#x60;sortBy&#x60; and &#x60;excludeZeroBalances&#x60; it was returned for. | (optional) defaults to undefined
+ **pageCursor** | [**string**] | The cursor returned in &#x60;next&#x60; of the previous page. Omit for the first page. | (optional) defaults to undefined
+ **pageSize** | [**number**] | The number of addresses per page. | (optional) defaults to 100
+
+
+### Return type
+
+**[GetOmnibusBalancesResponse](../models/GetOmnibusBalancesResponse.md)**
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | A page of deposit address balances |  * X-Request-ID -  <br>  |
 **0** | Error Response |  * X-Request-ID -  <br>  |
 
 [[Back to top]](#) [[Back to API list]](../../README.md#documentation-for-api-endpoints) [[Back to Model list]](../../README.md#documentation-for-models) [[Back to README]](../../README.md)
@@ -2584,6 +2665,75 @@ No authorization required
 
 [[Back to top]](#) [[Back to API list]](../../README.md#documentation-for-api-endpoints) [[Back to Model list]](../../README.md#documentation-for-models) [[Back to README]](../../README.md)
 
+# **triggerOmnibusSweep**
+> TriggerOmnibusSweepResponse triggerOmnibusSweep(triggerOmnibusSweepRequest, )
+
+Sweeps the balances of the deposit addresses of the omnibus account of the given vault account and asset into the main vault account. Send an empty object to sweep the available balance of every deposit address, or `addressesAmounts` to sweep specific amounts from specific addresses. The sweep is accepted asynchronously: the response carries the ID of the sweep transaction, and on-chain confirmation follows. Only EVM omnibus accounts can be swept. **Note:** This endpoint is currently in early availability and might be subject to changes. Endpoint Permission: Admin, Non-Signing Admin, Signer, Approver, Editor.
+
+### Example
+
+
+```typescript
+import { readFileSync } from 'fs';
+import { Fireblocks, BasePath } from '@fireblocks/ts-sdk';
+import type { FireblocksResponse, VaultsApiTriggerOmnibusSweepRequest, TriggerOmnibusSweepResponse } from '@fireblocks/ts-sdk';
+
+// Set the environment variables for authentication
+process.env.FIREBLOCKS_BASE_PATH = BasePath.Sandbox; // or assign directly to "https://sandbox-api.fireblocks.io/v1"
+process.env.FIREBLOCKS_API_KEY = "my-api-key";
+process.env.FIREBLOCKS_SECRET_KEY = readFileSync("./fireblocks_secret.key", "utf8");
+
+const fireblocks = new Fireblocks();
+
+let body: VaultsApiTriggerOmnibusSweepRequest = {
+  // TriggerOmnibusSweepRequest
+  triggerOmnibusSweepRequest: param_value,
+  // string | The ID of the omnibus vault account
+  vaultAccountId: vaultAccountId_example,
+  // string | The ID of the asset
+  assetId: assetId_example,
+  // string | A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours. (optional)
+  idempotencyKey: idempotencyKey_example,
+};
+
+fireblocks.vaults.triggerOmnibusSweep(body).then((res: FireblocksResponse<TriggerOmnibusSweepResponse>) => {
+  console.log('API called successfully. Returned data: ' + JSON.stringify(res, null, 2));
+}).catch((error:any) => console.error(error));
+```
+
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **triggerOmnibusSweepRequest** | **[TriggerOmnibusSweepRequest](../models/TriggerOmnibusSweepRequest.md)**|  |
+ **vaultAccountId** | [**string**] | The ID of the omnibus vault account | defaults to undefined
+ **assetId** | [**string**] | The ID of the asset | defaults to undefined
+ **idempotencyKey** | [**string**] | A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours. | (optional) defaults to undefined
+
+
+### Return type
+
+**[TriggerOmnibusSweepResponse](../models/TriggerOmnibusSweepResponse.md)**
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**202** | The sweep was accepted |  * X-Request-ID -  <br>  |
+**0** | Error Response |  * X-Request-ID -  <br>  |
+
+[[Back to top]](#) [[Back to API list]](../../README.md#documentation-for-api-endpoints) [[Back to Model list]](../../README.md#documentation-for-models) [[Back to README]](../../README.md)
+
 # **unhideVaultAccount**
 > VaultActionStatus unhideVaultAccount()
 
@@ -2643,6 +2793,78 @@ No authorization required
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **201** | OK |  * X-Request-ID -  <br>  |
+**0** | Error Response |  * X-Request-ID -  <br>  |
+
+[[Back to top]](#) [[Back to API list]](../../README.md#documentation-for-api-endpoints) [[Back to Model list]](../../README.md#documentation-for-models) [[Back to README]](../../README.md)
+
+# **updateOmnibusAddressDescription**
+> OmnibusAddress updateOmnibusAddressDescription(updateOmnibusAddressDescriptionRequest, )
+
+Sets or clears the description of one deposit address of the omnibus account of the given vault account, protocol and asset. Returns the updated address. For EVM, the description also appears in transaction history. **Note:** This endpoint is currently in early availability and might be subject to changes. Endpoint Permission: Admin, Non-Signing Admin, Signer, Approver, Editor.
+
+### Example
+
+
+```typescript
+import { readFileSync } from 'fs';
+import { Fireblocks, BasePath } from '@fireblocks/ts-sdk';
+import type { FireblocksResponse, VaultsApiUpdateOmnibusAddressDescriptionRequest, OmnibusAddress } from '@fireblocks/ts-sdk';
+
+// Set the environment variables for authentication
+process.env.FIREBLOCKS_BASE_PATH = BasePath.Sandbox; // or assign directly to "https://sandbox-api.fireblocks.io/v1"
+process.env.FIREBLOCKS_API_KEY = "my-api-key";
+process.env.FIREBLOCKS_SECRET_KEY = readFileSync("./fireblocks_secret.key", "utf8");
+
+const fireblocks = new Fireblocks();
+
+let body: VaultsApiUpdateOmnibusAddressDescriptionRequest = {
+  // UpdateOmnibusAddressDescriptionRequest
+  updateOmnibusAddressDescriptionRequest: param_value,
+  // string | The ID of the omnibus vault account
+  vaultAccountId: vaultAccountId_example,
+  // 'EVM' | 'TEMPO' | The omnibus protocol
+  protocol: protocol_example,
+  // string | The ID of the asset
+  assetId: assetId_example,
+  // number | The index of the deposit address within the omnibus account
+  addressIndex: 56,
+};
+
+fireblocks.vaults.updateOmnibusAddressDescription(body).then((res: FireblocksResponse<OmnibusAddress>) => {
+  console.log('API called successfully. Returned data: ' + JSON.stringify(res, null, 2));
+}).catch((error:any) => console.error(error));
+```
+
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateOmnibusAddressDescriptionRequest** | **[UpdateOmnibusAddressDescriptionRequest](../models/UpdateOmnibusAddressDescriptionRequest.md)**|  |
+ **vaultAccountId** | [**string**] | The ID of the omnibus vault account | defaults to undefined
+ **protocol** | [**&#39;EVM&#39; | &#39;TEMPO&#39;**]**Array<&#39;EVM&#39; &#124; &#39;TEMPO&#39;>** | The omnibus protocol | defaults to undefined
+ **assetId** | [**string**] | The ID of the asset | defaults to undefined
+ **addressIndex** | [**number**] | The index of the deposit address within the omnibus account | defaults to undefined
+
+
+### Return type
+
+**[OmnibusAddress](../models/OmnibusAddress.md)**
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | The updated deposit address |  * X-Request-ID -  <br>  |
 **0** | Error Response |  * X-Request-ID -  <br>  |
 
 [[Back to top]](#) [[Back to API list]](../../README.md#documentation-for-api-endpoints) [[Back to Model list]](../../README.md#documentation-for-models) [[Back to README]](../../README.md)

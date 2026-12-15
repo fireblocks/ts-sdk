@@ -26,6 +26,7 @@ export const WebhookEvent = {
     TransactionApprovalStatusUpdated: 'transaction.approval_status.updated',
     TransactionNetworkRecordsProcessingCompleted: 'transaction.network_records.processing_completed',
     TransactionAlertStuck: 'transaction.alert.stuck',
+    TransactionDeleted: 'transaction.deleted',
     ExternalWalletAssetAdded: 'external_wallet.asset.added',
     ExternalWalletAssetRemoved: 'external_wallet.asset.removed',
     InternalWalletAssetAdded: 'internal_wallet.asset.added',
@@ -77,7 +78,8 @@ export const WebhookEvent = {
     TicketTermTransactionStatusChanged: 'ticket.term.transaction_status_changed',
     SettlementCreated: 'settlement.created',
     OrderUpdated: 'order.updated',
-    AutomationExecutionUpdate: 'automation_execution.update'
+    AutomationExecutionUpdate: 'automation_execution.update',
+    LedgerCantonDevelopmentFundCouponReceived: 'ledger.canton.development_fund_coupon_received'
 } as const;
 
 export type WebhookEvent = typeof WebhookEvent[keyof typeof WebhookEvent];

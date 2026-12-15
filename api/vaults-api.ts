@@ -63,6 +63,8 @@ import { GetMaxBipIndexUsedResponse } from '../models';
 // @ts-ignore
 import { GetMaxSpendableAmountResponse } from '../models';
 // @ts-ignore
+import { GetOmnibusBalancesResponse } from '../models';
+// @ts-ignore
 import { GetUnspentInputsResponse } from '../models';
 // @ts-ignore
 import { GetVaultAccountAssetAddressesResponse } from '../models';
@@ -74,6 +76,8 @@ import { GetVaultAssetsResponse } from '../models';
 import { JobCreated } from '../models';
 // @ts-ignore
 import { ListOmnibusAddressesResponse } from '../models';
+// @ts-ignore
+import { OmnibusAddress } from '../models';
 // @ts-ignore
 import { PaginatedAddressResponse } from '../models';
 // @ts-ignore
@@ -93,7 +97,13 @@ import { SetCustomerRefIdForAddressRequest } from '../models';
 // @ts-ignore
 import { SetCustomerRefIdRequest } from '../models';
 // @ts-ignore
+import { TriggerOmnibusSweepRequest } from '../models';
+// @ts-ignore
+import { TriggerOmnibusSweepResponse } from '../models';
+// @ts-ignore
 import { UpdateAutomationSettingsRequest } from '../models';
+// @ts-ignore
+import { UpdateOmnibusAddressDescriptionRequest } from '../models';
 // @ts-ignore
 import { UpdateVaultAccountAssetAddressRequest } from '../models';
 // @ts-ignore
@@ -969,6 +979,71 @@ export const VaultsApiAxiosParamCreator = function (configuration?: Configuratio
 
             if (search !== undefined) {
                 localVarQueryParameter['search'] = search;
+            }
+
+            if (pageCursor !== undefined) {
+                localVarQueryParameter['pageCursor'] = pageCursor;
+            }
+
+            if (pageSize !== undefined) {
+                localVarQueryParameter['pageSize'] = pageSize;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Returns a page of the per-address balances of the asset in the EVM omnibus account of the given vault account. Without `sortBy` and `excludeZeroBalances`, addresses are ordered by index, highest first. Every address in the page is returned, including zero balances, unless `excludeZeroBalances` is set. **Note:** This endpoint is currently in early availability and might be subject to changes. Endpoint Permission: Admin, Non-Signing Admin, Signer, Approver, Editor, Viewer.
+         * @summary List omnibus deposit address balances
+         * @param {string} vaultAccountId The ID of the omnibus vault account
+         * @param {string} assetId The ID of the asset
+         * @param {string} [search] Return only addresses that start with this value (case-insensitive). Surrounding whitespace is ignored. Without &#x60;sortBy&#x60; and &#x60;excludeZeroBalances&#x60;, pages line up with the deposit addresses list: the same &#x60;search&#x60;, &#x60;pageSize&#x60; and &#x60;pageCursor&#x60; return the balances of the addresses on that list\&#39;s page.
+         * @param {boolean} [excludeZeroBalances] Omit addresses whose available balance is 0. Pages are still filled up to &#x60;pageSize&#x60;; a page comes back short only on the last page or when a request reaches its scan limit, in which case &#x60;next&#x60; resumes the scan.
+         * @param {GetOmnibusBalancesSortByEnum} [sortBy] Sort descending only: &#x60;LAST_DEPOSIT_AT&#x60; puts the newest deposit first, &#x60;AVAILABLE_BALANCE&#x60; the highest available balance first. Every other address follows by index, highest first. With &#x60;excludeZeroBalances&#x60;, only addresses with an available balance are listed; without it, &#x60;LAST_DEPOSIT_AT&#x60; lists every address with a recorded deposit first, whatever its balance. When omitted, &#x60;excludeZeroBalances&#x60; orders by newest deposit first. A &#x60;pageCursor&#x60; is valid only with the same &#x60;sortBy&#x60; and &#x60;excludeZeroBalances&#x60; it was returned for.
+         * @param {string} [pageCursor] The cursor returned in &#x60;next&#x60; of the previous page. Omit for the first page.
+         * @param {number} [pageSize] The number of addresses per page.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getOmnibusBalances: async (vaultAccountId: string, assetId: string, search?: string, excludeZeroBalances?: boolean, sortBy?: GetOmnibusBalancesSortByEnum, pageCursor?: string, pageSize?: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            assertParamExistsAndNotEmpty('getOmnibusBalances', 'vaultAccountId', vaultAccountId)
+            assertParamExistsAndNotEmpty('getOmnibusBalances', 'assetId', assetId)
+            const localVarPath = `/vault/accounts/{vaultAccountId}/omnibus/EVM/{assetId}/balances`
+                .replace(`{${"vaultAccountId"}}`, encodeURIComponent(String(vaultAccountId)))
+                .replace(`{${"assetId"}}`, encodeURIComponent(String(assetId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            // Stamped onto the request config (not the headers, so it never goes on
+            // the wire) so the response interceptor can name the operation in the
+            // lifecycle warning. Key must match OPERATION_ID_CONFIG_KEY in utils/lifecycleWarning.
+            (localVarRequestOptions as any).fireblocksOperationId = 'getOmnibusBalances';
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            if (search !== undefined) {
+                localVarQueryParameter['search'] = search;
+            }
+
+            if (excludeZeroBalances !== undefined) {
+                localVarQueryParameter['excludeZeroBalances'] = excludeZeroBalances;
+            }
+
+            if (sortBy !== undefined) {
+                localVarQueryParameter['sortBy'] = sortBy;
             }
 
             if (pageCursor !== undefined) {
@@ -1926,6 +2001,56 @@ export const VaultsApiAxiosParamCreator = function (configuration?: Configuratio
             };
         },
         /**
+         * Sweeps the balances of the deposit addresses of the omnibus account of the given vault account and asset into the main vault account. Send an empty object to sweep the available balance of every deposit address, or `addressesAmounts` to sweep specific amounts from specific addresses. The sweep is accepted asynchronously: the response carries the ID of the sweep transaction, and on-chain confirmation follows. Only EVM omnibus accounts can be swept. **Note:** This endpoint is currently in early availability and might be subject to changes. Endpoint Permission: Admin, Non-Signing Admin, Signer, Approver, Editor.
+         * @summary Sweep omnibus deposit addresses
+         * @param {TriggerOmnibusSweepRequest} triggerOmnibusSweepRequest 
+         * @param {string} vaultAccountId The ID of the omnibus vault account
+         * @param {string} assetId The ID of the asset
+         * @param {string} [idempotencyKey] A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        triggerOmnibusSweep: async (triggerOmnibusSweepRequest: TriggerOmnibusSweepRequest, vaultAccountId: string, assetId: string, idempotencyKey?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            assertParamExists('triggerOmnibusSweep', 'triggerOmnibusSweepRequest', triggerOmnibusSweepRequest)
+            assertParamExistsAndNotEmpty('triggerOmnibusSweep', 'vaultAccountId', vaultAccountId)
+            assertParamExistsAndNotEmpty('triggerOmnibusSweep', 'assetId', assetId)
+            const localVarPath = `/vault/accounts/{vaultAccountId}/omnibus/EVM/{assetId}/sweep`
+                .replace(`{${"vaultAccountId"}}`, encodeURIComponent(String(vaultAccountId)))
+                .replace(`{${"assetId"}}`, encodeURIComponent(String(assetId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            // Stamped onto the request config (not the headers, so it never goes on
+            // the wire) so the response interceptor can name the operation in the
+            // lifecycle warning. Key must match OPERATION_ID_CONFIG_KEY in utils/lifecycleWarning.
+            (localVarRequestOptions as any).fireblocksOperationId = 'triggerOmnibusSweep';
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            if (idempotencyKey != null) {
+                localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
+            }
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(triggerOmnibusSweepRequest, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
          * Makes a hidden vault account visible in web console view. Endpoint Permission: Admin, Non-Signing Admin, Signer, Approver, Editor.
          * @summary Unhide a vault account in the console
          * @param {string} vaultAccountId The vault account to unhide
@@ -1961,6 +2086,57 @@ export const VaultsApiAxiosParamCreator = function (configuration?: Configuratio
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Sets or clears the description of one deposit address of the omnibus account of the given vault account, protocol and asset. Returns the updated address. For EVM, the description also appears in transaction history. **Note:** This endpoint is currently in early availability and might be subject to changes. Endpoint Permission: Admin, Non-Signing Admin, Signer, Approver, Editor.
+         * @summary Update an omnibus deposit address description
+         * @param {UpdateOmnibusAddressDescriptionRequest} updateOmnibusAddressDescriptionRequest 
+         * @param {string} vaultAccountId The ID of the omnibus vault account
+         * @param {UpdateOmnibusAddressDescriptionProtocolEnum} protocol The omnibus protocol
+         * @param {string} assetId The ID of the asset
+         * @param {number} addressIndex The index of the deposit address within the omnibus account
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        updateOmnibusAddressDescription: async (updateOmnibusAddressDescriptionRequest: UpdateOmnibusAddressDescriptionRequest, vaultAccountId: string, protocol: UpdateOmnibusAddressDescriptionProtocolEnum, assetId: string, addressIndex: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            assertParamExists('updateOmnibusAddressDescription', 'updateOmnibusAddressDescriptionRequest', updateOmnibusAddressDescriptionRequest)
+            assertParamExistsAndNotEmpty('updateOmnibusAddressDescription', 'vaultAccountId', vaultAccountId)
+            assertParamExistsAndNotEmpty('updateOmnibusAddressDescription', 'protocol', protocol)
+            assertParamExistsAndNotEmpty('updateOmnibusAddressDescription', 'assetId', assetId)
+            assertParamExists('updateOmnibusAddressDescription', 'addressIndex', addressIndex)
+            const localVarPath = `/vault/accounts/{vaultAccountId}/omnibus/{protocol}/{assetId}/addresses/{addressIndex}`
+                .replace(`{${"vaultAccountId"}}`, encodeURIComponent(String(vaultAccountId)))
+                .replace(`{${"protocol"}}`, encodeURIComponent(String(protocol)))
+                .replace(`{${"assetId"}}`, encodeURIComponent(String(assetId)))
+                .replace(`{${"addressIndex"}}`, encodeURIComponent(String(addressIndex)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'PATCH', ...baseOptions, ...options};
+            // Stamped onto the request config (not the headers, so it never goes on
+            // the wire) so the response interceptor can name the operation in the
+            // lifecycle warning. Key must match OPERATION_ID_CONFIG_KEY in utils/lifecycleWarning.
+            (localVarRequestOptions as any).fireblocksOperationId = 'updateOmnibusAddressDescription';
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(updateOmnibusAddressDescriptionRequest, localVarRequestOptions, configuration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -2450,6 +2626,25 @@ export const VaultsApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, operationBasePath || basePath);
         },
         /**
+         * Returns a page of the per-address balances of the asset in the EVM omnibus account of the given vault account. Without `sortBy` and `excludeZeroBalances`, addresses are ordered by index, highest first. Every address in the page is returned, including zero balances, unless `excludeZeroBalances` is set. **Note:** This endpoint is currently in early availability and might be subject to changes. Endpoint Permission: Admin, Non-Signing Admin, Signer, Approver, Editor, Viewer.
+         * @summary List omnibus deposit address balances
+         * @param {string} vaultAccountId The ID of the omnibus vault account
+         * @param {string} assetId The ID of the asset
+         * @param {string} [search] Return only addresses that start with this value (case-insensitive). Surrounding whitespace is ignored. Without &#x60;sortBy&#x60; and &#x60;excludeZeroBalances&#x60;, pages line up with the deposit addresses list: the same &#x60;search&#x60;, &#x60;pageSize&#x60; and &#x60;pageCursor&#x60; return the balances of the addresses on that list\&#39;s page.
+         * @param {boolean} [excludeZeroBalances] Omit addresses whose available balance is 0. Pages are still filled up to &#x60;pageSize&#x60;; a page comes back short only on the last page or when a request reaches its scan limit, in which case &#x60;next&#x60; resumes the scan.
+         * @param {GetOmnibusBalancesSortByEnum} [sortBy] Sort descending only: &#x60;LAST_DEPOSIT_AT&#x60; puts the newest deposit first, &#x60;AVAILABLE_BALANCE&#x60; the highest available balance first. Every other address follows by index, highest first. With &#x60;excludeZeroBalances&#x60;, only addresses with an available balance are listed; without it, &#x60;LAST_DEPOSIT_AT&#x60; lists every address with a recorded deposit first, whatever its balance. When omitted, &#x60;excludeZeroBalances&#x60; orders by newest deposit first. A &#x60;pageCursor&#x60; is valid only with the same &#x60;sortBy&#x60; and &#x60;excludeZeroBalances&#x60; it was returned for.
+         * @param {string} [pageCursor] The cursor returned in &#x60;next&#x60; of the previous page. Omit for the first page.
+         * @param {number} [pageSize] The number of addresses per page.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getOmnibusBalances(vaultAccountId: string, assetId: string, search?: string, excludeZeroBalances?: boolean, sortBy?: GetOmnibusBalancesSortByEnum, pageCursor?: string, pageSize?: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<GetOmnibusBalancesResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getOmnibusBalances(vaultAccountId, assetId, search, excludeZeroBalances, sortBy, pageCursor, pageSize, options);
+            const index = configuration?.serverIndex ?? 0;
+            const operationBasePath = operationServerMap['VaultsApi.getOmnibusBalances']?.[index]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, operationBasePath || basePath);
+        },
+        /**
          * Gets all vault accounts in your workspace. This endpoint returns a limited amount of results with a quick response time. Endpoint Permission: Admin, Non-Signing Admin, Signer, Approver, Editor, Viewer.
          * @summary Get vault accounts (Paginated)
          * @param {string} [namePrefix] 
@@ -2752,6 +2947,22 @@ export const VaultsApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, operationBasePath || basePath);
         },
         /**
+         * Sweeps the balances of the deposit addresses of the omnibus account of the given vault account and asset into the main vault account. Send an empty object to sweep the available balance of every deposit address, or `addressesAmounts` to sweep specific amounts from specific addresses. The sweep is accepted asynchronously: the response carries the ID of the sweep transaction, and on-chain confirmation follows. Only EVM omnibus accounts can be swept. **Note:** This endpoint is currently in early availability and might be subject to changes. Endpoint Permission: Admin, Non-Signing Admin, Signer, Approver, Editor.
+         * @summary Sweep omnibus deposit addresses
+         * @param {TriggerOmnibusSweepRequest} triggerOmnibusSweepRequest 
+         * @param {string} vaultAccountId The ID of the omnibus vault account
+         * @param {string} assetId The ID of the asset
+         * @param {string} [idempotencyKey] A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async triggerOmnibusSweep(triggerOmnibusSweepRequest: TriggerOmnibusSweepRequest, vaultAccountId: string, assetId: string, idempotencyKey?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<TriggerOmnibusSweepResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.triggerOmnibusSweep(triggerOmnibusSweepRequest, vaultAccountId, assetId, idempotencyKey, options);
+            const index = configuration?.serverIndex ?? 0;
+            const operationBasePath = operationServerMap['VaultsApi.triggerOmnibusSweep']?.[index]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, operationBasePath || basePath);
+        },
+        /**
          * Makes a hidden vault account visible in web console view. Endpoint Permission: Admin, Non-Signing Admin, Signer, Approver, Editor.
          * @summary Unhide a vault account in the console
          * @param {string} vaultAccountId The vault account to unhide
@@ -2763,6 +2974,23 @@ export const VaultsApiFp = function(configuration?: Configuration) {
             const localVarAxiosArgs = await localVarAxiosParamCreator.unhideVaultAccount(vaultAccountId, idempotencyKey, options);
             const index = configuration?.serverIndex ?? 0;
             const operationBasePath = operationServerMap['VaultsApi.unhideVaultAccount']?.[index]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, operationBasePath || basePath);
+        },
+        /**
+         * Sets or clears the description of one deposit address of the omnibus account of the given vault account, protocol and asset. Returns the updated address. For EVM, the description also appears in transaction history. **Note:** This endpoint is currently in early availability and might be subject to changes. Endpoint Permission: Admin, Non-Signing Admin, Signer, Approver, Editor.
+         * @summary Update an omnibus deposit address description
+         * @param {UpdateOmnibusAddressDescriptionRequest} updateOmnibusAddressDescriptionRequest 
+         * @param {string} vaultAccountId The ID of the omnibus vault account
+         * @param {UpdateOmnibusAddressDescriptionProtocolEnum} protocol The omnibus protocol
+         * @param {string} assetId The ID of the asset
+         * @param {number} addressIndex The index of the deposit address within the omnibus account
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async updateOmnibusAddressDescription(updateOmnibusAddressDescriptionRequest: UpdateOmnibusAddressDescriptionRequest, vaultAccountId: string, protocol: UpdateOmnibusAddressDescriptionProtocolEnum, assetId: string, addressIndex: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<OmnibusAddress>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.updateOmnibusAddressDescription(updateOmnibusAddressDescriptionRequest, vaultAccountId, protocol, assetId, addressIndex, options);
+            const index = configuration?.serverIndex ?? 0;
+            const operationBasePath = operationServerMap['VaultsApi.updateOmnibusAddressDescription']?.[index]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, operationBasePath || basePath);
         },
         /**
@@ -3019,6 +3247,16 @@ export const VaultsApiFactory = function (configuration?: Configuration, basePat
             return localVarFp.getOmnibusAddresses(requestParameters.vaultAccountId, requestParameters.protocol, requestParameters.assetId, requestParameters.fromIndex, requestParameters.search, requestParameters.pageCursor, requestParameters.pageSize, options).then((request) => request(axios, basePath));
         },
         /**
+         * Returns a page of the per-address balances of the asset in the EVM omnibus account of the given vault account. Without `sortBy` and `excludeZeroBalances`, addresses are ordered by index, highest first. Every address in the page is returned, including zero balances, unless `excludeZeroBalances` is set. **Note:** This endpoint is currently in early availability and might be subject to changes. Endpoint Permission: Admin, Non-Signing Admin, Signer, Approver, Editor, Viewer.
+         * @summary List omnibus deposit address balances
+         * @param {VaultsApiGetOmnibusBalancesRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getOmnibusBalances(requestParameters: VaultsApiGetOmnibusBalancesRequest, options?: RawAxiosRequestConfig): AxiosPromise<GetOmnibusBalancesResponse> {
+            return localVarFp.getOmnibusBalances(requestParameters.vaultAccountId, requestParameters.assetId, requestParameters.search, requestParameters.excludeZeroBalances, requestParameters.sortBy, requestParameters.pageCursor, requestParameters.pageSize, options).then((request) => request(axios, basePath));
+        },
+        /**
          * Gets all vault accounts in your workspace. This endpoint returns a limited amount of results with a quick response time. Endpoint Permission: Admin, Non-Signing Admin, Signer, Approver, Editor, Viewer.
          * @summary Get vault accounts (Paginated)
          * @param {VaultsApiGetPagedVaultAccountsRequest} requestParameters Request parameters.
@@ -3221,6 +3459,16 @@ export const VaultsApiFactory = function (configuration?: Configuration, basePat
             return localVarFp.setVaultAccountCustomerRefId(requestParameters.setCustomerRefIdRequest, requestParameters.vaultAccountId, requestParameters.idempotencyKey, options).then((request) => request(axios, basePath));
         },
         /**
+         * Sweeps the balances of the deposit addresses of the omnibus account of the given vault account and asset into the main vault account. Send an empty object to sweep the available balance of every deposit address, or `addressesAmounts` to sweep specific amounts from specific addresses. The sweep is accepted asynchronously: the response carries the ID of the sweep transaction, and on-chain confirmation follows. Only EVM omnibus accounts can be swept. **Note:** This endpoint is currently in early availability and might be subject to changes. Endpoint Permission: Admin, Non-Signing Admin, Signer, Approver, Editor.
+         * @summary Sweep omnibus deposit addresses
+         * @param {VaultsApiTriggerOmnibusSweepRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        triggerOmnibusSweep(requestParameters: VaultsApiTriggerOmnibusSweepRequest, options?: RawAxiosRequestConfig): AxiosPromise<TriggerOmnibusSweepResponse> {
+            return localVarFp.triggerOmnibusSweep(requestParameters.triggerOmnibusSweepRequest, requestParameters.vaultAccountId, requestParameters.assetId, requestParameters.idempotencyKey, options).then((request) => request(axios, basePath));
+        },
+        /**
          * Makes a hidden vault account visible in web console view. Endpoint Permission: Admin, Non-Signing Admin, Signer, Approver, Editor.
          * @summary Unhide a vault account in the console
          * @param {VaultsApiUnhideVaultAccountRequest} requestParameters Request parameters.
@@ -3229,6 +3477,16 @@ export const VaultsApiFactory = function (configuration?: Configuration, basePat
          */
         unhideVaultAccount(requestParameters: VaultsApiUnhideVaultAccountRequest, options?: RawAxiosRequestConfig): AxiosPromise<VaultActionStatus> {
             return localVarFp.unhideVaultAccount(requestParameters.vaultAccountId, requestParameters.idempotencyKey, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Sets or clears the description of one deposit address of the omnibus account of the given vault account, protocol and asset. Returns the updated address. For EVM, the description also appears in transaction history. **Note:** This endpoint is currently in early availability and might be subject to changes. Endpoint Permission: Admin, Non-Signing Admin, Signer, Approver, Editor.
+         * @summary Update an omnibus deposit address description
+         * @param {VaultsApiUpdateOmnibusAddressDescriptionRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        updateOmnibusAddressDescription(requestParameters: VaultsApiUpdateOmnibusAddressDescriptionRequest, options?: RawAxiosRequestConfig): AxiosPromise<OmnibusAddress> {
+            return localVarFp.updateOmnibusAddressDescription(requestParameters.updateOmnibusAddressDescriptionRequest, requestParameters.vaultAccountId, requestParameters.protocol, requestParameters.assetId, requestParameters.addressIndex, options).then((request) => request(axios, basePath));
         },
         /**
          * Changes an existing USDC Gateway deposit automation for a vault account. Endpoint Permission: Admin, Non-Signing Admin, Signer, Approver.
@@ -3834,6 +4092,62 @@ export interface VaultsApiGetOmnibusAddressesRequest {
 }
 
 /**
+ * Request parameters for getOmnibusBalances operation in VaultsApi.
+ * @export
+ * @interface VaultsApiGetOmnibusBalancesRequest
+ */
+export interface VaultsApiGetOmnibusBalancesRequest {
+    /**
+     * The ID of the omnibus vault account
+     * @type {string}
+     * @memberof VaultsApiGetOmnibusBalances
+     */
+    readonly vaultAccountId: string
+
+    /**
+     * The ID of the asset
+     * @type {string}
+     * @memberof VaultsApiGetOmnibusBalances
+     */
+    readonly assetId: string
+
+    /**
+     * Return only addresses that start with this value (case-insensitive). Surrounding whitespace is ignored. Without &#x60;sortBy&#x60; and &#x60;excludeZeroBalances&#x60;, pages line up with the deposit addresses list: the same &#x60;search&#x60;, &#x60;pageSize&#x60; and &#x60;pageCursor&#x60; return the balances of the addresses on that list\&#39;s page.
+     * @type {string}
+     * @memberof VaultsApiGetOmnibusBalances
+     */
+    readonly search?: string
+
+    /**
+     * Omit addresses whose available balance is 0. Pages are still filled up to &#x60;pageSize&#x60;; a page comes back short only on the last page or when a request reaches its scan limit, in which case &#x60;next&#x60; resumes the scan.
+     * @type {boolean}
+     * @memberof VaultsApiGetOmnibusBalances
+     */
+    readonly excludeZeroBalances?: boolean
+
+    /**
+     * Sort descending only: &#x60;LAST_DEPOSIT_AT&#x60; puts the newest deposit first, &#x60;AVAILABLE_BALANCE&#x60; the highest available balance first. Every other address follows by index, highest first. With &#x60;excludeZeroBalances&#x60;, only addresses with an available balance are listed; without it, &#x60;LAST_DEPOSIT_AT&#x60; lists every address with a recorded deposit first, whatever its balance. When omitted, &#x60;excludeZeroBalances&#x60; orders by newest deposit first. A &#x60;pageCursor&#x60; is valid only with the same &#x60;sortBy&#x60; and &#x60;excludeZeroBalances&#x60; it was returned for.
+     * @type {'LAST_DEPOSIT_AT' | 'AVAILABLE_BALANCE'}
+     * @memberof VaultsApiGetOmnibusBalances
+     */
+    readonly sortBy?: GetOmnibusBalancesSortByEnum
+
+    /**
+     * The cursor returned in &#x60;next&#x60; of the previous page. Omit for the first page.
+     * @type {string}
+     * @memberof VaultsApiGetOmnibusBalances
+     */
+    readonly pageCursor?: string
+
+    /**
+     * The number of addresses per page.
+     * @type {number}
+     * @memberof VaultsApiGetOmnibusBalances
+     */
+    readonly pageSize?: number
+}
+
+/**
  * Request parameters for getPagedVaultAccounts operation in VaultsApi.
  * @export
  * @interface VaultsApiGetPagedVaultAccountsRequest
@@ -4394,6 +4708,41 @@ export interface VaultsApiSetVaultAccountCustomerRefIdRequest {
 }
 
 /**
+ * Request parameters for triggerOmnibusSweep operation in VaultsApi.
+ * @export
+ * @interface VaultsApiTriggerOmnibusSweepRequest
+ */
+export interface VaultsApiTriggerOmnibusSweepRequest {
+    /**
+     * 
+     * @type {TriggerOmnibusSweepRequest}
+     * @memberof VaultsApiTriggerOmnibusSweep
+     */
+    readonly triggerOmnibusSweepRequest: TriggerOmnibusSweepRequest
+
+    /**
+     * The ID of the omnibus vault account
+     * @type {string}
+     * @memberof VaultsApiTriggerOmnibusSweep
+     */
+    readonly vaultAccountId: string
+
+    /**
+     * The ID of the asset
+     * @type {string}
+     * @memberof VaultsApiTriggerOmnibusSweep
+     */
+    readonly assetId: string
+
+    /**
+     * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
+     * @type {string}
+     * @memberof VaultsApiTriggerOmnibusSweep
+     */
+    readonly idempotencyKey?: string
+}
+
+/**
  * Request parameters for unhideVaultAccount operation in VaultsApi.
  * @export
  * @interface VaultsApiUnhideVaultAccountRequest
@@ -4412,6 +4761,48 @@ export interface VaultsApiUnhideVaultAccountRequest {
      * @memberof VaultsApiUnhideVaultAccount
      */
     readonly idempotencyKey?: string
+}
+
+/**
+ * Request parameters for updateOmnibusAddressDescription operation in VaultsApi.
+ * @export
+ * @interface VaultsApiUpdateOmnibusAddressDescriptionRequest
+ */
+export interface VaultsApiUpdateOmnibusAddressDescriptionRequest {
+    /**
+     * 
+     * @type {UpdateOmnibusAddressDescriptionRequest}
+     * @memberof VaultsApiUpdateOmnibusAddressDescription
+     */
+    readonly updateOmnibusAddressDescriptionRequest: UpdateOmnibusAddressDescriptionRequest
+
+    /**
+     * The ID of the omnibus vault account
+     * @type {string}
+     * @memberof VaultsApiUpdateOmnibusAddressDescription
+     */
+    readonly vaultAccountId: string
+
+    /**
+     * The omnibus protocol
+     * @type {'EVM' | 'TEMPO'}
+     * @memberof VaultsApiUpdateOmnibusAddressDescription
+     */
+    readonly protocol: UpdateOmnibusAddressDescriptionProtocolEnum
+
+    /**
+     * The ID of the asset
+     * @type {string}
+     * @memberof VaultsApiUpdateOmnibusAddressDescription
+     */
+    readonly assetId: string
+
+    /**
+     * The index of the deposit address within the omnibus account
+     * @type {number}
+     * @memberof VaultsApiUpdateOmnibusAddressDescription
+     */
+    readonly addressIndex: number
 }
 
 /**
@@ -4771,6 +5162,18 @@ export class VaultsApi extends BaseAPI {
     }
 
     /**
+     * Returns a page of the per-address balances of the asset in the EVM omnibus account of the given vault account. Without `sortBy` and `excludeZeroBalances`, addresses are ordered by index, highest first. Every address in the page is returned, including zero balances, unless `excludeZeroBalances` is set. **Note:** This endpoint is currently in early availability and might be subject to changes. Endpoint Permission: Admin, Non-Signing Admin, Signer, Approver, Editor, Viewer.
+     * @summary List omnibus deposit address balances
+     * @param {VaultsApiGetOmnibusBalancesRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof VaultsApi
+     */
+    public getOmnibusBalances(requestParameters: VaultsApiGetOmnibusBalancesRequest) {
+        return VaultsApiFp(this.configuration).getOmnibusBalances(requestParameters.vaultAccountId, requestParameters.assetId, requestParameters.search, requestParameters.excludeZeroBalances, requestParameters.sortBy, requestParameters.pageCursor, requestParameters.pageSize).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
+    }
+
+    /**
      * Gets all vault accounts in your workspace. This endpoint returns a limited amount of results with a quick response time. Endpoint Permission: Admin, Non-Signing Admin, Signer, Approver, Editor, Viewer.
      * @summary Get vault accounts (Paginated)
      * @param {VaultsApiGetPagedVaultAccountsRequest} requestParameters Request parameters.
@@ -5013,6 +5416,18 @@ export class VaultsApi extends BaseAPI {
     }
 
     /**
+     * Sweeps the balances of the deposit addresses of the omnibus account of the given vault account and asset into the main vault account. Send an empty object to sweep the available balance of every deposit address, or `addressesAmounts` to sweep specific amounts from specific addresses. The sweep is accepted asynchronously: the response carries the ID of the sweep transaction, and on-chain confirmation follows. Only EVM omnibus accounts can be swept. **Note:** This endpoint is currently in early availability and might be subject to changes. Endpoint Permission: Admin, Non-Signing Admin, Signer, Approver, Editor.
+     * @summary Sweep omnibus deposit addresses
+     * @param {VaultsApiTriggerOmnibusSweepRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof VaultsApi
+     */
+    public triggerOmnibusSweep(requestParameters: VaultsApiTriggerOmnibusSweepRequest) {
+        return VaultsApiFp(this.configuration).triggerOmnibusSweep(requestParameters.triggerOmnibusSweepRequest, requestParameters.vaultAccountId, requestParameters.assetId, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
+    }
+
+    /**
      * Makes a hidden vault account visible in web console view. Endpoint Permission: Admin, Non-Signing Admin, Signer, Approver, Editor.
      * @summary Unhide a vault account in the console
      * @param {VaultsApiUnhideVaultAccountRequest} requestParameters Request parameters.
@@ -5022,6 +5437,18 @@ export class VaultsApi extends BaseAPI {
      */
     public unhideVaultAccount(requestParameters: VaultsApiUnhideVaultAccountRequest) {
         return VaultsApiFp(this.configuration).unhideVaultAccount(requestParameters.vaultAccountId, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
+    }
+
+    /**
+     * Sets or clears the description of one deposit address of the omnibus account of the given vault account, protocol and asset. Returns the updated address. For EVM, the description also appears in transaction history. **Note:** This endpoint is currently in early availability and might be subject to changes. Endpoint Permission: Admin, Non-Signing Admin, Signer, Approver, Editor.
+     * @summary Update an omnibus deposit address description
+     * @param {VaultsApiUpdateOmnibusAddressDescriptionRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof VaultsApi
+     */
+    public updateOmnibusAddressDescription(requestParameters: VaultsApiUpdateOmnibusAddressDescriptionRequest) {
+        return VaultsApiFp(this.configuration).updateOmnibusAddressDescription(requestParameters.updateOmnibusAddressDescriptionRequest, requestParameters.vaultAccountId, requestParameters.protocol, requestParameters.assetId, requestParameters.addressIndex).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
     }
 
     /**
@@ -5100,8 +5527,24 @@ export type GetOmnibusAddressesProtocolEnum = typeof GetOmnibusAddressesProtocol
 /**
  * @export
  */
+export const GetOmnibusBalancesSortByEnum = {
+    LastDepositAt: 'LAST_DEPOSIT_AT',
+    AvailableBalance: 'AVAILABLE_BALANCE'
+} as const;
+export type GetOmnibusBalancesSortByEnum = typeof GetOmnibusBalancesSortByEnum[keyof typeof GetOmnibusBalancesSortByEnum];
+/**
+ * @export
+ */
 export const GetPagedVaultAccountsOrderByEnum = {
     Asc: 'ASC',
     Desc: 'DESC'
 } as const;
 export type GetPagedVaultAccountsOrderByEnum = typeof GetPagedVaultAccountsOrderByEnum[keyof typeof GetPagedVaultAccountsOrderByEnum];
+/**
+ * @export
+ */
+export const UpdateOmnibusAddressDescriptionProtocolEnum = {
+    Evm: 'EVM',
+    Tempo: 'TEMPO'
+} as const;
+export type UpdateOmnibusAddressDescriptionProtocolEnum = typeof UpdateOmnibusAddressDescriptionProtocolEnum[keyof typeof UpdateOmnibusAddressDescriptionProtocolEnum];

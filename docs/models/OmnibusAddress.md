@@ -6,7 +6,7 @@
 |------------ | ------------- | ------------- | -------------|
 |**index** | **number** | The index of the deposit address within the omnibus account | [default to undefined]|
 |**address** | **string** | The deposit address | [default to undefined]|
-|**createdAt** | **string** | The time the address was created, in epoch milliseconds | [default to undefined]|
+|**createdAt** | **number** | The time the address was created, in epoch milliseconds | [default to undefined]|
 |**description** | **string** | The caller-supplied label of the address. Absent when no label was set. | [optional] [default to undefined]|
 
 

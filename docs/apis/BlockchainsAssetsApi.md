@@ -309,6 +309,8 @@ let body: BlockchainsAssetsApiListBlockchainsRequest = {
   test: false,
   // Array<string> | A list of blockchain IDs (max 100) (optional)
   ids: ["3ed32525-70df-45c8-bae3-e69ab56dc095","3a3b5f06-61e7-44f0-9962-4425b55795ff","MANTRA"],
+  // 'BASIC' | 'STANDARD' | Only blockchains with this SLA level. Applied only for workspaces with the Blockchain SLA feature enabled; otherwise ignored.  (optional)
+  slaLevel: STANDARD,
   // string | Page cursor to fetch (optional)
   pageCursor: MjAyMy0xMi0xMyAyMDozNjowOC4zMDI=:MTEwMA==,
   // number | Items per page (max 500) (optional)
@@ -329,6 +331,7 @@ Name | Type | Description  | Notes
  **deprecated** | [**boolean**] | Is blockchain deprecated | (optional) defaults to undefined
  **test** | [**boolean**] | Is test blockchain | (optional) defaults to undefined
  **ids** | **Array&lt;string&gt;** | A list of blockchain IDs (max 100) | (optional) defaults to undefined
+ **slaLevel** | [**&#39;BASIC&#39; | &#39;STANDARD&#39;**]**Array<&#39;BASIC&#39; &#124; &#39;STANDARD&#39;>** | Only blockchains with this SLA level. Applied only for workspaces with the Blockchain SLA feature enabled; otherwise ignored.  | (optional) defaults to undefined
  **pageCursor** | [**string**] | Page cursor to fetch | (optional) defaults to undefined
  **pageSize** | [**number**] | Items per page (max 500) | (optional) defaults to 500
 

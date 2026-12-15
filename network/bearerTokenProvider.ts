@@ -14,20 +14,42 @@
 import * as jwt from "jsonwebtoken";
 import * as crypto from "crypto";
 import { v4 as uuid } from "uuid"
+import type { ApiAuthJwtSigner } from "../client/clientConfiguration";
+
+const TOKEN_TTL_SECONDS = 55;
+const RSA_4096_SIGNATURE_BYTES = 512;
+
+// Buffer's "base64url" encoding is not in the @types/node 12 this SDK compiles against.
+const base64url = (buf: Buffer): string => buf.toString("base64").replace(/=+$/, "").replace(/\+/g, "-").replace(/\//g, "_");
+
+export interface SigningOptions {
+    secretKey?: string;
+    apiAuthJwtSigner?: ApiAuthJwtSigner;
+}
 
 export class BearerTokenProvider {
+    private readonly secretKey?: string;
+    private readonly apiAuthJwtSigner?: ApiAuthJwtSigner;
 
     /**
     * Configures the http bearer token provider with the required details.
     *
     * @param apiKey the API key to use
-    * @param secretKey the secret key to use
+    * @param signing either the PEM secretKey or an apiAuthJwtSigner returning the raw RS256 signature
     */
-    constructor(private apiKey: string, private secretKey: string) {}
+    constructor(private apiKey: string, { secretKey, apiAuthJwtSigner }: SigningOptions) {
+        this.secretKey = secretKey;
+        this.apiAuthJwtSigner = apiAuthJwtSigner;
+    }
 
-    public getToken(method: string, path: string, payload?: any): string {
+    public async getToken(method: string, path: string, payload?: any): Promise<string> {
         const url = new URL(path);
-        return this.signJwt(this.apiKey, this.secretKey, `${url.pathname}${url.search}`, this.isPayloadSignatureRequired(method) ? payload: undefined);
+        const uri = `${url.pathname}${url.search}`;
+        const body = this.isPayloadSignatureRequired(method) ? payload : undefined;
+        if (this.apiAuthJwtSigner) {
+            return this.signWithApiAuthJwtSigner(this.apiAuthJwtSigner, uri, body);
+        }
+        return this.signJwt(this.apiKey, this.secretKey as string, uri, body);
     }
 
     private isPayloadSignatureRequired(method: string): boolean {
@@ -37,15 +59,33 @@ export class BearerTokenProvider {
         return false;
     }
 
-    private signJwt(apiKey: string, secretKey: string, path: string, bodyJson?: any): string {
-        const token = jwt.sign({
+    private claims(path: string, bodyJson?: any) {
+        const iat = Math.floor(Date.now() / 1000);
+        return {
             uri: path,
             nonce: uuid(),
-            iat: Math.floor(Date.now() / 1000),
-            exp: Math.floor(Date.now() / 1000) + 55,
-            sub: apiKey,
+            iat,
+            exp: iat + TOKEN_TTL_SECONDS,
+            sub: this.apiKey,
             bodyHash: crypto.createHash("sha256").update(bodyJson || "").digest().toString("hex")
-        } as any, secretKey, {algorithm: "RS256"});
-        return token;
+        };
+    }
+
+    private signJwt(apiKey: string, secretKey: string, path: string, bodyJson?: any): string {
+        return jwt.sign(this.claims(path, bodyJson) as any, secretKey, {algorithm: "RS256"});
+    }
+
+    private async signWithApiAuthJwtSigner(signer: ApiAuthJwtSigner, path: string, bodyJson?: any): Promise<string> {
+        const header = base64url(Buffer.from(JSON.stringify({ alg: "RS256", typ: "JWT" })));
+        const payload = base64url(Buffer.from(JSON.stringify(this.claims(path, bodyJson))));
+        const input = `${header}.${payload}`;
+        const signature = await signer(Buffer.from(input));
+        if (!(signature instanceof Uint8Array)) {
+            throw new Error("apiAuthJwtSigner must return a Uint8Array or Buffer");
+        }
+        if (signature.length !== RSA_4096_SIGNATURE_BYTES) {
+            throw new Error(`apiAuthJwtSigner must return a raw RSA-4096 signature (512 bytes), got ${signature.length} bytes`);
+        }
+        return `${input}.${base64url(Buffer.from(signature))}`;
     }
 }

@@ -33,7 +33,7 @@ export interface UpdateDraftRequest {
      */
     'policyTypes': Array<PolicyType>;
     /**
-     * Array of policy rules
+     * Array of policy rules. Each rule can include amount or amountOverTime, but not both. Neither field is required.
      * @type {Array<PolicyRule>}
      * @memberof UpdateDraftRequest
      */

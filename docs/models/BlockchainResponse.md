@@ -10,6 +10,16 @@
 |**nativeAssetId** | **string** | Native asset ID of this blockchain | [default to undefined]|
 |**onchain** | [**BlockchainOnchain**](BlockchainOnchain.md) |  | [default to undefined]|
 |**metadata** | [**BlockchainMetadata**](BlockchainMetadata.md) |  | [default to undefined]|
+|**slaLevel** | **string** | The blockchain\&#39;s SLA level (Standard SLA / Basic SLA). Returned only for workspaces where the Blockchain SLA feature is enabled; otherwise the field is omitted. Testnet blockchains are always BASIC. See [Blockchain SLA](https://support.fireblocks.io/hc/en-us/articles/15948217169436-Blockchains-SLA). | [optional] [default to undefined]|
+
+
+## Enum: BlockchainResponseSlaLevelEnum
+
+
+* `Basic` (value: `'BASIC'`)
+
+* `Standard` (value: `'STANDARD'`)
+
 
 
 

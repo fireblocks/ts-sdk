@@ -613,6 +613,7 @@ GetMpcKeysResponse.md
 GetNFTsResponse.md
 GetNetworkConnectionsResponse.md
 GetNetworkIdsResponse.md
+GetOmnibusBalancesResponse.md
 GetOpportunitiesResponse.md
 GetOrdersResponse.md
 GetOtaStatusResponse.md
@@ -759,6 +760,9 @@ OfferResponseTransferReject.md
 OfferResponseTransferWithdraw.md
 OffersResponse.md
 OmnibusAddress.md
+OmnibusAddressAmount.md
+OmnibusAddressBalances.md
+OmnibusAssetBalance.md
 OnchainDataApi.md
 OnchainEvent.md
 OnchainEventsPagedResponse.md
@@ -1345,6 +1349,8 @@ TravelRuleValidateTransactionRequest.md
 TravelRuleValidateTransactionResponse.md
 TravelRuleVaspForVault.md
 TravelRuleVerdictEnum.md
+TriggerOmnibusSweepRequest.md
+TriggerOmnibusSweepResponse.md
 TriggerRuleOutcomeEnum.md
 TriggerScreeningRequest.md
 TriggerScreeningResponse.md
@@ -1373,6 +1379,7 @@ UpdateCounterpartyGroupRequest.md
 UpdateDraftRequest.md
 UpdateFindingExternalRequest.md
 UpdateLegalEntityRequest.md
+UpdateOmnibusAddressDescriptionRequest.md
 UpdateTagRequest.md
 UpdateTokenOwnershipStatusDto.md
 UpdateTokensOwnershipSpamRequest.md
@@ -2128,6 +2135,7 @@ models/get-mpc-keys-response.ts
 models/get-network-connections-response.ts
 models/get-network-ids-response.ts
 models/get-nfts-response.ts
+models/get-omnibus-balances-response.ts
 models/get-opportunities-response.ts
 models/get-orders-response.ts
 models/get-ota-status-response.ts
@@ -2266,7 +2274,10 @@ models/offer-response-transfer-withdraw.ts
 models/offer-response.ts
 models/offer.ts
 models/offers-response.ts
+models/omnibus-address-amount.ts
+models/omnibus-address-balances.ts
 models/omnibus-address.ts
+models/omnibus-asset-balance.ts
 models/onchain-event.ts
 models/onchain-events-paged-response.ts
 models/onchain-transaction.ts
@@ -2743,6 +2754,8 @@ models/travel-rule-vaspexternal-entity-config.ts
 models/travel-rule-vaspexternal-entity-registration.ts
 models/travel-rule-vaspexternal-entity.ts
 models/travel-rule-verdict-enum.ts
+models/trigger-omnibus-sweep-request.ts
+models/trigger-omnibus-sweep-response.ts
 models/trigger-rule-outcome-enum.ts
 models/trigger-screening-request.ts
 models/trigger-screening-response.ts
@@ -2862,6 +2875,7 @@ models/update-counterparty-group-request.ts
 models/update-draft-request.ts
 models/update-finding-external-request.ts
 models/update-legal-entity-request.ts
+models/update-omnibus-address-description-request.ts
 models/update-tag-request.ts
 models/update-token-ownership-status-dto.ts
 models/update-tokens-ownership-spam-request.ts
