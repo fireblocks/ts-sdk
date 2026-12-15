@@ -15,7 +15,7 @@ import os from "os";
 import platform from "platform";
 import type { AxiosInstance, RawAxiosRequestConfig, InternalAxiosRequestConfig } from 'axios';
 import axios from 'axios';
-import { BearerTokenProvider } from "./bearerTokenProvider";
+import { BearerTokenProvider, SigningOptions } from "./bearerTokenProvider";
 import { AdditionalOptions } from "../client/clientConfiguration";
 import { handleError } from "../error/fireblocksError";
 import { operationIdFromConfig, warnOnLifecycleState } from "../utils/lifecycleWarning";
@@ -33,11 +33,11 @@ export class AxiosManager {
     * Configures the http authentication with the required details.
     *
     * @param apiKey the API key to use
-    * @param secretKey the secret key to use
+    * @param signing the secret key, or an external signer, used to sign the JWT
     * @param additionalOptions additional options to configure the SDK and the underlying HTTP client
     */
-    public constructor(private apiKey: string, private secretKey: string, private additionalOptions?: AdditionalOptions) {
-        this.tokenProvider = new BearerTokenProvider(apiKey, secretKey);
+    public constructor(private apiKey: string, signing: SigningOptions, private additionalOptions?: AdditionalOptions) {
+        this.tokenProvider = new BearerTokenProvider(apiKey, signing);
         this.axiosInstance = axios.create();
 
         // Request interceptor for API calls
@@ -45,13 +45,11 @@ export class AxiosManager {
             async (config: InternalAxiosRequestConfig) => {
                 config.headers = {
                     ...config.headers,
-                    ...this.getHeaders(config),
+                    ...(await this.getHeaders(config)),
                 } as any
                 return config;
         },
-            (error: any) => {
-                Promise.reject(handleError(error))
-            }
+            (error: any) => Promise.reject(handleError(error))
         );
 
         // Response interceptor for API calls
@@ -73,10 +71,10 @@ export class AxiosManager {
         warnOnLifecycleState(headers, operationIdFromConfig(config), status);
     }
 
-    public getHeaders(config: InternalAxiosRequestConfig): Record<string, string> {
+    public async getHeaders(config: InternalAxiosRequestConfig): Promise<Record<string, string>> {
         return {
             ...this.getApiKeyHeader(),
-            ...this.getAuthorizationHeader(config),
+            ...(await this.getAuthorizationHeader(config)),
             ...this.getUserAgentHeader(),
             ...this.getContentTypeHeader()
         };
@@ -86,8 +84,8 @@ export class AxiosManager {
         return { [API_KEY_HEADER_NAME]: this.apiKey || ''};
     }
 
-    private getAuthorizationHeader(config: InternalAxiosRequestConfig): Record<string, string> {
-        const token = this.tokenProvider.getToken(config.method as string,
+    private async getAuthorizationHeader(config: InternalAxiosRequestConfig): Promise<Record<string, string>> {
+        const token = await this.tokenProvider.getToken(config.method as string,
             config.url as string,
             config.data);
         return { [AUTHORIZATION_HEADER_NAME]: `Bearer ${token}`};

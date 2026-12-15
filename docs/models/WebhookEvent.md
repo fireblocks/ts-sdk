@@ -13,6 +13,8 @@
 
 * `TransactionAlertStuck` (value: `'transaction.alert.stuck'`)
 
+* `TransactionDeleted` (value: `'transaction.deleted'`)
+
 * `ExternalWalletAssetAdded` (value: `'external_wallet.asset.added'`)
 
 * `ExternalWalletAssetRemoved` (value: `'external_wallet.asset.removed'`)
@@ -116,6 +118,8 @@
 * `OrderUpdated` (value: `'order.updated'`)
 
 * `AutomationExecutionUpdate` (value: `'automation_execution.update'`)
+
+* `LedgerCantonDevelopmentFundCouponReceived` (value: `'ledger.canton.development_fund_coupon_received'`)
 
 
 

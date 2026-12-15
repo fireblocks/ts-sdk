@@ -71,6 +71,7 @@ WorkspaceStatusApi
 import { AxiosRequestConfig, AxiosResponse } from "axios";
 import { convertToFireblocksResponse } from "../response/fireblocksResponse";
 import { Configuration } from "../configuration";
+import { AxiosManager } from "../network/axiosManager";
 
 let mockApiUserApi: jest.Mock;
 let mockApprovalsApi: jest.Mock;
@@ -309,6 +310,65 @@ describe("Fireblocks Client Tests", () => {
                     basePath: "http://mock-server"
                 });
             }).toThrowError("secretKey is required either in the configuration or as environment variable FIREBLOCKS_SECRET_KEY");
+        });
+
+        it('Should throw when both secretKey and apiAuthJwtSigner are provided', () => {
+            const signer = async () => new Uint8Array(512);
+            expect(() => {
+                new Fireblocks({
+                    apiKey: "my-api-key",
+                    basePath: "http://mock-server",
+                    secretKey: "secretKey",
+                    apiAuthJwtSigner: signer
+                });
+            }).toThrowError("Use secretKey or apiAuthJwtSigner, not both");
+        });
+
+        it('Should throw when apiAuthJwtSigner is not a function', () => {
+            const notAFunction = "not a function" as any;
+            expect(() => {
+                new Fireblocks({
+                    apiKey: "my-api-key",
+                    basePath: "http://mock-server",
+                    apiAuthJwtSigner: notAFunction
+                });
+            }).toThrowError("apiAuthJwtSigner must be a function");
+        });
+
+        it('Should construct with an apiAuthJwtSigner without calling it', () => {
+            const signer = jest.fn();
+            expect(new Fireblocks({
+                apiKey: "my-api-key",
+                basePath: "http://mock-server",
+                apiAuthJwtSigner: signer
+            })).toBeInstanceOf(Fireblocks);
+            expect(signer).not.toHaveBeenCalled();
+            expect(AxiosManager).toHaveBeenLastCalledWith("my-api-key", { secretKey: undefined, apiAuthJwtSigner: signer }, undefined);
+        });
+
+        it('Should ignore FIREBLOCKS_SECRET_KEY when an apiAuthJwtSigner is provided', () => {
+            const previous = process.env.FIREBLOCKS_SECRET_KEY;
+            process.env.FIREBLOCKS_SECRET_KEY = "env-secret";
+            try {
+                const signer = jest.fn();
+                new Fireblocks({ apiKey: "my-api-key", basePath: "http://mock-server", apiAuthJwtSigner: signer });
+                expect(AxiosManager).toHaveBeenLastCalledWith("my-api-key", { secretKey: undefined, apiAuthJwtSigner: signer }, undefined);
+            } finally {
+                if (previous === undefined) delete process.env.FIREBLOCKS_SECRET_KEY;
+                else process.env.FIREBLOCKS_SECRET_KEY = previous;
+            }
+        });
+
+        it('Should use FIREBLOCKS_SECRET_KEY when no apiAuthJwtSigner is provided', () => {
+            const previous = process.env.FIREBLOCKS_SECRET_KEY;
+            process.env.FIREBLOCKS_SECRET_KEY = "env-secret";
+            try {
+                new Fireblocks({ apiKey: "my-api-key", basePath: "http://mock-server" });
+                expect(AxiosManager).toHaveBeenLastCalledWith("my-api-key", { secretKey: "env-secret", apiAuthJwtSigner: undefined }, undefined);
+            } finally {
+                if (previous === undefined) delete process.env.FIREBLOCKS_SECRET_KEY;
+                else process.env.FIREBLOCKS_SECRET_KEY = previous;
+            }
         });
 
         it('Should throw an error when basePath is not provided', () => {

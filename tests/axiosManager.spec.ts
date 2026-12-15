@@ -19,7 +19,7 @@ jest.mock('../network/bearerTokenProvider', () => {
     return {
         BearerTokenProvider: jest.fn().mockImplementation(() => {
             return {
-                getToken: jest.fn().mockReturnValue('mocked token'),
+                getToken: jest.fn().mockResolvedValue('mocked token'),
             };
         }),
     };
@@ -31,6 +31,7 @@ jest.mock('axios', () => {
     mockAxiosRequestInterceptor = jest.fn();
     mockAxiosResponseInterceptor = jest.fn();
     return {
+        isAxiosError: () => false,
         create: () => {
             return {
                 interceptors: {
@@ -48,7 +49,7 @@ describe('AxiosManager Tests', () => {
     let axiosManager: AxiosManager;
 
     beforeEach(() => {
-        axiosManager = new AxiosManager('apiKey', 'secretKey');
+        axiosManager = new AxiosManager('apiKey', { secretKey: 'secretKey' });
     });
 
     afterEach(() => {
@@ -57,7 +58,7 @@ describe('AxiosManager Tests', () => {
 
     describe('Constructor tests', () => {
         it('Should create an instance of BearerTokenProvider', () => {
-            expect(BearerTokenProvider).toHaveBeenCalledWith('apiKey', 'secretKey');
+            expect(BearerTokenProvider).toHaveBeenCalledWith('apiKey', { secretKey: 'secretKey' });
         });
 
         it('Should set request interceptor', async () => {
@@ -73,9 +74,9 @@ describe('AxiosManager Tests', () => {
 
         describe('Default', () => {
 
-            it('Should return fireblocks headers as expected', () => {
+            it('Should return fireblocks headers as expected', async () => {
                 const config = { method: 'GET', url: 'http://example.com', data: {} };
-                const headers = axiosManager.getHeaders(config as any);
+                const headers = await axiosManager.getHeaders(config as any);
                 expect(headers).toEqual(expect.objectContaining({
                     'X-API-Key': 'apiKey',
                     'Authorization': 'Bearer mocked token',
@@ -87,44 +88,68 @@ describe('AxiosManager Tests', () => {
 
         describe('UserAgent Header', () => {
 
-            it('Should return user-agent header starting with package name when default configuration is used', () => {
+            it('Should return user-agent header starting with package name when default configuration is used', async () => {
                 const config = { method: 'GET', url: 'http://example.com', data: {} };
-                const headers = axiosManager.getHeaders(config as any);
+                const headers = await axiosManager.getHeaders(config as any);
                 const isStartingWithPackageName = headers['User-Agent'].startsWith(`fireblocks/sdk/typescript/${version}`);
                 expect(isStartingWithPackageName).toEqual(true);
             });
 
-            it('Should return user-agent header with configured userAgent when userAgent option is used', () => {
-                axiosManager = new AxiosManager('apiKey', 'secretKey', { userAgent: 'my-user-agent' });
+            it('Should return user-agent header with configured userAgent when userAgent option is used', async () => {
+                axiosManager = new AxiosManager('apiKey', { secretKey: 'secretKey' }, { userAgent: 'my-user-agent' });
                 const config = { method: 'GET', url: 'http://example.com', data: {} };
-                const headers = axiosManager.getHeaders(config as any);
+                const headers = await axiosManager.getHeaders(config as any);
                 const isStartingWithInputUserAgent = headers['User-Agent'].startsWith('my-user-agent');
                 expect(isStartingWithInputUserAgent).toEqual(true);
             });
 
-            it('Should return headers when isAnonymousPlatform set to true', () => {
-                axiosManager = new AxiosManager('apiKey', 'secretKey', { isAnonymousPlatform: true });
+            it('Should return headers when isAnonymousPlatform set to true', async () => {
+                axiosManager = new AxiosManager('apiKey', { secretKey: 'secretKey' }, { isAnonymousPlatform: true });
                 const config = { method: 'GET', url: 'http://example.com', data: {} };
-                const headers = axiosManager.getHeaders(config as any);
+                const headers = await axiosManager.getHeaders(config as any);
                 expect(headers['User-Agent']).toEqual(`fireblocks/sdk/typescript/${version}`);
             });
         });
 
         describe('ApiKey Header', () => {
 
-            it('Should return empty string when api key is missing', () => {
-                axiosManager = new AxiosManager(undefined as any, 'secretKey', );
+            it('Should return empty string when api key is missing', async () => {
+                axiosManager = new AxiosManager(undefined as any, { secretKey: 'secretKey' });
                 const config = { method: 'GET', url: 'http://example.com', data: {} };
-                const headers = axiosManager.getHeaders(config as any);
+                const headers = await axiosManager.getHeaders(config as any);
                 expect(headers['X-API-Key']).toEqual("");
             });
 
-            it('Should return empty string when api key is empty string as well', () => {
-                axiosManager = new AxiosManager("", 'secretKey', );
+            it('Should return empty string when api key is empty string as well', async () => {
+                axiosManager = new AxiosManager("", { secretKey: 'secretKey' });
                 const config = { method: 'GET', url: 'http://example.com', data: {} };
-                const headers = axiosManager.getHeaders(config as any);
+                const headers = await axiosManager.getHeaders(config as any);
                 expect(headers['X-API-Key']).toEqual("");
             });
+        });
+    });
+    describe('Request interceptor tests', () => {
+        const getRequestInterceptor = () => mockAxiosRequestInterceptor.mock.calls[0];
+
+        it('Should add the authorization header to the request', async () => {
+            const [onFulfilled] = getRequestInterceptor();
+            const config = await onFulfilled({ method: 'GET', url: 'http://example.com', headers: {} });
+            expect(config.headers['Authorization']).toBe('Bearer mocked token');
+        });
+
+        it('Should reject, not swallow, request errors', async () => {
+            const [, onRejected] = getRequestInterceptor();
+            await expect(onRejected(new Error('boom'))).rejects.toBeDefined();
+        });
+
+        it('Should reject in the request interceptor when the external signer throws', async () => {
+            const actualProvider = jest.requireActual('../network/bearerTokenProvider').BearerTokenProvider;
+            (BearerTokenProvider as unknown as jest.Mock).mockImplementationOnce((...args: any[]) => new actualProvider(...args));
+            const signer = jest.fn(() => { throw new Error('kms down'); });
+            new AxiosManager('apiKey', { apiAuthJwtSigner: signer });
+            const [onFulfilled] = mockAxiosRequestInterceptor.mock.calls[mockAxiosRequestInterceptor.mock.calls.length - 1];
+            await expect(onFulfilled({ method: 'GET', url: 'http://example.com/api', headers: {} })).rejects.toThrow('kms down');
+            expect(signer).toHaveBeenCalledTimes(1);
         });
     });
 });

@@ -13,24 +13,26 @@
 
 import { BearerTokenProvider } from '../network/bearerTokenProvider';
 import jwt from 'jsonwebtoken';
+import * as crypto from 'crypto';
 
 jest.mock('jsonwebtoken');
 const mockJwtSign = jwt.sign as jest.Mock;
+const actualJwt = jest.requireActual('jsonwebtoken');
 
 describe('BearerTokenProvider Tests', () => {
     const apiKey = 'your-api-key';
     const secretKey = 'your-secret-key';
-    const bearerTokenProvider = new BearerTokenProvider(apiKey, secretKey);
+    const bearerTokenProvider = new BearerTokenProvider(apiKey, { secretKey });
 
     describe('GetToken tests', () => {
-        it('Should call jwt.sign with expected parameters for GET when no payload is being used', () => {
+        it('Should call jwt.sign with expected parameters for GET when no payload is being used', async () => {
             const method = 'GET';
             const path = 'https://example.com/api';
 
             const expectedToken = 'expected-token-value';
             mockJwtSign.mockReturnValue(expectedToken);
 
-            const token = bearerTokenProvider.getToken(method, path);
+            const token = await bearerTokenProvider.getToken(method, path);
 
             expect(mockJwtSign).toHaveBeenCalledWith(
                 {
@@ -48,7 +50,7 @@ describe('BearerTokenProvider Tests', () => {
             expect(token).toBe(expectedToken);
         });
 
-        it('Should return a valid JWT for POST request when payload is used', () => {
+        it('Should return a valid JWT for POST request when payload is used', async () => {
             const method = 'POST';
             const path = 'https://example.com/api';
             const payload = JSON.stringify({ key: 'value' });
@@ -56,7 +58,7 @@ describe('BearerTokenProvider Tests', () => {
             const expectedToken = 'expected-token-value';
             mockJwtSign.mockReturnValue(expectedToken);
 
-            const token = bearerTokenProvider.getToken(method, path, payload);
+            const token = await bearerTokenProvider.getToken(method, path, payload);
 
             expect(mockJwtSign).toHaveBeenCalledWith(
                 {
@@ -72,6 +74,73 @@ describe('BearerTokenProvider Tests', () => {
             );
 
             expect(token).toBe(expectedToken);
+        });
+    });
+    describe('PEM path expiry', () => {
+        it('Should use exp = iat + 55', async () => {
+            mockJwtSign.mockReturnValue('t');
+            await bearerTokenProvider.getToken('GET', 'https://example.com/api');
+            const claims = mockJwtSign.mock.calls[mockJwtSign.mock.calls.length - 1][0];
+            expect(claims.exp - claims.iat).toBe(55);
+        });
+    });
+
+    describe('External signer', () => {
+        let publicKey: crypto.KeyObject;
+        let privateKey: crypto.KeyObject;
+        beforeAll(() => {
+            ({ publicKey, privateKey } = crypto.generateKeyPairSync('rsa', { modulusLength: 4096 }));
+        }, 30000);
+        const signWithKey = (message: Uint8Array) => crypto.sign('RSA-SHA256', message, privateKey);
+        beforeEach(() => mockJwtSign.mockClear());
+        const makeProvider = (signer: any) => new BearerTokenProvider(apiKey, { apiAuthJwtSigner: signer });
+
+        it('Should produce a token that verifies with the public key', async () => {
+            const signer = jest.fn(async (message: Uint8Array) => signWithKey(message));
+            const token = await makeProvider(signer).getToken('GET', 'https://example.com/api?a=1');
+
+            const decoded: any = actualJwt.verify(token, publicKey, { algorithms: ['RS256'] });
+            expect(decoded.uri).toBe('/api?a=1');
+            expect(decoded.sub).toBe(apiKey);
+            expect(decoded.exp - decoded.iat).toBe(55);
+            expect(decoded.bodyHash).toBe(crypto.createHash('sha256').update('').digest('hex'));
+            expect(mockJwtSign).not.toHaveBeenCalled();
+            expect(signer).toHaveBeenCalledTimes(1);
+            const [headerPart, payloadPart] = token.split('.');
+            expect(signer.mock.calls[0][0].toString()).toBe(`${headerPart}.${payloadPart}`);
+            expect(Buffer.from(headerPart, 'base64').toString()).toBe('{"alg":"RS256","typ":"JWT"}');
+            expect(token).not.toMatch(/[=+/]/);
+        });
+
+        it('Should accept a synchronous signer', async () => {
+            const token = await makeProvider(signWithKey).getToken('GET', 'https://example.com/api');
+            expect(() => actualJwt.verify(token, publicKey, { algorithms: ['RS256'] })).not.toThrow();
+        });
+
+        it('Should hash the body for a POST request', async () => {
+            const payload = JSON.stringify({ key: 'value' });
+            const token = await makeProvider(signWithKey).getToken('POST', 'https://example.com/api', payload);
+            const decoded: any = actualJwt.verify(token, publicKey, { algorithms: ['RS256'] });
+            expect(decoded.bodyHash).toBe(crypto.createHash('sha256').update(payload).digest('hex'));
+        });
+
+        it('Should propagate signer errors', async () => {
+            const boom = new Error('kms down');
+            await expect(makeProvider(() => { throw boom; }).getToken('GET', 'https://example.com/api')).rejects.toBe(boom);
+            await expect(makeProvider(async () => { throw boom; }).getToken('GET', 'https://example.com/api')).rejects.toBe(boom);
+        });
+
+        it.each([0, 256, 513])('Should reject a %i-byte signature', async (size) => {
+            await expect(makeProvider(async () => new Uint8Array(size)).getToken('GET', 'https://example.com/api'))
+                .rejects.toThrow(`apiAuthJwtSigner must return a raw RSA-4096 signature (512 bytes), got ${size} bytes`);
+        });
+
+        it.each([
+            ['null', null],
+            ['512-character string', 'x'.repeat(512)],
+        ])('Should reject a %s signature', async (_name, sig) => {
+            await expect(makeProvider(async () => sig as any).getToken('GET', 'https://example.com/api'))
+                .rejects.toThrow('apiAuthJwtSigner must return a Uint8Array or Buffer');
         });
     });
 });

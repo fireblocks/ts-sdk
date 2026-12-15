@@ -5,7 +5,7 @@
 |Name | Type | Description | Notes|
 |------------ | ------------- | ------------- | -------------|
 |**policyTypes** | [**Array&lt;PolicyType&gt;**](PolicyType.md) |  | [default to undefined]|
-|**rules** | [**Array&lt;PolicyRule&gt;**](PolicyRule.md) | Array of policy rules | [default to undefined]|
+|**rules** | [**Array&lt;PolicyRule&gt;**](PolicyRule.md) | Array of policy rules. Each rule can include amount or amountOverTime, but not both. Neither field is required. | [default to undefined]|
 
 
 

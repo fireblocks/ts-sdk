@@ -13,6 +13,12 @@
 import type { InternalAxiosRequestConfig } from "axios";
 
 /**
+* Signs the JWS signing input (base64url(header) + "." + base64url(claims)) and returns the
+* raw RSASSA-PKCS1-v1_5 SHA-256 signature bytes (512 bytes for an RSA-4096 key).
+*/
+export type ApiAuthJwtSigner = (message: Uint8Array) => Promise<Uint8Array> | Uint8Array;
+
+/**
 * Interface with which a configuration object can be configured.
 */
 export interface ConfigurationOptions {
@@ -26,6 +32,12 @@ export interface ConfigurationOptions {
     * environment variable FIREBLOCKS_SECRET_KEY
     */
     secretKey?: string;
+    /**
+    * Signs the JWT with a key that never leaves its custody (for example AWS KMS). Receives the
+    * JWS signing input and must return the raw RS256 (RSASSA-PKCS1-v1_5 SHA-256) signature.
+    * Mutually exclusive with secretKey.
+    */
+    apiAuthJwtSigner?: ApiAuthJwtSigner;
     /**
     * The base path for the server against which to make requests. This can
     * also be set as an environment variable FIREBLOCKS_BASE_PATH.

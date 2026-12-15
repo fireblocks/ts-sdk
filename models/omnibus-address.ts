@@ -34,10 +34,10 @@ export interface OmnibusAddress {
     'address': string;
     /**
      * The time the address was created, in epoch milliseconds
-     * @type {string}
+     * @type {number}
      * @memberof OmnibusAddress
      */
-    'createdAt': string;
+    'createdAt': number;
     /**
      * The caller-supplied label of the address. Absent when no label was set.
      * @type {string}

@@ -62,5 +62,19 @@ export interface BlockchainResponse {
      * @memberof BlockchainResponse
      */
     'metadata': BlockchainMetadata;
+    /**
+     * The blockchain\'s SLA level (Standard SLA / Basic SLA). Returned only for workspaces where the Blockchain SLA feature is enabled; otherwise the field is omitted. Testnet blockchains are always BASIC. See [Blockchain SLA](https://support.fireblocks.io/hc/en-us/articles/15948217169436-Blockchains-SLA).
+     * @type {string}
+     * @memberof BlockchainResponse
+     */
+    'slaLevel'?: BlockchainResponseSlaLevelEnum;
 }
+
+export const BlockchainResponseSlaLevelEnum = {
+    Basic: 'BASIC',
+    Standard: 'STANDARD'
+} as const;
+
+export type BlockchainResponseSlaLevelEnum = typeof BlockchainResponseSlaLevelEnum[keyof typeof BlockchainResponseSlaLevelEnum];
+
 
