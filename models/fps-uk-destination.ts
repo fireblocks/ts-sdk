@@ -15,30 +15,18 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { FpsUkAddress } from './fps-uk-address';
+import type { FpsUkAddress } from './fps-uk-address';
 
-/**
- * 
- * @export
- * @interface FpsUkDestination
- */
 export interface FpsUkDestination {
     /**
      * The transfer rail type for the destination
-     * @type {string}
-     * @memberof FpsUkDestination
      */
     'type': FpsUkDestinationTypeEnum;
-    /**
-     * 
-     * @type {FpsUkAddress}
-     * @memberof FpsUkDestination
-     */
     'address': FpsUkAddress;
 }
 
 export const FpsUkDestinationTypeEnum = {
-    FpsUk: 'FPS_UK'
+    FpsUk: 'FPS_UK',
 } as const;
 
 export type FpsUkDestinationTypeEnum = typeof FpsUkDestinationTypeEnum[keyof typeof FpsUkDestinationTypeEnum];

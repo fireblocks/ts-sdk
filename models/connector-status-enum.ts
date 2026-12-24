@@ -16,15 +16,13 @@
 
 /**
  * The connector\'s own processing status for a step.  - `COMPLETED` — the provider answered - `BYPASSED` — no provider call was made; see `bypassReason` - `FAILED` — the provider call did not succeed - `FROZEN` — the step is held pending manual action 
- * @export
- * @enum {string}
  */
 
 export const ConnectorStatusEnum = {
     Completed: 'COMPLETED',
     Bypassed: 'BYPASSED',
     Failed: 'FAILED',
-    Frozen: 'FROZEN'
+    Frozen: 'FROZEN',
 } as const;
 
 export type ConnectorStatusEnum = typeof ConnectorStatusEnum[keyof typeof ConnectorStatusEnum];

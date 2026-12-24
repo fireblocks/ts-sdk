@@ -15,73 +15,38 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { GasslessStandardConfigurations } from './gassless-standard-configurations';
+import type { GasslessStandardConfigurations } from './gassless-standard-configurations';
 // May contain unused imports in some cases
 // @ts-ignore
-import { MultichainDeploymentMetadata } from './multichain-deployment-metadata';
+import type { MultichainDeploymentMetadata } from './multichain-deployment-metadata';
 // May contain unused imports in some cases
 // @ts-ignore
-import { SolanaConfig } from './solana-config';
+import type { SolanaConfig } from './solana-config';
 
-/**
- * 
- * @export
- * @interface DeployedContractResponseDto
- */
 export interface DeployedContractResponseDto {
     /**
      * The deployed contract data identifier
-     * @type {string}
-     * @memberof DeployedContractResponseDto
      */
     'id': string;
     /**
      * The contract\'s onchain address
-     * @type {string}
-     * @memberof DeployedContractResponseDto
      */
     'contractAddress': string;
     /**
      * The contract template identifier
-     * @type {string}
-     * @memberof DeployedContractResponseDto
      */
     'contractTemplateId': string;
-    /**
-     * 
-     * @type {string}
-     * @memberof DeployedContractResponseDto
-     */
     'blockchainId': string;
     /**
      * The vault account id this contract was deploy from
-     * @type {string}
-     * @memberof DeployedContractResponseDto
      */
     'vaultAccountId'?: string;
     /**
      * The blockchain base assetId
-     * @type {string}
-     * @memberof DeployedContractResponseDto
      */
     'baseAssetId'?: string;
-    /**
-     * 
-     * @type {GasslessStandardConfigurations}
-     * @memberof DeployedContractResponseDto
-     */
     'gaslessConfig'?: GasslessStandardConfigurations;
-    /**
-     * 
-     * @type {MultichainDeploymentMetadata}
-     * @memberof DeployedContractResponseDto
-     */
     'multichainDeploymentMetadata'?: MultichainDeploymentMetadata;
-    /**
-     * 
-     * @type {SolanaConfig}
-     * @memberof DeployedContractResponseDto
-     */
     'solanaConfig'?: SolanaConfig;
 }
 

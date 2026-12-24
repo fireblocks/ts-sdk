@@ -14,16 +14,9 @@
 
 
 
-/**
- * 
- * @export
- * @interface RedeemFundsToLinkedDDAResponse
- */
 export interface RedeemFundsToLinkedDDAResponse {
     /**
      * Indicates whether the funds were successfully redeemed to the linked DDA
-     * @type {boolean}
-     * @memberof RedeemFundsToLinkedDDAResponse
      */
     'success': boolean;
 }

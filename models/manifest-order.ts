@@ -15,26 +15,25 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { ExecutionRequestDetailsType } from './execution-request-details-type';
+import type { ExecutionRequestDetailsType } from './execution-request-details-type';
 // May contain unused imports in some cases
 // @ts-ignore
-import { ManifestBase } from './manifest-base';
+import type { ManifestBase } from './manifest-base';
 // May contain unused imports in some cases
 // @ts-ignore
-import { ManifestOrderInfo } from './manifest-order-info';
+import type { ManifestOrderInfo } from './manifest-order-info';
 // May contain unused imports in some cases
 // @ts-ignore
-import { ParticipantRelationshipType } from './participant-relationship-type';
+import type { ParticipantRelationshipType } from './participant-relationship-type';
 // May contain unused imports in some cases
 // @ts-ignore
-import { ParticipantsIdentificationPolicy } from './participants-identification-policy';
+import type { ParticipantsIdentificationPolicy } from './participants-identification-policy';
 // May contain unused imports in some cases
 // @ts-ignore
-import { SettlementTypeEnum } from './settlement-type-enum';
+import type { SettlementTypeEnum } from './settlement-type-enum';
 
 /**
  * @type ManifestOrder
- * @export
  */
 export type ManifestOrder = ManifestBase & ManifestOrderInfo;
 

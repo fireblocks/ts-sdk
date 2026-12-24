@@ -15,25 +15,13 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { AccountBase } from './account-base';
+import type { AccountBase } from './account-base';
 
-/**
- * 
- * @export
- * @interface AccountBasedAccessProviderInfo
- */
 export interface AccountBasedAccessProviderInfo {
     /**
      * Whether the provider is currently connected.
-     * @type {boolean}
-     * @memberof AccountBasedAccessProviderInfo
      */
     'connected': boolean;
-    /**
-     * 
-     * @type {Array<AccountBase>}
-     * @memberof AccountBasedAccessProviderInfo
-     */
     'accounts': Array<AccountBase>;
 }
 

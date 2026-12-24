@@ -15,43 +15,33 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { ApproversConfigApprovalGroupsInner } from './approvers-config-approval-groups-inner';
+import type { ApproversConfigApprovalGroupsInner } from './approvers-config-approval-groups-inner';
 
 /**
  * Approvers configuration
- * @export
- * @interface ApproversConfig
  */
 export interface ApproversConfig {
     /**
      * Whether initiator can approve
-     * @type {boolean}
-     * @memberof ApproversConfig
      */
     'canInitiatorApprove': boolean;
     /**
      * Operator for approval groups
-     * @type {string}
-     * @memberof ApproversConfig
      */
     'operator'?: ApproversConfigOperatorEnum;
     /**
      * Whether operator can be authorizer
-     * @type {boolean}
-     * @memberof ApproversConfig
      */
     'allowOperatorAsAuthorizer'?: boolean;
     /**
      * List of approval groups
-     * @type {Array<ApproversConfigApprovalGroupsInner>}
-     * @memberof ApproversConfig
      */
     'approvalGroups'?: Array<ApproversConfigApprovalGroupsInner>;
 }
 
 export const ApproversConfigOperatorEnum = {
     And: 'AND',
-    Or: 'OR'
+    Or: 'OR',
 } as const;
 
 export type ApproversConfigOperatorEnum = typeof ApproversConfigOperatorEnum[keyof typeof ApproversConfigOperatorEnum];

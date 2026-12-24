@@ -15,34 +15,14 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { InstructionAmount } from './instruction-amount';
+import type { InstructionAmount } from './instruction-amount';
 // May contain unused imports in some cases
 // @ts-ignore
-import { PayeeAccount } from './payee-account';
+import type { PayeeAccount } from './payee-account';
 
-/**
- * 
- * @export
- * @interface PayoutInstruction
- */
 export interface PayoutInstruction {
-    /**
-     * 
-     * @type {PayeeAccount}
-     * @memberof PayoutInstruction
-     */
     'payeeAccount': PayeeAccount;
-    /**
-     * 
-     * @type {InstructionAmount}
-     * @memberof PayoutInstruction
-     */
     'amount': InstructionAmount;
-    /**
-     * 
-     * @type {string}
-     * @memberof PayoutInstruction
-     */
     'id'?: string;
 }
 

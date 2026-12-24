@@ -15,31 +15,16 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { ScreeningOperationExecutionOutput } from './screening-operation-execution-output';
+import type { ScreeningOperationExecutionOutput } from './screening-operation-execution-output';
 
-/**
- * 
- * @export
- * @interface ScreeningOperationFailure
- */
 export interface ScreeningOperationFailure {
-    /**
-     * 
-     * @type {string}
-     * @memberof ScreeningOperationFailure
-     */
     'reason': ScreeningOperationFailureReasonEnum;
-    /**
-     * 
-     * @type {ScreeningOperationExecutionOutput}
-     * @memberof ScreeningOperationFailure
-     */
     'data'?: ScreeningOperationExecutionOutput;
 }
 
 export const ScreeningOperationFailureReasonEnum = {
     AmlProcessFailed: 'AML_PROCESS_FAILED',
-    ScreeningRejected: 'SCREENING_REJECTED'
+    ScreeningRejected: 'SCREENING_REJECTED',
 } as const;
 
 export type ScreeningOperationFailureReasonEnum = typeof ScreeningOperationFailureReasonEnum[keyof typeof ScreeningOperationFailureReasonEnum];

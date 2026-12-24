@@ -14,11 +14,6 @@
 
 
 
-/**
- * 
- * @export
- * @enum {string}
- */
 
 export const OrderStatus = {
     Created: 'CREATED',
@@ -28,7 +23,7 @@ export const OrderStatus = {
     Processing: 'PROCESSING',
     Canceled: 'CANCELED',
     Completed: 'COMPLETED',
-    Failed: 'FAILED'
+    Failed: 'FAILED',
 } as const;
 
 export type OrderStatus = typeof OrderStatus[keyof typeof OrderStatus];

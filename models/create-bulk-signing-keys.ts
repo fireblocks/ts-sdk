@@ -15,24 +15,15 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { BulkSigningKey } from './bulk-signing-key';
+import type { BulkSigningKey } from './bulk-signing-key';
 
-/**
- * 
- * @export
- * @interface CreateBulkSigningKeys
- */
 export interface CreateBulkSigningKeys {
     /**
      * The id of the validation key that signed every certificate in this request, as returned when the validation key was registered. Not the signingDeviceKeyId of any signing key.
-     * @type {string}
-     * @memberof CreateBulkSigningKeys
      */
     'validationKeyId': string;
     /**
      * The signing keys to register.
-     * @type {Array<BulkSigningKey>}
-     * @memberof CreateBulkSigningKeys
      */
     'keys': Array<BulkSigningKey>;
 }

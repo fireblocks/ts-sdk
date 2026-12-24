@@ -14,34 +14,21 @@
 
 
 
-/**
- * 
- * @export
- * @interface AssetNote
- */
 export interface AssetNote {
     /**
      * Note content
-     * @type {string}
-     * @memberof AssetNote
      */
     'text': string;
     /**
      * Who updated the note (uuid)
-     * @type {string}
-     * @memberof AssetNote
      */
     'userId': string;
     /**
      * User name
-     * @type {string}
-     * @memberof AssetNote
      */
     'userName': string;
     /**
      * ISO Timestamp when last updated
-     * @type {string}
-     * @memberof AssetNote
      */
     'updatedAt': string;
 }

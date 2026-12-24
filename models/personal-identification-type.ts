@@ -16,8 +16,6 @@
 
 /**
  * Type of identification document. Acceptable values are: - \'NIN_SLIP_CARD\': National Identification Number (NIN) Slip Card - temporary identification card issued in Nigeria - \'BVN\': Bank Verification Number - unique identity number for bank account holders in Nigeria - \'ID_CARD\': General national identity card - \'ID_BOOK\': Identity book or booklet format identification document - \'NATIONAL_ID\': National identity document issued by government authorities - \'ALIEN_CARD\': Alien registration card for foreign nationals - \'PASSPORT\': International travel document and proof of identity - \'ECOWAS_CARD\': Economic Community of West African States identification card - \'RWANDA_CARD\': Rwandan national identification card - \'DRIVERS_LICENSE\': Driver\'s license or driving permit - \'RESIDENT_CARD\': Resident permit or permanent resident card - \'VOTER_ID\': Voter identification card used for electoral registration - \'HEALTH_INSURANCE_ID\': Health insurance identification card - \'GHANA_CARD\': Ghana Card - national identification card issued in Ghana - \'REFUGEE_ID\': Refugee identification document - \'SSNIT\': Social Security and National Insurance Trust ID - social security number in Ghana - \'NON_CITIZEN_ID\': Identification document for non-citizens or foreign residents - \'NATIONAL_REGISTRATION_CARD\': National registration card issued by national registration authority
- * @export
- * @enum {string}
  */
 
 export const PersonalIdentificationType = {
@@ -38,7 +36,7 @@ export const PersonalIdentificationType = {
     RefugeeId: 'REFUGEE_ID',
     Ssnit: 'SSNIT',
     NonCitizenId: 'NON_CITIZEN_ID',
-    NationalRegistrationCard: 'NATIONAL_REGISTRATION_CARD'
+    NationalRegistrationCard: 'NATIONAL_REGISTRATION_CARD',
 } as const;
 
 export type PersonalIdentificationType = typeof PersonalIdentificationType[keyof typeof PersonalIdentificationType];

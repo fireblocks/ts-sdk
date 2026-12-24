@@ -15,52 +15,32 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { TravelRuleVASPExternalEntity } from './travel-rule-vaspexternal-entity';
+import type { TravelRuleVASPExternalEntity } from './travel-rule-vaspexternal-entity';
 // May contain unused imports in some cases
 // @ts-ignore
-import { TravelRuleVASPExternalEntityRegistration } from './travel-rule-vaspexternal-entity-registration';
+import type { TravelRuleVASPExternalEntityRegistration } from './travel-rule-vaspexternal-entity-registration';
 
 /**
  * An entity record for the VASP as resolved from an external registry, together with the registration state reported by that registry.
- * @export
- * @interface TravelRuleVASPExternalEntityConfig
  */
 export interface TravelRuleVASPExternalEntityConfig {
     /**
      * The external registry the record was resolved from. Returned in lower case, for example `gleif`.
-     * @type {string}
-     * @memberof TravelRuleVASPExternalEntityConfig
      */
     'provider'?: string;
     /**
      * The VASP\'s identifier within the external registry. For the `gleif` provider this is the Legal Entity Identifier (LEI).
-     * @type {string}
-     * @memberof TravelRuleVASPExternalEntityConfig
      */
     'externalId'?: string | null;
     /**
      * Timestamp of the last change to the record at the external registry.
-     * @type {string}
-     * @memberof TravelRuleVASPExternalEntityConfig
      */
     'updatedAt'?: string | null;
     /**
      * Timestamp when the record was last resolved from the external registry.
-     * @type {string}
-     * @memberof TravelRuleVASPExternalEntityConfig
      */
     'resolvedAt'?: string | null;
-    /**
-     * 
-     * @type {TravelRuleVASPExternalEntity}
-     * @memberof TravelRuleVASPExternalEntityConfig
-     */
     'entity'?: TravelRuleVASPExternalEntity;
-    /**
-     * 
-     * @type {TravelRuleVASPExternalEntityRegistration}
-     * @memberof TravelRuleVASPExternalEntityConfig
-     */
     'registration'?: TravelRuleVASPExternalEntityRegistration;
 }
 

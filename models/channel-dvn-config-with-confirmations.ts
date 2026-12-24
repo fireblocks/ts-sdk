@@ -15,28 +15,16 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { ChannelDvnConfigWithConfirmationsReceiveConfig } from './channel-dvn-config-with-confirmations-receive-config';
-// May contain unused imports in some cases
-// @ts-ignore
-import { ChannelDvnConfigWithConfirmationsSendConfig } from './channel-dvn-config-with-confirmations-send-config';
+import type { DvnConfigWithConfirmations } from './dvn-config-with-confirmations';
 
-/**
- * 
- * @export
- * @interface ChannelDvnConfigWithConfirmations
- */
 export interface ChannelDvnConfigWithConfirmations {
     /**
-     * 
-     * @type {ChannelDvnConfigWithConfirmationsSendConfig}
-     * @memberof ChannelDvnConfigWithConfirmations
+     * Outbound (source → peer) DVN config with confirmations.
      */
-    'sendConfig'?: ChannelDvnConfigWithConfirmationsSendConfig;
+    'sendConfig'?: DvnConfigWithConfirmations;
     /**
-     * 
-     * @type {ChannelDvnConfigWithConfirmationsReceiveConfig}
-     * @memberof ChannelDvnConfigWithConfirmations
+     * Inbound (peer → source) DVN config with confirmations.
      */
-    'receiveConfig'?: ChannelDvnConfigWithConfirmationsReceiveConfig;
+    'receiveConfig'?: DvnConfigWithConfirmations;
 }
 

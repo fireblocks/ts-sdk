@@ -15,19 +15,9 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { ActiveContractsInterfaceFilterValue } from './active-contracts-interface-filter-value';
+import type { ActiveContractsInterfaceFilterValue } from './active-contracts-interface-filter-value';
 
-/**
- * 
- * @export
- * @interface ActiveContractsInterfaceFilterBody
- */
 export interface ActiveContractsInterfaceFilterBody {
-    /**
-     * 
-     * @type {ActiveContractsInterfaceFilterValue}
-     * @memberof ActiveContractsInterfaceFilterBody
-     */
     'value': ActiveContractsInterfaceFilterValue;
 }
 

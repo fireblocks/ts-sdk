@@ -15,63 +15,28 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { Parameter } from './parameter';
+import type { Parameter } from './parameter';
 // May contain unused imports in some cases
 // @ts-ignore
-import { ParameterWithValue } from './parameter-with-value';
+import type { ParameterWithValue } from './parameter-with-value';
 
-/**
- * 
- * @export
- * @interface WriteAbiFunction
- */
 export interface WriteAbiFunction {
-    /**
-     * 
-     * @type {string}
-     * @memberof WriteAbiFunction
-     */
     'stateMutability': WriteAbiFunctionStateMutabilityEnum;
-    /**
-     * 
-     * @type {string}
-     * @memberof WriteAbiFunction
-     */
     'type': WriteAbiFunctionTypeEnum;
-    /**
-     * 
-     * @type {Array<ParameterWithValue>}
-     * @memberof WriteAbiFunction
-     */
     'inputs': Array<ParameterWithValue>;
-    /**
-     * 
-     * @type {Array<Parameter>}
-     * @memberof WriteAbiFunction
-     */
     'outputs'?: Array<Parameter>;
-    /**
-     * 
-     * @type {string}
-     * @memberof WriteAbiFunction
-     */
     'name'?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof WriteAbiFunction
-     */
     'description'?: string;
 }
 
 export const WriteAbiFunctionStateMutabilityEnum = {
     Payable: 'payable',
-    Nonpayable: 'nonpayable'
+    Nonpayable: 'nonpayable',
 } as const;
 
 export type WriteAbiFunctionStateMutabilityEnum = typeof WriteAbiFunctionStateMutabilityEnum[keyof typeof WriteAbiFunctionStateMutabilityEnum];
 export const WriteAbiFunctionTypeEnum = {
-    Function: 'function'
+    Function: 'function',
 } as const;
 
 export type WriteAbiFunctionTypeEnum = typeof WriteAbiFunctionTypeEnum[keyof typeof WriteAbiFunctionTypeEnum];

@@ -15,20 +15,19 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { InitiatorConfig } from './initiator-config';
+import type { InitiatorConfig } from './initiator-config';
 // May contain unused imports in some cases
 // @ts-ignore
-import { PolicyGroupIds } from './policy-group-ids';
+import type { PolicyGroupIds } from './policy-group-ids';
 // May contain unused imports in some cases
 // @ts-ignore
-import { PolicyOperator } from './policy-operator';
+import type { PolicyOperator } from './policy-operator';
 // May contain unused imports in some cases
 // @ts-ignore
-import { PolicyUserIds } from './policy-user-ids';
+import type { PolicyUserIds } from './policy-user-ids';
 
 /**
  * @type InitiatorConfigPattern
- * @export
  */
 export type InitiatorConfigPattern = InitiatorConfig | string;
 

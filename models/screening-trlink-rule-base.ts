@@ -15,126 +15,69 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { ScreeningTRLinkAmount } from './screening-trlink-amount';
+import type { ScreeningTRLinkAmount } from './screening-trlink-amount';
 // May contain unused imports in some cases
 // @ts-ignore
-import { TransactionOperationEnum } from './transaction-operation-enum';
+import type { TransactionOperationEnum } from './transaction-operation-enum';
 // May contain unused imports in some cases
 // @ts-ignore
-import { TransferPeerSubTypeEnum } from './transfer-peer-sub-type-enum';
+import type { TransferPeerSubTypeEnum } from './transfer-peer-sub-type-enum';
 // May contain unused imports in some cases
 // @ts-ignore
-import { TransferPeerTypeEnum2 } from './transfer-peer-type-enum2';
+import type { TransferPeerTypeEnum2 } from './transfer-peer-type-enum2';
 // May contain unused imports in some cases
 // @ts-ignore
-import { TravelRuleDirectionEnum } from './travel-rule-direction-enum';
+import type { TravelRuleDirectionEnum } from './travel-rule-direction-enum';
 
 /**
  * Base interface for TRLink policy rules
- * @export
- * @interface ScreeningTRLinkRuleBase
  */
 export interface ScreeningTRLinkRuleBase {
     /**
      * Reference to TRLinkCustomer.id
-     * @type {string}
-     * @memberof ScreeningTRLinkRuleBase
      */
     'customerId'?: string;
-    /**
-     * 
-     * @type {TravelRuleDirectionEnum}
-     * @memberof ScreeningTRLinkRuleBase
-     */
     'direction'?: TravelRuleDirectionEnum;
-    /**
-     * 
-     * @type {TransferPeerTypeEnum2}
-     * @memberof ScreeningTRLinkRuleBase
-     */
     'sourceType'?: TransferPeerTypeEnum2;
-    /**
-     * 
-     * @type {TransferPeerSubTypeEnum}
-     * @memberof ScreeningTRLinkRuleBase
-     */
     'sourceSubType'?: TransferPeerSubTypeEnum;
     /**
      * Source address
-     * @type {string}
-     * @memberof ScreeningTRLinkRuleBase
      */
     'sourceAddress'?: string;
-    /**
-     * 
-     * @type {TransferPeerTypeEnum2}
-     * @memberof ScreeningTRLinkRuleBase
-     */
     'destType'?: TransferPeerTypeEnum2;
-    /**
-     * 
-     * @type {TransferPeerSubTypeEnum}
-     * @memberof ScreeningTRLinkRuleBase
-     */
     'destSubType'?: TransferPeerSubTypeEnum;
     /**
      * Destination address
-     * @type {string}
-     * @memberof ScreeningTRLinkRuleBase
      */
     'destAddress'?: string;
     /**
      * Source ID
-     * @type {string}
-     * @memberof ScreeningTRLinkRuleBase
      */
     'sourceId'?: string;
     /**
      * Destination ID
-     * @type {string}
-     * @memberof ScreeningTRLinkRuleBase
      */
     'destId'?: string;
     /**
      * Asset symbol
-     * @type {string}
-     * @memberof ScreeningTRLinkRuleBase
      */
     'asset'?: string;
     /**
      * Base asset symbol
-     * @type {string}
-     * @memberof ScreeningTRLinkRuleBase
      */
     'baseAsset'?: string;
-    /**
-     * 
-     * @type {ScreeningTRLinkAmount}
-     * @memberof ScreeningTRLinkRuleBase
-     */
     'amount'?: ScreeningTRLinkAmount;
     /**
      * Network protocol
-     * @type {string}
-     * @memberof ScreeningTRLinkRuleBase
      */
     'networkProtocol'?: string;
-    /**
-     * 
-     * @type {TransactionOperationEnum}
-     * @memberof ScreeningTRLinkRuleBase
-     */
     'operation'?: TransactionOperationEnum;
     /**
      * Rule description
-     * @type {string}
-     * @memberof ScreeningTRLinkRuleBase
      */
     'description'?: string;
     /**
      * Whether this is a default rule
-     * @type {boolean}
-     * @memberof ScreeningTRLinkRuleBase
      */
     'isDefault'?: boolean;
 }

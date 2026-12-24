@@ -14,28 +14,16 @@
 
 
 
-/**
- * 
- * @export
- * @interface BpsFee
- */
 export interface BpsFee {
-    /**
-     * 
-     * @type {string}
-     * @memberof BpsFee
-     */
     'amountType': BpsFeeAmountTypeEnum;
     /**
      * Fee in basis points (1 = 0.01%, 10000 = 100%)
-     * @type {number}
-     * @memberof BpsFee
      */
     'amount': number;
 }
 
 export const BpsFeeAmountTypeEnum = {
-    Bps: 'BPS'
+    Bps: 'BPS',
 } as const;
 
 export type BpsFeeAmountTypeEnum = typeof BpsFeeAmountTypeEnum[keyof typeof BpsFeeAmountTypeEnum];

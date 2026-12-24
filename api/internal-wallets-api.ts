@@ -22,29 +22,28 @@ import { convertToFireblocksResponse } from "../response/fireblocksResponse";
 import { URL, URLSearchParams } from 'url';
 // Some imports not used depending on template conditions
 // @ts-ignore
-import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction } from '../common';
+import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction, replaceWithSerializableTypeIfNeeded } from '../common';
 import { assertParamExistsAndNotEmpty } from '../utils/validation_utils';
 // @ts-ignore
-import { BASE_PATH, COLLECTION_FORMATS, RequestArgs, BaseAPI, RequiredError, operationServerMap } from '../base';
+import { BASE_PATH, COLLECTION_FORMATS, type RequestArgs, BaseAPI, RequiredError, operationServerMap } from '../base';
 // @ts-ignore
-import { CreateInternalWalletAssetRequest } from '../models';
+import type { CreateInternalWalletAssetRequest } from '../models';
 // @ts-ignore
-import { CreateWalletRequest } from '../models';
+import type { CreateWalletRequest } from '../models';
 // @ts-ignore
-import { ErrorSchema } from '../models';
+import type { ErrorSchema } from '../models';
 // @ts-ignore
-import { GetInternalWalletsResponse } from '../models';
+import type { GetInternalWalletsResponse } from '../models';
 // @ts-ignore
-import { PaginatedAssetsResponse } from '../models';
+import type { PaginatedAssetsResponse } from '../models';
 // @ts-ignore
-import { SetCustomerRefIdRequest } from '../models';
+import type { SetCustomerRefIdRequest } from '../models';
 // @ts-ignore
-import { UnmanagedWallet } from '../models';
+import type { UnmanagedWallet } from '../models';
 // @ts-ignore
-import { WalletAsset } from '../models';
+import type { WalletAsset } from '../models';
 /**
  * InternalWalletsApi - axios parameter creator
- * @export
  */
 export const InternalWalletsApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
@@ -73,14 +72,12 @@ export const InternalWalletsApiAxiosParamCreator = function (configuration?: Con
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -105,8 +102,8 @@ export const InternalWalletsApiAxiosParamCreator = function (configuration?: Con
             assertParamExistsAndNotEmpty('createInternalWalletAsset', 'walletId', walletId)
             assertParamExistsAndNotEmpty('createInternalWalletAsset', 'assetId', assetId)
             const localVarPath = `/internal_wallets/{walletId}/{assetId}`
-                .replace(`{${"walletId"}}`, encodeURIComponent(String(walletId)))
-                .replace(`{${"assetId"}}`, encodeURIComponent(String(assetId)));
+                .replace('{walletId}', encodeURIComponent(String(walletId)))
+                .replace('{assetId}', encodeURIComponent(String(assetId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -122,14 +119,12 @@ export const InternalWalletsApiAxiosParamCreator = function (configuration?: Con
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -150,7 +145,7 @@ export const InternalWalletsApiAxiosParamCreator = function (configuration?: Con
         deleteInternalWallet: async (walletId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             assertParamExistsAndNotEmpty('deleteInternalWallet', 'walletId', walletId)
             const localVarPath = `/internal_wallets/{walletId}`
-                .replace(`{${"walletId"}}`, encodeURIComponent(String(walletId)));
+                .replace('{walletId}', encodeURIComponent(String(walletId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -166,8 +161,8 @@ export const InternalWalletsApiAxiosParamCreator = function (configuration?: Con
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -189,8 +184,8 @@ export const InternalWalletsApiAxiosParamCreator = function (configuration?: Con
             assertParamExistsAndNotEmpty('deleteInternalWalletAsset', 'walletId', walletId)
             assertParamExistsAndNotEmpty('deleteInternalWalletAsset', 'assetId', assetId)
             const localVarPath = `/internal_wallets/{walletId}/{assetId}`
-                .replace(`{${"walletId"}}`, encodeURIComponent(String(walletId)))
-                .replace(`{${"assetId"}}`, encodeURIComponent(String(assetId)));
+                .replace('{walletId}', encodeURIComponent(String(walletId)))
+                .replace('{assetId}', encodeURIComponent(String(assetId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -206,8 +201,8 @@ export const InternalWalletsApiAxiosParamCreator = function (configuration?: Con
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -227,7 +222,7 @@ export const InternalWalletsApiAxiosParamCreator = function (configuration?: Con
         getInternalWallet: async (walletId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             assertParamExistsAndNotEmpty('getInternalWallet', 'walletId', walletId)
             const localVarPath = `/internal_wallets/{walletId}`
-                .replace(`{${"walletId"}}`, encodeURIComponent(String(walletId)));
+                .replace('{walletId}', encodeURIComponent(String(walletId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -243,8 +238,8 @@ export const InternalWalletsApiAxiosParamCreator = function (configuration?: Con
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -266,8 +261,8 @@ export const InternalWalletsApiAxiosParamCreator = function (configuration?: Con
             assertParamExistsAndNotEmpty('getInternalWalletAsset', 'walletId', walletId)
             assertParamExistsAndNotEmpty('getInternalWalletAsset', 'assetId', assetId)
             const localVarPath = `/internal_wallets/{walletId}/{assetId}`
-                .replace(`{${"walletId"}}`, encodeURIComponent(String(walletId)))
-                .replace(`{${"assetId"}}`, encodeURIComponent(String(assetId)));
+                .replace('{walletId}', encodeURIComponent(String(walletId)))
+                .replace('{assetId}', encodeURIComponent(String(assetId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -283,8 +278,8 @@ export const InternalWalletsApiAxiosParamCreator = function (configuration?: Con
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -306,7 +301,7 @@ export const InternalWalletsApiAxiosParamCreator = function (configuration?: Con
         getInternalWalletAssetsPaginated: async (walletId: string, pageSize?: number, pageCursor?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             assertParamExistsAndNotEmpty('getInternalWalletAssetsPaginated', 'walletId', walletId)
             const localVarPath = `/internal_wallets/{walletId}/assets`
-                .replace(`{${"walletId"}}`, encodeURIComponent(String(walletId)));
+                .replace('{walletId}', encodeURIComponent(String(walletId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -330,8 +325,8 @@ export const InternalWalletsApiAxiosParamCreator = function (configuration?: Con
                 localVarQueryParameter['pageCursor'] = pageCursor;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -364,8 +359,8 @@ export const InternalWalletsApiAxiosParamCreator = function (configuration?: Con
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -388,7 +383,7 @@ export const InternalWalletsApiAxiosParamCreator = function (configuration?: Con
             assertParamExists('setCustomerRefIdForInternalWallet', 'setCustomerRefIdRequest', setCustomerRefIdRequest)
             assertParamExistsAndNotEmpty('setCustomerRefIdForInternalWallet', 'walletId', walletId)
             const localVarPath = `/internal_wallets/{walletId}/set_customer_ref_id`
-                .replace(`{${"walletId"}}`, encodeURIComponent(String(walletId)));
+                .replace('{walletId}', encodeURIComponent(String(walletId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -404,14 +399,12 @@ export const InternalWalletsApiAxiosParamCreator = function (configuration?: Con
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -427,7 +420,6 @@ export const InternalWalletsApiAxiosParamCreator = function (configuration?: Con
 
 /**
  * InternalWalletsApi - functional programming interface
- * @export
  */
 export const InternalWalletsApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = InternalWalletsApiAxiosParamCreator(configuration)
@@ -563,7 +555,6 @@ export const InternalWalletsApiFp = function(configuration?: Configuration) {
 
 /**
  * InternalWalletsApi - factory interface
- * @export
  */
 export const InternalWalletsApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = InternalWalletsApiFp(configuration)
@@ -662,191 +653,121 @@ export const InternalWalletsApiFactory = function (configuration?: Configuration
 
 /**
  * Request parameters for createInternalWallet operation in InternalWalletsApi.
- * @export
- * @interface InternalWalletsApiCreateInternalWalletRequest
  */
 export interface InternalWalletsApiCreateInternalWalletRequest {
-    /**
-     * 
-     * @type {CreateWalletRequest}
-     * @memberof InternalWalletsApiCreateInternalWallet
-     */
     readonly createWalletRequest?: CreateWalletRequest
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof InternalWalletsApiCreateInternalWallet
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for createInternalWalletAsset operation in InternalWalletsApi.
- * @export
- * @interface InternalWalletsApiCreateInternalWalletAssetRequest
  */
 export interface InternalWalletsApiCreateInternalWalletAssetRequest {
     /**
      * The ID of the wallet
-     * @type {string}
-     * @memberof InternalWalletsApiCreateInternalWalletAsset
      */
     readonly walletId: string
 
     /**
      * The ID of the asset to add
-     * @type {string}
-     * @memberof InternalWalletsApiCreateInternalWalletAsset
      */
     readonly assetId: string
 
-    /**
-     * 
-     * @type {CreateInternalWalletAssetRequest}
-     * @memberof InternalWalletsApiCreateInternalWalletAsset
-     */
     readonly createInternalWalletAssetRequest?: CreateInternalWalletAssetRequest
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof InternalWalletsApiCreateInternalWalletAsset
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for deleteInternalWallet operation in InternalWalletsApi.
- * @export
- * @interface InternalWalletsApiDeleteInternalWalletRequest
  */
 export interface InternalWalletsApiDeleteInternalWalletRequest {
     /**
      * The ID of the wallet to delete
-     * @type {string}
-     * @memberof InternalWalletsApiDeleteInternalWallet
      */
     readonly walletId: string
 }
 
 /**
  * Request parameters for deleteInternalWalletAsset operation in InternalWalletsApi.
- * @export
- * @interface InternalWalletsApiDeleteInternalWalletAssetRequest
  */
 export interface InternalWalletsApiDeleteInternalWalletAssetRequest {
     /**
      * The ID of the wallet
-     * @type {string}
-     * @memberof InternalWalletsApiDeleteInternalWalletAsset
      */
     readonly walletId: string
 
     /**
      * The ID of the asset to delete
-     * @type {string}
-     * @memberof InternalWalletsApiDeleteInternalWalletAsset
      */
     readonly assetId: string
 }
 
 /**
  * Request parameters for getInternalWallet operation in InternalWalletsApi.
- * @export
- * @interface InternalWalletsApiGetInternalWalletRequest
  */
 export interface InternalWalletsApiGetInternalWalletRequest {
     /**
      * The ID of the wallet to return
-     * @type {string}
-     * @memberof InternalWalletsApiGetInternalWallet
      */
     readonly walletId: string
 }
 
 /**
  * Request parameters for getInternalWalletAsset operation in InternalWalletsApi.
- * @export
- * @interface InternalWalletsApiGetInternalWalletAssetRequest
  */
 export interface InternalWalletsApiGetInternalWalletAssetRequest {
     /**
      * The ID of the wallet
-     * @type {string}
-     * @memberof InternalWalletsApiGetInternalWalletAsset
      */
     readonly walletId: string
 
     /**
      * The ID of the asset to return
-     * @type {string}
-     * @memberof InternalWalletsApiGetInternalWalletAsset
      */
     readonly assetId: string
 }
 
 /**
  * Request parameters for getInternalWalletAssetsPaginated operation in InternalWalletsApi.
- * @export
- * @interface InternalWalletsApiGetInternalWalletAssetsPaginatedRequest
  */
 export interface InternalWalletsApiGetInternalWalletAssetsPaginatedRequest {
     /**
      * The ID of the internal wallet to return assets for
-     * @type {string}
-     * @memberof InternalWalletsApiGetInternalWalletAssetsPaginated
      */
     readonly walletId: string
 
-    /**
-     * 
-     * @type {number}
-     * @memberof InternalWalletsApiGetInternalWalletAssetsPaginated
-     */
     readonly pageSize?: number
 
-    /**
-     * 
-     * @type {string}
-     * @memberof InternalWalletsApiGetInternalWalletAssetsPaginated
-     */
     readonly pageCursor?: string
 }
 
 /**
  * Request parameters for setCustomerRefIdForInternalWallet operation in InternalWalletsApi.
- * @export
- * @interface InternalWalletsApiSetCustomerRefIdForInternalWalletRequest
  */
 export interface InternalWalletsApiSetCustomerRefIdForInternalWalletRequest {
-    /**
-     * 
-     * @type {SetCustomerRefIdRequest}
-     * @memberof InternalWalletsApiSetCustomerRefIdForInternalWallet
-     */
     readonly setCustomerRefIdRequest: SetCustomerRefIdRequest
 
     /**
      * The wallet ID
-     * @type {string}
-     * @memberof InternalWalletsApiSetCustomerRefIdForInternalWallet
      */
     readonly walletId: string
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof InternalWalletsApiSetCustomerRefIdForInternalWallet
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * InternalWalletsApi - object-oriented interface
- * @export
- * @class InternalWalletsApi
- * @extends {BaseAPI}
  */
 export class InternalWalletsApi extends BaseAPI {
     /**
@@ -855,7 +776,6 @@ export class InternalWalletsApi extends BaseAPI {
      * @param {InternalWalletsApiCreateInternalWalletRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof InternalWalletsApi
      */
     public createInternalWallet(requestParameters: InternalWalletsApiCreateInternalWalletRequest = {}) {
         return InternalWalletsApiFp(this.configuration).createInternalWallet(requestParameters.createWalletRequest, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -867,7 +787,6 @@ export class InternalWalletsApi extends BaseAPI {
      * @param {InternalWalletsApiCreateInternalWalletAssetRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof InternalWalletsApi
      */
     public createInternalWalletAsset(requestParameters: InternalWalletsApiCreateInternalWalletAssetRequest) {
         return InternalWalletsApiFp(this.configuration).createInternalWalletAsset(requestParameters.walletId, requestParameters.assetId, requestParameters.createInternalWalletAssetRequest, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -879,7 +798,6 @@ export class InternalWalletsApi extends BaseAPI {
      * @param {InternalWalletsApiDeleteInternalWalletRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof InternalWalletsApi
      */
     public deleteInternalWallet(requestParameters: InternalWalletsApiDeleteInternalWalletRequest) {
         return InternalWalletsApiFp(this.configuration).deleteInternalWallet(requestParameters.walletId).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -891,7 +809,6 @@ export class InternalWalletsApi extends BaseAPI {
      * @param {InternalWalletsApiDeleteInternalWalletAssetRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof InternalWalletsApi
      */
     public deleteInternalWalletAsset(requestParameters: InternalWalletsApiDeleteInternalWalletAssetRequest) {
         return InternalWalletsApiFp(this.configuration).deleteInternalWalletAsset(requestParameters.walletId, requestParameters.assetId).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -903,7 +820,6 @@ export class InternalWalletsApi extends BaseAPI {
      * @param {InternalWalletsApiGetInternalWalletRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof InternalWalletsApi
      */
     public getInternalWallet(requestParameters: InternalWalletsApiGetInternalWalletRequest) {
         return InternalWalletsApiFp(this.configuration).getInternalWallet(requestParameters.walletId).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -915,7 +831,6 @@ export class InternalWalletsApi extends BaseAPI {
      * @param {InternalWalletsApiGetInternalWalletAssetRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof InternalWalletsApi
      */
     public getInternalWalletAsset(requestParameters: InternalWalletsApiGetInternalWalletAssetRequest) {
         return InternalWalletsApiFp(this.configuration).getInternalWalletAsset(requestParameters.walletId, requestParameters.assetId).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -927,7 +842,6 @@ export class InternalWalletsApi extends BaseAPI {
      * @param {InternalWalletsApiGetInternalWalletAssetsPaginatedRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof InternalWalletsApi
      */
     public getInternalWalletAssetsPaginated(requestParameters: InternalWalletsApiGetInternalWalletAssetsPaginatedRequest) {
         return InternalWalletsApiFp(this.configuration).getInternalWalletAssetsPaginated(requestParameters.walletId, requestParameters.pageSize, requestParameters.pageCursor).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -938,7 +852,6 @@ export class InternalWalletsApi extends BaseAPI {
      * @summary List internal wallets
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof InternalWalletsApi
      */
     public getInternalWallets() {
         return InternalWalletsApiFp(this.configuration).getInternalWallets().then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -950,7 +863,6 @@ export class InternalWalletsApi extends BaseAPI {
      * @param {InternalWalletsApiSetCustomerRefIdForInternalWalletRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof InternalWalletsApi
      */
     public setCustomerRefIdForInternalWallet(requestParameters: InternalWalletsApiSetCustomerRefIdForInternalWalletRequest) {
         return InternalWalletsApiFp(this.configuration).setCustomerRefIdForInternalWallet(requestParameters.setCustomerRefIdRequest, requestParameters.walletId, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);

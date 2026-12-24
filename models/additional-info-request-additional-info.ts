@@ -15,67 +15,69 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { AbaPaymentInfo } from './aba-payment-info';
+import type { AbaPaymentInfo } from './aba-payment-info';
 // May contain unused imports in some cases
 // @ts-ignore
-import { AchPaymentInfo } from './ach-payment-info';
+import type { AchPaymentInfo } from './ach-payment-info';
 // May contain unused imports in some cases
 // @ts-ignore
-import { ChapsPaymentInfo } from './chaps-payment-info';
+import type { ChapsPaymentInfo } from './chaps-payment-info';
 // May contain unused imports in some cases
 // @ts-ignore
-import { CipsPaymentInfo } from './cips-payment-info';
+import type { CipsPaymentInfo } from './cips-payment-info';
 // May contain unused imports in some cases
 // @ts-ignore
-import { FpsHkPaymentInfo } from './fps-hk-payment-info';
+import type { FedwirePaymentInfo } from './fedwire-payment-info';
 // May contain unused imports in some cases
 // @ts-ignore
-import { FpsUkPaymentInfo } from './fps-uk-payment-info';
+import type { FpsHkPaymentInfo } from './fps-hk-payment-info';
 // May contain unused imports in some cases
 // @ts-ignore
-import { IbanPaymentInfo } from './iban-payment-info';
+import type { FpsUkPaymentInfo } from './fps-uk-payment-info';
 // May contain unused imports in some cases
 // @ts-ignore
-import { InstaPayPaymentInfo } from './insta-pay-payment-info';
+import type { IbanPaymentInfo } from './iban-payment-info';
 // May contain unused imports in some cases
 // @ts-ignore
-import { InteracPaymentInfo } from './interac-payment-info';
+import type { InstaPayPaymentInfo } from './insta-pay-payment-info';
 // May contain unused imports in some cases
 // @ts-ignore
-import { LbtPaymentInfo } from './lbt-payment-info';
+import type { InteracPaymentInfo } from './interac-payment-info';
 // May contain unused imports in some cases
 // @ts-ignore
-import { MomoPaymentInfo } from './momo-payment-info';
+import type { LbtPaymentInfo } from './lbt-payment-info';
 // May contain unused imports in some cases
 // @ts-ignore
-import { NequiPaymentInfo } from './nequi-payment-info';
+import type { MomoPaymentInfo } from './momo-payment-info';
 // May contain unused imports in some cases
 // @ts-ignore
-import { PayidPaymentInfo } from './payid-payment-info';
+import type { NequiPaymentInfo } from './nequi-payment-info';
 // May contain unused imports in some cases
 // @ts-ignore
-import { PesonetPaymentInfo } from './pesonet-payment-info';
+import type { PayidPaymentInfo } from './payid-payment-info';
 // May contain unused imports in some cases
 // @ts-ignore
-import { PixPaymentInfo } from './pix-payment-info';
+import type { PesonetPaymentInfo } from './pesonet-payment-info';
 // May contain unused imports in some cases
 // @ts-ignore
-import { SepaPaymentInfo } from './sepa-payment-info';
+import type { PixPaymentInfo } from './pix-payment-info';
 // May contain unused imports in some cases
 // @ts-ignore
-import { SpeiAdvancedPaymentInfo } from './spei-advanced-payment-info';
+import type { SepaPaymentInfo } from './sepa-payment-info';
 // May contain unused imports in some cases
 // @ts-ignore
-import { SpeiBasicPaymentInfo } from './spei-basic-payment-info';
+import type { SpeiAdvancedPaymentInfo } from './spei-advanced-payment-info';
 // May contain unused imports in some cases
 // @ts-ignore
-import { UsWirePaymentInfo } from './us-wire-payment-info';
+import type { SpeiBasicPaymentInfo } from './spei-basic-payment-info';
+// May contain unused imports in some cases
+// @ts-ignore
+import type { UsWirePaymentInfo } from './us-wire-payment-info';
 
 /**
  * @type AdditionalInfoRequestAdditionalInfo
  * Additional payment information based on the payment rail type
- * @export
  */
-export type AdditionalInfoRequestAdditionalInfo = AbaPaymentInfo | AchPaymentInfo | ChapsPaymentInfo | CipsPaymentInfo | FpsHkPaymentInfo | FpsUkPaymentInfo | IbanPaymentInfo | InstaPayPaymentInfo | InteracPaymentInfo | LbtPaymentInfo | MomoPaymentInfo | NequiPaymentInfo | PayidPaymentInfo | PesonetPaymentInfo | PixPaymentInfo | SepaPaymentInfo | SpeiAdvancedPaymentInfo | SpeiBasicPaymentInfo | UsWirePaymentInfo;
+export type AdditionalInfoRequestAdditionalInfo = AbaPaymentInfo | AchPaymentInfo | ChapsPaymentInfo | CipsPaymentInfo | FedwirePaymentInfo | FpsHkPaymentInfo | FpsUkPaymentInfo | IbanPaymentInfo | InstaPayPaymentInfo | InteracPaymentInfo | LbtPaymentInfo | MomoPaymentInfo | NequiPaymentInfo | PayidPaymentInfo | PesonetPaymentInfo | PixPaymentInfo | SepaPaymentInfo | SpeiAdvancedPaymentInfo | SpeiBasicPaymentInfo | UsWirePaymentInfo;
 
 

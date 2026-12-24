@@ -15,30 +15,16 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { AuditLogsData } from './audit-logs-data';
+import type { AuditLogsData } from './audit-logs-data';
 
-/**
- * 
- * @export
- * @interface GetAuditLogsResponse
- */
 export interface GetAuditLogsResponse {
-    /**
-     * 
-     * @type {AuditLogsData}
-     * @memberof GetAuditLogsResponse
-     */
     'data'?: AuditLogsData;
     /**
      * Cursor to pass as pageCursor in the next request. Null when no further pages exist.
-     * @type {string}
-     * @memberof GetAuditLogsResponse
      */
     'next'?: string | null;
     /**
      * Deprecated. Use next instead.
-     * @type {string}
-     * @memberof GetAuditLogsResponse
      * @deprecated
      */
     'cursor'?: string | null;

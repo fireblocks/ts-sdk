@@ -15,26 +15,25 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { ExecutionResponseBaseDetails } from './execution-response-base-details';
+import type { ExecutionResponseBaseDetails } from './execution-response-base-details';
 // May contain unused imports in some cases
 // @ts-ignore
-import { LimitTypeDetails } from './limit-type-details';
+import type { LimitTypeDetails } from './limit-type-details';
 // May contain unused imports in some cases
 // @ts-ignore
-import { LimitTypeEnum } from './limit-type-enum';
+import type { LimitTypeEnum } from './limit-type-enum';
 // May contain unused imports in some cases
 // @ts-ignore
-import { Side } from './side';
+import type { Side } from './side';
 // May contain unused imports in some cases
 // @ts-ignore
-import { TimeInForce } from './time-in-force';
+import type { TimeInForce } from './time-in-force';
 // May contain unused imports in some cases
 // @ts-ignore
-import { TransferRail } from './transfer-rail';
+import type { TransferRail } from './transfer-rail';
 
 /**
  * @type LimitExecutionResponseDetails
- * @export
  */
 export type LimitExecutionResponseDetails = ExecutionResponseBaseDetails & LimitTypeDetails;
 

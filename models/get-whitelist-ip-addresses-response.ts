@@ -14,22 +14,13 @@
 
 
 
-/**
- * 
- * @export
- * @interface GetWhitelistIpAddressesResponse
- */
 export interface GetWhitelistIpAddressesResponse {
     /**
      * The ID of the user
-     * @type {string}
-     * @memberof GetWhitelistIpAddressesResponse
      */
     'userId'?: string;
     /**
      * Allowlist entries. Each item is an IPv4 address (10.0.0.1), an IPv4 CIDR (10.0.0.0/24), an IPv4 range (10.0.0.1-10.0.0.50), or an IPv6 address (2001:db8::1).
-     * @type {Array<string>}
-     * @memberof GetWhitelistIpAddressesResponse
      */
     'whitelistedIps'?: Array<string> | null;
 }

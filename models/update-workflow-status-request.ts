@@ -15,19 +15,12 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { WorkflowStatusEnum } from './workflow-status-enum';
+import type { WorkflowStatusEnum } from './workflow-status-enum';
 
 /**
  * Request to change a workflow\'s status.
- * @export
- * @interface UpdateWorkflowStatusRequest
  */
 export interface UpdateWorkflowStatusRequest {
-    /**
-     * 
-     * @type {WorkflowStatusEnum}
-     * @memberof UpdateWorkflowStatusRequest
-     */
     'status': WorkflowStatusEnum;
 }
 

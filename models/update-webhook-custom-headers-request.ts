@@ -15,25 +15,16 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { WebhookCustomHeadersMapUpdate } from './webhook-custom-headers-map-update';
+import type { WebhookCustomHeadersMapUpdate } from './webhook-custom-headers-map-update';
 
 /**
  * A partial update. Every field is optional and an omitted field is left as it is. A change to `headers` applies to every webhook and OAuth credential set using the set.
- * @export
- * @interface UpdateWebhookCustomHeadersRequest
  */
 export interface UpdateWebhookCustomHeadersRequest {
     /**
      * A label for this set. Omit to leave it unchanged.
-     * @type {string}
-     * @memberof UpdateWebhookCustomHeadersRequest
      */
     'name'?: string;
-    /**
-     * 
-     * @type {WebhookCustomHeadersMapUpdate}
-     * @memberof UpdateWebhookCustomHeadersRequest
-     */
     'headers'?: WebhookCustomHeadersMapUpdate;
 }
 

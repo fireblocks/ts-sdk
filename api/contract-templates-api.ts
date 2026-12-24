@@ -22,31 +22,30 @@ import { convertToFireblocksResponse } from "../response/fireblocksResponse";
 import { URL, URLSearchParams } from 'url';
 // Some imports not used depending on template conditions
 // @ts-ignore
-import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction } from '../common';
+import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction, replaceWithSerializableTypeIfNeeded } from '../common';
 import { assertParamExistsAndNotEmpty } from '../utils/validation_utils';
 // @ts-ignore
-import { BASE_PATH, COLLECTION_FORMATS, RequestArgs, BaseAPI, RequiredError, operationServerMap } from '../base';
+import { BASE_PATH, COLLECTION_FORMATS, type RequestArgs, BaseAPI, RequiredError, operationServerMap } from '../base';
 // @ts-ignore
-import { AbiFunction } from '../models';
+import type { AbiFunction } from '../models';
 // @ts-ignore
-import { ContractDeployRequest } from '../models';
+import type { ContractDeployRequest } from '../models';
 // @ts-ignore
-import { ContractDeployResponse } from '../models';
+import type { ContractDeployResponse } from '../models';
 // @ts-ignore
-import { ContractTemplateDto } from '../models';
+import type { ContractTemplateDto } from '../models';
 // @ts-ignore
-import { ContractUploadRequest } from '../models';
+import type { ContractUploadRequest } from '../models';
 // @ts-ignore
-import { ErrorSchema } from '../models';
+import type { ErrorSchema } from '../models';
 // @ts-ignore
-import { HttpContractDoesNotExistError } from '../models';
+import type { HttpContractDoesNotExistError } from '../models';
 // @ts-ignore
-import { SupportedBlockChainsResponse } from '../models';
+import type { SupportedBlockChainsResponse } from '../models';
 // @ts-ignore
-import { TemplatesPaginatedResponse } from '../models';
+import type { TemplatesPaginatedResponse } from '../models';
 /**
  * ContractTemplatesApi - axios parameter creator
- * @export
  */
 export const ContractTemplatesApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
@@ -60,7 +59,7 @@ export const ContractTemplatesApiAxiosParamCreator = function (configuration?: C
         deleteContractTemplateById: async (contractTemplateId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             assertParamExistsAndNotEmpty('deleteContractTemplateById', 'contractTemplateId', contractTemplateId)
             const localVarPath = `/tokenization/templates/{contractTemplateId}`
-                .replace(`{${"contractTemplateId"}}`, encodeURIComponent(String(contractTemplateId)));
+                .replace('{contractTemplateId}', encodeURIComponent(String(contractTemplateId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -76,8 +75,8 @@ export const ContractTemplatesApiAxiosParamCreator = function (configuration?: C
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -100,7 +99,7 @@ export const ContractTemplatesApiAxiosParamCreator = function (configuration?: C
             assertParamExists('deployContract', 'contractDeployRequest', contractDeployRequest)
             assertParamExistsAndNotEmpty('deployContract', 'contractTemplateId', contractTemplateId)
             const localVarPath = `/tokenization/templates/{contractTemplateId}/deploy`
-                .replace(`{${"contractTemplateId"}}`, encodeURIComponent(String(contractTemplateId)));
+                .replace('{contractTemplateId}', encodeURIComponent(String(contractTemplateId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -116,14 +115,12 @@ export const ContractTemplatesApiAxiosParamCreator = function (configuration?: C
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -145,7 +142,7 @@ export const ContractTemplatesApiAxiosParamCreator = function (configuration?: C
         getConstructorByContractTemplateId: async (contractTemplateId: string, withDocs?: boolean, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             assertParamExistsAndNotEmpty('getConstructorByContractTemplateId', 'contractTemplateId', contractTemplateId)
             const localVarPath = `/tokenization/templates/{contractTemplateId}/constructor`
-                .replace(`{${"contractTemplateId"}}`, encodeURIComponent(String(contractTemplateId)));
+                .replace('{contractTemplateId}', encodeURIComponent(String(contractTemplateId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -165,8 +162,8 @@ export const ContractTemplatesApiAxiosParamCreator = function (configuration?: C
                 localVarQueryParameter['withDocs'] = withDocs;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -186,7 +183,7 @@ export const ContractTemplatesApiAxiosParamCreator = function (configuration?: C
         getContractTemplateById: async (contractTemplateId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             assertParamExistsAndNotEmpty('getContractTemplateById', 'contractTemplateId', contractTemplateId)
             const localVarPath = `/tokenization/templates/{contractTemplateId}`
-                .replace(`{${"contractTemplateId"}}`, encodeURIComponent(String(contractTemplateId)));
+                .replace('{contractTemplateId}', encodeURIComponent(String(contractTemplateId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -202,8 +199,8 @@ export const ContractTemplatesApiAxiosParamCreator = function (configuration?: C
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -266,8 +263,8 @@ export const ContractTemplatesApiAxiosParamCreator = function (configuration?: C
                 localVarQueryParameter['initializationPhase'] = initializationPhase;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -289,7 +286,7 @@ export const ContractTemplatesApiAxiosParamCreator = function (configuration?: C
             assertParamExistsAndNotEmpty('getFunctionAbiByContractTemplateId', 'contractTemplateId', contractTemplateId)
             assertParamExistsAndNotEmpty('getFunctionAbiByContractTemplateId', 'functionSignature', functionSignature)
             const localVarPath = `/tokenization/templates/{contractTemplateId}/function`
-                .replace(`{${"contractTemplateId"}}`, encodeURIComponent(String(contractTemplateId)));
+                .replace('{contractTemplateId}', encodeURIComponent(String(contractTemplateId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -309,8 +306,8 @@ export const ContractTemplatesApiAxiosParamCreator = function (configuration?: C
                 localVarQueryParameter['functionSignature'] = functionSignature;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -330,7 +327,7 @@ export const ContractTemplatesApiAxiosParamCreator = function (configuration?: C
         getSupportedBlockchainsByTemplateId: async (contractTemplateId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             assertParamExistsAndNotEmpty('getSupportedBlockchainsByTemplateId', 'contractTemplateId', contractTemplateId)
             const localVarPath = `/tokenization/templates/{contractTemplateId}/supported_blockchains`
-                .replace(`{${"contractTemplateId"}}`, encodeURIComponent(String(contractTemplateId)));
+                .replace('{contractTemplateId}', encodeURIComponent(String(contractTemplateId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -346,8 +343,8 @@ export const ContractTemplatesApiAxiosParamCreator = function (configuration?: C
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -383,14 +380,12 @@ export const ContractTemplatesApiAxiosParamCreator = function (configuration?: C
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -406,7 +401,6 @@ export const ContractTemplatesApiAxiosParamCreator = function (configuration?: C
 
 /**
  * ContractTemplatesApi - functional programming interface
- * @export
  */
 export const ContractTemplatesApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = ContractTemplatesApiAxiosParamCreator(configuration)
@@ -530,7 +524,6 @@ export const ContractTemplatesApiFp = function(configuration?: Configuration) {
 
 /**
  * ContractTemplatesApi - factory interface
- * @export
  */
 export const ContractTemplatesApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = ContractTemplatesApiFp(configuration)
@@ -620,191 +613,127 @@ export const ContractTemplatesApiFactory = function (configuration?: Configurati
 
 /**
  * Request parameters for deleteContractTemplateById operation in ContractTemplatesApi.
- * @export
- * @interface ContractTemplatesApiDeleteContractTemplateByIdRequest
  */
 export interface ContractTemplatesApiDeleteContractTemplateByIdRequest {
     /**
      * The Contract Template identifier
-     * @type {string}
-     * @memberof ContractTemplatesApiDeleteContractTemplateById
      */
     readonly contractTemplateId: string
 }
 
 /**
  * Request parameters for deployContract operation in ContractTemplatesApi.
- * @export
- * @interface ContractTemplatesApiDeployContractRequest
  */
 export interface ContractTemplatesApiDeployContractRequest {
-    /**
-     * 
-     * @type {ContractDeployRequest}
-     * @memberof ContractTemplatesApiDeployContract
-     */
     readonly contractDeployRequest: ContractDeployRequest
 
     /**
      * The Contract Template identifier
-     * @type {string}
-     * @memberof ContractTemplatesApiDeployContract
      */
     readonly contractTemplateId: string
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof ContractTemplatesApiDeployContract
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for getConstructorByContractTemplateId operation in ContractTemplatesApi.
- * @export
- * @interface ContractTemplatesApiGetConstructorByContractTemplateIdRequest
  */
 export interface ContractTemplatesApiGetConstructorByContractTemplateIdRequest {
     /**
      * The Contract Template identifier
-     * @type {string}
-     * @memberof ContractTemplatesApiGetConstructorByContractTemplateId
      */
     readonly contractTemplateId: string
 
     /**
      * true if you want to get the abi with its docs
-     * @type {boolean}
-     * @memberof ContractTemplatesApiGetConstructorByContractTemplateId
      */
     readonly withDocs?: boolean
 }
 
 /**
  * Request parameters for getContractTemplateById operation in ContractTemplatesApi.
- * @export
- * @interface ContractTemplatesApiGetContractTemplateByIdRequest
  */
 export interface ContractTemplatesApiGetContractTemplateByIdRequest {
     /**
      * The Contract Template identifier
-     * @type {string}
-     * @memberof ContractTemplatesApiGetContractTemplateById
      */
     readonly contractTemplateId: string
 }
 
 /**
  * Request parameters for getContractTemplates operation in ContractTemplatesApi.
- * @export
- * @interface ContractTemplatesApiGetContractTemplatesRequest
  */
 export interface ContractTemplatesApiGetContractTemplatesRequest {
     /**
      * Items per page (max 100)
-     * @type {number}
-     * @memberof ContractTemplatesApiGetContractTemplates
      */
     readonly limit?: number
 
     /**
      * Paging offset
-     * @type {number}
-     * @memberof ContractTemplatesApiGetContractTemplates
      */
     readonly offset?: number
 
     /**
      * Page cursor to get the next page
-     * @type {string}
-     * @memberof ContractTemplatesApiGetContractTemplates
      */
     readonly pageCursor?: string
 
     /**
      * Number of items per page, requesting more then max will return max items
-     * @type {number}
-     * @memberof ContractTemplatesApiGetContractTemplates
      */
     readonly pageSize?: number
 
     /**
      * The type of the contract templates you wish to retrieve. Can accept one type, more or none
-     * @type {'FUNGIBLE_TOKEN' | 'NON_FUNGIBLE_TOKEN' | 'TOKEN_UTILITY'}
-     * @memberof ContractTemplatesApiGetContractTemplates
      */
     readonly type?: GetContractTemplatesTypeEnum
 
     /**
      * For standalone contracts use ON_DEPLOYMENT and for contracts that are behind proxies use POST_DEPLOYMENT
-     * @type {'ON_DEPLOYMENT' | 'POST_DEPLOYMENT'}
-     * @memberof ContractTemplatesApiGetContractTemplates
      */
     readonly initializationPhase?: GetContractTemplatesInitializationPhaseEnum
 }
 
 /**
  * Request parameters for getFunctionAbiByContractTemplateId operation in ContractTemplatesApi.
- * @export
- * @interface ContractTemplatesApiGetFunctionAbiByContractTemplateIdRequest
  */
 export interface ContractTemplatesApiGetFunctionAbiByContractTemplateIdRequest {
     /**
      * The Contract Template identifier
-     * @type {string}
-     * @memberof ContractTemplatesApiGetFunctionAbiByContractTemplateId
      */
     readonly contractTemplateId: string
 
-    /**
-     * 
-     * @type {string}
-     * @memberof ContractTemplatesApiGetFunctionAbiByContractTemplateId
-     */
     readonly functionSignature: string
 }
 
 /**
  * Request parameters for getSupportedBlockchainsByTemplateId operation in ContractTemplatesApi.
- * @export
- * @interface ContractTemplatesApiGetSupportedBlockchainsByTemplateIdRequest
  */
 export interface ContractTemplatesApiGetSupportedBlockchainsByTemplateIdRequest {
     /**
      * The Contract Template identifier
-     * @type {string}
-     * @memberof ContractTemplatesApiGetSupportedBlockchainsByTemplateId
      */
     readonly contractTemplateId: string
 }
 
 /**
  * Request parameters for uploadContractTemplate operation in ContractTemplatesApi.
- * @export
- * @interface ContractTemplatesApiUploadContractTemplateRequest
  */
 export interface ContractTemplatesApiUploadContractTemplateRequest {
-    /**
-     * 
-     * @type {ContractUploadRequest}
-     * @memberof ContractTemplatesApiUploadContractTemplate
-     */
     readonly contractUploadRequest: ContractUploadRequest
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof ContractTemplatesApiUploadContractTemplate
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * ContractTemplatesApi - object-oriented interface
- * @export
- * @class ContractTemplatesApi
- * @extends {BaseAPI}
  */
 export class ContractTemplatesApi extends BaseAPI {
     /**
@@ -813,7 +742,6 @@ export class ContractTemplatesApi extends BaseAPI {
      * @param {ContractTemplatesApiDeleteContractTemplateByIdRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof ContractTemplatesApi
      */
     public deleteContractTemplateById(requestParameters: ContractTemplatesApiDeleteContractTemplateByIdRequest) {
         return ContractTemplatesApiFp(this.configuration).deleteContractTemplateById(requestParameters.contractTemplateId).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -825,7 +753,6 @@ export class ContractTemplatesApi extends BaseAPI {
      * @param {ContractTemplatesApiDeployContractRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof ContractTemplatesApi
      */
     public deployContract(requestParameters: ContractTemplatesApiDeployContractRequest) {
         return ContractTemplatesApiFp(this.configuration).deployContract(requestParameters.contractDeployRequest, requestParameters.contractTemplateId, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -837,7 +764,6 @@ export class ContractTemplatesApi extends BaseAPI {
      * @param {ContractTemplatesApiGetConstructorByContractTemplateIdRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof ContractTemplatesApi
      */
     public getConstructorByContractTemplateId(requestParameters: ContractTemplatesApiGetConstructorByContractTemplateIdRequest) {
         return ContractTemplatesApiFp(this.configuration).getConstructorByContractTemplateId(requestParameters.contractTemplateId, requestParameters.withDocs).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -849,7 +775,6 @@ export class ContractTemplatesApi extends BaseAPI {
      * @param {ContractTemplatesApiGetContractTemplateByIdRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof ContractTemplatesApi
      */
     public getContractTemplateById(requestParameters: ContractTemplatesApiGetContractTemplateByIdRequest) {
         return ContractTemplatesApiFp(this.configuration).getContractTemplateById(requestParameters.contractTemplateId).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -861,7 +786,6 @@ export class ContractTemplatesApi extends BaseAPI {
      * @param {ContractTemplatesApiGetContractTemplatesRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof ContractTemplatesApi
      */
     public getContractTemplates(requestParameters: ContractTemplatesApiGetContractTemplatesRequest = {}) {
         return ContractTemplatesApiFp(this.configuration).getContractTemplates(requestParameters.limit, requestParameters.offset, requestParameters.pageCursor, requestParameters.pageSize, requestParameters.type, requestParameters.initializationPhase).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -873,7 +797,6 @@ export class ContractTemplatesApi extends BaseAPI {
      * @param {ContractTemplatesApiGetFunctionAbiByContractTemplateIdRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof ContractTemplatesApi
      */
     public getFunctionAbiByContractTemplateId(requestParameters: ContractTemplatesApiGetFunctionAbiByContractTemplateIdRequest) {
         return ContractTemplatesApiFp(this.configuration).getFunctionAbiByContractTemplateId(requestParameters.contractTemplateId, requestParameters.functionSignature).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -885,7 +808,6 @@ export class ContractTemplatesApi extends BaseAPI {
      * @param {ContractTemplatesApiGetSupportedBlockchainsByTemplateIdRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof ContractTemplatesApi
      */
     public getSupportedBlockchainsByTemplateId(requestParameters: ContractTemplatesApiGetSupportedBlockchainsByTemplateIdRequest) {
         return ContractTemplatesApiFp(this.configuration).getSupportedBlockchainsByTemplateId(requestParameters.contractTemplateId).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -897,27 +819,20 @@ export class ContractTemplatesApi extends BaseAPI {
      * @param {ContractTemplatesApiUploadContractTemplateRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof ContractTemplatesApi
      */
     public uploadContractTemplate(requestParameters: ContractTemplatesApiUploadContractTemplateRequest) {
         return ContractTemplatesApiFp(this.configuration).uploadContractTemplate(requestParameters.contractUploadRequest, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
     }
 }
 
-/**
- * @export
- */
 export const GetContractTemplatesTypeEnum = {
     FungibleToken: 'FUNGIBLE_TOKEN',
     NonFungibleToken: 'NON_FUNGIBLE_TOKEN',
-    TokenUtility: 'TOKEN_UTILITY'
+    TokenUtility: 'TOKEN_UTILITY',
 } as const;
 export type GetContractTemplatesTypeEnum = typeof GetContractTemplatesTypeEnum[keyof typeof GetContractTemplatesTypeEnum];
-/**
- * @export
- */
 export const GetContractTemplatesInitializationPhaseEnum = {
     OnDeployment: 'ON_DEPLOYMENT',
-    PostDeployment: 'POST_DEPLOYMENT'
+    PostDeployment: 'POST_DEPLOYMENT',
 } as const;
 export type GetContractTemplatesInitializationPhaseEnum = typeof GetContractTemplatesInitializationPhaseEnum[keyof typeof GetContractTemplatesInitializationPhaseEnum];

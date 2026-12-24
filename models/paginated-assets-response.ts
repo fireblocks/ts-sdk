@@ -15,30 +15,16 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { UnmanagedWallet } from './unmanaged-wallet';
+import type { UnmanagedWallet } from './unmanaged-wallet';
 
-/**
- * 
- * @export
- * @interface PaginatedAssetsResponse
- */
 export interface PaginatedAssetsResponse {
-    /**
-     * 
-     * @type {UnmanagedWallet}
-     * @memberof PaginatedAssetsResponse
-     */
     'data': UnmanagedWallet;
     /**
      * Total number of assets in the internal wallet
-     * @type {number}
-     * @memberof PaginatedAssetsResponse
      */
     'total'?: number;
     /**
      * Cursor for the next page of results
-     * @type {string}
-     * @memberof PaginatedAssetsResponse
      */
     'next'?: string;
 }

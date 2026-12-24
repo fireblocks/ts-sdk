@@ -14,40 +14,27 @@
 
 
 
-/**
- * 
- * @export
- * @interface RelatedRequest
- */
 export interface RelatedRequest {
     /**
      * The status of the request
-     * @type {string}
-     * @memberof RelatedRequest
      */
     'status': RelatedRequestStatusEnum;
     /**
      * Indicates whether there is an ongoing action for this position related to this request
-     * @type {boolean}
-     * @memberof RelatedRequest
      */
     'inProgress': boolean;
     /**
      * Amount of tokens
-     * @type {string}
-     * @memberof RelatedRequest
      */
     'amount': string;
     /**
      * The transaction ID of the ongoing request
-     * @type {string}
-     * @memberof RelatedRequest
      */
     'txId': string;
 }
 
 export const RelatedRequestStatusEnum = {
-    Deactivating: 'deactivating'
+    Deactivating: 'deactivating',
 } as const;
 
 export type RelatedRequestStatusEnum = typeof RelatedRequestStatusEnum[keyof typeof RelatedRequestStatusEnum];

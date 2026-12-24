@@ -15,17 +15,16 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { Destination } from './destination';
+import type { Destination } from './destination';
 // May contain unused imports in some cases
 // @ts-ignore
-import { DisbursementAmountInstruction } from './disbursement-amount-instruction';
+import type { DisbursementAmountInstruction } from './disbursement-amount-instruction';
 // May contain unused imports in some cases
 // @ts-ignore
-import { DisbursementPercentageInstruction } from './disbursement-percentage-instruction';
+import type { DisbursementPercentageInstruction } from './disbursement-percentage-instruction';
 
 /**
  * @type DisbursementInstruction
- * @export
  */
 export type DisbursementInstruction = DisbursementAmountInstruction | DisbursementPercentageInstruction;
 

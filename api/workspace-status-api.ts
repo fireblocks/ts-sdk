@@ -22,15 +22,14 @@ import { convertToFireblocksResponse } from "../response/fireblocksResponse";
 import { URL, URLSearchParams } from 'url';
 // Some imports not used depending on template conditions
 // @ts-ignore
-import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction } from '../common';
+import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction, replaceWithSerializableTypeIfNeeded } from '../common';
 import { assertParamExistsAndNotEmpty } from '../utils/validation_utils';
 // @ts-ignore
-import { BASE_PATH, COLLECTION_FORMATS, RequestArgs, BaseAPI, RequiredError, operationServerMap } from '../base';
+import { BASE_PATH, COLLECTION_FORMATS, type RequestArgs, BaseAPI, RequiredError, operationServerMap } from '../base';
 // @ts-ignore
-import { GetWorkspaceStatusResponse } from '../models';
+import type { GetWorkspaceStatusResponse } from '../models';
 /**
  * WorkspaceStatusApi - axios parameter creator
- * @export
  */
 export const WorkspaceStatusApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
@@ -57,8 +56,8 @@ export const WorkspaceStatusApiAxiosParamCreator = function (configuration?: Con
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -73,7 +72,6 @@ export const WorkspaceStatusApiAxiosParamCreator = function (configuration?: Con
 
 /**
  * WorkspaceStatusApi - functional programming interface
- * @export
  */
 export const WorkspaceStatusApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = WorkspaceStatusApiAxiosParamCreator(configuration)
@@ -95,7 +93,6 @@ export const WorkspaceStatusApiFp = function(configuration?: Configuration) {
 
 /**
  * WorkspaceStatusApi - factory interface
- * @export
  */
 export const WorkspaceStatusApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = WorkspaceStatusApiFp(configuration)
@@ -114,9 +111,6 @@ export const WorkspaceStatusApiFactory = function (configuration?: Configuration
 
 /**
  * WorkspaceStatusApi - object-oriented interface
- * @export
- * @class WorkspaceStatusApi
- * @extends {BaseAPI}
  */
 export class WorkspaceStatusApi extends BaseAPI {
     /**
@@ -124,7 +118,6 @@ export class WorkspaceStatusApi extends BaseAPI {
      * @summary Returns current workspace status
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof WorkspaceStatusApi
      */
     public getWorkspaceStatus() {
         return WorkspaceStatusApiFp(this.configuration).getWorkspaceStatus().then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);

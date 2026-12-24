@@ -15,69 +15,40 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { TRLinkDiscoverableStatus } from './trlink-discoverable-status';
+import type { TRLinkDiscoverableStatus } from './trlink-discoverable-status';
 // May contain unused imports in some cases
 // @ts-ignore
-import { TRLinkGeographicAddressRequest } from './trlink-geographic-address-request';
+import type { TRLinkGeographicAddressRequest } from './trlink-geographic-address-request';
 
-/**
- * 
- * @export
- * @interface TRLinkUpdateCustomerRequest
- */
 export interface TRLinkUpdateCustomerRequest {
     /**
      * Short display name (required)
-     * @type {string}
-     * @memberof TRLinkUpdateCustomerRequest
      */
     'shortName': string;
-    /**
-     * 
-     * @type {TRLinkDiscoverableStatus}
-     * @memberof TRLinkUpdateCustomerRequest
-     */
     'discoverable'?: TRLinkDiscoverableStatus | null;
     /**
      * Full legal entity name
-     * @type {string}
-     * @memberof TRLinkUpdateCustomerRequest
      */
     'fullLegalName'?: string | null;
-    /**
-     * 
-     * @type {TRLinkGeographicAddressRequest}
-     * @memberof TRLinkUpdateCustomerRequest
-     */
     'geographicAddress'?: TRLinkGeographicAddressRequest | null;
     /**
      * ISO 3166-1 alpha-2 country code where the entity is registered
-     * @type {string}
-     * @memberof TRLinkUpdateCustomerRequest
      */
     'countryOfRegistration'?: string | null;
     /**
      * National identification, sent as a JSON-encoded string. The server normalizes input into a compact JSON with these optional keys: `nationalIdentifier`, `nationalIdentifierType` (e.g. `LEIX` for an LEI), `countryOfIssue` (ISO 3166-1 alpha-2), `registrationAuthority`. If the input is not a JSON object, it is wrapped as `{\"nationalIdentifier\":\"<value>\"}`; if the value matches the LEI format, `nationalIdentifierType` is set to `LEIX` automatically and `countryOfIssue` defaults to this request\'s `countryOfRegistration` if not provided. The compacted JSON must be 240 characters or fewer. Omitting this field leaves the stored value unchanged; setting it to `null` clears it. On read, the value is returned exactly as stored.
-     * @type {string}
-     * @memberof TRLinkUpdateCustomerRequest
      */
     'nationalIdentification'?: string | null;
     /**
      * Date of entity incorporation (ISO 8601 format: YYYY-MM-DD)
-     * @type {string}
-     * @memberof TRLinkUpdateCustomerRequest
      */
     'dateOfIncorporation'?: string | null;
     /**
      * Associated Fireblocks vault account IDs
-     * @type {Array<number>}
-     * @memberof TRLinkUpdateCustomerRequest
      */
     'vaults'?: Array<number> | null;
     /**
      * Primary Travel Rule role for this customer; determines how the customer\'s Travel Rule messages are routed. Valid values: `notabene`, `trlink`. Omit the field to leave the stored value unchanged.
-     * @type {string}
-     * @memberof TRLinkUpdateCustomerRequest
      */
     'trPrimaryPurpose'?: string;
 }

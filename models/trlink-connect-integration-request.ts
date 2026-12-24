@@ -14,22 +14,13 @@
 
 
 
-/**
- * 
- * @export
- * @interface TRLinkConnectIntegrationRequest
- */
 export interface TRLinkConnectIntegrationRequest {
     /**
      * API key provided by the Travel Rule partner
-     * @type {string}
-     * @memberof TRLinkConnectIntegrationRequest
      */
     'apiKey': string;
     /**
      * Secret/password provided by the Travel Rule partner (optional)
-     * @type {string}
-     * @memberof TRLinkConnectIntegrationRequest
      */
     'secret'?: string | null;
 }

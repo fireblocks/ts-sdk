@@ -14,29 +14,20 @@
 
 
 
-/**
- * 
- * @export
- * @interface SpamOwnershipResponse
- */
 export interface SpamOwnershipResponse {
     /**
      * Token spam result
-     * @type {boolean}
-     * @memberof SpamOwnershipResponse
      */
     'result': boolean;
     /**
      * Source of Token\'s Spam status value
-     * @type {string}
-     * @memberof SpamOwnershipResponse
      */
     'source': SpamOwnershipResponseSourceEnum;
 }
 
 export const SpamOwnershipResponseSourceEnum = {
     Owner: 'OWNER',
-    System: 'SYSTEM'
+    System: 'SYSTEM',
 } as const;
 
 export type SpamOwnershipResponseSourceEnum = typeof SpamOwnershipResponseSourceEnum[keyof typeof SpamOwnershipResponseSourceEnum];

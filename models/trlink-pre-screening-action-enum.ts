@@ -16,13 +16,11 @@
 
 /**
  * TRLink pre-screening action
- * @export
- * @enum {string}
  */
 
 export const TRLinkPreScreeningActionEnum = {
     Screen: 'SCREEN',
-    Pass: 'PASS'
+    Pass: 'PASS',
 } as const;
 
 export type TRLinkPreScreeningActionEnum = typeof TRLinkPreScreeningActionEnum[keyof typeof TRLinkPreScreeningActionEnum];

@@ -14,22 +14,13 @@
 
 
 
-/**
- * 
- * @export
- * @interface TransactionTag
- */
 export interface TransactionTag {
     /**
      * The unique identifier of the tag
-     * @type {string}
-     * @memberof TransactionTag
      */
     'id': string;
     /**
      * The tag label
-     * @type {string}
-     * @memberof TransactionTag
      */
     'label': string;
 }

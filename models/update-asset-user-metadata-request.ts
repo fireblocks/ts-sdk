@@ -15,19 +15,9 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { AssetMetadataRequest } from './asset-metadata-request';
+import type { AssetMetadataRequest } from './asset-metadata-request';
 
-/**
- * 
- * @export
- * @interface UpdateAssetUserMetadataRequest
- */
 export interface UpdateAssetUserMetadataRequest {
-    /**
-     * 
-     * @type {AssetMetadataRequest}
-     * @memberof UpdateAssetUserMetadataRequest
-     */
     'metadata'?: AssetMetadataRequest;
 }
 

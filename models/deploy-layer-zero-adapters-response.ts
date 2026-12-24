@@ -15,12 +15,10 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { AdapterProcessingResult } from './adapter-processing-result';
+import type { AdapterProcessingResult } from './adapter-processing-result';
 
 /**
  * Array of adapter processing results
- * @export
- * @interface DeployLayerZeroAdaptersResponse
  */
 export interface DeployLayerZeroAdaptersResponse extends Array<AdapterProcessingResult> {
 }

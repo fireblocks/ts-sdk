@@ -15,23 +15,22 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { AccessTypeResponse } from './access-type-response';
+import type { AccessTypeResponse } from './access-type-response';
 // May contain unused imports in some cases
 // @ts-ignore
-import { Rate } from './rate';
+import type { Rate } from './rate';
 // May contain unused imports in some cases
 // @ts-ignore
-import { RateOfferType } from './rate-offer-type';
+import type { RateOfferType } from './rate-offer-type';
 // May contain unused imports in some cases
 // @ts-ignore
-import { Side } from './side';
+import type { Side } from './side';
 // May contain unused imports in some cases
 // @ts-ignore
-import { TransferRail } from './transfer-rail';
+import type { TransferRail } from './transfer-rail';
 
 /**
  * @type RateOffer
- * @export
  */
 export type RateOffer = Rate & RateOfferType;
 

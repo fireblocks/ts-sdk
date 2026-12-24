@@ -14,23 +14,8 @@
 
 
 
-/**
- * 
- * @export
- * @interface ResendTransactionWebhooksRequest
- */
 export interface ResendTransactionWebhooksRequest {
-    /**
-     * 
-     * @type {boolean}
-     * @memberof ResendTransactionWebhooksRequest
-     */
     'resendCreated'?: boolean;
-    /**
-     * 
-     * @type {boolean}
-     * @memberof ResendTransactionWebhooksRequest
-     */
     'resendStatusUpdated'?: boolean;
 }
 

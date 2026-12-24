@@ -15,46 +15,28 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { TRLinkAssessmentDecision } from './trlink-assessment-decision';
+import type { TRLinkAssessmentDecision } from './trlink-assessment-decision';
 // May contain unused imports in some cases
 // @ts-ignore
-import { TRLinkThresholds } from './trlink-thresholds';
+import type { TRLinkThresholds } from './trlink-thresholds';
 
 /**
  * Response indicating whether Travel Rule compliance is required
- * @export
- * @interface TRLinkAssessTravelRuleResponse
  */
 export interface TRLinkAssessTravelRuleResponse {
-    /**
-     * 
-     * @type {TRLinkAssessmentDecision}
-     * @memberof TRLinkAssessTravelRuleResponse
-     */
     'decision': TRLinkAssessmentDecision;
     /**
      * Explanation of the decision
-     * @type {string}
-     * @memberof TRLinkAssessTravelRuleResponse
      */
     'reason': string;
     /**
      * List of required fields if Travel Rule is required
-     * @type {Array<string>}
-     * @memberof TRLinkAssessTravelRuleResponse
      */
     'requiredFields'?: Array<string> | null;
     /**
      * List of missing fields if more information is needed
-     * @type {Array<string>}
-     * @memberof TRLinkAssessTravelRuleResponse
      */
     'missingInfo'?: Array<string> | null;
-    /**
-     * 
-     * @type {TRLinkThresholds}
-     * @memberof TRLinkAssessTravelRuleResponse
-     */
     'thresholds'?: TRLinkThresholds;
 }
 

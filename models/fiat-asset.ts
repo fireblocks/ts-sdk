@@ -14,23 +14,8 @@
 
 
 
-/**
- * 
- * @export
- * @interface FiatAsset
- */
 export interface FiatAsset {
-    /**
-     * 
-     * @type {string}
-     * @memberof FiatAsset
-     */
     'id'?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof FiatAsset
-     */
     'balance'?: string;
 }
 

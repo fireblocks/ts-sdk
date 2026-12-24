@@ -14,28 +14,17 @@
 
 
 
-/**
- * 
- * @export
- * @interface StakingErrorSchema
- */
 export interface StakingErrorSchema {
     /**
      * Human-readable error message.
-     * @type {string}
-     * @memberof StakingErrorSchema
      */
     'message': string;
     /**
      * Numeric error code identifying the type of error.
-     * @type {number}
-     * @memberof StakingErrorSchema
      */
     'code': number;
     /**
      * Additional structured context about the error.
-     * @type {string}
-     * @memberof StakingErrorSchema
      */
     'descriptor'?: string;
 }

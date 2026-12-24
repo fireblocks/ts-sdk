@@ -16,8 +16,6 @@
 
 /**
  * - CREATED - payout instruction set created with all its details - FILE_FOUND - new file found in the FTP - REQUESTED - payout requested with all its details - TRANSLATED - payout instruction account IDs identified and translated - PROCESSING - payout instruction set executed and is processing - SUBMITTED - transactions submitted for payout instructions - FINALIZED - payout finished processing, all transactions processed successfully - INSUFFICIENT_BALANCE - insufficient balance in the payment account (can be a temporary state) - FAILED - one or more of the payout instructions failed 
- * @export
- * @enum {string}
  */
 
 export const PayoutState = {
@@ -29,7 +27,7 @@ export const PayoutState = {
     Submitted: 'SUBMITTED',
     Finalized: 'FINALIZED',
     InsufficientBalance: 'INSUFFICIENT_BALANCE',
-    Failed: 'FAILED'
+    Failed: 'FAILED',
 } as const;
 
 export type PayoutState = typeof PayoutState[keyof typeof PayoutState];

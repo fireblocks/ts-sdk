@@ -16,14 +16,12 @@
 
 /**
  * The connector\'s own verdict for a step, before the step\'s outcome rules are applied. `null` on a step that did not reach the provider.
- * @export
- * @enum {string}
  */
 
 export const ConnectorVerdictEnum = {
     Accept: 'ACCEPT',
     Reject: 'REJECT',
-    Alert: 'ALERT'
+    Alert: 'ALERT',
 } as const;
 
 export type ConnectorVerdictEnum = typeof ConnectorVerdictEnum[keyof typeof ConnectorVerdictEnum];

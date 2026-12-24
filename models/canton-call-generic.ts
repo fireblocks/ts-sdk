@@ -15,48 +15,35 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { CantonCallGenericPayload } from './canton-call-generic-payload';
+import type { CantonCallGenericPayload } from './canton-call-generic-payload';
 
 /**
  * A generic Canton call. `payload.commands` is a Canton JSON Ledger API `JsCommands` object that Fireblocks signs and submits from the vault account\'s Canton party. Fireblocks does not interpret the template arguments, so any template and choice can be used. Top-level fields other than the four listed here are accepted (the schema does not forbid them) and dropped.
- * @export
- * @interface CantonCallGeneric
  */
 export interface CantonCallGeneric {
     /**
      * Which call to make. `GENERIC_CANTON_CALL` takes a Canton `JsCommands` object in `payload.commands`.
-     * @type {string}
-     * @memberof CantonCallGeneric
      */
     'type': CantonCallGenericTypeEnum;
     /**
      * The vault account whose Canton wallet makes this call.
-     * @type {string}
-     * @memberof CantonCallGeneric
      */
     'vaultAccountId': string;
     /**
      * The blockchain the vault account\'s Canton party is connected to — `CANTON` or `CANTON_TEST`.
-     * @type {string}
-     * @memberof CantonCallGeneric
      */
     'blockchainId': CantonCallGenericBlockchainIdEnum;
-    /**
-     * 
-     * @type {CantonCallGenericPayload}
-     * @memberof CantonCallGeneric
-     */
     'payload': CantonCallGenericPayload;
 }
 
 export const CantonCallGenericTypeEnum = {
-    GenericCantonCall: 'GENERIC_CANTON_CALL'
+    GenericCantonCall: 'GENERIC_CANTON_CALL',
 } as const;
 
 export type CantonCallGenericTypeEnum = typeof CantonCallGenericTypeEnum[keyof typeof CantonCallGenericTypeEnum];
 export const CantonCallGenericBlockchainIdEnum = {
     Canton: 'CANTON',
-    CantonTest: 'CANTON_TEST'
+    CantonTest: 'CANTON_TEST',
 } as const;
 
 export type CantonCallGenericBlockchainIdEnum = typeof CantonCallGenericBlockchainIdEnum[keyof typeof CantonCallGenericBlockchainIdEnum];

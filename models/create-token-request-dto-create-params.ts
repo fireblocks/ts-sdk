@@ -15,20 +15,19 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { EVMTokenCreateParamsDto } from './evmtoken-create-params-dto';
+import type { EVMTokenCreateParamsDto } from './evmtoken-create-params-dto';
 // May contain unused imports in some cases
 // @ts-ignore
-import { ParameterWithValue } from './parameter-with-value';
+import type { ParameterWithValue } from './parameter-with-value';
 // May contain unused imports in some cases
 // @ts-ignore
-import { SolanaSimpleCreateParams } from './solana-simple-create-params';
+import type { SolanaSimpleCreateParams } from './solana-simple-create-params';
 // May contain unused imports in some cases
 // @ts-ignore
-import { StellarRippleCreateParamsDto } from './stellar-ripple-create-params-dto';
+import type { StellarRippleCreateParamsDto } from './stellar-ripple-create-params-dto';
 
 /**
  * @type CreateTokenRequestDtoCreateParams
- * @export
  */
 export type CreateTokenRequestDtoCreateParams = EVMTokenCreateParamsDto | SolanaSimpleCreateParams | StellarRippleCreateParamsDto;
 

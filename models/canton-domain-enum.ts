@@ -16,14 +16,12 @@
 
 /**
  * The Canton domain a transaction belongs to. Singular, and it matches the prefix of the `type` / `responseType` values in the same domain character for character.
- * @export
- * @enum {string}
  */
 
 export const CantonDomainEnum = {
     Onboarding: 'ONBOARDING',
     Allocation: 'ALLOCATION',
-    Transfer: 'TRANSFER'
+    Transfer: 'TRANSFER',
 } as const;
 
 export type CantonDomainEnum = typeof CantonDomainEnum[keyof typeof CantonDomainEnum];

@@ -14,40 +14,25 @@
 
 
 
-/**
- * 
- * @export
- * @interface GenieChatMessage
- */
 export interface GenieChatMessage {
     /**
      * The unique identifier of the message.
-     * @type {string}
-     * @memberof GenieChatMessage
      */
     'id': string;
     /**
      * The Genie session this message belongs to.
-     * @type {string}
-     * @memberof GenieChatMessage
      */
     'sessionId': string;
     /**
      * Who produced the message — `USER` for the customer-supplied query, `ASSISTANT` for the Genie response.
-     * @type {string}
-     * @memberof GenieChatMessage
      */
     'role': string;
     /**
      * The natural-language body of the message.
-     * @type {string}
-     * @memberof GenieChatMessage
      */
     'content': string;
     /**
      * Message creation timestamp in epoch milliseconds.
-     * @type {number}
-     * @memberof GenieChatMessage
      */
     'createdAt'?: number;
 }

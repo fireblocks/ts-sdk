@@ -15,61 +15,39 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { TokenLinkDtoTokenMetadata } from './token-link-dto-token-metadata';
+import type { TokenLinkDtoTokenMetadata } from './token-link-dto-token-metadata';
 
-/**
- * 
- * @export
- * @interface TokenLinkDto
- */
 export interface TokenLinkDto {
     /**
      * The token link id
-     * @type {string}
-     * @memberof TokenLinkDto
      */
     'id': string;
     /**
      * The token status
-     * @type {string}
-     * @memberof TokenLinkDto
      */
     'status': TokenLinkDtoStatusEnum;
     /**
      * The type of token
-     * @type {string}
-     * @memberof TokenLinkDto
      */
     'type'?: TokenLinkDtoTypeEnum;
     /**
      * The Fireblocks\' reference id
-     * @type {string}
-     * @memberof TokenLinkDto
      */
     'refId'?: string;
     /**
      * The token display name. If was not provided, would be taken from the contract template
-     * @type {string}
-     * @memberof TokenLinkDto
      */
     'displayName'?: string;
     /**
      * The base asset ID of the blockchain the token is on. Omitted for some older links whose base asset ID was never stored.
-     * @type {string}
-     * @memberof TokenLinkDto
      */
     'baseAssetId'?: string;
-    /**
-     * 
-     * @type {TokenLinkDtoTokenMetadata}
-     * @memberof TokenLinkDto
-     */
     'tokenMetadata'?: TokenLinkDtoTokenMetadata;
 }
 
 export const TokenLinkDtoStatusEnum = {
     Pending: 'PENDING',
-    Completed: 'COMPLETED'
+    Completed: 'COMPLETED',
 } as const;
 
 export type TokenLinkDtoStatusEnum = typeof TokenLinkDtoStatusEnum[keyof typeof TokenLinkDtoStatusEnum];
@@ -77,7 +55,7 @@ export const TokenLinkDtoTypeEnum = {
     FungibleToken: 'FUNGIBLE_TOKEN',
     NonFungibleToken: 'NON_FUNGIBLE_TOKEN',
     TokenUtility: 'TOKEN_UTILITY',
-    TokenExtension: 'TOKEN_EXTENSION'
+    TokenExtension: 'TOKEN_EXTENSION',
 } as const;
 
 export type TokenLinkDtoTypeEnum = typeof TokenLinkDtoTypeEnum[keyof typeof TokenLinkDtoTypeEnum];

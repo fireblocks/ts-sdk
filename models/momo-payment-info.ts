@@ -16,79 +16,57 @@
 
 /**
  * Mobile Money (MOMO) payment information for African mobile payment services
- * @export
- * @interface MomoPaymentInfo
  */
 export interface MomoPaymentInfo {
     /**
      * The payment rail type for mobile money transfers
-     * @type {string}
-     * @memberof MomoPaymentInfo
      */
     'rail': MomoPaymentInfoRailEnum;
     /**
      * The addressing system used for mobile money transfers
-     * @type {string}
-     * @memberof MomoPaymentInfo
      */
     'addressingSystem': MomoPaymentInfoAddressingSystemEnum;
     /**
      * The given name (first name) of the account holder
-     * @type {string}
-     * @memberof MomoPaymentInfo
      */
     'accountHolderGivenName': string;
     /**
      * The surname (last name) of the account holder
-     * @type {string}
-     * @memberof MomoPaymentInfo
      */
     'accountHolderSurname': string;
     /**
      * The country for the transfer (ISO 3166-1 alpha-2 code)
-     * @type {string}
-     * @memberof MomoPaymentInfo
      */
     'country': string;
     /**
      * The mobile phone number associated with the mobile money account
-     * @type {string}
-     * @memberof MomoPaymentInfo
      */
     'mobilePhoneNumber': string;
     /**
      * The mobile money service provider
-     * @type {string}
-     * @memberof MomoPaymentInfo
      */
     'provider': MomoPaymentInfoProviderEnum;
     /**
      * The email address of the account holder
-     * @type {string}
-     * @memberof MomoPaymentInfo
      */
     'email': string;
     /**
      * The document ID of the beneficiary
-     * @type {string}
-     * @memberof MomoPaymentInfo
      */
     'beneficiaryDocumentId'?: string;
     /**
      * The relationship between sender and beneficiary
-     * @type {string}
-     * @memberof MomoPaymentInfo
      */
     'beneficiaryRelationship'?: string;
 }
 
 export const MomoPaymentInfoRailEnum = {
-    Momo: 'MOMO'
+    Momo: 'MOMO',
 } as const;
 
 export type MomoPaymentInfoRailEnum = typeof MomoPaymentInfoRailEnum[keyof typeof MomoPaymentInfoRailEnum];
 export const MomoPaymentInfoAddressingSystemEnum = {
-    Momo: 'MOMO'
+    Momo: 'MOMO',
 } as const;
 
 export type MomoPaymentInfoAddressingSystemEnum = typeof MomoPaymentInfoAddressingSystemEnum[keyof typeof MomoPaymentInfoAddressingSystemEnum];
@@ -98,7 +76,7 @@ export const MomoPaymentInfoProviderEnum = {
     Mtn: 'MTN',
     Tigo: 'TIGO',
     Wave: 'WAVE',
-    Orange: 'ORANGE'
+    Orange: 'ORANGE',
 } as const;
 
 export type MomoPaymentInfoProviderEnum = typeof MomoPaymentInfoProviderEnum[keyof typeof MomoPaymentInfoProviderEnum];

@@ -22,15 +22,14 @@ import { convertToFireblocksResponse } from "../response/fireblocksResponse";
 import { URL, URLSearchParams } from 'url';
 // Some imports not used depending on template conditions
 // @ts-ignore
-import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction } from '../common';
+import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction, replaceWithSerializableTypeIfNeeded } from '../common';
 import { assertParamExistsAndNotEmpty } from '../utils/validation_utils';
 // @ts-ignore
-import { BASE_PATH, COLLECTION_FORMATS, RequestArgs, BaseAPI, RequiredError, operationServerMap } from '../base';
+import { BASE_PATH, COLLECTION_FORMATS, type RequestArgs, BaseAPI, RequiredError, operationServerMap } from '../base';
 // @ts-ignore
-import { ScreeningConfigurationsRequest } from '../models';
+import type { ScreeningConfigurationsRequest } from '../models';
 /**
  * ComplianceScreeningConfigurationApi - axios parameter creator
- * @export
  */
 export const ComplianceScreeningConfigurationApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
@@ -57,8 +56,8 @@ export const ComplianceScreeningConfigurationApiAxiosParamCreator = function (co
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -91,8 +90,8 @@ export const ComplianceScreeningConfigurationApiAxiosParamCreator = function (co
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -107,7 +106,6 @@ export const ComplianceScreeningConfigurationApiAxiosParamCreator = function (co
 
 /**
  * ComplianceScreeningConfigurationApi - functional programming interface
- * @export
  */
 export const ComplianceScreeningConfigurationApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = ComplianceScreeningConfigurationApiAxiosParamCreator(configuration)
@@ -141,7 +139,6 @@ export const ComplianceScreeningConfigurationApiFp = function(configuration?: Co
 
 /**
  * ComplianceScreeningConfigurationApi - factory interface
- * @export
  */
 export const ComplianceScreeningConfigurationApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = ComplianceScreeningConfigurationApiFp(configuration)
@@ -169,9 +166,6 @@ export const ComplianceScreeningConfigurationApiFactory = function (configuratio
 
 /**
  * ComplianceScreeningConfigurationApi - object-oriented interface
- * @export
- * @class ComplianceScreeningConfigurationApi
- * @extends {BaseAPI}
  */
 export class ComplianceScreeningConfigurationApi extends BaseAPI {
     /**
@@ -179,7 +173,6 @@ export class ComplianceScreeningConfigurationApi extends BaseAPI {
      * @summary Get AML Screening Policy Configuration
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof ComplianceScreeningConfigurationApi
      */
     public getAmlScreeningConfiguration() {
         return ComplianceScreeningConfigurationApiFp(this.configuration).getAmlScreeningConfiguration().then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -190,7 +183,6 @@ export class ComplianceScreeningConfigurationApi extends BaseAPI {
      * @summary Get Travel Rule Screening Policy Configuration
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof ComplianceScreeningConfigurationApi
      */
     public getScreeningConfiguration() {
         return ComplianceScreeningConfigurationApiFp(this.configuration).getScreeningConfiguration().then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);

@@ -15,19 +15,12 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { GasslessStandardConfigurationsGaslessStandardConfigurationsValue } from './gassless-standard-configurations-gasless-standard-configurations-value';
+import type { GasslessStandardConfigurationsGaslessStandardConfigurationsValue } from './gassless-standard-configurations-gasless-standard-configurations-value';
 
 /**
  * The gasless configuration of the contract
- * @export
- * @interface GasslessStandardConfigurations
  */
 export interface GasslessStandardConfigurations {
-    /**
-     * 
-     * @type {{ [key: string]: GasslessStandardConfigurationsGaslessStandardConfigurationsValue; }}
-     * @memberof GasslessStandardConfigurations
-     */
     'gaslessStandardConfigurations'?: { [key: string]: GasslessStandardConfigurationsGaslessStandardConfigurationsValue; };
 }
 

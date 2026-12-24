@@ -16,21 +16,9 @@
 
 /**
  * Smart transfer coin statistic
- * @export
- * @interface SmartTransferCoinStatistic
  */
 export interface SmartTransferCoinStatistic {
-    /**
-     * 
-     * @type {string}
-     * @memberof SmartTransferCoinStatistic
-     */
     'asset'?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof SmartTransferCoinStatistic
-     */
     'amount'?: string;
 }
 

@@ -14,11 +14,6 @@
 
 
 
-/**
- * 
- * @export
- * @interface GetRoutingPolicyAssetGroupsResponse
- */
 export interface GetRoutingPolicyAssetGroupsResponse extends Array<string> {
 }
 

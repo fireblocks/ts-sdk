@@ -15,28 +15,13 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { TransferOperationConfigParams } from './transfer-operation-config-params';
+import type { TransferOperationConfigParams } from './transfer-operation-config-params';
 // May contain unused imports in some cases
 // @ts-ignore
-import { TransferOperationType } from './transfer-operation-type';
+import type { TransferOperationType } from './transfer-operation-type';
 
-/**
- * 
- * @export
- * @interface CreateTransferConfigOperationRequest
- */
 export interface CreateTransferConfigOperationRequest {
-    /**
-     * 
-     * @type {TransferOperationType}
-     * @memberof CreateTransferConfigOperationRequest
-     */
     'type': TransferOperationType;
-    /**
-     * 
-     * @type {TransferOperationConfigParams}
-     * @memberof CreateTransferConfigOperationRequest
-     */
     'params': TransferOperationConfigParams;
 }
 

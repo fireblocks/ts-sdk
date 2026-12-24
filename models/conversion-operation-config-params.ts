@@ -14,41 +14,11 @@
 
 
 
-/**
- * 
- * @export
- * @interface ConversionOperationConfigParams
- */
 export interface ConversionOperationConfigParams {
-    /**
-     * 
-     * @type {string}
-     * @memberof ConversionOperationConfigParams
-     */
     'destAssetId': string;
-    /**
-     * 
-     * @type {string}
-     * @memberof ConversionOperationConfigParams
-     */
     'amount'?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof ConversionOperationConfigParams
-     */
     'accountId'?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof ConversionOperationConfigParams
-     */
     'srcAssetId'?: string;
-    /**
-     * 
-     * @type {number}
-     * @memberof ConversionOperationConfigParams
-     */
     'slippageBasisPoints'?: number;
 }
 

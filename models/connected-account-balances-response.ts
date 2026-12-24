@@ -15,30 +15,19 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { ConnectedAccountBalances } from './connected-account-balances';
+import type { ConnectedAccountBalances } from './connected-account-balances';
 
-/**
- * 
- * @export
- * @interface ConnectedAccountBalancesResponse
- */
 export interface ConnectedAccountBalancesResponse {
     /**
      * Flat balance row for a single asset within an account and wallet type. One row per (assetId, balanceType).
-     * @type {Array<ConnectedAccountBalances>}
-     * @memberof ConnectedAccountBalancesResponse
      */
     'data': Array<ConnectedAccountBalances>;
     /**
      * Total number of balance rows by query.
-     * @type {number}
-     * @memberof ConnectedAccountBalancesResponse
      */
     'total'?: number;
     /**
      * A cursor for the next page of results, if available.
-     * @type {string}
-     * @memberof ConnectedAccountBalancesResponse
      */
     'next'?: string;
 }

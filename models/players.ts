@@ -14,29 +14,20 @@
 
 
 
-/**
- * 
- * @export
- * @interface Players
- */
 export interface Players {
     /**
      * id of the player
-     * @type {string}
-     * @memberof Players
      */
     'id': string;
     /**
      * Type of the player
-     * @type {string}
-     * @memberof Players
      */
     'type': PlayersTypeEnum;
 }
 
 export const PlayersTypeEnum = {
     Mobile: 'MOBILE',
-    Cloud: 'CLOUD'
+    Cloud: 'CLOUD',
 } as const;
 
 export type PlayersTypeEnum = typeof PlayersTypeEnum[keyof typeof PlayersTypeEnum];

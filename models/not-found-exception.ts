@@ -14,28 +14,17 @@
 
 
 
-/**
- * 
- * @export
- * @interface NotFoundException
- */
 export interface NotFoundException {
     /**
      * HTTP status code
-     * @type {number}
-     * @memberof NotFoundException
      */
     'statusCode'?: number;
     /**
      * Error message
-     * @type {string}
-     * @memberof NotFoundException
      */
     'message'?: string;
     /**
      * Short description of the HTTP error
-     * @type {string}
-     * @memberof NotFoundException
      */
     'error'?: string;
 }

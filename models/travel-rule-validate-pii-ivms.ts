@@ -15,30 +15,22 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { TravelRuleValidatePerson } from './travel-rule-validate-person';
+import type { TravelRuleValidatePerson } from './travel-rule-validate-person';
 
 /**
  * Information about the originator of the transaction.
- * @export
- * @interface TravelRuleValidatePiiIVMS
  */
 export interface TravelRuleValidatePiiIVMS {
     /**
      * Information about the originator of the transaction
-     * @type {Array<TravelRuleValidatePerson>}
-     * @memberof TravelRuleValidatePiiIVMS
      */
     'originatorPersons'?: Array<TravelRuleValidatePerson>;
     /**
      * Information about the beneficiary of the transaction
-     * @type {Array<TravelRuleValidatePerson>}
-     * @memberof TravelRuleValidatePiiIVMS
      */
     'beneficiaryPersons'?: Array<TravelRuleValidatePerson>;
     /**
      * Beneficiary account number
-     * @type {Array<string>}
-     * @memberof TravelRuleValidatePiiIVMS
      */
     'accountNumber'?: Array<string>;
 }

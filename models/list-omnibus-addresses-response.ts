@@ -15,30 +15,19 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { OmnibusAddress } from './omnibus-address';
+import type { OmnibusAddress } from './omnibus-address';
 
-/**
- * 
- * @export
- * @interface ListOmnibusAddressesResponse
- */
 export interface ListOmnibusAddressesResponse {
     /**
      * A page of deposit addresses, ordered by index, highest first
-     * @type {Array<OmnibusAddress>}
-     * @memberof ListOmnibusAddressesResponse
      */
     'data': Array<OmnibusAddress>;
     /**
      * The total number of addresses matching the request (respecting `fromIndex` and `search`, ignoring pagination). Returned only on the first page.
-     * @type {number}
-     * @memberof ListOmnibusAddressesResponse
      */
     'total'?: number;
     /**
      * The cursor for the next page. Absent on the last page.
-     * @type {string}
-     * @memberof ListOmnibusAddressesResponse
      */
     'next'?: string;
 }

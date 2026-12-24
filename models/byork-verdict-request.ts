@@ -15,25 +15,13 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { ByorkSetVerdictEnum } from './byork-set-verdict-enum';
+import type { ByorkSetVerdictEnum } from './byork-set-verdict-enum';
 
-/**
- * 
- * @export
- * @interface ByorkVerdictRequest
- */
 export interface ByorkVerdictRequest {
     /**
      * Transaction ID to set the verdict for
-     * @type {string}
-     * @memberof ByorkVerdictRequest
      */
     'txId': string;
-    /**
-     * 
-     * @type {ByorkSetVerdictEnum}
-     * @memberof ByorkVerdictRequest
-     */
     'verdict': ByorkSetVerdictEnum;
 }
 

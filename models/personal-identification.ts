@@ -15,115 +15,61 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { ParticipantRelationshipType } from './participant-relationship-type';
+import type { ParticipantRelationshipType } from './participant-relationship-type';
 // May contain unused imports in some cases
 // @ts-ignore
-import { PersonalEntityTypeEnum } from './personal-entity-type-enum';
+import type { PersonalEntityTypeEnum } from './personal-entity-type-enum';
 // May contain unused imports in some cases
 // @ts-ignore
-import { PersonalIdentificationDocument } from './personal-identification-document';
+import type { PersonalIdentificationDocument } from './personal-identification-document';
 // May contain unused imports in some cases
 // @ts-ignore
-import { PersonalIdentificationFullName } from './personal-identification-full-name';
+import type { PersonalIdentificationFullName } from './personal-identification-full-name';
 // May contain unused imports in some cases
 // @ts-ignore
-import { PersonalIdentificationType } from './personal-identification-type';
+import type { PersonalIdentificationType } from './personal-identification-type';
 // May contain unused imports in some cases
 // @ts-ignore
-import { PostalAddress } from './postal-address';
+import type { PostalAddress } from './postal-address';
 
-/**
- * 
- * @export
- * @interface PersonalIdentification
- */
 export interface PersonalIdentification {
-    /**
-     * 
-     * @type {string}
-     * @memberof PersonalIdentification
-     */
     'externalReferenceId': string;
-    /**
-     * 
-     * @type {PersonalEntityTypeEnum}
-     * @memberof PersonalIdentification
-     */
     'entityType': PersonalEntityTypeEnum;
-    /**
-     * 
-     * @type {ParticipantRelationshipType}
-     * @memberof PersonalIdentification
-     */
     'participantRelationshipType': ParticipantRelationshipType;
-    /**
-     * 
-     * @type {PersonalIdentificationFullName}
-     * @memberof PersonalIdentification
-     */
     'fullName': PersonalIdentificationFullName;
-    /**
-     * 
-     * @type {string}
-     * @memberof PersonalIdentification
-     */
     'dateOfBirth': string;
-    /**
-     * 
-     * @type {PostalAddress}
-     * @memberof PersonalIdentification
-     */
     'postalAddress': PostalAddress;
-    /**
-     * 
-     * @type {string}
-     * @memberof PersonalIdentification
-     */
     'email'?: string;
     /**
      * Mobile phone number in E.164 format
-     * @type {string}
-     * @memberof PersonalIdentification
      */
     'phone'?: string;
     /**
      * Deprecated. Use identificationDocuments instead.
-     * @type {string}
-     * @memberof PersonalIdentification
      * @deprecated
      */
     'idNumber'?: string;
     /**
      * Deprecated. Use identificationDocuments instead.
-     * @type {PersonalIdentificationType}
-     * @memberof PersonalIdentification
      * @deprecated
      */
     'idType'?: PersonalIdentificationType;
     /**
      * Deprecated. Use identificationDocuments instead.
-     * @type {string}
-     * @memberof PersonalIdentification
      * @deprecated
      */
     'additionalIdNumber'?: string;
     /**
      * Deprecated. Use identificationDocuments instead.
-     * @type {PersonalIdentificationType}
-     * @memberof PersonalIdentification
      * @deprecated
      */
     'additionalIdType'?: PersonalIdentificationType;
     /**
      * The ISO-3166 Alpha-2 country code representing the individual\'s nationality.
-     * @type {string}
-     * @memberof PersonalIdentification
      */
     'nationality'?: string;
     /**
      * List of identification documents for the individual.
-     * @type {Array<PersonalIdentificationDocument>}
-     * @memberof PersonalIdentification
      */
     'identificationDocuments'?: Array<PersonalIdentificationDocument>;
 }

@@ -14,14 +14,9 @@
 
 
 
-/**
- * 
- * @export
- * @enum {string}
- */
 
 export const DVPSettlementType = {
-    Dvp: 'DVP'
+    Dvp: 'DVP',
 } as const;
 
 export type DVPSettlementType = typeof DVPSettlementType[keyof typeof DVPSettlementType];

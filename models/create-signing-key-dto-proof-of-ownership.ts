@@ -16,20 +16,14 @@
 
 /**
  * An object containing proof of ownership for the signing key.
- * @export
- * @interface CreateSigningKeyDtoProofOfOwnership
  */
 export interface CreateSigningKeyDtoProofOfOwnership {
     /**
      * The message to be signed by the key as proof of ownership. 64 to 1024 bytes in hexadecimal format.
-     * @type {string}
-     * @memberof CreateSigningKeyDtoProofOfOwnership
      */
     'message': string;
     /**
      * The signature of the message. 64 bytes in hexadecimal format.
-     * @type {string}
-     * @memberof CreateSigningKeyDtoProofOfOwnership
      */
     'signature': string;
 }

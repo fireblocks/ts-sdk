@@ -14,22 +14,13 @@
 
 
 
-/**
- * 
- * @export
- * @interface CreateTempoTransferResponse
- */
 export interface CreateTempoTransferResponse {
     /**
      * The Fireblocks transaction ID.
-     * @type {string}
-     * @memberof CreateTempoTransferResponse
      */
     'id'?: string;
     /**
      * The current status of the transaction.
-     * @type {string}
-     * @memberof CreateTempoTransferResponse
      */
     'status'?: string;
 }

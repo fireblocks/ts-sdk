@@ -15,69 +15,43 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { AlertExposureTypeEnum } from './alert-exposure-type-enum';
+import type { AlertExposureTypeEnum } from './alert-exposure-type-enum';
 // May contain unused imports in some cases
 // @ts-ignore
-import { AlertLevelEnum } from './alert-level-enum';
+import type { AlertLevelEnum } from './alert-level-enum';
 
 /**
  * AML alert information
- * @export
- * @interface AmlAlert
  */
 export interface AmlAlert {
-    /**
-     * 
-     * @type {AlertLevelEnum}
-     * @memberof AmlAlert
-     */
     'alertLevel': AlertLevelEnum;
     /**
      * External identifier for the alert
-     * @type {string}
-     * @memberof AmlAlert
      */
     'externalId': string;
     /**
      * Amount associated with the alert
-     * @type {number}
-     * @memberof AmlAlert
      */
     'alertAmount': number;
-    /**
-     * 
-     * @type {AlertExposureTypeEnum}
-     * @memberof AmlAlert
-     */
     'exposureType': AlertExposureTypeEnum;
     /**
      * Name or type of the alert
-     * @type {string}
-     * @memberof AmlAlert
      */
     'alertName'?: string;
     /**
      * Alert category
-     * @type {string}
-     * @memberof AmlAlert
      */
     'category'?: string;
     /**
      * Service that generated the alert
-     * @type {string}
-     * @memberof AmlAlert
      */
     'service'?: string;
     /**
      * Recommended action based on policy
-     * @type {string}
-     * @memberof AmlAlert
      */
     'policyAction'?: string;
     /**
      * Category identifier
-     * @type {number}
-     * @memberof AmlAlert
      */
     'categoryId'?: number;
 }

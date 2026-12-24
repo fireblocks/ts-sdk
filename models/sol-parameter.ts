@@ -15,25 +15,16 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { IdlType } from './idl-type';
+import type { IdlType } from './idl-type';
 
 /**
  * The arguments of the instruction
- * @export
- * @interface SolParameter
  */
 export interface SolParameter {
     /**
      * The name of the parameter
-     * @type {string}
-     * @memberof SolParameter
      */
     'name': string;
-    /**
-     * 
-     * @type {IdlType}
-     * @memberof SolParameter
-     */
     'type': IdlType;
 }
 

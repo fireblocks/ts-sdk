@@ -15,37 +15,21 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { BulkProofOfOwnership } from './bulk-proof-of-ownership';
+import type { BulkProofOfOwnership } from './bulk-proof-of-ownership';
 
-/**
- * 
- * @export
- * @interface BulkSigningKey
- */
 export interface BulkSigningKey {
     /**
      * The ID, name or label of the key specified on the customer\'s signing device.
-     * @type {string}
-     * @memberof BulkSigningKey
      */
     'signingDeviceKeyId': string;
     /**
      * The signed certificate that includes the public key PEM of the signing key, signed by the validation key declared for the request.
-     * @type {string}
-     * @memberof BulkSigningKey
      */
     'signedCertPem': string;
     /**
      * Id of user to which this key belongs
-     * @type {string}
-     * @memberof BulkSigningKey
      */
     'agentUserId': string;
-    /**
-     * 
-     * @type {BulkProofOfOwnership}
-     * @memberof BulkSigningKey
-     */
     'proofOfOwnership': BulkProofOfOwnership;
 }
 

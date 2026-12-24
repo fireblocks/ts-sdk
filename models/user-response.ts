@@ -14,47 +14,12 @@
 
 
 
-/**
- * 
- * @export
- * @interface UserResponse
- */
 export interface UserResponse {
-    /**
-     * 
-     * @type {string}
-     * @memberof UserResponse
-     */
     'id'?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof UserResponse
-     */
     'firstName'?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof UserResponse
-     */
     'lastName'?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof UserResponse
-     */
     'role'?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof UserResponse
-     */
     'email'?: string;
-    /**
-     * 
-     * @type {boolean}
-     * @memberof UserResponse
-     */
     'enabled'?: boolean;
 }
 

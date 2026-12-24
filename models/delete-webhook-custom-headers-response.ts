@@ -15,12 +15,11 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { WebhookCustomHeadersSet } from './webhook-custom-headers-set';
+import type { WebhookCustomHeadersSet } from './webhook-custom-headers-set';
 
 /**
  * @type DeleteWebhookCustomHeadersResponse
  * The deleted custom headers set, plus the ids of any webhooks and OAuth credentials the delete detached from it. Things are only detached by `forceDelete=true`; without it a delete is refused with `409` while anything still uses the set.
- * @export
  */
 export type DeleteWebhookCustomHeadersResponse = WebhookCustomHeadersSet;
 

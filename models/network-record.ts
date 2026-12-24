@@ -15,85 +15,28 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { DestinationTransferPeerPathResponse } from './destination-transfer-peer-path-response';
+import type { DestinationTransferPeerPathResponse } from './destination-transfer-peer-path-response';
 // May contain unused imports in some cases
 // @ts-ignore
-import { RewardInfo } from './reward-info';
+import type { RewardInfo } from './reward-info';
 // May contain unused imports in some cases
 // @ts-ignore
-import { SourceTransferPeerPathResponse } from './source-transfer-peer-path-response';
+import type { SourceTransferPeerPathResponse } from './source-transfer-peer-path-response';
 
-/**
- * 
- * @export
- * @interface NetworkRecord
- */
 export interface NetworkRecord {
-    /**
-     * 
-     * @type {SourceTransferPeerPathResponse}
-     * @memberof NetworkRecord
-     */
     'source'?: SourceTransferPeerPathResponse;
-    /**
-     * 
-     * @type {DestinationTransferPeerPathResponse}
-     * @memberof NetworkRecord
-     */
     'destination'?: DestinationTransferPeerPathResponse;
-    /**
-     * 
-     * @type {string}
-     * @memberof NetworkRecord
-     */
     'txHash'?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof NetworkRecord
-     */
     'networkFee'?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof NetworkRecord
-     */
     'assetId'?: string;
     /**
      * The net amount of the transaction, after fee deduction
-     * @type {string}
-     * @memberof NetworkRecord
      */
     'netAmount'?: string;
-    /**
-     * 
-     * @type {boolean}
-     * @memberof NetworkRecord
-     */
     'isDropped'?: boolean;
-    /**
-     * 
-     * @type {string}
-     * @memberof NetworkRecord
-     */
     'type'?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof NetworkRecord
-     */
     'destinationAddress'?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof NetworkRecord
-     */
     'amountUSD'?: string;
-    /**
-     * 
-     * @type {RewardInfo}
-     * @memberof NetworkRecord
-     */
     'rewardInfo'?: RewardInfo;
 }
 

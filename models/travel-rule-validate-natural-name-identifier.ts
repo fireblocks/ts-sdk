@@ -14,28 +14,17 @@
 
 
 
-/**
- * 
- * @export
- * @interface TravelRuleValidateNaturalNameIdentifier
- */
 export interface TravelRuleValidateNaturalNameIdentifier {
     /**
      * The primary identifier of the name
-     * @type {string}
-     * @memberof TravelRuleValidateNaturalNameIdentifier
      */
     'primaryIdentifier'?: string;
     /**
      * The secondary identifier of the name
-     * @type {string}
-     * @memberof TravelRuleValidateNaturalNameIdentifier
      */
     'secondaryIdentifier'?: string;
     /**
      * Specifies the type of name for a natural person. Acceptable values are: - \'ALIA\': Alias name, a name other than the legal name by which a natural person is also known. - \'BIRT\': Name at birth, the name given to a natural person at birth. - \'MAID\': Maiden name, the original name of a natural person who has changed their name after marriage. - \'LEGL\': Legal name, the name that identifies a natural person for legal, official, or administrative purposes. - \'MISC\': Unspecified, a name by which a natural person may be known but cannot otherwise be categorized.
-     * @type {string}
-     * @memberof TravelRuleValidateNaturalNameIdentifier
      */
     'nameIdentifierType'?: TravelRuleValidateNaturalNameIdentifierNameIdentifierTypeEnum;
 }
@@ -45,7 +34,7 @@ export const TravelRuleValidateNaturalNameIdentifierNameIdentifierTypeEnum = {
     Birt: 'BIRT',
     Maid: 'MAID',
     Legl: 'LEGL',
-    Misc: 'MISC'
+    Misc: 'MISC',
 } as const;
 
 export type TravelRuleValidateNaturalNameIdentifierNameIdentifierTypeEnum = typeof TravelRuleValidateNaturalNameIdentifierNameIdentifierTypeEnum[keyof typeof TravelRuleValidateNaturalNameIdentifierNameIdentifierTypeEnum];

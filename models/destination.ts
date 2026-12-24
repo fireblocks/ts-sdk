@@ -15,17 +15,16 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { Account } from './account';
+import type { Account } from './account';
 // May contain unused imports in some cases
 // @ts-ignore
-import { AccountType } from './account-type';
+import type { AccountType } from './account-type';
 // May contain unused imports in some cases
 // @ts-ignore
-import { OneTimeAddressAccount } from './one-time-address-account';
+import type { OneTimeAddressAccount } from './one-time-address-account';
 
 /**
  * @type Destination
- * @export
  */
 export type Destination = Account | OneTimeAddressAccount;
 

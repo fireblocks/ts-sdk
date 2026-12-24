@@ -15,28 +15,13 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { ToCollateralTransaction } from './to-collateral-transaction';
+import type { ToCollateralTransaction } from './to-collateral-transaction';
 // May contain unused imports in some cases
 // @ts-ignore
-import { ToExchangeTransaction } from './to-exchange-transaction';
+import type { ToExchangeTransaction } from './to-exchange-transaction';
 
-/**
- * 
- * @export
- * @interface ExchangeSettlementTransactionsResponse
- */
 export interface ExchangeSettlementTransactionsResponse {
-    /**
-     * 
-     * @type {Array<ToExchangeTransaction>}
-     * @memberof ExchangeSettlementTransactionsResponse
-     */
     'toExchange'?: Array<ToExchangeTransaction>;
-    /**
-     * 
-     * @type {Array<ToCollateralTransaction>}
-     * @memberof ExchangeSettlementTransactionsResponse
-     */
     'toCollateral'?: Array<ToCollateralTransaction>;
 }
 

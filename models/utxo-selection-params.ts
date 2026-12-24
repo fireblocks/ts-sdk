@@ -15,40 +15,26 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { UtxoInputSelection } from './utxo-input-selection';
+import type { UtxoInputSelection } from './utxo-input-selection';
 // May contain unused imports in some cases
 // @ts-ignore
-import { UtxoSelectionFilters } from './utxo-selection-filters';
+import type { UtxoSelectionFilters } from './utxo-selection-filters';
 
 /**
  * For UTXO-based blockchains only. Controls which UTXOs are used for automatic selection. Cannot be used together with extraParameters.inputsSelection. 
- * @export
- * @interface UtxoSelectionParams
  */
 export interface UtxoSelectionParams {
     /**
      * Optional override for the UTXO selection strategy configured at the vault/tenant level. 
-     * @type {string}
-     * @memberof UtxoSelectionParams
      */
     'selectionStrategy'?: UtxoSelectionParamsSelectionStrategyEnum;
-    /**
-     * 
-     * @type {UtxoSelectionFilters}
-     * @memberof UtxoSelectionParams
-     */
     'filters'?: UtxoSelectionFilters;
-    /**
-     * 
-     * @type {UtxoInputSelection}
-     * @memberof UtxoSelectionParams
-     */
     'inputSelection'?: UtxoInputSelection;
 }
 
 export const UtxoSelectionParamsSelectionStrategyEnum = {
     Asc: 'AMOUNT_ASC',
-    Desc: 'AMOUNT_DESC'
+    Desc: 'AMOUNT_DESC',
 } as const;
 
 export type UtxoSelectionParamsSelectionStrategyEnum = typeof UtxoSelectionParamsSelectionStrategyEnum[keyof typeof UtxoSelectionParamsSelectionStrategyEnum];

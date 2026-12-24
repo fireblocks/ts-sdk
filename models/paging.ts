@@ -14,16 +14,9 @@
 
 
 
-/**
- * 
- * @export
- * @interface Paging
- */
 export interface Paging {
     /**
      * Cursor to the next page
-     * @type {string}
-     * @memberof Paging
      */
     'next': string;
 }

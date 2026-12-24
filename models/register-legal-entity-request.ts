@@ -15,30 +15,22 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { TravelRuleProvider } from './travel-rule-provider';
+import type { TravelRuleProvider } from './travel-rule-provider';
 
 /**
  * Request body to register a new legal entity
- * @export
- * @interface RegisterLegalEntityRequest
  */
 export interface RegisterLegalEntityRequest {
     /**
      * Legal Entity Identifier (LEI) code to register. Must be a valid 20-character LEI present in the GLEIF registry.
-     * @type {string}
-     * @memberof RegisterLegalEntityRequest
      */
     'lei': string;
     /**
      * Travel rule providers to associate with this registration
-     * @type {Array<TravelRuleProvider>}
-     * @memberof RegisterLegalEntityRequest
      */
     'travelRuleProviders'?: Array<TravelRuleProvider>;
     /**
      * Contact email for travel rule communications
-     * @type {string}
-     * @memberof RegisterLegalEntityRequest
      */
     'travelRuleContactEmail'?: string;
 }

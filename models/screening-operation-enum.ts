@@ -16,14 +16,12 @@
 
 /**
  * What the caller wants Compliance Orchestrator to do. The target workflow must have a step configured for the operation; the error names the supported set when it does not.  - `ADDRESS_SCREENING` — screen an address on its own, before anything exists   on-chain. Answers whether the address itself carries risk. - `TRANSACTION_SCREENING` — screen a whole transfer: source and destination,   amount and direction, not the destination alone. - `REGISTER_TRANSACTION` — record a confirmed transfer with the provider for   ongoing monitoring. Not a gate: it files the transfer so the provider\'s own   rules can raise alerts later, which is what feeds its AML model. 
- * @export
- * @enum {string}
  */
 
 export const ScreeningOperationEnum = {
     AddressScreening: 'ADDRESS_SCREENING',
     TransactionScreening: 'TRANSACTION_SCREENING',
-    RegisterTransaction: 'REGISTER_TRANSACTION'
+    RegisterTransaction: 'REGISTER_TRANSACTION',
 } as const;
 
 export type ScreeningOperationEnum = typeof ScreeningOperationEnum[keyof typeof ScreeningOperationEnum];

@@ -16,20 +16,16 @@
 
 /**
  * Reject an inbound 2-step transfer offer. Carries no arguments.
- * @export
- * @interface OfferResponseTransferReject
  */
 export interface OfferResponseTransferReject {
     /**
      * How you are answering the offer — one of the offer transaction\'s `cantonDetails.offerResponse.availableResponses`. That list does not change after the offer arrives; check `expiresAt` and the transaction status to see whether it is still answerable.
-     * @type {string}
-     * @memberof OfferResponseTransferReject
      */
     'responseType': OfferResponseTransferRejectResponseTypeEnum;
 }
 
 export const OfferResponseTransferRejectResponseTypeEnum = {
-    TransferReject: 'TRANSFER_REJECT'
+    TransferReject: 'TRANSFER_REJECT',
 } as const;
 
 export type OfferResponseTransferRejectResponseTypeEnum = typeof OfferResponseTransferRejectResponseTypeEnum[keyof typeof OfferResponseTransferRejectResponseTypeEnum];

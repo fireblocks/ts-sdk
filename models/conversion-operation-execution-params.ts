@@ -15,25 +15,10 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { ConversionOperationExecutionParamsExecutionParams } from './conversion-operation-execution-params-execution-params';
+import type { ConversionOperationExecutionParamsExecutionParams } from './conversion-operation-execution-params-execution-params';
 
-/**
- * 
- * @export
- * @interface ConversionOperationExecutionParams
- */
 export interface ConversionOperationExecutionParams {
-    /**
-     * 
-     * @type {string}
-     * @memberof ConversionOperationExecutionParams
-     */
     'configOperationId': string;
-    /**
-     * 
-     * @type {ConversionOperationExecutionParamsExecutionParams}
-     * @memberof ConversionOperationExecutionParams
-     */
     'executionParams'?: ConversionOperationExecutionParamsExecutionParams;
 }
 

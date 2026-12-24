@@ -15,27 +15,18 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { AbiFunction } from './abi-function';
+import type { AbiFunction } from './abi-function';
 // May contain unused imports in some cases
 // @ts-ignore
-import { ContractAbiResponseDtoAbiInner } from './contract-abi-response-dto-abi-inner';
+import type { ContractAbiResponseDtoAbiInner } from './contract-abi-response-dto-abi-inner';
 
-/**
- * 
- * @export
- * @interface ContractAbiResponseDto
- */
 export interface ContractAbiResponseDto {
     /**
      * The abi of the contract
-     * @type {Array<ContractAbiResponseDtoAbiInner>}
-     * @memberof ContractAbiResponseDto
      */
     'abi': Array<ContractAbiResponseDtoAbiInner>;
     /**
      * The abi of the implementation contract if exists. Relevant only for proxy patterns
-     * @type {Array<AbiFunction>}
-     * @memberof ContractAbiResponseDto
      */
     'implementationAbi'?: Array<AbiFunction>;
 }

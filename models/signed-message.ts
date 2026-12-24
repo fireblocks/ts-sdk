@@ -15,49 +15,22 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { SignedMessageSignature } from './signed-message-signature';
+import type { SignedMessageSignature } from './signed-message-signature';
 
 /**
  * A list of signed messages returned for raw signing.
- * @export
- * @interface SignedMessage
  */
 export interface SignedMessage {
-    /**
-     * 
-     * @type {string}
-     * @memberof SignedMessage
-     */
     'content'?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof SignedMessage
-     */
     'algorithm'?: SignedMessageAlgorithmEnum;
-    /**
-     * 
-     * @type {Array<number>}
-     * @memberof SignedMessage
-     */
     'derivationPath'?: Array<number>;
-    /**
-     * 
-     * @type {SignedMessageSignature}
-     * @memberof SignedMessage
-     */
     'signature'?: SignedMessageSignature;
-    /**
-     * 
-     * @type {string}
-     * @memberof SignedMessage
-     */
     'publicKey'?: string;
 }
 
 export const SignedMessageAlgorithmEnum = {
     EcdsaSecp256K1: 'MPC_ECDSA_SECP256K1',
-    EddsaEd25519: 'MPC_EDDSA_ED25519'
+    EddsaEd25519: 'MPC_EDDSA_ED25519',
 } as const;
 
 export type SignedMessageAlgorithmEnum = typeof SignedMessageAlgorithmEnum[keyof typeof SignedMessageAlgorithmEnum];

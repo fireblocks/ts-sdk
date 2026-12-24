@@ -16,8 +16,6 @@
 
 /**
  * The final verdict of the travel rule screening
- * @export
- * @enum {string}
  */
 
 export const TravelRuleVerdictEnum = {
@@ -27,7 +25,7 @@ export const TravelRuleVerdictEnum = {
     Review: 'REVIEW',
     Wait: 'WAIT',
     Freeze: 'FREEZE',
-    Cancel: 'CANCEL'
+    Cancel: 'CANCEL',
 } as const;
 
 export type TravelRuleVerdictEnum = typeof TravelRuleVerdictEnum[keyof typeof TravelRuleVerdictEnum];

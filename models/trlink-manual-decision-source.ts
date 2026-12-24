@@ -16,13 +16,11 @@
 
 /**
  * Source of the manual decision. Values are lowercase.
- * @export
- * @enum {string}
  */
 
 export const TRLinkManualDecisionSource = {
     Manual: 'manual',
-    Policy: 'policy'
+    Policy: 'policy',
 } as const;
 
 export type TRLinkManualDecisionSource = typeof TRLinkManualDecisionSource[keyof typeof TRLinkManualDecisionSource];

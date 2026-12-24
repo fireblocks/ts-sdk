@@ -15,12 +15,11 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { AccountAccess } from './account-access';
+import type { AccountAccess } from './account-access';
 
 /**
  * @type AccountAccessResponse
  * Response-only counterpart of AccountAccess.
- * @export
  */
 export type AccountAccessResponse = AccountAccess;
 

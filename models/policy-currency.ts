@@ -16,14 +16,12 @@
 
 /**
  * Currency for the amount
- * @export
- * @enum {string}
  */
 
 export const PolicyCurrency = {
     Native: 'NATIVE',
     Usd: 'USD',
-    Eur: 'EUR'
+    Eur: 'EUR',
 } as const;
 
 export type PolicyCurrency = typeof PolicyCurrency[keyof typeof PolicyCurrency];

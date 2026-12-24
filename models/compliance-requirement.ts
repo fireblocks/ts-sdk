@@ -16,32 +16,22 @@
 
 /**
  * A compliance requirement associated with a finding
- * @export
- * @interface ComplianceRequirement
  */
 export interface ComplianceRequirement {
     /**
      * Identifier of the compliance requirement
-     * @type {string}
-     * @memberof ComplianceRequirement
      */
     'id': string;
     /**
      * The compliance standard this requirement belongs to
-     * @type {string}
-     * @memberof ComplianceRequirement
      */
     'standard': string;
     /**
      * The specific criteria within the compliance standard
-     * @type {string}
-     * @memberof ComplianceRequirement
      */
     'criteria': string;
     /**
      * Human-readable description of the requirement, omitted if not available
-     * @type {string}
-     * @memberof ComplianceRequirement
      */
     'description'?: string;
 }

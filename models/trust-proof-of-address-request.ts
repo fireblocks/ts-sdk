@@ -16,38 +16,26 @@
 
 /**
  * Request to create a cryptographic proof of address ownership for TRUST network compliance
- * @export
- * @interface TrustProofOfAddressRequest
  */
 export interface TrustProofOfAddressRequest {
     /**
      * The ID of the vault account.
-     * @type {string}
-     * @memberof TrustProofOfAddressRequest
      */
     'vaultAccountId': string;
     /**
      * The asset identifier for which proof of address is being created.
-     * @type {string}
-     * @memberof TrustProofOfAddressRequest
      */
     'asset': string;
     /**
      * The prefix to be used for signing messages.
-     * @type {string}
-     * @memberof TrustProofOfAddressRequest
      */
     'prefix': string;
     /**
      * A unique identifier (UUID) obtained from TRUST (CreateAddressOwnership)
-     * @type {string}
-     * @memberof TrustProofOfAddressRequest
      */
     'trustUuid': string;
     /**
      * Optional non-default (derived) address of the vault account to prove. Supported for UTXO assets only (`BTC`, `BTC_TEST`). The address must belong to the vault account for the given asset. Both SegWit and Legacy address forms are accepted. When omitted, the proof is created for the default (index 0) address of the vault account. 
-     * @type {string}
-     * @memberof TrustProofOfAddressRequest
      */
     'address'?: string;
 }

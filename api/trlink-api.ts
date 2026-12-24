@@ -22,75 +22,74 @@ import { convertToFireblocksResponse } from "../response/fireblocksResponse";
 import { URL, URLSearchParams } from 'url';
 // Some imports not used depending on template conditions
 // @ts-ignore
-import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction } from '../common';
+import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction, replaceWithSerializableTypeIfNeeded } from '../common';
 import { assertParamExistsAndNotEmpty } from '../utils/validation_utils';
 // @ts-ignore
-import { BASE_PATH, COLLECTION_FORMATS, RequestArgs, BaseAPI, RequiredError, operationServerMap } from '../base';
+import { BASE_PATH, COLLECTION_FORMATS, type RequestArgs, BaseAPI, RequiredError, operationServerMap } from '../base';
 // @ts-ignore
-import { ErrorSchema } from '../models';
+import type { ErrorSchema } from '../models';
 // @ts-ignore
-import { TRLinkAPIPagedResponse } from '../models';
+import type { TRLinkAPIPagedResponse } from '../models';
 // @ts-ignore
-import { TRLinkAssessTravelRuleRequest } from '../models';
+import type { TRLinkAssessTravelRuleRequest } from '../models';
 // @ts-ignore
-import { TRLinkAssessTravelRuleResponse } from '../models';
+import type { TRLinkAssessTravelRuleResponse } from '../models';
 // @ts-ignore
-import { TRLinkAssetsListPagedResponse } from '../models';
+import type { TRLinkAssetsListPagedResponse } from '../models';
 // @ts-ignore
-import { TRLinkCancelTrmRequest } from '../models';
+import type { TRLinkCancelTrmRequest } from '../models';
 // @ts-ignore
-import { TRLinkConnectIntegrationRequest } from '../models';
+import type { TRLinkConnectIntegrationRequest } from '../models';
 // @ts-ignore
-import { TRLinkCreateCustomerRequest } from '../models';
+import type { TRLinkCreateCustomerRequest } from '../models';
 // @ts-ignore
-import { TRLinkCreateIntegrationRequest } from '../models';
+import type { TRLinkCreateIntegrationRequest } from '../models';
 // @ts-ignore
-import { TRLinkCreateTrmRequest } from '../models';
+import type { TRLinkCreateTrmRequest } from '../models';
 // @ts-ignore
-import { TRLinkCustomerIntegrationResponse } from '../models';
+import type { TRLinkCustomerIntegrationResponse } from '../models';
 // @ts-ignore
-import { TRLinkCustomerIntegrationsListResponse } from '../models';
+import type { TRLinkCustomerIntegrationsListResponse } from '../models';
 // @ts-ignore
-import { TRLinkCustomerResponse } from '../models';
+import type { TRLinkCustomerResponse } from '../models';
 // @ts-ignore
-import { TRLinkCustomersListResponse } from '../models';
+import type { TRLinkCustomersListResponse } from '../models';
 // @ts-ignore
-import { TRLinkGetRequiredActionsResponse } from '../models';
+import type { TRLinkGetRequiredActionsResponse } from '../models';
 // @ts-ignore
-import { TRLinkGetSupportedAssetResponse } from '../models';
+import type { TRLinkGetSupportedAssetResponse } from '../models';
 // @ts-ignore
-import { TRLinkManualDecisionRequest } from '../models';
+import type { TRLinkManualDecisionRequest } from '../models';
 // @ts-ignore
-import { TRLinkManualDecisionResponse } from '../models';
+import type { TRLinkManualDecisionResponse } from '../models';
 // @ts-ignore
-import { TRLinkPartnersListResponse } from '../models';
+import type { TRLinkPartnersListResponse } from '../models';
 // @ts-ignore
-import { TRLinkPolicyResponse } from '../models';
+import type { TRLinkPolicyResponse } from '../models';
 // @ts-ignore
-import { TRLinkPublicKeyResponse } from '../models';
+import type { TRLinkPublicKeyResponse } from '../models';
 // @ts-ignore
-import { TRLinkRedirectTrmRequest } from '../models';
+import type { TRLinkRedirectTrmRequest } from '../models';
 // @ts-ignore
-import { TRLinkResolveActionRequest } from '../models';
+import type { TRLinkResolveActionRequest } from '../models';
 // @ts-ignore
-import { TRLinkSetDestinationTravelRuleMessageIdRequest } from '../models';
+import type { TRLinkSetDestinationTravelRuleMessageIdRequest } from '../models';
 // @ts-ignore
-import { TRLinkSetDestinationTravelRuleMessageIdResponse } from '../models';
+import type { TRLinkSetDestinationTravelRuleMessageIdResponse } from '../models';
 // @ts-ignore
-import { TRLinkSetTransactionTravelRuleMessageIdRequest } from '../models';
+import type { TRLinkSetTransactionTravelRuleMessageIdRequest } from '../models';
 // @ts-ignore
-import { TRLinkSetTransactionTravelRuleMessageIdResponse } from '../models';
+import type { TRLinkSetTransactionTravelRuleMessageIdResponse } from '../models';
 // @ts-ignore
-import { TRLinkTestConnectionResponse } from '../models';
+import type { TRLinkTestConnectionResponse } from '../models';
 // @ts-ignore
-import { TRLinkTrmInfoResponse } from '../models';
+import type { TRLinkTrmInfoResponse } from '../models';
 // @ts-ignore
-import { TRLinkUpdateCustomerRequest } from '../models';
+import type { TRLinkUpdateCustomerRequest } from '../models';
 // @ts-ignore
-import { TRLinkVaspDto } from '../models';
+import type { TRLinkVaspDto } from '../models';
 /**
  * TRLinkApi - axios parameter creator
- * @export
  */
 export const TRLinkApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
@@ -107,7 +106,7 @@ export const TRLinkApiAxiosParamCreator = function (configuration?: Configuratio
             assertParamExists('assessTRLinkTravelRuleRequirement', 'tRLinkAssessTravelRuleRequest', tRLinkAssessTravelRuleRequest)
             assertParamExistsAndNotEmpty('assessTRLinkTravelRuleRequirement', 'customerIntegrationId', customerIntegrationId)
             const localVarPath = `/screening/trlink/customers/integration/{customerIntegrationId}/trm/assess`
-                .replace(`{${"customerIntegrationId"}}`, encodeURIComponent(String(customerIntegrationId)));
+                .replace('{customerIntegrationId}', encodeURIComponent(String(customerIntegrationId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -123,14 +122,12 @@ export const TRLinkApiAxiosParamCreator = function (configuration?: Configuratio
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -156,8 +153,8 @@ export const TRLinkApiAxiosParamCreator = function (configuration?: Configuratio
             assertParamExistsAndNotEmpty('cancelTRLinkTrm', 'customerIntegrationId', customerIntegrationId)
             assertParamExistsAndNotEmpty('cancelTRLinkTrm', 'trmId', trmId)
             const localVarPath = `/screening/trlink/customers/integration/{customerIntegrationId}/trm/{trmId}/cancel`
-                .replace(`{${"customerIntegrationId"}}`, encodeURIComponent(String(customerIntegrationId)))
-                .replace(`{${"trmId"}}`, encodeURIComponent(String(trmId)));
+                .replace('{customerIntegrationId}', encodeURIComponent(String(customerIntegrationId)))
+                .replace('{trmId}', encodeURIComponent(String(trmId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -173,14 +170,12 @@ export const TRLinkApiAxiosParamCreator = function (configuration?: Configuratio
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -204,7 +199,7 @@ export const TRLinkApiAxiosParamCreator = function (configuration?: Configuratio
             assertParamExists('connectTRLinkIntegration', 'tRLinkConnectIntegrationRequest', tRLinkConnectIntegrationRequest)
             assertParamExistsAndNotEmpty('connectTRLinkIntegration', 'customerIntegrationId', customerIntegrationId)
             const localVarPath = `/screening/trlink/customers/integration/{customerIntegrationId}`
-                .replace(`{${"customerIntegrationId"}}`, encodeURIComponent(String(customerIntegrationId)));
+                .replace('{customerIntegrationId}', encodeURIComponent(String(customerIntegrationId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -220,14 +215,12 @@ export const TRLinkApiAxiosParamCreator = function (configuration?: Configuratio
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -264,14 +257,12 @@ export const TRLinkApiAxiosParamCreator = function (configuration?: Configuratio
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -308,14 +299,12 @@ export const TRLinkApiAxiosParamCreator = function (configuration?: Configuratio
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -341,8 +330,8 @@ export const TRLinkApiAxiosParamCreator = function (configuration?: Configuratio
             assertParamExistsAndNotEmpty('createTRLinkManualDecision', 'customerIntegrationId', customerIntegrationId)
             assertParamExistsAndNotEmpty('createTRLinkManualDecision', 'txId', txId)
             const localVarPath = `/screening/trlink/customers/integration/{customerIntegrationId}/transactions/{txId}/manual_decision`
-                .replace(`{${"customerIntegrationId"}}`, encodeURIComponent(String(customerIntegrationId)))
-                .replace(`{${"txId"}}`, encodeURIComponent(String(txId)));
+                .replace('{customerIntegrationId}', encodeURIComponent(String(customerIntegrationId)))
+                .replace('{txId}', encodeURIComponent(String(txId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -358,14 +347,12 @@ export const TRLinkApiAxiosParamCreator = function (configuration?: Configuratio
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -389,7 +376,7 @@ export const TRLinkApiAxiosParamCreator = function (configuration?: Configuratio
             assertParamExists('createTRLinkTrm', 'tRLinkCreateTrmRequest', tRLinkCreateTrmRequest)
             assertParamExistsAndNotEmpty('createTRLinkTrm', 'customerIntegrationId', customerIntegrationId)
             const localVarPath = `/screening/trlink/customers/integration/{customerIntegrationId}/trm`
-                .replace(`{${"customerIntegrationId"}}`, encodeURIComponent(String(customerIntegrationId)));
+                .replace('{customerIntegrationId}', encodeURIComponent(String(customerIntegrationId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -405,14 +392,12 @@ export const TRLinkApiAxiosParamCreator = function (configuration?: Configuratio
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -433,7 +418,7 @@ export const TRLinkApiAxiosParamCreator = function (configuration?: Configuratio
         deleteTRLinkCustomer: async (customerId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             assertParamExistsAndNotEmpty('deleteTRLinkCustomer', 'customerId', customerId)
             const localVarPath = `/screening/trlink/customers/{customerId}`
-                .replace(`{${"customerId"}}`, encodeURIComponent(String(customerId)));
+                .replace('{customerId}', encodeURIComponent(String(customerId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -449,8 +434,8 @@ export const TRLinkApiAxiosParamCreator = function (configuration?: Configuratio
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -470,7 +455,7 @@ export const TRLinkApiAxiosParamCreator = function (configuration?: Configuratio
         disconnectTRLinkIntegration: async (customerIntegrationId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             assertParamExistsAndNotEmpty('disconnectTRLinkIntegration', 'customerIntegrationId', customerIntegrationId)
             const localVarPath = `/screening/trlink/customers/integration/{customerIntegrationId}`
-                .replace(`{${"customerIntegrationId"}}`, encodeURIComponent(String(customerIntegrationId)));
+                .replace('{customerIntegrationId}', encodeURIComponent(String(customerIntegrationId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -486,8 +471,8 @@ export const TRLinkApiAxiosParamCreator = function (configuration?: Configuratio
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -507,7 +492,7 @@ export const TRLinkApiAxiosParamCreator = function (configuration?: Configuratio
         getTRLinkCustomerById: async (customerId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             assertParamExistsAndNotEmpty('getTRLinkCustomerById', 'customerId', customerId)
             const localVarPath = `/screening/trlink/customers/{customerId}`
-                .replace(`{${"customerId"}}`, encodeURIComponent(String(customerId)));
+                .replace('{customerId}', encodeURIComponent(String(customerId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -523,8 +508,8 @@ export const TRLinkApiAxiosParamCreator = function (configuration?: Configuratio
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -546,8 +531,8 @@ export const TRLinkApiAxiosParamCreator = function (configuration?: Configuratio
             assertParamExistsAndNotEmpty('getTRLinkCustomerIntegrationById', 'customerId', customerId)
             assertParamExistsAndNotEmpty('getTRLinkCustomerIntegrationById', 'customerIntegrationId', customerIntegrationId)
             const localVarPath = `/screening/trlink/customers/{customerId}/integrations/{customerIntegrationId}`
-                .replace(`{${"customerId"}}`, encodeURIComponent(String(customerId)))
-                .replace(`{${"customerIntegrationId"}}`, encodeURIComponent(String(customerIntegrationId)));
+                .replace('{customerId}', encodeURIComponent(String(customerId)))
+                .replace('{customerIntegrationId}', encodeURIComponent(String(customerIntegrationId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -563,8 +548,8 @@ export const TRLinkApiAxiosParamCreator = function (configuration?: Configuratio
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -584,7 +569,7 @@ export const TRLinkApiAxiosParamCreator = function (configuration?: Configuratio
         getTRLinkCustomerIntegrations: async (customerId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             assertParamExistsAndNotEmpty('getTRLinkCustomerIntegrations', 'customerId', customerId)
             const localVarPath = `/screening/trlink/customers/{customerId}/integrations`
-                .replace(`{${"customerId"}}`, encodeURIComponent(String(customerId)));
+                .replace('{customerId}', encodeURIComponent(String(customerId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -600,8 +585,8 @@ export const TRLinkApiAxiosParamCreator = function (configuration?: Configuratio
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -634,8 +619,8 @@ export const TRLinkApiAxiosParamCreator = function (configuration?: Configuratio
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -655,7 +640,7 @@ export const TRLinkApiAxiosParamCreator = function (configuration?: Configuratio
         getTRLinkIntegrationPublicKey: async (customerIntegrationId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             assertParamExistsAndNotEmpty('getTRLinkIntegrationPublicKey', 'customerIntegrationId', customerIntegrationId)
             const localVarPath = `/screening/trlink/customers/integration/{customerIntegrationId}/public_key`
-                .replace(`{${"customerIntegrationId"}}`, encodeURIComponent(String(customerIntegrationId)));
+                .replace('{customerIntegrationId}', encodeURIComponent(String(customerIntegrationId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -671,8 +656,8 @@ export const TRLinkApiAxiosParamCreator = function (configuration?: Configuratio
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -694,8 +679,8 @@ export const TRLinkApiAxiosParamCreator = function (configuration?: Configuratio
             assertParamExistsAndNotEmpty('getTRLinkManualDecision', 'customerIntegrationId', customerIntegrationId)
             assertParamExistsAndNotEmpty('getTRLinkManualDecision', 'txId', txId)
             const localVarPath = `/screening/trlink/customers/integration/{customerIntegrationId}/transactions/{txId}/manual_decision`
-                .replace(`{${"customerIntegrationId"}}`, encodeURIComponent(String(customerIntegrationId)))
-                .replace(`{${"txId"}}`, encodeURIComponent(String(txId)));
+                .replace('{customerIntegrationId}', encodeURIComponent(String(customerIntegrationId)))
+                .replace('{txId}', encodeURIComponent(String(txId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -711,8 +696,8 @@ export const TRLinkApiAxiosParamCreator = function (configuration?: Configuratio
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -745,8 +730,8 @@ export const TRLinkApiAxiosParamCreator = function (configuration?: Configuratio
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -779,8 +764,8 @@ export const TRLinkApiAxiosParamCreator = function (configuration?: Configuratio
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -802,8 +787,8 @@ export const TRLinkApiAxiosParamCreator = function (configuration?: Configuratio
             assertParamExistsAndNotEmpty('getTRLinkSupportedAsset', 'customerIntegrationId', customerIntegrationId)
             assertParamExistsAndNotEmpty('getTRLinkSupportedAsset', 'assetId', assetId)
             const localVarPath = `/screening/trlink/customers/integration/{customerIntegrationId}/assets/{assetId}`
-                .replace(`{${"customerIntegrationId"}}`, encodeURIComponent(String(customerIntegrationId)))
-                .replace(`{${"assetId"}}`, encodeURIComponent(String(assetId)));
+                .replace('{customerIntegrationId}', encodeURIComponent(String(customerIntegrationId)))
+                .replace('{assetId}', encodeURIComponent(String(assetId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -819,8 +804,8 @@ export const TRLinkApiAxiosParamCreator = function (configuration?: Configuratio
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -842,8 +827,8 @@ export const TRLinkApiAxiosParamCreator = function (configuration?: Configuratio
             assertParamExistsAndNotEmpty('getTRLinkTrmById', 'customerIntegrationId', customerIntegrationId)
             assertParamExistsAndNotEmpty('getTRLinkTrmById', 'trmId', trmId)
             const localVarPath = `/screening/trlink/customers/integration/{customerIntegrationId}/trm/{trmId}`
-                .replace(`{${"customerIntegrationId"}}`, encodeURIComponent(String(customerIntegrationId)))
-                .replace(`{${"trmId"}}`, encodeURIComponent(String(trmId)));
+                .replace('{customerIntegrationId}', encodeURIComponent(String(customerIntegrationId)))
+                .replace('{trmId}', encodeURIComponent(String(trmId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -859,8 +844,8 @@ export const TRLinkApiAxiosParamCreator = function (configuration?: Configuratio
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -882,8 +867,8 @@ export const TRLinkApiAxiosParamCreator = function (configuration?: Configuratio
             assertParamExistsAndNotEmpty('getTRLinkTrmRequiredActions', 'customerIntegrationId', customerIntegrationId)
             assertParamExistsAndNotEmpty('getTRLinkTrmRequiredActions', 'trmId', trmId)
             const localVarPath = `/screening/trlink/customers/integration/{customerIntegrationId}/trm/{trmId}/required_actions`
-                .replace(`{${"customerIntegrationId"}}`, encodeURIComponent(String(customerIntegrationId)))
-                .replace(`{${"trmId"}}`, encodeURIComponent(String(trmId)));
+                .replace('{customerIntegrationId}', encodeURIComponent(String(customerIntegrationId)))
+                .replace('{trmId}', encodeURIComponent(String(trmId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -899,8 +884,8 @@ export const TRLinkApiAxiosParamCreator = function (configuration?: Configuratio
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -922,8 +907,8 @@ export const TRLinkApiAxiosParamCreator = function (configuration?: Configuratio
             assertParamExistsAndNotEmpty('getTRLinkVaspById', 'customerIntegrationId', customerIntegrationId)
             assertParamExistsAndNotEmpty('getTRLinkVaspById', 'vaspId', vaspId)
             const localVarPath = `/screening/trlink/customers/integration/{customerIntegrationId}/vasps/{vaspId}`
-                .replace(`{${"customerIntegrationId"}}`, encodeURIComponent(String(customerIntegrationId)))
-                .replace(`{${"vaspId"}}`, encodeURIComponent(String(vaspId)));
+                .replace('{customerIntegrationId}', encodeURIComponent(String(customerIntegrationId)))
+                .replace('{vaspId}', encodeURIComponent(String(vaspId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -939,8 +924,8 @@ export const TRLinkApiAxiosParamCreator = function (configuration?: Configuratio
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -962,7 +947,7 @@ export const TRLinkApiAxiosParamCreator = function (configuration?: Configuratio
         listTRLinkSupportedAssets: async (customerIntegrationId: string, pageSize?: number, pageCursor?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             assertParamExistsAndNotEmpty('listTRLinkSupportedAssets', 'customerIntegrationId', customerIntegrationId)
             const localVarPath = `/screening/trlink/customers/integration/{customerIntegrationId}/assets`
-                .replace(`{${"customerIntegrationId"}}`, encodeURIComponent(String(customerIntegrationId)));
+                .replace('{customerIntegrationId}', encodeURIComponent(String(customerIntegrationId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -986,8 +971,8 @@ export const TRLinkApiAxiosParamCreator = function (configuration?: Configuratio
                 localVarQueryParameter['pageCursor'] = pageCursor;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -1009,7 +994,7 @@ export const TRLinkApiAxiosParamCreator = function (configuration?: Configuratio
         listTRLinkVasps: async (customerIntegrationId: string, pageSize?: number, pageCursor?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             assertParamExistsAndNotEmpty('listTRLinkVasps', 'customerIntegrationId', customerIntegrationId)
             const localVarPath = `/screening/trlink/customers/integration/{customerIntegrationId}/vasps`
-                .replace(`{${"customerIntegrationId"}}`, encodeURIComponent(String(customerIntegrationId)));
+                .replace('{customerIntegrationId}', encodeURIComponent(String(customerIntegrationId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -1033,8 +1018,8 @@ export const TRLinkApiAxiosParamCreator = function (configuration?: Configuratio
                 localVarQueryParameter['pageCursor'] = pageCursor;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -1059,8 +1044,8 @@ export const TRLinkApiAxiosParamCreator = function (configuration?: Configuratio
             assertParamExistsAndNotEmpty('redirectTRLinkTrm', 'customerIntegrationId', customerIntegrationId)
             assertParamExistsAndNotEmpty('redirectTRLinkTrm', 'trmId', trmId)
             const localVarPath = `/screening/trlink/customers/integration/{customerIntegrationId}/trm/{trmId}/redirect`
-                .replace(`{${"customerIntegrationId"}}`, encodeURIComponent(String(customerIntegrationId)))
-                .replace(`{${"trmId"}}`, encodeURIComponent(String(trmId)));
+                .replace('{customerIntegrationId}', encodeURIComponent(String(customerIntegrationId)))
+                .replace('{trmId}', encodeURIComponent(String(trmId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -1076,14 +1061,12 @@ export const TRLinkApiAxiosParamCreator = function (configuration?: Configuratio
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -1109,8 +1092,8 @@ export const TRLinkApiAxiosParamCreator = function (configuration?: Configuratio
             assertParamExistsAndNotEmpty('resolveActionTRLinkTrm', 'customerIntegrationId', customerIntegrationId)
             assertParamExistsAndNotEmpty('resolveActionTRLinkTrm', 'trmId', trmId)
             const localVarPath = `/screening/trlink/customers/integration/{customerIntegrationId}/trm/{trmId}/resolve_action`
-                .replace(`{${"customerIntegrationId"}}`, encodeURIComponent(String(customerIntegrationId)))
-                .replace(`{${"trmId"}}`, encodeURIComponent(String(trmId)));
+                .replace('{customerIntegrationId}', encodeURIComponent(String(customerIntegrationId)))
+                .replace('{trmId}', encodeURIComponent(String(trmId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -1126,14 +1109,12 @@ export const TRLinkApiAxiosParamCreator = function (configuration?: Configuratio
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -1157,7 +1138,7 @@ export const TRLinkApiAxiosParamCreator = function (configuration?: Configuratio
             assertParamExists('setTRLinkDestinationTravelRuleMessageId', 'tRLinkSetDestinationTravelRuleMessageIdRequest', tRLinkSetDestinationTravelRuleMessageIdRequest)
             assertParamExistsAndNotEmpty('setTRLinkDestinationTravelRuleMessageId', 'txId', txId)
             const localVarPath = `/screening/trlink/transaction/{txId}/destination/travel_rule_message_id`
-                .replace(`{${"txId"}}`, encodeURIComponent(String(txId)));
+                .replace('{txId}', encodeURIComponent(String(txId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -1173,14 +1154,12 @@ export const TRLinkApiAxiosParamCreator = function (configuration?: Configuratio
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -1204,7 +1183,7 @@ export const TRLinkApiAxiosParamCreator = function (configuration?: Configuratio
             assertParamExists('setTRLinkTransactionTravelRuleMessageId', 'tRLinkSetTransactionTravelRuleMessageIdRequest', tRLinkSetTransactionTravelRuleMessageIdRequest)
             assertParamExistsAndNotEmpty('setTRLinkTransactionTravelRuleMessageId', 'txId', txId)
             const localVarPath = `/screening/trlink/transaction/{txId}/travel_rule_message_id`
-                .replace(`{${"txId"}}`, encodeURIComponent(String(txId)));
+                .replace('{txId}', encodeURIComponent(String(txId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -1220,14 +1199,12 @@ export const TRLinkApiAxiosParamCreator = function (configuration?: Configuratio
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -1249,7 +1226,7 @@ export const TRLinkApiAxiosParamCreator = function (configuration?: Configuratio
         testTRLinkIntegrationConnection: async (customerIntegrationId: string, idempotencyKey?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             assertParamExistsAndNotEmpty('testTRLinkIntegrationConnection', 'customerIntegrationId', customerIntegrationId)
             const localVarPath = `/screening/trlink/customers/integration/{customerIntegrationId}/test_connection`
-                .replace(`{${"customerIntegrationId"}}`, encodeURIComponent(String(customerIntegrationId)));
+                .replace('{customerIntegrationId}', encodeURIComponent(String(customerIntegrationId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -1265,12 +1242,11 @@ export const TRLinkApiAxiosParamCreator = function (configuration?: Configuratio
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -1293,7 +1269,7 @@ export const TRLinkApiAxiosParamCreator = function (configuration?: Configuratio
             assertParamExists('updateTRLinkCustomer', 'tRLinkUpdateCustomerRequest', tRLinkUpdateCustomerRequest)
             assertParamExistsAndNotEmpty('updateTRLinkCustomer', 'customerId', customerId)
             const localVarPath = `/screening/trlink/customers/{customerId}`
-                .replace(`{${"customerId"}}`, encodeURIComponent(String(customerId)));
+                .replace('{customerId}', encodeURIComponent(String(customerId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -1309,14 +1285,12 @@ export const TRLinkApiAxiosParamCreator = function (configuration?: Configuratio
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -1332,7 +1306,6 @@ export const TRLinkApiAxiosParamCreator = function (configuration?: Configuratio
 
 /**
  * TRLinkApi - functional programming interface
- * @export
  */
 export const TRLinkApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = TRLinkApiAxiosParamCreator(configuration)
@@ -1753,7 +1726,6 @@ export const TRLinkApiFp = function(configuration?: Configuration) {
 
 /**
  * TRLinkApi - factory interface
- * @export
  */
 export const TRLinkApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = TRLinkApiFp(configuration)
@@ -2050,632 +2022,415 @@ export const TRLinkApiFactory = function (configuration?: Configuration, basePat
 
 /**
  * Request parameters for assessTRLinkTravelRuleRequirement operation in TRLinkApi.
- * @export
- * @interface TRLinkApiAssessTRLinkTravelRuleRequirementRequest
  */
 export interface TRLinkApiAssessTRLinkTravelRuleRequirementRequest {
-    /**
-     * 
-     * @type {TRLinkAssessTravelRuleRequest}
-     * @memberof TRLinkApiAssessTRLinkTravelRuleRequirement
-     */
     readonly tRLinkAssessTravelRuleRequest: TRLinkAssessTravelRuleRequest
 
     /**
      * Customer integration unique identifier
-     * @type {string}
-     * @memberof TRLinkApiAssessTRLinkTravelRuleRequirement
      */
     readonly customerIntegrationId: string
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof TRLinkApiAssessTRLinkTravelRuleRequirement
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for cancelTRLinkTrm operation in TRLinkApi.
- * @export
- * @interface TRLinkApiCancelTRLinkTrmRequest
  */
 export interface TRLinkApiCancelTRLinkTrmRequest {
-    /**
-     * 
-     * @type {TRLinkCancelTrmRequest}
-     * @memberof TRLinkApiCancelTRLinkTrm
-     */
     readonly tRLinkCancelTrmRequest: TRLinkCancelTrmRequest
 
     /**
      * Customer integration unique identifier
-     * @type {string}
-     * @memberof TRLinkApiCancelTRLinkTrm
      */
     readonly customerIntegrationId: string
 
     /**
      * Travel Rule Message unique identifier
-     * @type {string}
-     * @memberof TRLinkApiCancelTRLinkTrm
      */
     readonly trmId: string
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof TRLinkApiCancelTRLinkTrm
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for connectTRLinkIntegration operation in TRLinkApi.
- * @export
- * @interface TRLinkApiConnectTRLinkIntegrationRequest
  */
 export interface TRLinkApiConnectTRLinkIntegrationRequest {
-    /**
-     * 
-     * @type {TRLinkConnectIntegrationRequest}
-     * @memberof TRLinkApiConnectTRLinkIntegration
-     */
     readonly tRLinkConnectIntegrationRequest: TRLinkConnectIntegrationRequest
 
     /**
      * Customer integration unique identifier
-     * @type {string}
-     * @memberof TRLinkApiConnectTRLinkIntegration
      */
     readonly customerIntegrationId: string
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof TRLinkApiConnectTRLinkIntegration
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for createTRLinkCustomer operation in TRLinkApi.
- * @export
- * @interface TRLinkApiCreateTRLinkCustomerRequest
  */
 export interface TRLinkApiCreateTRLinkCustomerRequest {
-    /**
-     * 
-     * @type {TRLinkCreateCustomerRequest}
-     * @memberof TRLinkApiCreateTRLinkCustomer
-     */
     readonly tRLinkCreateCustomerRequest: TRLinkCreateCustomerRequest
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof TRLinkApiCreateTRLinkCustomer
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for createTRLinkIntegration operation in TRLinkApi.
- * @export
- * @interface TRLinkApiCreateTRLinkIntegrationRequest
  */
 export interface TRLinkApiCreateTRLinkIntegrationRequest {
-    /**
-     * 
-     * @type {TRLinkCreateIntegrationRequest}
-     * @memberof TRLinkApiCreateTRLinkIntegration
-     */
     readonly tRLinkCreateIntegrationRequest: TRLinkCreateIntegrationRequest
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof TRLinkApiCreateTRLinkIntegration
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for createTRLinkManualDecision operation in TRLinkApi.
- * @export
- * @interface TRLinkApiCreateTRLinkManualDecisionRequest
  */
 export interface TRLinkApiCreateTRLinkManualDecisionRequest {
-    /**
-     * 
-     * @type {TRLinkManualDecisionRequest}
-     * @memberof TRLinkApiCreateTRLinkManualDecision
-     */
     readonly tRLinkManualDecisionRequest: TRLinkManualDecisionRequest
 
     /**
      * Customer integration unique identifier
-     * @type {string}
-     * @memberof TRLinkApiCreateTRLinkManualDecision
      */
     readonly customerIntegrationId: string
 
     /**
      * Fireblocks transaction unique identifier
-     * @type {string}
-     * @memberof TRLinkApiCreateTRLinkManualDecision
      */
     readonly txId: string
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof TRLinkApiCreateTRLinkManualDecision
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for createTRLinkTrm operation in TRLinkApi.
- * @export
- * @interface TRLinkApiCreateTRLinkTrmRequest
  */
 export interface TRLinkApiCreateTRLinkTrmRequest {
-    /**
-     * 
-     * @type {TRLinkCreateTrmRequest}
-     * @memberof TRLinkApiCreateTRLinkTrm
-     */
     readonly tRLinkCreateTrmRequest: TRLinkCreateTrmRequest
 
     /**
      * Customer integration unique identifier
-     * @type {string}
-     * @memberof TRLinkApiCreateTRLinkTrm
      */
     readonly customerIntegrationId: string
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof TRLinkApiCreateTRLinkTrm
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for deleteTRLinkCustomer operation in TRLinkApi.
- * @export
- * @interface TRLinkApiDeleteTRLinkCustomerRequest
  */
 export interface TRLinkApiDeleteTRLinkCustomerRequest {
     /**
      * Customer unique identifier
-     * @type {string}
-     * @memberof TRLinkApiDeleteTRLinkCustomer
      */
     readonly customerId: string
 }
 
 /**
  * Request parameters for disconnectTRLinkIntegration operation in TRLinkApi.
- * @export
- * @interface TRLinkApiDisconnectTRLinkIntegrationRequest
  */
 export interface TRLinkApiDisconnectTRLinkIntegrationRequest {
     /**
      * Customer integration unique identifier
-     * @type {string}
-     * @memberof TRLinkApiDisconnectTRLinkIntegration
      */
     readonly customerIntegrationId: string
 }
 
 /**
  * Request parameters for getTRLinkCustomerById operation in TRLinkApi.
- * @export
- * @interface TRLinkApiGetTRLinkCustomerByIdRequest
  */
 export interface TRLinkApiGetTRLinkCustomerByIdRequest {
     /**
      * Customer unique identifier
-     * @type {string}
-     * @memberof TRLinkApiGetTRLinkCustomerById
      */
     readonly customerId: string
 }
 
 /**
  * Request parameters for getTRLinkCustomerIntegrationById operation in TRLinkApi.
- * @export
- * @interface TRLinkApiGetTRLinkCustomerIntegrationByIdRequest
  */
 export interface TRLinkApiGetTRLinkCustomerIntegrationByIdRequest {
     /**
      * Customer unique identifier
-     * @type {string}
-     * @memberof TRLinkApiGetTRLinkCustomerIntegrationById
      */
     readonly customerId: string
 
     /**
      * Customer integration unique identifier
-     * @type {string}
-     * @memberof TRLinkApiGetTRLinkCustomerIntegrationById
      */
     readonly customerIntegrationId: string
 }
 
 /**
  * Request parameters for getTRLinkCustomerIntegrations operation in TRLinkApi.
- * @export
- * @interface TRLinkApiGetTRLinkCustomerIntegrationsRequest
  */
 export interface TRLinkApiGetTRLinkCustomerIntegrationsRequest {
     /**
      * Customer unique identifier
-     * @type {string}
-     * @memberof TRLinkApiGetTRLinkCustomerIntegrations
      */
     readonly customerId: string
 }
 
 /**
  * Request parameters for getTRLinkIntegrationPublicKey operation in TRLinkApi.
- * @export
- * @interface TRLinkApiGetTRLinkIntegrationPublicKeyRequest
  */
 export interface TRLinkApiGetTRLinkIntegrationPublicKeyRequest {
     /**
      * Customer integration unique identifier
-     * @type {string}
-     * @memberof TRLinkApiGetTRLinkIntegrationPublicKey
      */
     readonly customerIntegrationId: string
 }
 
 /**
  * Request parameters for getTRLinkManualDecision operation in TRLinkApi.
- * @export
- * @interface TRLinkApiGetTRLinkManualDecisionRequest
  */
 export interface TRLinkApiGetTRLinkManualDecisionRequest {
     /**
      * Customer integration unique identifier
-     * @type {string}
-     * @memberof TRLinkApiGetTRLinkManualDecision
      */
     readonly customerIntegrationId: string
 
     /**
      * Fireblocks transaction unique identifier
-     * @type {string}
-     * @memberof TRLinkApiGetTRLinkManualDecision
      */
     readonly txId: string
 }
 
 /**
  * Request parameters for getTRLinkSupportedAsset operation in TRLinkApi.
- * @export
- * @interface TRLinkApiGetTRLinkSupportedAssetRequest
  */
 export interface TRLinkApiGetTRLinkSupportedAssetRequest {
     /**
      * Customer integration unique identifier
-     * @type {string}
-     * @memberof TRLinkApiGetTRLinkSupportedAsset
      */
     readonly customerIntegrationId: string
 
     /**
      * Fireblocks asset ID
-     * @type {string}
-     * @memberof TRLinkApiGetTRLinkSupportedAsset
      */
     readonly assetId: string
 }
 
 /**
  * Request parameters for getTRLinkTrmById operation in TRLinkApi.
- * @export
- * @interface TRLinkApiGetTRLinkTrmByIdRequest
  */
 export interface TRLinkApiGetTRLinkTrmByIdRequest {
     /**
      * Customer integration unique identifier
-     * @type {string}
-     * @memberof TRLinkApiGetTRLinkTrmById
      */
     readonly customerIntegrationId: string
 
     /**
      * Travel Rule Message unique identifier
-     * @type {string}
-     * @memberof TRLinkApiGetTRLinkTrmById
      */
     readonly trmId: string
 }
 
 /**
  * Request parameters for getTRLinkTrmRequiredActions operation in TRLinkApi.
- * @export
- * @interface TRLinkApiGetTRLinkTrmRequiredActionsRequest
  */
 export interface TRLinkApiGetTRLinkTrmRequiredActionsRequest {
     /**
      * Customer integration unique identifier
-     * @type {string}
-     * @memberof TRLinkApiGetTRLinkTrmRequiredActions
      */
     readonly customerIntegrationId: string
 
     /**
      * Travel Rule Message unique identifier
-     * @type {string}
-     * @memberof TRLinkApiGetTRLinkTrmRequiredActions
      */
     readonly trmId: string
 }
 
 /**
  * Request parameters for getTRLinkVaspById operation in TRLinkApi.
- * @export
- * @interface TRLinkApiGetTRLinkVaspByIdRequest
  */
 export interface TRLinkApiGetTRLinkVaspByIdRequest {
     /**
      * Customer integration unique identifier
-     * @type {string}
-     * @memberof TRLinkApiGetTRLinkVaspById
      */
     readonly customerIntegrationId: string
 
     /**
      * VASP unique identifier (DID format)
-     * @type {string}
-     * @memberof TRLinkApiGetTRLinkVaspById
      */
     readonly vaspId: string
 }
 
 /**
  * Request parameters for listTRLinkSupportedAssets operation in TRLinkApi.
- * @export
- * @interface TRLinkApiListTRLinkSupportedAssetsRequest
  */
 export interface TRLinkApiListTRLinkSupportedAssetsRequest {
     /**
      * Customer integration unique identifier
-     * @type {string}
-     * @memberof TRLinkApiListTRLinkSupportedAssets
      */
     readonly customerIntegrationId: string
 
     /**
      * Number of results per page (max 100)
-     * @type {number}
-     * @memberof TRLinkApiListTRLinkSupportedAssets
      */
     readonly pageSize?: number
 
     /**
      * Cursor for pagination (from previous response)
-     * @type {string}
-     * @memberof TRLinkApiListTRLinkSupportedAssets
      */
     readonly pageCursor?: string
 }
 
 /**
  * Request parameters for listTRLinkVasps operation in TRLinkApi.
- * @export
- * @interface TRLinkApiListTRLinkVaspsRequest
  */
 export interface TRLinkApiListTRLinkVaspsRequest {
     /**
      * Customer integration unique identifier
-     * @type {string}
-     * @memberof TRLinkApiListTRLinkVasps
      */
     readonly customerIntegrationId: string
 
     /**
      * Number of results per page (max 100)
-     * @type {number}
-     * @memberof TRLinkApiListTRLinkVasps
      */
     readonly pageSize?: number
 
     /**
      * Cursor for pagination (from previous response)
-     * @type {string}
-     * @memberof TRLinkApiListTRLinkVasps
      */
     readonly pageCursor?: string
 }
 
 /**
  * Request parameters for redirectTRLinkTrm operation in TRLinkApi.
- * @export
- * @interface TRLinkApiRedirectTRLinkTrmRequest
  */
 export interface TRLinkApiRedirectTRLinkTrmRequest {
-    /**
-     * 
-     * @type {TRLinkRedirectTrmRequest}
-     * @memberof TRLinkApiRedirectTRLinkTrm
-     */
     readonly tRLinkRedirectTrmRequest: TRLinkRedirectTrmRequest
 
     /**
      * Customer integration unique identifier
-     * @type {string}
-     * @memberof TRLinkApiRedirectTRLinkTrm
      */
     readonly customerIntegrationId: string
 
     /**
      * Travel Rule Message unique identifier
-     * @type {string}
-     * @memberof TRLinkApiRedirectTRLinkTrm
      */
     readonly trmId: string
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof TRLinkApiRedirectTRLinkTrm
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for resolveActionTRLinkTrm operation in TRLinkApi.
- * @export
- * @interface TRLinkApiResolveActionTRLinkTrmRequest
  */
 export interface TRLinkApiResolveActionTRLinkTrmRequest {
-    /**
-     * 
-     * @type {TRLinkResolveActionRequest}
-     * @memberof TRLinkApiResolveActionTRLinkTrm
-     */
     readonly tRLinkResolveActionRequest: TRLinkResolveActionRequest
 
     /**
      * Customer integration unique identifier
-     * @type {string}
-     * @memberof TRLinkApiResolveActionTRLinkTrm
      */
     readonly customerIntegrationId: string
 
     /**
      * Travel Rule Message unique identifier
-     * @type {string}
-     * @memberof TRLinkApiResolveActionTRLinkTrm
      */
     readonly trmId: string
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof TRLinkApiResolveActionTRLinkTrm
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for setTRLinkDestinationTravelRuleMessageId operation in TRLinkApi.
- * @export
- * @interface TRLinkApiSetTRLinkDestinationTravelRuleMessageIdRequest
  */
 export interface TRLinkApiSetTRLinkDestinationTravelRuleMessageIdRequest {
-    /**
-     * 
-     * @type {TRLinkSetDestinationTravelRuleMessageIdRequest}
-     * @memberof TRLinkApiSetTRLinkDestinationTravelRuleMessageId
-     */
     readonly tRLinkSetDestinationTravelRuleMessageIdRequest: TRLinkSetDestinationTravelRuleMessageIdRequest
 
     /**
      * Fireblocks transaction unique identifier
-     * @type {string}
-     * @memberof TRLinkApiSetTRLinkDestinationTravelRuleMessageId
      */
     readonly txId: string
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof TRLinkApiSetTRLinkDestinationTravelRuleMessageId
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for setTRLinkTransactionTravelRuleMessageId operation in TRLinkApi.
- * @export
- * @interface TRLinkApiSetTRLinkTransactionTravelRuleMessageIdRequest
  */
 export interface TRLinkApiSetTRLinkTransactionTravelRuleMessageIdRequest {
-    /**
-     * 
-     * @type {TRLinkSetTransactionTravelRuleMessageIdRequest}
-     * @memberof TRLinkApiSetTRLinkTransactionTravelRuleMessageId
-     */
     readonly tRLinkSetTransactionTravelRuleMessageIdRequest: TRLinkSetTransactionTravelRuleMessageIdRequest
 
     /**
      * Fireblocks transaction unique identifier
-     * @type {string}
-     * @memberof TRLinkApiSetTRLinkTransactionTravelRuleMessageId
      */
     readonly txId: string
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof TRLinkApiSetTRLinkTransactionTravelRuleMessageId
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for testTRLinkIntegrationConnection operation in TRLinkApi.
- * @export
- * @interface TRLinkApiTestTRLinkIntegrationConnectionRequest
  */
 export interface TRLinkApiTestTRLinkIntegrationConnectionRequest {
     /**
      * Customer integration unique identifier
-     * @type {string}
-     * @memberof TRLinkApiTestTRLinkIntegrationConnection
      */
     readonly customerIntegrationId: string
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof TRLinkApiTestTRLinkIntegrationConnection
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for updateTRLinkCustomer operation in TRLinkApi.
- * @export
- * @interface TRLinkApiUpdateTRLinkCustomerRequest
  */
 export interface TRLinkApiUpdateTRLinkCustomerRequest {
-    /**
-     * 
-     * @type {TRLinkUpdateCustomerRequest}
-     * @memberof TRLinkApiUpdateTRLinkCustomer
-     */
     readonly tRLinkUpdateCustomerRequest: TRLinkUpdateCustomerRequest
 
     /**
      * Customer unique identifier
-     * @type {string}
-     * @memberof TRLinkApiUpdateTRLinkCustomer
      */
     readonly customerId: string
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof TRLinkApiUpdateTRLinkCustomer
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * TRLinkApi - object-oriented interface
- * @export
- * @class TRLinkApi
- * @extends {BaseAPI}
  */
 export class TRLinkApi extends BaseAPI {
     /**
@@ -2684,7 +2439,6 @@ export class TRLinkApi extends BaseAPI {
      * @param {TRLinkApiAssessTRLinkTravelRuleRequirementRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof TRLinkApi
      */
     public assessTRLinkTravelRuleRequirement(requestParameters: TRLinkApiAssessTRLinkTravelRuleRequirementRequest) {
         return TRLinkApiFp(this.configuration).assessTRLinkTravelRuleRequirement(requestParameters.tRLinkAssessTravelRuleRequest, requestParameters.customerIntegrationId, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -2696,7 +2450,6 @@ export class TRLinkApi extends BaseAPI {
      * @param {TRLinkApiCancelTRLinkTrmRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof TRLinkApi
      */
     public cancelTRLinkTrm(requestParameters: TRLinkApiCancelTRLinkTrmRequest) {
         return TRLinkApiFp(this.configuration).cancelTRLinkTrm(requestParameters.tRLinkCancelTrmRequest, requestParameters.customerIntegrationId, requestParameters.trmId, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -2708,7 +2461,6 @@ export class TRLinkApi extends BaseAPI {
      * @param {TRLinkApiConnectTRLinkIntegrationRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof TRLinkApi
      */
     public connectTRLinkIntegration(requestParameters: TRLinkApiConnectTRLinkIntegrationRequest) {
         return TRLinkApiFp(this.configuration).connectTRLinkIntegration(requestParameters.tRLinkConnectIntegrationRequest, requestParameters.customerIntegrationId, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -2720,7 +2472,6 @@ export class TRLinkApi extends BaseAPI {
      * @param {TRLinkApiCreateTRLinkCustomerRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof TRLinkApi
      */
     public createTRLinkCustomer(requestParameters: TRLinkApiCreateTRLinkCustomerRequest) {
         return TRLinkApiFp(this.configuration).createTRLinkCustomer(requestParameters.tRLinkCreateCustomerRequest, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -2732,7 +2483,6 @@ export class TRLinkApi extends BaseAPI {
      * @param {TRLinkApiCreateTRLinkIntegrationRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof TRLinkApi
      */
     public createTRLinkIntegration(requestParameters: TRLinkApiCreateTRLinkIntegrationRequest) {
         return TRLinkApiFp(this.configuration).createTRLinkIntegration(requestParameters.tRLinkCreateIntegrationRequest, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -2744,7 +2494,6 @@ export class TRLinkApi extends BaseAPI {
      * @param {TRLinkApiCreateTRLinkManualDecisionRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof TRLinkApi
      */
     public createTRLinkManualDecision(requestParameters: TRLinkApiCreateTRLinkManualDecisionRequest) {
         return TRLinkApiFp(this.configuration).createTRLinkManualDecision(requestParameters.tRLinkManualDecisionRequest, requestParameters.customerIntegrationId, requestParameters.txId, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -2756,7 +2505,6 @@ export class TRLinkApi extends BaseAPI {
      * @param {TRLinkApiCreateTRLinkTrmRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof TRLinkApi
      */
     public createTRLinkTrm(requestParameters: TRLinkApiCreateTRLinkTrmRequest) {
         return TRLinkApiFp(this.configuration).createTRLinkTrm(requestParameters.tRLinkCreateTrmRequest, requestParameters.customerIntegrationId, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -2768,7 +2516,6 @@ export class TRLinkApi extends BaseAPI {
      * @param {TRLinkApiDeleteTRLinkCustomerRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof TRLinkApi
      */
     public deleteTRLinkCustomer(requestParameters: TRLinkApiDeleteTRLinkCustomerRequest) {
         return TRLinkApiFp(this.configuration).deleteTRLinkCustomer(requestParameters.customerId).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -2780,7 +2527,6 @@ export class TRLinkApi extends BaseAPI {
      * @param {TRLinkApiDisconnectTRLinkIntegrationRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof TRLinkApi
      */
     public disconnectTRLinkIntegration(requestParameters: TRLinkApiDisconnectTRLinkIntegrationRequest) {
         return TRLinkApiFp(this.configuration).disconnectTRLinkIntegration(requestParameters.customerIntegrationId).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -2792,7 +2538,6 @@ export class TRLinkApi extends BaseAPI {
      * @param {TRLinkApiGetTRLinkCustomerByIdRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof TRLinkApi
      */
     public getTRLinkCustomerById(requestParameters: TRLinkApiGetTRLinkCustomerByIdRequest) {
         return TRLinkApiFp(this.configuration).getTRLinkCustomerById(requestParameters.customerId).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -2804,7 +2549,6 @@ export class TRLinkApi extends BaseAPI {
      * @param {TRLinkApiGetTRLinkCustomerIntegrationByIdRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof TRLinkApi
      */
     public getTRLinkCustomerIntegrationById(requestParameters: TRLinkApiGetTRLinkCustomerIntegrationByIdRequest) {
         return TRLinkApiFp(this.configuration).getTRLinkCustomerIntegrationById(requestParameters.customerId, requestParameters.customerIntegrationId).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -2816,7 +2560,6 @@ export class TRLinkApi extends BaseAPI {
      * @param {TRLinkApiGetTRLinkCustomerIntegrationsRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof TRLinkApi
      */
     public getTRLinkCustomerIntegrations(requestParameters: TRLinkApiGetTRLinkCustomerIntegrationsRequest) {
         return TRLinkApiFp(this.configuration).getTRLinkCustomerIntegrations(requestParameters.customerId).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -2827,7 +2570,6 @@ export class TRLinkApi extends BaseAPI {
      * @summary Get all customers
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof TRLinkApi
      */
     public getTRLinkCustomers() {
         return TRLinkApiFp(this.configuration).getTRLinkCustomers().then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -2839,7 +2581,6 @@ export class TRLinkApi extends BaseAPI {
      * @param {TRLinkApiGetTRLinkIntegrationPublicKeyRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof TRLinkApi
      */
     public getTRLinkIntegrationPublicKey(requestParameters: TRLinkApiGetTRLinkIntegrationPublicKeyRequest) {
         return TRLinkApiFp(this.configuration).getTRLinkIntegrationPublicKey(requestParameters.customerIntegrationId).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -2851,7 +2592,6 @@ export class TRLinkApi extends BaseAPI {
      * @param {TRLinkApiGetTRLinkManualDecisionRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof TRLinkApi
      */
     public getTRLinkManualDecision(requestParameters: TRLinkApiGetTRLinkManualDecisionRequest) {
         return TRLinkApiFp(this.configuration).getTRLinkManualDecision(requestParameters.customerIntegrationId, requestParameters.txId).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -2862,7 +2602,6 @@ export class TRLinkApi extends BaseAPI {
      * @summary List available TRSupport partners
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof TRLinkApi
      */
     public getTRLinkPartners() {
         return TRLinkApiFp(this.configuration).getTRLinkPartners().then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -2873,7 +2612,6 @@ export class TRLinkApi extends BaseAPI {
      * @summary Get TRLink policy
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof TRLinkApi
      */
     public getTRLinkPolicy() {
         return TRLinkApiFp(this.configuration).getTRLinkPolicy().then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -2885,7 +2623,6 @@ export class TRLinkApi extends BaseAPI {
      * @param {TRLinkApiGetTRLinkSupportedAssetRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof TRLinkApi
      */
     public getTRLinkSupportedAsset(requestParameters: TRLinkApiGetTRLinkSupportedAssetRequest) {
         return TRLinkApiFp(this.configuration).getTRLinkSupportedAsset(requestParameters.customerIntegrationId, requestParameters.assetId).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -2897,7 +2634,6 @@ export class TRLinkApi extends BaseAPI {
      * @param {TRLinkApiGetTRLinkTrmByIdRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof TRLinkApi
      */
     public getTRLinkTrmById(requestParameters: TRLinkApiGetTRLinkTrmByIdRequest) {
         return TRLinkApiFp(this.configuration).getTRLinkTrmById(requestParameters.customerIntegrationId, requestParameters.trmId).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -2909,7 +2645,6 @@ export class TRLinkApi extends BaseAPI {
      * @param {TRLinkApiGetTRLinkTrmRequiredActionsRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof TRLinkApi
      */
     public getTRLinkTrmRequiredActions(requestParameters: TRLinkApiGetTRLinkTrmRequiredActionsRequest) {
         return TRLinkApiFp(this.configuration).getTRLinkTrmRequiredActions(requestParameters.customerIntegrationId, requestParameters.trmId).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -2921,7 +2656,6 @@ export class TRLinkApi extends BaseAPI {
      * @param {TRLinkApiGetTRLinkVaspByIdRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof TRLinkApi
      */
     public getTRLinkVaspById(requestParameters: TRLinkApiGetTRLinkVaspByIdRequest) {
         return TRLinkApiFp(this.configuration).getTRLinkVaspById(requestParameters.customerIntegrationId, requestParameters.vaspId).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -2933,7 +2667,6 @@ export class TRLinkApi extends BaseAPI {
      * @param {TRLinkApiListTRLinkSupportedAssetsRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof TRLinkApi
      */
     public listTRLinkSupportedAssets(requestParameters: TRLinkApiListTRLinkSupportedAssetsRequest) {
         return TRLinkApiFp(this.configuration).listTRLinkSupportedAssets(requestParameters.customerIntegrationId, requestParameters.pageSize, requestParameters.pageCursor).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -2945,7 +2678,6 @@ export class TRLinkApi extends BaseAPI {
      * @param {TRLinkApiListTRLinkVaspsRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof TRLinkApi
      */
     public listTRLinkVasps(requestParameters: TRLinkApiListTRLinkVaspsRequest) {
         return TRLinkApiFp(this.configuration).listTRLinkVasps(requestParameters.customerIntegrationId, requestParameters.pageSize, requestParameters.pageCursor).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -2957,7 +2689,6 @@ export class TRLinkApi extends BaseAPI {
      * @param {TRLinkApiRedirectTRLinkTrmRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof TRLinkApi
      */
     public redirectTRLinkTrm(requestParameters: TRLinkApiRedirectTRLinkTrmRequest) {
         return TRLinkApiFp(this.configuration).redirectTRLinkTrm(requestParameters.tRLinkRedirectTrmRequest, requestParameters.customerIntegrationId, requestParameters.trmId, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -2969,7 +2700,6 @@ export class TRLinkApi extends BaseAPI {
      * @param {TRLinkApiResolveActionTRLinkTrmRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof TRLinkApi
      */
     public resolveActionTRLinkTrm(requestParameters: TRLinkApiResolveActionTRLinkTrmRequest) {
         return TRLinkApiFp(this.configuration).resolveActionTRLinkTrm(requestParameters.tRLinkResolveActionRequest, requestParameters.customerIntegrationId, requestParameters.trmId, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -2981,7 +2711,6 @@ export class TRLinkApi extends BaseAPI {
      * @param {TRLinkApiSetTRLinkDestinationTravelRuleMessageIdRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof TRLinkApi
      */
     public setTRLinkDestinationTravelRuleMessageId(requestParameters: TRLinkApiSetTRLinkDestinationTravelRuleMessageIdRequest) {
         return TRLinkApiFp(this.configuration).setTRLinkDestinationTravelRuleMessageId(requestParameters.tRLinkSetDestinationTravelRuleMessageIdRequest, requestParameters.txId, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -2993,7 +2722,6 @@ export class TRLinkApi extends BaseAPI {
      * @param {TRLinkApiSetTRLinkTransactionTravelRuleMessageIdRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof TRLinkApi
      */
     public setTRLinkTransactionTravelRuleMessageId(requestParameters: TRLinkApiSetTRLinkTransactionTravelRuleMessageIdRequest) {
         return TRLinkApiFp(this.configuration).setTRLinkTransactionTravelRuleMessageId(requestParameters.tRLinkSetTransactionTravelRuleMessageIdRequest, requestParameters.txId, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -3005,7 +2733,6 @@ export class TRLinkApi extends BaseAPI {
      * @param {TRLinkApiTestTRLinkIntegrationConnectionRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof TRLinkApi
      */
     public testTRLinkIntegrationConnection(requestParameters: TRLinkApiTestTRLinkIntegrationConnectionRequest) {
         return TRLinkApiFp(this.configuration).testTRLinkIntegrationConnection(requestParameters.customerIntegrationId, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -3017,7 +2744,6 @@ export class TRLinkApi extends BaseAPI {
      * @param {TRLinkApiUpdateTRLinkCustomerRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof TRLinkApi
      */
     public updateTRLinkCustomer(requestParameters: TRLinkApiUpdateTRLinkCustomerRequest) {
         return TRLinkApiFp(this.configuration).updateTRLinkCustomer(requestParameters.tRLinkUpdateCustomerRequest, requestParameters.customerId, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);

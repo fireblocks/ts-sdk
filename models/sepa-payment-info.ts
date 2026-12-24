@@ -16,115 +16,81 @@
 
 /**
  * SEPA payment information for European Single Euro Payments Area transfers
- * @export
- * @interface SepaPaymentInfo
  */
 export interface SepaPaymentInfo {
     /**
      * The payment rail type for SEPA transfers
-     * @type {string}
-     * @memberof SepaPaymentInfo
      */
     'rail': SepaPaymentInfoRailEnum;
     /**
      * The addressing system used for SEPA transfers
-     * @type {string}
-     * @memberof SepaPaymentInfo
      */
     'addressingSystem': SepaPaymentInfoAddressingSystemEnum;
     /**
      * The given name (first name) of the account holder
-     * @type {string}
-     * @memberof SepaPaymentInfo
      */
     'accountHolderGivenName': string;
     /**
      * The surname (last name) of the account holder
-     * @type {string}
-     * @memberof SepaPaymentInfo
      */
     'accountHolderSurname': string;
     /**
      * The International Bank Account Number (IBAN)
-     * @type {string}
-     * @memberof SepaPaymentInfo
      */
     'iban': string;
     /**
      * The country for the transfer (ISO 3166-1 alpha-2 code)
-     * @type {string}
-     * @memberof SepaPaymentInfo
      */
     'country': string;
     /**
      * The country where the account holder resides (ISO 3166-1 alpha-2 code)
-     * @type {string}
-     * @memberof SepaPaymentInfo
      */
     'accountHolderCountry'?: string;
     /**
      * The postal code of the account holder\'s address
-     * @type {string}
-     * @memberof SepaPaymentInfo
      */
     'accountHolderPostalCode'?: string;
     /**
      * The city where the account holder resides
-     * @type {string}
-     * @memberof SepaPaymentInfo
      */
     'accountHolderCity'?: string;
     /**
      * The address of the account holder
-     * @type {string}
-     * @memberof SepaPaymentInfo
      */
     'accountHolderAddress'?: string;
     /**
      * The Bank Identifier Code (BIC/SWIFT code)
-     * @type {string}
-     * @memberof SepaPaymentInfo
      */
     'bic'?: string;
     /**
      * The name of the bank
-     * @type {string}
-     * @memberof SepaPaymentInfo
      */
     'bankName'?: string;
     /**
      * The bank branch information
-     * @type {string}
-     * @memberof SepaPaymentInfo
      */
     'bankBranch'?: string;
     /**
      * The address of the bank
-     * @type {string}
-     * @memberof SepaPaymentInfo
      */
     'bankAddress'?: string;
     /**
      * The purpose code for the transfer
-     * @type {string}
-     * @memberof SepaPaymentInfo
      */
     'purposeCode'?: string;
     /**
      * The tax identification number
-     * @type {string}
-     * @memberof SepaPaymentInfo
      */
     'taxId'?: string;
 }
 
 export const SepaPaymentInfoRailEnum = {
-    Sepa: 'SEPA'
+    Sepa: 'SEPA',
 } as const;
 
 export type SepaPaymentInfoRailEnum = typeof SepaPaymentInfoRailEnum[keyof typeof SepaPaymentInfoRailEnum];
 export const SepaPaymentInfoAddressingSystemEnum = {
-    Iban: 'IBAN'
+    Iban: 'IBAN',
 } as const;
 
 export type SepaPaymentInfoAddressingSystemEnum = typeof SepaPaymentInfoAddressingSystemEnum[keyof typeof SepaPaymentInfoAddressingSystemEnum];

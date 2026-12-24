@@ -14,28 +14,16 @@
 
 
 
-/**
- * 
- * @export
- * @interface RecipientHandle
- */
 export interface RecipientHandle {
-    /**
-     * 
-     * @type {string}
-     * @memberof RecipientHandle
-     */
     'type': RecipientHandleTypeEnum;
     /**
      * The value of the recipient handle
-     * @type {string}
-     * @memberof RecipientHandle
      */
     'value': string;
 }
 
 export const RecipientHandleTypeEnum = {
-    Email: 'EMAIL'
+    Email: 'EMAIL',
 } as const;
 
 export type RecipientHandleTypeEnum = typeof RecipientHandleTypeEnum[keyof typeof RecipientHandleTypeEnum];

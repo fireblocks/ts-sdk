@@ -14,18 +14,13 @@
 
 
 
-/**
- * 
- * @export
- * @enum {string}
- */
 
 export const ExecutionStepStatusEnum = {
     Waiting: 'WAITING',
     Processing: 'PROCESSING',
     Completed: 'COMPLETED',
     Failed: 'FAILED',
-    Cancelled: 'CANCELLED'
+    Cancelled: 'CANCELLED',
 } as const;
 
 export type ExecutionStepStatusEnum = typeof ExecutionStepStatusEnum[keyof typeof ExecutionStepStatusEnum];

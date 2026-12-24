@@ -15,30 +15,13 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { AccountHolderDetails } from './account-holder-details';
+import type { AccountHolderDetails } from './account-holder-details';
 
-/**
- * 
- * @export
- * @interface SwiftAddress
- */
 export interface SwiftAddress {
-    /**
-     * 
-     * @type {AccountHolderDetails}
-     * @memberof SwiftAddress
-     */
     'accountHolder': AccountHolderDetails;
-    /**
-     * 
-     * @type {string}
-     * @memberof SwiftAddress
-     */
     'swiftCode': string;
     /**
      * Routing number identifying the bank account.
-     * @type {string}
-     * @memberof SwiftAddress
      */
     'routingNumber': string;
 }

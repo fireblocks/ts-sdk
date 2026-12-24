@@ -14,16 +14,9 @@
 
 
 
-/**
- * 
- * @export
- * @interface DepositFundsFromLinkedDDAResponse
- */
 export interface DepositFundsFromLinkedDDAResponse {
     /**
      * Indicates whether the funds were successfully deposited from the linked DDA
-     * @type {boolean}
-     * @memberof DepositFundsFromLinkedDDAResponse
      */
     'success': boolean;
 }

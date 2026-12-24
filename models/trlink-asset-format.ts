@@ -16,13 +16,11 @@
 
 /**
  * Asset format type
- * @export
- * @enum {string}
  */
 
 export const TRLinkAssetFormat = {
     Fireblocks: 'fireblocks',
-    Coinmarketcap: 'coinmarketcap'
+    Coinmarketcap: 'coinmarketcap',
 } as const;
 
 export type TRLinkAssetFormat = typeof TRLinkAssetFormat[keyof typeof TRLinkAssetFormat];

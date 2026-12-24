@@ -15,19 +15,12 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { TimeBasedTrigger } from './time-based-trigger';
+import type { TimeBasedTrigger } from './time-based-trigger';
 
 /**
  * Request body for changing an existing USDC Gateway deposit automation.
- * @export
- * @interface UpdateAutomationSettingsRequest
  */
 export interface UpdateAutomationSettingsRequest {
-    /**
-     * 
-     * @type {TimeBasedTrigger}
-     * @memberof UpdateAutomationSettingsRequest
-     */
     'timeBased': TimeBasedTrigger;
 }
 

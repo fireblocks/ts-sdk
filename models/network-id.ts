@@ -14,23 +14,8 @@
 
 
 
-/**
- * 
- * @export
- * @interface NetworkId
- */
 export interface NetworkId {
-    /**
-     * 
-     * @type {string}
-     * @memberof NetworkId
-     */
     'id': string;
-    /**
-     * 
-     * @type {string}
-     * @memberof NetworkId
-     */
     'name': string;
 }
 

@@ -16,15 +16,13 @@
 
 /**
  * The current lifecycle state of a report job
- * @export
- * @enum {string}
  */
 
 export const ReportStatus = {
     Queued: 'QUEUED',
     Processing: 'PROCESSING',
     Completed: 'COMPLETED',
-    Failed: 'FAILED'
+    Failed: 'FAILED',
 } as const;
 
 export type ReportStatus = typeof ReportStatus[keyof typeof ReportStatus];

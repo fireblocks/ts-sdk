@@ -14,29 +14,9 @@
 
 
 
-/**
- * 
- * @export
- * @interface TradingErrorSchema
- */
 export interface TradingErrorSchema {
-    /**
-     * 
-     * @type {string}
-     * @memberof TradingErrorSchema
-     */
     'message': string;
-    /**
-     * 
-     * @type {number}
-     * @memberof TradingErrorSchema
-     */
     'code': number;
-    /**
-     * 
-     * @type {string}
-     * @memberof TradingErrorSchema
-     */
     'descriptor'?: string;
 }
 

@@ -39,6 +39,7 @@ export * from './api/fiat-accounts-api';
 export * from './api/gas-stations-api';
 export * from './api/genie-api';
 export * from './api/internal-wallets-api';
+export * from './api/invest-api';
 export * from './api/key-link-api';
 export * from './api/keys-api';
 export * from './api/nfts-api';

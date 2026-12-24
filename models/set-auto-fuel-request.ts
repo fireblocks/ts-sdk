@@ -14,16 +14,9 @@
 
 
 
-/**
- * 
- * @export
- * @interface SetAutoFuelRequest
- */
 export interface SetAutoFuelRequest {
     /**
      * Auto Fuel
-     * @type {boolean}
-     * @memberof SetAutoFuelRequest
      */
     'autoFuel'?: boolean;
 }

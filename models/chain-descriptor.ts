@@ -16,8 +16,6 @@
 
 /**
  * Protocol identifier for the staking operation.
- * @export
- * @enum {string}
  */
 
 export const ChainDescriptor = {
@@ -39,7 +37,7 @@ export const ChainDescriptor = {
     SolTest: 'SOL_TEST',
     StethEth: 'STETH_ETH',
     StethEthTest6Dzfa: 'STETH_ETH_TEST6_DZFA',
-    StethEthTestHoodi: 'STETH_ETH_TEST_HOODI'
+    StethEthTestHoodi: 'STETH_ETH_TEST_HOODI',
 } as const;
 
 export type ChainDescriptor = typeof ChainDescriptor[keyof typeof ChainDescriptor];

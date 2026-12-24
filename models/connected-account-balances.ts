@@ -14,52 +14,33 @@
 
 
 
-/**
- * 
- * @export
- * @interface ConnectedAccountBalances
- */
 export interface ConnectedAccountBalances {
     /**
      * Asset identifier (e.g., BTC, ETH, USDC).
-     * @type {string}
-     * @memberof ConnectedAccountBalances
      */
     'assetId': string;
     /**
      * Amount available for use.
-     * @type {string}
-     * @memberof ConnectedAccountBalances
      */
     'availableAmount': string;
     /**
      * Total amount including locked/held balances.
-     * @type {string}
-     * @memberof ConnectedAccountBalances
      */
     'totalAmount': string;
     /**
      * Wallet type/category (e.g., SPOT, MARGIN, FUNDING).
-     * @type {string}
-     * @memberof ConnectedAccountBalances
      */
     'balanceType': string;
     /**
      * Amount currently locked/held.
-     * @type {string}
-     * @memberof ConnectedAccountBalances
      */
     'lockedAmount'?: string;
     /**
      * Credit line amount, if applicable (0 when not used).
-     * @type {string}
-     * @memberof ConnectedAccountBalances
      */
     'creditAmount'?: string;
     /**
      * Display name for the balance type (at the provider)
-     * @type {string}
-     * @memberof ConnectedAccountBalances
      */
     'balanceName'?: string;
 }

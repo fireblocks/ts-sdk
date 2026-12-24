@@ -14,22 +14,13 @@
 
 
 
-/**
- * 
- * @export
- * @interface TRLinkFiatValue
- */
 export interface TRLinkFiatValue {
     /**
      * Fiat amount
-     * @type {string}
-     * @memberof TRLinkFiatValue
      */
     'amount': string;
     /**
      * Fiat currency code
-     * @type {string}
-     * @memberof TRLinkFiatValue
      */
     'currency': string;
 }

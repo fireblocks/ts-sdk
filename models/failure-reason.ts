@@ -14,11 +14,6 @@
 
 
 
-/**
- * 
- * @export
- * @enum {string}
- */
 
 export const FailureReason = {
     InsufficientFunds: 'INSUFFICIENT_FUNDS',
@@ -62,7 +57,7 @@ export const FailureReason = {
     SmartContractExecutionFailed: 'SMART_CONTRACT_EXECUTION_FAILED',
     SigningFailed: 'SIGNING_FAILED',
     InsufficientFundsForFee: 'INSUFFICIENT_FUNDS_FOR_FEE',
-    InternalError: 'INTERNAL_ERROR'
+    InternalError: 'INTERNAL_ERROR',
 } as const;
 
 export type FailureReason = typeof FailureReason[keyof typeof FailureReason];

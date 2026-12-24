@@ -15,85 +15,62 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { SessionMetadata } from './session-metadata';
+import type { SessionMetadata } from './session-metadata';
 
-/**
- * 
- * @export
- * @interface SessionDTO
- */
 export interface SessionDTO {
     /**
      * Id of the connection
-     * @type {string}
-     * @memberof SessionDTO
      */
     'id': string;
     /**
      * Id of the user that created the connection
-     * @type {string}
-     * @memberof SessionDTO
      */
     'userId': string;
     /**
      * Metadata of the connection (provided by the dapp)
-     * @type {SessionMetadata}
-     * @memberof SessionDTO
      */
     'sessionMetadata': SessionMetadata;
     /**
      * The vault to connect
-     * @type {number}
-     * @memberof SessionDTO
      */
     'vaultAccountId': number;
     /**
      * The default fee level
-     * @type {string}
-     * @memberof SessionDTO
      */
     'feeLevel': SessionDTOFeeLevelEnum;
     /**
      * The chains approved for the connection
-     * @type {Array<string>}
-     * @memberof SessionDTO
      */
     'chainIds': Array<string>;
     /**
      * The connection\'s type
-     * @type {string}
-     * @memberof SessionDTO
      */
     'connectionType': SessionDTOConnectionTypeEnum;
     /**
      * The method through which the connection was established
-     * @type {string}
-     * @memberof SessionDTO
      */
     'connectionMethod': SessionDTOConnectionMethodEnum;
     /**
      * Timestamp of the session\'s creation
-     * @type {string}
-     * @memberof SessionDTO
      */
     'creationDate': string;
 }
 
 export const SessionDTOFeeLevelEnum = {
     Medium: 'MEDIUM',
-    High: 'HIGH'
+    High: 'HIGH',
 } as const;
 
 export type SessionDTOFeeLevelEnum = typeof SessionDTOFeeLevelEnum[keyof typeof SessionDTOFeeLevelEnum];
 export const SessionDTOConnectionTypeEnum = {
-    WalletConnect: 'WalletConnect'
+    WalletConnect: 'WalletConnect',
 } as const;
 
 export type SessionDTOConnectionTypeEnum = typeof SessionDTOConnectionTypeEnum[keyof typeof SessionDTOConnectionTypeEnum];
 export const SessionDTOConnectionMethodEnum = {
     Desktop: 'DESKTOP',
     Mobile: 'MOBILE',
-    Api: 'API'
+    Api: 'API',
 } as const;
 
 export type SessionDTOConnectionMethodEnum = typeof SessionDTOConnectionMethodEnum[keyof typeof SessionDTOConnectionMethodEnum];

@@ -14,16 +14,11 @@
 
 
 
-/**
- * 
- * @export
- * @enum {string}
- */
 
 export const ConnectedAccountCapability = {
     Withdrawals: 'WITHDRAWALS',
     Deposits: 'DEPOSITS',
-    Trading: 'TRADING'
+    Trading: 'TRADING',
 } as const;
 
 export type ConnectedAccountCapability = typeof ConnectedAccountCapability[keyof typeof ConnectedAccountCapability];

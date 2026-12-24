@@ -15,12 +15,10 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { PolicyMetadataEntry } from './policy-metadata-entry';
+import type { PolicyMetadataEntry } from './policy-metadata-entry';
 
 /**
  * Policy metadata keyed by policy type
- * @export
- * @interface PolicyMetadata
  */
 export interface PolicyMetadata {
     [key: string]: PolicyMetadataEntry;

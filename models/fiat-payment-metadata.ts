@@ -14,17 +14,7 @@
 
 
 
-/**
- * 
- * @export
- * @interface FiatPaymentMetadata
- */
 export interface FiatPaymentMetadata {
-    /**
-     * 
-     * @type {string}
-     * @memberof FiatPaymentMetadata
-     */
     'referenceId'?: string;
 }
 

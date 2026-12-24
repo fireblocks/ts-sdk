@@ -14,41 +14,11 @@
 
 
 
-/**
- * 
- * @export
- * @interface ConversionOperationExecutionParamsExecutionParams
- */
 export interface ConversionOperationExecutionParamsExecutionParams {
-    /**
-     * 
-     * @type {string}
-     * @memberof ConversionOperationExecutionParamsExecutionParams
-     */
     'amount'?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof ConversionOperationExecutionParamsExecutionParams
-     */
     'accountId'?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof ConversionOperationExecutionParamsExecutionParams
-     */
     'srcAssetId'?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof ConversionOperationExecutionParamsExecutionParams
-     */
     'destAssetId'?: string;
-    /**
-     * 
-     * @type {number}
-     * @memberof ConversionOperationExecutionParamsExecutionParams
-     */
     'slippageBasisPoints'?: number;
 }
 

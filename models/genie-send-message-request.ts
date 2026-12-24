@@ -14,16 +14,9 @@
 
 
 
-/**
- * 
- * @export
- * @interface GenieSendMessageRequest
- */
 export interface GenieSendMessageRequest {
     /**
      * The natural-language question or instruction to send to Genie.
-     * @type {string}
-     * @memberof GenieSendMessageRequest
      */
     'content': string;
 }

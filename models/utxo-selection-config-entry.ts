@@ -15,24 +15,15 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { UtxoSelectionStrategyEnum } from './utxo-selection-strategy-enum';
+import type { UtxoSelectionStrategyEnum } from './utxo-selection-strategy-enum';
 
 /**
  * Config row stored at exactly the requested scope. Omitted from the parent object when none exists; the server does not emit JSON `null`.
- * @export
- * @interface UtxoSelectionConfigEntry
  */
 export interface UtxoSelectionConfigEntry {
-    /**
-     * 
-     * @type {UtxoSelectionStrategyEnum}
-     * @memberof UtxoSelectionConfigEntry
-     */
     'strategy': UtxoSelectionStrategyEnum;
     /**
      * Time at which this configured row was last updated.
-     * @type {string}
-     * @memberof UtxoSelectionConfigEntry
      */
     'updatedAt': string;
 }

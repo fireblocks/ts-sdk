@@ -16,20 +16,16 @@
 
 /**
  * Withdraw the allocation you made by accepting this offer, unlocking the holding. Carries no arguments — the allocation is resolved from the offer. Answers `409` until the accept has settled.
- * @export
- * @interface OfferResponseAllocationWithdraw
  */
 export interface OfferResponseAllocationWithdraw {
     /**
      * How you are answering the offer — one of the offer transaction\'s `cantonDetails.offerResponse.availableResponses`. That list does not change after the offer arrives; check `expiresAt` and the transaction status to see whether it is still answerable.
-     * @type {string}
-     * @memberof OfferResponseAllocationWithdraw
      */
     'responseType': OfferResponseAllocationWithdrawResponseTypeEnum;
 }
 
 export const OfferResponseAllocationWithdrawResponseTypeEnum = {
-    AllocationWithdraw: 'ALLOCATION_WITHDRAW'
+    AllocationWithdraw: 'ALLOCATION_WITHDRAW',
 } as const;
 
 export type OfferResponseAllocationWithdrawResponseTypeEnum = typeof OfferResponseAllocationWithdrawResponseTypeEnum[keyof typeof OfferResponseAllocationWithdrawResponseTypeEnum];

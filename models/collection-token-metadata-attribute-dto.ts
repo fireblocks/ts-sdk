@@ -14,28 +14,17 @@
 
 
 
-/**
- * 
- * @export
- * @interface CollectionTokenMetadataAttributeDto
- */
 export interface CollectionTokenMetadataAttributeDto {
     /**
      * Name of the trait
-     * @type {string}
-     * @memberof CollectionTokenMetadataAttributeDto
      */
     'trait_type': string;
     /**
      * Value of the trait
-     * @type {string}
-     * @memberof CollectionTokenMetadataAttributeDto
      */
     'value': string;
     /**
      * A field indicating how you would like trait to be displayed
-     * @type {string}
-     * @memberof CollectionTokenMetadataAttributeDto
      */
     'display_type'?: string;
 }

@@ -14,16 +14,9 @@
 
 
 
-/**
- * 
- * @export
- * @interface ResendByQueryResponse
- */
 export interface ResendByQueryResponse {
     /**
      * The total number of notifications that are scheduled to be resent.
-     * @type {number}
-     * @memberof ResendByQueryResponse
      */
     'total'?: number;
 }

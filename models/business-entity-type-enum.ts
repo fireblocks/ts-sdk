@@ -14,14 +14,9 @@
 
 
 
-/**
- * 
- * @export
- * @enum {string}
- */
 
 export const BusinessEntityTypeEnum = {
-    Business: 'BUSINESS'
+    Business: 'BUSINESS',
 } as const;
 
 export type BusinessEntityTypeEnum = typeof BusinessEntityTypeEnum[keyof typeof BusinessEntityTypeEnum];

@@ -16,14 +16,10 @@
 
 /**
  * Request body for creating an Address Registry Proof of Ownership PDF export.
- * @export
- * @interface AddressRegistryCreateProofOfOwnershipRequest
  */
 export interface AddressRegistryCreateProofOfOwnershipRequest {
     /**
      * Blockchain address to prove ownership for (must resolve to the caller\'s workspace). Same format expectations as the `address` path parameter on `GET /v1/address_registry/legal_entities/{address}`.
-     * @type {string}
-     * @memberof AddressRegistryCreateProofOfOwnershipRequest
      */
     'address': string;
 }

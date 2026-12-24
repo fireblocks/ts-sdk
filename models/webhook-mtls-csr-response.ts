@@ -15,25 +15,16 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { WebhookMtlsKeyAlgorithm } from './webhook-mtls-key-algorithm';
+import type { WebhookMtlsKeyAlgorithm } from './webhook-mtls-key-algorithm';
 
 /**
  * mTLS Certificate Signing Request response
- * @export
- * @interface WebhookMtlsCsrResponse
  */
 export interface WebhookMtlsCsrResponse {
     /**
      * The Fireblocks PEM-encoded Certificate Signing Request (CSR).
-     * @type {string}
-     * @memberof WebhookMtlsCsrResponse
      */
     'csr': string;
-    /**
-     * 
-     * @type {WebhookMtlsKeyAlgorithm}
-     * @memberof WebhookMtlsCsrResponse
-     */
     'keyAlgorithm': WebhookMtlsKeyAlgorithm;
 }
 

@@ -14,59 +14,40 @@
 
 
 
-/**
- * 
- * @export
- * @interface EarnProvider
- */
 export interface EarnProvider {
     /**
      * Stable protocol identifier (`MORPHO` or `AAVE`).
-     * @type {string}
-     * @memberof EarnProvider
      */
     'providerId'?: EarnProviderProviderIdEnum;
     /**
      * Human-readable protocol name for UI.
-     * @type {string}
-     * @memberof EarnProvider
      */
     'displayName'?: string;
     /**
      * URL for the provider logo asset.
-     * @type {string}
-     * @memberof EarnProvider
      */
     'logoUrl'?: string;
     /**
      * EVM chain IDs where this provider is supported.
-     * @type {Array<number>}
-     * @memberof EarnProvider
      */
     'supportedChainIds'?: Array<number>;
     /**
      * Whether the user must accept terms before using this provider.
-     * @type {boolean}
-     * @memberof EarnProvider
      */
     'isTermsApprovalRequired'?: boolean;
     /**
      * URL to the provider terms of service, when applicable.
-     * @type {string}
-     * @memberof EarnProvider
      */
     'termsOfServiceUrl'?: string;
     /**
      * Whether terms have been approved for this workspace / context.
-     * @type {boolean}
-     * @memberof EarnProvider
      */
     'isTermsOfServiceApproved'?: boolean;
 }
 
 export const EarnProviderProviderIdEnum = {
     Morpho: 'MORPHO',
-    Aave: 'AAVE'
+    Aave: 'AAVE',
 } as const;
 
 export type EarnProviderProviderIdEnum = typeof EarnProviderProviderIdEnum[keyof typeof EarnProviderProviderIdEnum];

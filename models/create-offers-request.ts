@@ -15,67 +15,34 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { DVPSettlement } from './dvpsettlement';
+import type { DVPSettlement } from './dvpsettlement';
 // May contain unused imports in some cases
 // @ts-ignore
-import { PricingSide } from './pricing-side';
+import type { PricingSide } from './pricing-side';
 // May contain unused imports in some cases
 // @ts-ignore
-import { TransferRail } from './transfer-rail';
+import type { TransferRail } from './transfer-rail';
 
-/**
- * 
- * @export
- * @interface CreateOffersRequest
- */
 export interface CreateOffersRequest {
     /**
      * The source asset identifier.
-     * @type {string}
-     * @memberof CreateOffersRequest
      */
     'baseAssetId': string;
     /**
      * The target asset identifier.
-     * @type {string}
-     * @memberof CreateOffersRequest
      */
     'quoteAssetId': string;
     /**
      * The amount to get offers for
-     * @type {string}
-     * @memberof CreateOffersRequest
      */
     'baseAmount': string;
-    /**
-     * 
-     * @type {TransferRail}
-     * @memberof CreateOffersRequest
-     */
     'baseAssetRail'?: TransferRail;
-    /**
-     * 
-     * @type {TransferRail}
-     * @memberof CreateOffersRequest
-     */
     'quoteAssetRail'?: TransferRail;
     /**
      * Slippage tolerance in basis points (bps) for defi quotes - 1 is 0.01% and 10000 is 100%. If not set, defaults to 50 bps (0.5%).
-     * @type {number}
-     * @memberof CreateOffersRequest
      */
     'slippageBps'?: number;
-    /**
-     * 
-     * @type {DVPSettlement}
-     * @memberof CreateOffersRequest
-     */
     'settlement'?: DVPSettlement;
-    /**
-     * 
-     * @type {PricingSide}
-     * @memberof CreateOffersRequest
-     */
     'side'?: PricingSide;
 }
 

@@ -15,19 +15,12 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { BlockchainDeclaredProperties } from './blockchain-declared-properties';
+import type { BlockchainDeclaredProperties } from './blockchain-declared-properties';
 
 /**
  * Create blockchain request. tenant_id is derived from the JWT token context.
- * @export
- * @interface CreateBlockchainRequest
  */
 export interface CreateBlockchainRequest {
-    /**
-     * 
-     * @type {BlockchainDeclaredProperties}
-     * @memberof CreateBlockchainRequest
-     */
     'declaredProperties': BlockchainDeclaredProperties;
 }
 

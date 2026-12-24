@@ -14,18 +14,13 @@
 
 
 
-/**
- * 
- * @export
- * @enum {string}
- */
 
 export const AccountType = {
     ExchangeAccount: 'EXCHANGE_ACCOUNT',
     UnmanagedWallet: 'UNMANAGED_WALLET',
     VaultAccount: 'VAULT_ACCOUNT',
     NetworkConnection: 'NETWORK_CONNECTION',
-    FiatAccount: 'FIAT_ACCOUNT'
+    FiatAccount: 'FIAT_ACCOUNT',
 } as const;
 
 export type AccountType = typeof AccountType[keyof typeof AccountType];

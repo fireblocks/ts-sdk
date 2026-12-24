@@ -15,36 +15,23 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { AmountAndChainDescriptor } from './amount-and-chain-descriptor';
+import type { AmountAndChainDescriptor } from './amount-and-chain-descriptor';
 
-/**
- * 
- * @export
- * @interface DelegationSummary
- */
 export interface DelegationSummary {
     /**
      * An array of objects containing chain descriptors and associated amounts, representing active positions.
-     * @type {Array<AmountAndChainDescriptor>}
-     * @memberof DelegationSummary
      */
     'active': Array<AmountAndChainDescriptor>;
     /**
      * An array of objects containing chain descriptors and associated amounts, representing inactive positions.
-     * @type {Array<AmountAndChainDescriptor>}
-     * @memberof DelegationSummary
      */
     'inactive': Array<AmountAndChainDescriptor>;
     /**
      * An array of objects containing chain descriptors and associated amounts, representing rewards positions.
-     * @type {Array<AmountAndChainDescriptor>}
-     * @memberof DelegationSummary
      */
     'rewardsAmount': Array<AmountAndChainDescriptor>;
     /**
      * An array of objects with chain descriptors and total staked amounts, representing the combined staked totals of active and inactive positions.
-     * @type {Array<AmountAndChainDescriptor>}
-     * @memberof DelegationSummary
      */
     'totalStaked': Array<AmountAndChainDescriptor>;
 }

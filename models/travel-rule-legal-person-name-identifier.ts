@@ -15,30 +15,19 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { TravelRuleLegalNameIdentifier } from './travel-rule-legal-name-identifier';
+import type { TravelRuleLegalNameIdentifier } from './travel-rule-legal-name-identifier';
 
-/**
- * 
- * @export
- * @interface TravelRuleLegalPersonNameIdentifier
- */
 export interface TravelRuleLegalPersonNameIdentifier {
     /**
      * An array of name identifiers of the legal person.
-     * @type {Array<TravelRuleLegalNameIdentifier>}
-     * @memberof TravelRuleLegalPersonNameIdentifier
      */
     'nameIdentifier'?: Array<TravelRuleLegalNameIdentifier>;
     /**
      * An array of local name identifiers of the legal person.
-     * @type {Array<TravelRuleLegalNameIdentifier>}
-     * @memberof TravelRuleLegalPersonNameIdentifier
      */
     'localNameIdentifier'?: Array<TravelRuleLegalNameIdentifier>;
     /**
      * An array of phonetic name identifiers of the legal person.
-     * @type {Array<TravelRuleLegalNameIdentifier>}
-     * @memberof TravelRuleLegalPersonNameIdentifier
      */
     'phoneticNameIdentifier'?: Array<TravelRuleLegalNameIdentifier>;
 }

@@ -22,21 +22,20 @@ import { convertToFireblocksResponse } from "../response/fireblocksResponse";
 import { URL, URLSearchParams } from 'url';
 // Some imports not used depending on template conditions
 // @ts-ignore
-import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction } from '../common';
+import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction, replaceWithSerializableTypeIfNeeded } from '../common';
 import { assertParamExistsAndNotEmpty } from '../utils/validation_utils';
 // @ts-ignore
-import { BASE_PATH, COLLECTION_FORMATS, RequestArgs, BaseAPI, RequiredError, operationServerMap } from '../base';
+import { BASE_PATH, COLLECTION_FORMATS, type RequestArgs, BaseAPI, RequiredError, operationServerMap } from '../base';
 // @ts-ignore
-import { ErrorSchema } from '../models';
+import type { ErrorSchema } from '../models';
 // @ts-ignore
-import { GenieChatMessage } from '../models';
+import type { GenieChatMessage } from '../models';
 // @ts-ignore
-import { GenieCreateSessionResponse } from '../models';
+import type { GenieCreateSessionResponse } from '../models';
 // @ts-ignore
-import { GenieSendMessageRequest } from '../models';
+import type { GenieSendMessageRequest } from '../models';
 /**
  * GenieApi - axios parameter creator
- * @export
  */
 export const GenieApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
@@ -64,12 +63,11 @@ export const GenieApiAxiosParamCreator = function (configuration?: Configuration
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -92,7 +90,7 @@ export const GenieApiAxiosParamCreator = function (configuration?: Configuration
             assertParamExists('sendGenieMessage', 'genieSendMessageRequest', genieSendMessageRequest)
             assertParamExistsAndNotEmpty('sendGenieMessage', 'sessionId', sessionId)
             const localVarPath = `/genie/sessions/{sessionId}/messages`
-                .replace(`{${"sessionId"}}`, encodeURIComponent(String(sessionId)));
+                .replace('{sessionId}', encodeURIComponent(String(sessionId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -108,14 +106,12 @@ export const GenieApiAxiosParamCreator = function (configuration?: Configuration
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -131,7 +127,6 @@ export const GenieApiAxiosParamCreator = function (configuration?: Configuration
 
 /**
  * GenieApi - functional programming interface
- * @export
  */
 export const GenieApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = GenieApiAxiosParamCreator(configuration)
@@ -169,7 +164,6 @@ export const GenieApiFp = function(configuration?: Configuration) {
 
 /**
  * GenieApi - factory interface
- * @export
  */
 export const GenieApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = GenieApiFp(configuration)
@@ -199,51 +193,33 @@ export const GenieApiFactory = function (configuration?: Configuration, basePath
 
 /**
  * Request parameters for createGenieSession operation in GenieApi.
- * @export
- * @interface GenieApiCreateGenieSessionRequest
  */
 export interface GenieApiCreateGenieSessionRequest {
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof GenieApiCreateGenieSession
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for sendGenieMessage operation in GenieApi.
- * @export
- * @interface GenieApiSendGenieMessageRequest
  */
 export interface GenieApiSendGenieMessageRequest {
-    /**
-     * 
-     * @type {GenieSendMessageRequest}
-     * @memberof GenieApiSendGenieMessage
-     */
     readonly genieSendMessageRequest: GenieSendMessageRequest
 
     /**
      * The Genie session ID returned from &#x60;POST /genie/sessions&#x60;.
-     * @type {string}
-     * @memberof GenieApiSendGenieMessage
      */
     readonly sessionId: string
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof GenieApiSendGenieMessage
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * GenieApi - object-oriented interface
- * @export
- * @class GenieApi
- * @extends {BaseAPI}
  */
 export class GenieApi extends BaseAPI {
     /**
@@ -252,7 +228,6 @@ export class GenieApi extends BaseAPI {
      * @param {GenieApiCreateGenieSessionRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof GenieApi
      */
     public createGenieSession(requestParameters: GenieApiCreateGenieSessionRequest = {}) {
         return GenieApiFp(this.configuration).createGenieSession(requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -264,7 +239,6 @@ export class GenieApi extends BaseAPI {
      * @param {GenieApiSendGenieMessageRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof GenieApi
      */
     public sendGenieMessage(requestParameters: GenieApiSendGenieMessageRequest) {
         return GenieApiFp(this.configuration).sendGenieMessage(requestParameters.genieSendMessageRequest, requestParameters.sessionId, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);

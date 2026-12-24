@@ -15,19 +15,9 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { NetworkConnectionRoutingPolicy } from './network-connection-routing-policy';
+import type { NetworkConnectionRoutingPolicy } from './network-connection-routing-policy';
 
-/**
- * 
- * @export
- * @interface SetRoutingPolicyRequest
- */
 export interface SetRoutingPolicyRequest {
-    /**
-     * 
-     * @type {NetworkConnectionRoutingPolicy}
-     * @memberof SetRoutingPolicyRequest
-     */
     'routingPolicy': NetworkConnectionRoutingPolicy;
 }
 

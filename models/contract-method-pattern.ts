@@ -15,11 +15,10 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { ContractMethodConfig } from './contract-method-config';
+import type { ContractMethodConfig } from './contract-method-config';
 
 /**
  * @type ContractMethodPattern
- * @export
  */
 export type ContractMethodPattern = ContractMethodConfig | string;
 

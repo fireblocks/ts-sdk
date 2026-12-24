@@ -16,26 +16,18 @@
 
 /**
  * Identifies a UTXO by either a Fireblocks transaction ID (targets all outputs of that transaction) or a specific on-chain UTXO (txHash + index). Exactly one of these two forms must be provided.
- * @export
- * @interface UtxoIdentifier
  */
 export interface UtxoIdentifier {
     /**
      * Fireblocks transaction ID
-     * @type {string}
-     * @memberof UtxoIdentifier
      */
     'txId'?: string;
     /**
      * On-chain transaction hash, in lowercase hex as the chain reports it. Matched case-sensitively, so an uppercase hash is never found.
-     * @type {string}
-     * @memberof UtxoIdentifier
      */
     'txHash'?: string;
     /**
      * Output index (vout)
-     * @type {number}
-     * @memberof UtxoIdentifier
      */
     'index'?: number;
 }

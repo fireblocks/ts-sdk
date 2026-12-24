@@ -22,21 +22,20 @@ import { convertToFireblocksResponse } from "../response/fireblocksResponse";
 import { URL, URLSearchParams } from 'url';
 // Some imports not used depending on template conditions
 // @ts-ignore
-import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction } from '../common';
+import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction, replaceWithSerializableTypeIfNeeded } from '../common';
 import { assertParamExistsAndNotEmpty } from '../utils/validation_utils';
 // @ts-ignore
-import { BASE_PATH, COLLECTION_FORMATS, RequestArgs, BaseAPI, RequiredError, operationServerMap } from '../base';
+import { BASE_PATH, COLLECTION_FORMATS, type RequestArgs, BaseAPI, RequiredError, operationServerMap } from '../base';
 // @ts-ignore
-import { CreatePayoutRequest } from '../models';
+import type { CreatePayoutRequest } from '../models';
 // @ts-ignore
-import { DispatchPayoutResponse } from '../models';
+import type { DispatchPayoutResponse } from '../models';
 // @ts-ignore
-import { ErrorResponse } from '../models';
+import type { ErrorResponse } from '../models';
 // @ts-ignore
-import { PayoutResponse } from '../models';
+import type { PayoutResponse } from '../models';
 /**
  * PaymentsPayoutApi - axios parameter creator
- * @export
  */
 export const PaymentsPayoutApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
@@ -66,14 +65,12 @@ export const PaymentsPayoutApiAxiosParamCreator = function (configuration?: Conf
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -96,7 +93,7 @@ export const PaymentsPayoutApiAxiosParamCreator = function (configuration?: Conf
         executePayoutAction: async (payoutId: string, idempotencyKey?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             assertParamExistsAndNotEmpty('executePayoutAction', 'payoutId', payoutId)
             const localVarPath = `/payments/payout/{payoutId}/actions/execute`
-                .replace(`{${"payoutId"}}`, encodeURIComponent(String(payoutId)));
+                .replace('{payoutId}', encodeURIComponent(String(payoutId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -112,12 +109,11 @@ export const PaymentsPayoutApiAxiosParamCreator = function (configuration?: Conf
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -138,7 +134,7 @@ export const PaymentsPayoutApiAxiosParamCreator = function (configuration?: Conf
         getPayout: async (payoutId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             assertParamExistsAndNotEmpty('getPayout', 'payoutId', payoutId)
             const localVarPath = `/payments/payout/{payoutId}`
-                .replace(`{${"payoutId"}}`, encodeURIComponent(String(payoutId)));
+                .replace('{payoutId}', encodeURIComponent(String(payoutId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -154,8 +150,8 @@ export const PaymentsPayoutApiAxiosParamCreator = function (configuration?: Conf
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -170,7 +166,6 @@ export const PaymentsPayoutApiAxiosParamCreator = function (configuration?: Conf
 
 /**
  * PaymentsPayoutApi - functional programming interface
- * @export
  */
 export const PaymentsPayoutApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = PaymentsPayoutApiAxiosParamCreator(configuration)
@@ -224,7 +219,6 @@ export const PaymentsPayoutApiFp = function(configuration?: Configuration) {
 
 /**
  * PaymentsPayoutApi - factory interface
- * @export
  */
 export const PaymentsPayoutApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = PaymentsPayoutApiFp(configuration)
@@ -267,65 +261,43 @@ export const PaymentsPayoutApiFactory = function (configuration?: Configuration,
 
 /**
  * Request parameters for createPayout operation in PaymentsPayoutApi.
- * @export
- * @interface PaymentsPayoutApiCreatePayoutRequest
  */
 export interface PaymentsPayoutApiCreatePayoutRequest {
-    /**
-     * 
-     * @type {CreatePayoutRequest}
-     * @memberof PaymentsPayoutApiCreatePayout
-     */
     readonly createPayoutRequest?: CreatePayoutRequest
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof PaymentsPayoutApiCreatePayout
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for executePayoutAction operation in PaymentsPayoutApi.
- * @export
- * @interface PaymentsPayoutApiExecutePayoutActionRequest
  */
 export interface PaymentsPayoutApiExecutePayoutActionRequest {
     /**
      * the payout id received from the creation of the payout instruction set
-     * @type {string}
-     * @memberof PaymentsPayoutApiExecutePayoutAction
      */
     readonly payoutId: string
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof PaymentsPayoutApiExecutePayoutAction
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for getPayout operation in PaymentsPayoutApi.
- * @export
- * @interface PaymentsPayoutApiGetPayoutRequest
  */
 export interface PaymentsPayoutApiGetPayoutRequest {
     /**
      * the payout id received from the creation of the payout instruction set
-     * @type {string}
-     * @memberof PaymentsPayoutApiGetPayout
      */
     readonly payoutId: string
 }
 
 /**
  * PaymentsPayoutApi - object-oriented interface
- * @export
- * @class PaymentsPayoutApi
- * @extends {BaseAPI}
  */
 export class PaymentsPayoutApi extends BaseAPI {
     /**
@@ -335,7 +307,6 @@ export class PaymentsPayoutApi extends BaseAPI {
      * @param {*} [options] Override http request option.
      * @deprecated
      * @throws {RequiredError}
-     * @memberof PaymentsPayoutApi
      */
     public createPayout(requestParameters: PaymentsPayoutApiCreatePayoutRequest = {}) {
         return PaymentsPayoutApiFp(this.configuration).createPayout(requestParameters.createPayoutRequest, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -348,7 +319,6 @@ export class PaymentsPayoutApi extends BaseAPI {
      * @param {*} [options] Override http request option.
      * @deprecated
      * @throws {RequiredError}
-     * @memberof PaymentsPayoutApi
      */
     public executePayoutAction(requestParameters: PaymentsPayoutApiExecutePayoutActionRequest) {
         return PaymentsPayoutApiFp(this.configuration).executePayoutAction(requestParameters.payoutId, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -361,7 +331,6 @@ export class PaymentsPayoutApi extends BaseAPI {
      * @param {*} [options] Override http request option.
      * @deprecated
      * @throws {RequiredError}
-     * @memberof PaymentsPayoutApi
      */
     public getPayout(requestParameters: PaymentsPayoutApiGetPayoutRequest) {
         return PaymentsPayoutApiFp(this.configuration).getPayout(requestParameters.payoutId).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);

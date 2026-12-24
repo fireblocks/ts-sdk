@@ -14,40 +14,25 @@
 
 
 
-/**
- * 
- * @export
- * @interface TokenLinkRequestDto
- */
 export interface TokenLinkRequestDto {
     /**
      * The type of token being linked
-     * @type {string}
-     * @memberof TokenLinkRequestDto
      */
     'type': TokenLinkRequestDtoTypeEnum;
     /**
      * The Fireblocks\' token link reference id. For example, \'BQ5R_BDESC_ABC\' if it\'s a fungible       asset
-     * @type {string}
-     * @memberof TokenLinkRequestDto
      */
     'refId'?: string;
     /**
      * The token display name
-     * @type {string}
-     * @memberof TokenLinkRequestDto
      */
     'displayName'?: string;
     /**
      * The blockchain base assetId
-     * @type {string}
-     * @memberof TokenLinkRequestDto
      */
     'baseAssetId'?: string;
     /**
      * The contract\'s onchain address
-     * @type {string}
-     * @memberof TokenLinkRequestDto
      */
     'contractAddress'?: string;
 }
@@ -56,7 +41,7 @@ export const TokenLinkRequestDtoTypeEnum = {
     FungibleToken: 'FUNGIBLE_TOKEN',
     NonFungibleToken: 'NON_FUNGIBLE_TOKEN',
     TokenUtility: 'TOKEN_UTILITY',
-    TokenExtension: 'TOKEN_EXTENSION'
+    TokenExtension: 'TOKEN_EXTENSION',
 } as const;
 
 export type TokenLinkRequestDtoTypeEnum = typeof TokenLinkRequestDtoTypeEnum[keyof typeof TokenLinkRequestDtoTypeEnum];

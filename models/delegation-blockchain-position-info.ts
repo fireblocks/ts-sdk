@@ -15,21 +15,20 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { EthereumBlockchainData } from './ethereum-blockchain-data';
+import type { EthereumBlockchainData } from './ethereum-blockchain-data';
 // May contain unused imports in some cases
 // @ts-ignore
-import { SolanaBlockchainData } from './solana-blockchain-data';
+import type { SolanaBlockchainData } from './solana-blockchain-data';
 // May contain unused imports in some cases
 // @ts-ignore
-import { SolanaRewardsBreakdown } from './solana-rewards-breakdown';
+import type { SolanaRewardsBreakdown } from './solana-rewards-breakdown';
 // May contain unused imports in some cases
 // @ts-ignore
-import { StEthBlockchainData } from './st-eth-blockchain-data';
+import type { StEthBlockchainData } from './st-eth-blockchain-data';
 
 /**
  * @type DelegationBlockchainPositionInfo
  * Additional fields per blockchain - can be empty or missing if not initialized or no additional info exists.
- * @export
  */
 export type DelegationBlockchainPositionInfo = { chainDescriptor: 'ETH' } & EthereumBlockchainData | { chainDescriptor: 'ETH_TEST6' } & EthereumBlockchainData | { chainDescriptor: 'ETH_TEST_HOODI' } & EthereumBlockchainData | { chainDescriptor: 'SOL' } & SolanaBlockchainData | { chainDescriptor: 'SOL_TEST' } & SolanaBlockchainData | { chainDescriptor: 'STETH_ETH' } & StEthBlockchainData | { chainDescriptor: 'STETH_ETH_TEST6_DZFA' } & StEthBlockchainData | { chainDescriptor: 'STETH_ETH_TEST_HOODI' } & StEthBlockchainData;
 

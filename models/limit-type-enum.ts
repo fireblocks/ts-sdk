@@ -16,12 +16,10 @@
 
 /**
  * Order type for limit orders
- * @export
- * @enum {string}
  */
 
 export const LimitTypeEnum = {
-    Limit: 'LIMIT'
+    Limit: 'LIMIT',
 } as const;
 
 export type LimitTypeEnum = typeof LimitTypeEnum[keyof typeof LimitTypeEnum];

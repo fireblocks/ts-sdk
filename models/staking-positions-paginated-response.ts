@@ -15,24 +15,15 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { Position } from './position';
+import type { Position } from './position';
 
-/**
- * 
- * @export
- * @interface StakingPositionsPaginatedResponse
- */
 export interface StakingPositionsPaginatedResponse {
     /**
      * The data of the current page of staking positions
-     * @type {Array<Position>}
-     * @memberof StakingPositionsPaginatedResponse
      */
     'data': Array<Position>;
     /**
      * The cursor for the next page
-     * @type {string}
-     * @memberof StakingPositionsPaginatedResponse
      */
     'next'?: string | null;
 }

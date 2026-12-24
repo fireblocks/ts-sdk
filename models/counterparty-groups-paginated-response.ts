@@ -15,30 +15,22 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { CounterpartyGroup } from './counterparty-group';
+import type { CounterpartyGroup } from './counterparty-group';
 
 /**
  * Paginated list of counterparty groups
- * @export
- * @interface CounterpartyGroupsPaginatedResponse
  */
 export interface CounterpartyGroupsPaginatedResponse {
     /**
      * The counterparty groups in the current page
-     * @type {Array<CounterpartyGroup>}
-     * @memberof CounterpartyGroupsPaginatedResponse
      */
     'data': Array<CounterpartyGroup>;
     /**
      * Total number of counterparty groups
-     * @type {number}
-     * @memberof CounterpartyGroupsPaginatedResponse
      */
     'total'?: number;
     /**
      * Cursor for the next page
-     * @type {string}
-     * @memberof CounterpartyGroupsPaginatedResponse
      */
     'next'?: string;
 }

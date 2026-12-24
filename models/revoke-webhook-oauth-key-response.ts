@@ -16,14 +16,10 @@
 
 /**
  * The key that was revoked. It is no longer published at the `jwksUri` of the credentials. Fetch the JWKS from there for the current public keys.
- * @export
- * @interface RevokeWebhookOauthKeyResponse
  */
 export interface RevokeWebhookOauthKeyResponse {
     /**
      * The `kid` of the key revoked. When the request carried no `kid`, this is the key Fireblocks was signing with. It is the SHA-256 fingerprint of the public key\'s DER (SPKI) encoding, in lowercase hex.
-     * @type {string}
-     * @memberof RevokeWebhookOauthKeyResponse
      */
     'kid': string;
 }

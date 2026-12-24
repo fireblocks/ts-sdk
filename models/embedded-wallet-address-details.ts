@@ -14,106 +14,69 @@
 
 
 
-/**
- * 
- * @export
- * @interface EmbeddedWalletAddressDetails
- */
 export interface EmbeddedWalletAddressDetails {
     /**
      * accountName
-     * @type {string}
-     * @memberof EmbeddedWalletAddressDetails
      */
     'accountName': string;
     /**
      * accountId
-     * @type {string}
-     * @memberof EmbeddedWalletAddressDetails
      */
     'accountId': string;
     /**
      * asset
-     * @type {string}
-     * @memberof EmbeddedWalletAddressDetails
      */
     'asset': string;
     /**
      * address
-     * @type {string}
-     * @memberof EmbeddedWalletAddressDetails
      */
     'address': string;
     /**
      * addressType
-     * @type {string}
-     * @memberof EmbeddedWalletAddressDetails
      */
     'addressType': EmbeddedWalletAddressDetailsAddressTypeEnum;
     /**
      * addressDescription
-     * @type {string}
-     * @memberof EmbeddedWalletAddressDetails
      */
     'addressDescription': string;
     /**
      * tag
-     * @type {string}
-     * @memberof EmbeddedWalletAddressDetails
      */
     'tag': string;
     /**
      * addressIndex
-     * @type {number}
-     * @memberof EmbeddedWalletAddressDetails
      */
     'addressIndex'?: number;
     /**
      * change
-     * @type {number}
-     * @memberof EmbeddedWalletAddressDetails
      */
     'change'?: number;
     /**
      * Unique identifier of an asset (0 for BTC, 60 for ETH, etc.)
-     * @type {number}
-     * @memberof EmbeddedWalletAddressDetails
      */
     'coinType'?: number;
     /**
      * customerRefId
-     * @type {string}
-     * @memberof EmbeddedWalletAddressDetails
      */
     'customerRefId'?: string;
     /**
      * addressFormat
-     * @type {string}
-     * @memberof EmbeddedWalletAddressDetails
      */
     'addressFormat'?: string;
     /**
      * legacyAddress
-     * @type {string}
-     * @memberof EmbeddedWalletAddressDetails
      */
     'legacyAddress'?: string;
     /**
      * paymentAddress
-     * @type {string}
-     * @memberof EmbeddedWalletAddressDetails
      */
     'paymentAddress'?: string;
     /**
      * userDefined
-     * @type {boolean}
-     * @memberof EmbeddedWalletAddressDetails
      */
     'userDefined'?: boolean;
     /**
      * state
-     * @type {string}
-     * @memberof EmbeddedWalletAddressDetails
      */
     'state'?: EmbeddedWalletAddressDetailsStateEnum;
 }
@@ -122,14 +85,14 @@ export const EmbeddedWalletAddressDetailsAddressTypeEnum = {
     Permanent: 'PERMANENT',
     Change: 'CHANGE',
     Default: 'DEFAULT',
-    Address: 'ADDRESS'
+    Address: 'ADDRESS',
 } as const;
 
 export type EmbeddedWalletAddressDetailsAddressTypeEnum = typeof EmbeddedWalletAddressDetailsAddressTypeEnum[keyof typeof EmbeddedWalletAddressDetailsAddressTypeEnum];
 export const EmbeddedWalletAddressDetailsStateEnum = {
     PendingActivation: 'PENDING_ACTIVATION',
     ActivationFailed: 'ACTIVATION_FAILED',
-    Ready: 'READY'
+    Ready: 'READY',
 } as const;
 
 export type EmbeddedWalletAddressDetailsStateEnum = typeof EmbeddedWalletAddressDetailsStateEnum[keyof typeof EmbeddedWalletAddressDetailsStateEnum];

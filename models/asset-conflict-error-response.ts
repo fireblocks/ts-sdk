@@ -14,22 +14,13 @@
 
 
 
-/**
- * 
- * @export
- * @interface AssetConflictErrorResponse
- */
 export interface AssetConflictErrorResponse {
     /**
      * Conflict error code
-     * @type {string}
-     * @memberof AssetConflictErrorResponse
      */
     'message': string;
     /**
      * Error code
-     * @type {number}
-     * @memberof AssetConflictErrorResponse
      */
     'code': number;
 }

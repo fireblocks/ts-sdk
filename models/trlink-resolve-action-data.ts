@@ -15,19 +15,12 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { TRLinkBeneficiaryPii } from './trlink-beneficiary-pii';
+import type { TRLinkBeneficiaryPii } from './trlink-beneficiary-pii';
 
 /**
  * Data to submit when resolving an action. The structure varies by action type and is validated by the TRP provider.  For UPLOAD_BENEFICIARY_PII action type: Contains beneficiaryPii with IVMS101-encoded PII data. 
- * @export
- * @interface TRLinkResolveActionData
  */
 export interface TRLinkResolveActionData {
-    /**
-     * 
-     * @type {TRLinkBeneficiaryPii}
-     * @memberof TRLinkResolveActionData
-     */
     'beneficiaryPii'?: TRLinkBeneficiaryPii;
 }
 

@@ -15,34 +15,20 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { ApproversConfig } from './approvers-config';
+import type { ApproversConfig } from './approvers-config';
 // May contain unused imports in some cases
 // @ts-ignore
-import { DesignatedSignersConfig } from './designated-signers-config';
+import type { DesignatedSignersConfig } from './designated-signers-config';
 
 /**
  * Verdict configuration
- * @export
- * @interface VerdictConfig
  */
 export interface VerdictConfig {
     /**
      * Verdict action
-     * @type {string}
-     * @memberof VerdictConfig
      */
     'action': VerdictConfigActionEnum;
-    /**
-     * 
-     * @type {ApproversConfig}
-     * @memberof VerdictConfig
-     */
     'approvers'?: ApproversConfig;
-    /**
-     * 
-     * @type {DesignatedSignersConfig}
-     * @memberof VerdictConfig
-     */
     'designatedSigners'?: DesignatedSignersConfig;
 }
 
@@ -57,7 +43,7 @@ export const VerdictConfigActionEnum = {
     Pass: 'PASS',
     Wait: 'WAIT',
     Freeze: 'FREEZE',
-    Cancel: 'CANCEL'
+    Cancel: 'CANCEL',
 } as const;
 
 export type VerdictConfigActionEnum = typeof VerdictConfigActionEnum[keyof typeof VerdictConfigActionEnum];

@@ -16,8 +16,6 @@
 
 /**
  * Blockchain lifecycle state used for list filtering.
- * @export
- * @enum {string}
  */
 
 export const BlockchainStateFilter = {
@@ -26,7 +24,7 @@ export const BlockchainStateFilter = {
     Activated: 'BLOCKCHAIN_STATE_ACTIVATED',
     Deactivating: 'BLOCKCHAIN_STATE_DEACTIVATING',
     Deactivated: 'BLOCKCHAIN_STATE_DEACTIVATED',
-    TechnicalFailure: 'BLOCKCHAIN_STATE_TECHNICAL_FAILURE'
+    TechnicalFailure: 'BLOCKCHAIN_STATE_TECHNICAL_FAILURE',
 } as const;
 
 export type BlockchainStateFilter = typeof BlockchainStateFilter[keyof typeof BlockchainStateFilter];

@@ -15,51 +15,22 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { TransferPeerPathSubType } from './transfer-peer-path-sub-type';
+import type { TransferPeerPathSubType } from './transfer-peer-path-sub-type';
 // May contain unused imports in some cases
 // @ts-ignore
-import { TransferPeerPathType } from './transfer-peer-path-type';
+import type { TransferPeerPathType } from './transfer-peer-path-type';
 
 /**
  * The source of the transaction.
- * @export
- * @interface SourceTransferPeerPath
  */
 export interface SourceTransferPeerPath {
-    /**
-     * 
-     * @type {TransferPeerPathType}
-     * @memberof SourceTransferPeerPath
-     */
     'type': TransferPeerPathType;
-    /**
-     * 
-     * @type {TransferPeerPathSubType}
-     * @memberof SourceTransferPeerPath
-     */
     'subType'?: TransferPeerPathSubType;
-    /**
-     * 
-     * @type {string}
-     * @memberof SourceTransferPeerPath
-     */
     'id'?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof SourceTransferPeerPath
-     */
     'name'?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof SourceTransferPeerPath
-     */
     'walletId'?: string;
     /**
      * indicate if the source is collateral account
-     * @type {boolean}
-     * @memberof SourceTransferPeerPath
      */
     'isCollateral'?: boolean;
 }

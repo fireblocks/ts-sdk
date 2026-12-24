@@ -15,24 +15,18 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { PolicyRuleCheckResult } from './policy-rule-check-result';
+import type { PolicyRuleCheckResult } from './policy-rule-check-result';
 
 /**
  * Policy rules validation result
- * @export
- * @interface PolicyCheckResult
  */
 export interface PolicyCheckResult {
     /**
      * Number of errors
-     * @type {number}
-     * @memberof PolicyCheckResult
      */
     'errors': number;
     /**
      * A set of validation results
-     * @type {Array<PolicyRuleCheckResult>}
-     * @memberof PolicyCheckResult
      */
     'results': Array<PolicyRuleCheckResult>;
 }

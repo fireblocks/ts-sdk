@@ -22,27 +22,26 @@ import { convertToFireblocksResponse } from "../response/fireblocksResponse";
 import { URL, URLSearchParams } from 'url';
 // Some imports not used depending on template conditions
 // @ts-ignore
-import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction } from '../common';
+import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction, replaceWithSerializableTypeIfNeeded } from '../common';
 import { assertParamExistsAndNotEmpty } from '../utils/validation_utils';
 // @ts-ignore
-import { BASE_PATH, COLLECTION_FORMATS, RequestArgs, BaseAPI, RequiredError, operationServerMap } from '../base';
+import { BASE_PATH, COLLECTION_FORMATS, type RequestArgs, BaseAPI, RequiredError, operationServerMap } from '../base';
 // @ts-ignore
-import { CreateUserGroupResponse } from '../models';
+import type { CreateUserGroupResponse } from '../models';
 // @ts-ignore
-import { ErrorSchema } from '../models';
+import type { ErrorSchema } from '../models';
 // @ts-ignore
-import { UserGroupCreateRequest } from '../models';
+import type { UserGroupCreateRequest } from '../models';
 // @ts-ignore
-import { UserGroupCreateResponse } from '../models';
+import type { UserGroupCreateResponse } from '../models';
 // @ts-ignore
-import { UserGroupResponse } from '../models';
+import type { UserGroupResponse } from '../models';
 // @ts-ignore
-import { UserGroupUpdateRequest } from '../models';
+import type { UserGroupUpdateRequest } from '../models';
 // @ts-ignore
-import { UserGroupsResponse } from '../models';
+import type { UserGroupsResponse } from '../models';
 /**
  * UserGroupsApi - axios parameter creator
- * @export
  */
 export const UserGroupsApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
@@ -72,14 +71,12 @@ export const UserGroupsApiAxiosParamCreator = function (configuration?: Configur
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -100,7 +97,7 @@ export const UserGroupsApiAxiosParamCreator = function (configuration?: Configur
         deleteUserGroup: async (groupId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             assertParamExistsAndNotEmpty('deleteUserGroup', 'groupId', groupId)
             const localVarPath = `/management/user_groups/{groupId}`
-                .replace(`{${"groupId"}}`, encodeURIComponent(String(groupId)));
+                .replace('{groupId}', encodeURIComponent(String(groupId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -116,8 +113,8 @@ export const UserGroupsApiAxiosParamCreator = function (configuration?: Configur
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -137,7 +134,7 @@ export const UserGroupsApiAxiosParamCreator = function (configuration?: Configur
         getUserGroup: async (groupId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             assertParamExistsAndNotEmpty('getUserGroup', 'groupId', groupId)
             const localVarPath = `/management/user_groups/{groupId}`
-                .replace(`{${"groupId"}}`, encodeURIComponent(String(groupId)));
+                .replace('{groupId}', encodeURIComponent(String(groupId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -153,8 +150,8 @@ export const UserGroupsApiAxiosParamCreator = function (configuration?: Configur
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -187,8 +184,8 @@ export const UserGroupsApiAxiosParamCreator = function (configuration?: Configur
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -211,7 +208,7 @@ export const UserGroupsApiAxiosParamCreator = function (configuration?: Configur
             assertParamExists('updateUserGroup', 'userGroupUpdateRequest', userGroupUpdateRequest)
             assertParamExistsAndNotEmpty('updateUserGroup', 'groupId', groupId)
             const localVarPath = `/management/user_groups/{groupId}`
-                .replace(`{${"groupId"}}`, encodeURIComponent(String(groupId)));
+                .replace('{groupId}', encodeURIComponent(String(groupId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -227,14 +224,12 @@ export const UserGroupsApiAxiosParamCreator = function (configuration?: Configur
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -250,7 +245,6 @@ export const UserGroupsApiAxiosParamCreator = function (configuration?: Configur
 
 /**
  * UserGroupsApi - functional programming interface
- * @export
  */
 export const UserGroupsApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = UserGroupsApiAxiosParamCreator(configuration)
@@ -327,7 +321,6 @@ export const UserGroupsApiFp = function(configuration?: Configuration) {
 
 /**
  * UserGroupsApi - factory interface
- * @export
  */
 export const UserGroupsApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = UserGroupsApiFp(configuration)
@@ -386,86 +379,55 @@ export const UserGroupsApiFactory = function (configuration?: Configuration, bas
 
 /**
  * Request parameters for createUserGroup operation in UserGroupsApi.
- * @export
- * @interface UserGroupsApiCreateUserGroupRequest
  */
 export interface UserGroupsApiCreateUserGroupRequest {
-    /**
-     * 
-     * @type {UserGroupCreateRequest}
-     * @memberof UserGroupsApiCreateUserGroup
-     */
     readonly userGroupCreateRequest: UserGroupCreateRequest
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof UserGroupsApiCreateUserGroup
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for deleteUserGroup operation in UserGroupsApi.
- * @export
- * @interface UserGroupsApiDeleteUserGroupRequest
  */
 export interface UserGroupsApiDeleteUserGroupRequest {
     /**
      * The ID of the user group
-     * @type {string}
-     * @memberof UserGroupsApiDeleteUserGroup
      */
     readonly groupId: string
 }
 
 /**
  * Request parameters for getUserGroup operation in UserGroupsApi.
- * @export
- * @interface UserGroupsApiGetUserGroupRequest
  */
 export interface UserGroupsApiGetUserGroupRequest {
     /**
      * The ID of the user group
-     * @type {string}
-     * @memberof UserGroupsApiGetUserGroup
      */
     readonly groupId: string
 }
 
 /**
  * Request parameters for updateUserGroup operation in UserGroupsApi.
- * @export
- * @interface UserGroupsApiUpdateUserGroupRequest
  */
 export interface UserGroupsApiUpdateUserGroupRequest {
-    /**
-     * 
-     * @type {UserGroupUpdateRequest}
-     * @memberof UserGroupsApiUpdateUserGroup
-     */
     readonly userGroupUpdateRequest: UserGroupUpdateRequest
 
     /**
      * The ID of the user group
-     * @type {string}
-     * @memberof UserGroupsApiUpdateUserGroup
      */
     readonly groupId: string
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof UserGroupsApiUpdateUserGroup
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * UserGroupsApi - object-oriented interface
- * @export
- * @class UserGroupsApi
- * @extends {BaseAPI}
  */
 export class UserGroupsApi extends BaseAPI {
     /**
@@ -474,7 +436,6 @@ export class UserGroupsApi extends BaseAPI {
      * @param {UserGroupsApiCreateUserGroupRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof UserGroupsApi
      */
     public createUserGroup(requestParameters: UserGroupsApiCreateUserGroupRequest) {
         return UserGroupsApiFp(this.configuration).createUserGroup(requestParameters.userGroupCreateRequest, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -486,7 +447,6 @@ export class UserGroupsApi extends BaseAPI {
      * @param {UserGroupsApiDeleteUserGroupRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof UserGroupsApi
      */
     public deleteUserGroup(requestParameters: UserGroupsApiDeleteUserGroupRequest) {
         return UserGroupsApiFp(this.configuration).deleteUserGroup(requestParameters.groupId).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -498,7 +458,6 @@ export class UserGroupsApi extends BaseAPI {
      * @param {UserGroupsApiGetUserGroupRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof UserGroupsApi
      */
     public getUserGroup(requestParameters: UserGroupsApiGetUserGroupRequest) {
         return UserGroupsApiFp(this.configuration).getUserGroup(requestParameters.groupId).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -509,7 +468,6 @@ export class UserGroupsApi extends BaseAPI {
      * @summary List user groups
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof UserGroupsApi
      */
     public getUserGroups() {
         return UserGroupsApiFp(this.configuration).getUserGroups().then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -521,7 +479,6 @@ export class UserGroupsApi extends BaseAPI {
      * @param {UserGroupsApiUpdateUserGroupRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof UserGroupsApi
      */
     public updateUserGroup(requestParameters: UserGroupsApiUpdateUserGroupRequest) {
         return UserGroupsApiFp(this.configuration).updateUserGroup(requestParameters.userGroupUpdateRequest, requestParameters.groupId, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);

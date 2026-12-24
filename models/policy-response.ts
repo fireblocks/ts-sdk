@@ -15,28 +15,19 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { PolicyMetadata } from './policy-metadata';
+import type { PolicyMetadata } from './policy-metadata';
 // May contain unused imports in some cases
 // @ts-ignore
-import { PolicyRule } from './policy-rule';
+import type { PolicyRule } from './policy-rule';
 
 /**
  * Response object for policy operations
- * @export
- * @interface PolicyResponse
  */
 export interface PolicyResponse {
     /**
      * A set of policy rules
-     * @type {Array<PolicyRule>}
-     * @memberof PolicyResponse
      */
     'rules': Array<PolicyRule>;
-    /**
-     * 
-     * @type {PolicyMetadata}
-     * @memberof PolicyResponse
-     */
     'metadata': PolicyMetadata;
 }
 

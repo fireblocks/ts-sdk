@@ -14,14 +14,9 @@
 
 
 
-/**
- * 
- * @export
- * @enum {string}
- */
 
 export const PostTradeSettlementType = {
-    PostTrade: 'POST_TRADE'
+    PostTrade: 'POST_TRADE',
 } as const;
 
 export type PostTradeSettlementType = typeof PostTradeSettlementType[keyof typeof PostTradeSettlementType];

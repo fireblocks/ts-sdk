@@ -15,28 +15,13 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { Paging } from './paging';
+import type { Paging } from './paging';
 // May contain unused imports in some cases
 // @ts-ignore
-import { TokenResponse } from './token-response';
+import type { TokenResponse } from './token-response';
 
-/**
- * 
- * @export
- * @interface GetNFTsResponse
- */
 export interface GetNFTsResponse {
-    /**
-     * 
-     * @type {Paging}
-     * @memberof GetNFTsResponse
-     */
     'paging'?: Paging;
-    /**
-     * 
-     * @type {Array<TokenResponse>}
-     * @memberof GetNFTsResponse
-     */
     'data'?: Array<TokenResponse>;
 }
 

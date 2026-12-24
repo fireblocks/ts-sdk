@@ -15,42 +15,24 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { FeeLevel } from './fee-level';
+import type { FeeLevel } from './fee-level';
 
-/**
- * 
- * @export
- * @interface MergeStakeAccountsRequest
- */
 export interface MergeStakeAccountsRequest {
     /**
      * Id of the source position to merge from
-     * @type {string}
-     * @memberof MergeStakeAccountsRequest
      */
     'sourceId': string;
     /**
      * Id of the destination position to merge into
-     * @type {string}
-     * @memberof MergeStakeAccountsRequest
      */
     'destinationId': string;
     /**
      * Represents the fee for a transaction, which can be specified as a percentage value. Only one of fee/feeLevel is required.
-     * @type {string}
-     * @memberof MergeStakeAccountsRequest
      */
     'fee'?: string;
-    /**
-     * 
-     * @type {FeeLevel}
-     * @memberof MergeStakeAccountsRequest
-     */
     'feeLevel'?: FeeLevel;
     /**
      * The note to associate with the merge transaction.
-     * @type {string}
-     * @memberof MergeStakeAccountsRequest
      */
     'txNote'?: string;
 }

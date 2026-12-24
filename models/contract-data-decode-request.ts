@@ -15,36 +15,19 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { AbiFunction } from './abi-function';
+import type { AbiFunction } from './abi-function';
 // May contain unused imports in some cases
 // @ts-ignore
-import { ContractDataDecodeDataType } from './contract-data-decode-data-type';
+import type { ContractDataDecodeDataType } from './contract-data-decode-data-type';
 // May contain unused imports in some cases
 // @ts-ignore
-import { ContractDataDecodeRequestData } from './contract-data-decode-request-data';
+import type { ContractDataDecodeRequestData } from './contract-data-decode-request-data';
 
-/**
- * 
- * @export
- * @interface ContractDataDecodeRequest
- */
 export interface ContractDataDecodeRequest {
-    /**
-     * 
-     * @type {ContractDataDecodeRequestData}
-     * @memberof ContractDataDecodeRequest
-     */
     'data': ContractDataDecodeRequestData;
-    /**
-     * 
-     * @type {ContractDataDecodeDataType}
-     * @memberof ContractDataDecodeRequest
-     */
     'dataType': ContractDataDecodeDataType;
     /**
      * The abi of the function/error/log to decode.
-     * @type {Array<AbiFunction>}
-     * @memberof ContractDataDecodeRequest
      */
     'abi'?: Array<AbiFunction>;
 }

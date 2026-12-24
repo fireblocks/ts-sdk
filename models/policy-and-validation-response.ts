@@ -15,28 +15,16 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { PolicyResponse } from './policy-response';
+import type { PolicyResponse } from './policy-response';
 // May contain unused imports in some cases
 // @ts-ignore
-import { PolicyValidation } from './policy-validation';
+import type { PolicyValidation } from './policy-validation';
 
 /**
  * Policy validation
- * @export
- * @interface PolicyAndValidationResponse
  */
 export interface PolicyAndValidationResponse {
-    /**
-     * 
-     * @type {PolicyResponse}
-     * @memberof PolicyAndValidationResponse
-     */
     'policy': PolicyResponse;
-    /**
-     * 
-     * @type {PolicyValidation}
-     * @memberof PolicyAndValidationResponse
-     */
     'validation': PolicyValidation;
 }
 

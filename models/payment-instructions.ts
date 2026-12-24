@@ -15,17 +15,16 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { BlockchainDestination } from './blockchain-destination';
+import type { BlockchainDestination } from './blockchain-destination';
 // May contain unused imports in some cases
 // @ts-ignore
-import { PaymentInstructionsOneOf } from './payment-instructions-one-of';
+import type { FedwireAddress } from './fedwire-address';
 // May contain unused imports in some cases
 // @ts-ignore
-import { PesonetAddress } from './pesonet-address';
+import type { PaymentInstructionsOneOf } from './payment-instructions-one-of';
 
 /**
  * @type PaymentInstructions
- * @export
  */
 export type PaymentInstructions = BlockchainDestination | PaymentInstructionsOneOf;
 

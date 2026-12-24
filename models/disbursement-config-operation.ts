@@ -15,52 +15,22 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { ConfigOperationStatus } from './config-operation-status';
+import type { ConfigOperationStatus } from './config-operation-status';
 // May contain unused imports in some cases
 // @ts-ignore
-import { DisbursementOperationConfigParams } from './disbursement-operation-config-params';
+import type { DisbursementOperationConfigParams } from './disbursement-operation-config-params';
 // May contain unused imports in some cases
 // @ts-ignore
-import { DisbursementOperationType } from './disbursement-operation-type';
+import type { DisbursementOperationType } from './disbursement-operation-type';
 // May contain unused imports in some cases
 // @ts-ignore
-import { DisbursementValidationFailure } from './disbursement-validation-failure';
+import type { DisbursementValidationFailure } from './disbursement-validation-failure';
 
-/**
- * 
- * @export
- * @interface DisbursementConfigOperation
- */
 export interface DisbursementConfigOperation {
-    /**
-     * 
-     * @type {string}
-     * @memberof DisbursementConfigOperation
-     */
     'operationId': string;
-    /**
-     * 
-     * @type {DisbursementOperationType}
-     * @memberof DisbursementConfigOperation
-     */
     'type': DisbursementOperationType;
-    /**
-     * 
-     * @type {DisbursementOperationConfigParams}
-     * @memberof DisbursementConfigOperation
-     */
     'params': DisbursementOperationConfigParams;
-    /**
-     * 
-     * @type {ConfigOperationStatus}
-     * @memberof DisbursementConfigOperation
-     */
     'status': ConfigOperationStatus;
-    /**
-     * 
-     * @type {DisbursementValidationFailure}
-     * @memberof DisbursementConfigOperation
-     */
     'validationFailure'?: DisbursementValidationFailure;
 }
 

@@ -15,30 +15,19 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { AuditEventTypeEnum } from './audit-event-type-enum';
+import type { AuditEventTypeEnum } from './audit-event-type-enum';
 
 /**
  * One entry in a screening\'s append-only audit trail.
- * @export
- * @interface AuditLogEntry
  */
 export interface AuditLogEntry {
     /**
      * Unix timestamp in seconds when the event occurred, encoded as a string.
-     * @type {string}
-     * @memberof AuditLogEntry
      */
     'timestamp': string;
-    /**
-     * 
-     * @type {AuditEventTypeEnum}
-     * @memberof AuditLogEntry
-     */
     'eventType': AuditEventTypeEnum;
     /**
      * The event payload, JSON serialised and then base64 encoded. Its shape depends on `eventType` — decode it to read the event.
-     * @type {string}
-     * @memberof AuditLogEntry
      */
     'data': string;
 }

@@ -15,19 +15,12 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { ActiveContractsWildcardFilterBody } from './active-contracts-wildcard-filter-body';
+import type { ActiveContractsWildcardFilterBody } from './active-contracts-wildcard-filter-body';
 
 /**
  * Match every contract the party can see. The key is the Canton filter name.
- * @export
- * @interface ActiveContractsWildcardFilter
  */
 export interface ActiveContractsWildcardFilter {
-    /**
-     * 
-     * @type {ActiveContractsWildcardFilterBody}
-     * @memberof ActiveContractsWildcardFilter
-     */
     'WildcardFilter': ActiveContractsWildcardFilterBody;
 }
 

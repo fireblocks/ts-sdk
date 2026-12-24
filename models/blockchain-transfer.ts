@@ -14,34 +14,20 @@
 
 
 
-/**
- * 
- * @export
- * @interface BlockchainTransfer
- */
 export interface BlockchainTransfer {
     /**
      * The amount of the transaction.
-     * @type {string}
-     * @memberof BlockchainTransfer
      */
     'amount': string;
-    /**
-     * 
-     * @type {string}
-     * @memberof BlockchainTransfer
-     */
     'type'?: BlockchainTransferTypeEnum;
     /**
      * The hash of the transaction on the blockchain.
-     * @type {string}
-     * @memberof BlockchainTransfer
      */
     'txHash'?: string;
 }
 
 export const BlockchainTransferTypeEnum = {
-    Blockchain: 'BLOCKCHAIN'
+    Blockchain: 'BLOCKCHAIN',
 } as const;
 
 export type BlockchainTransferTypeEnum = typeof BlockchainTransferTypeEnum[keyof typeof BlockchainTransferTypeEnum];

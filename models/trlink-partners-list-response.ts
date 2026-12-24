@@ -15,13 +15,8 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { TRLinkPartnerResponse } from './trlink-partner-response';
+import type { TRLinkPartnerResponse } from './trlink-partner-response';
 
-/**
- * 
- * @export
- * @interface TRLinkPartnersListResponse
- */
 export interface TRLinkPartnersListResponse extends Array<TRLinkPartnerResponse> {
 }
 

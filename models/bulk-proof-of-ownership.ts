@@ -16,20 +16,14 @@
 
 /**
  * Proof that the customer holds the private key. Required for every key, unlike the single key endpoint: bulk registration has no interactive step in which a proof can arrive later.
- * @export
- * @interface BulkProofOfOwnership
  */
 export interface BulkProofOfOwnership {
     /**
      * The message to be signed by the key as proof of ownership. 64 to 1024 bytes in hexadecimal format.
-     * @type {string}
-     * @memberof BulkProofOfOwnership
      */
     'message': string;
     /**
      * The signature of the message. 64 bytes in hexadecimal format.
-     * @type {string}
-     * @memberof BulkProofOfOwnership
      */
     'signature': string;
 }

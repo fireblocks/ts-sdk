@@ -14,22 +14,13 @@
 
 
 
-/**
- * 
- * @export
- * @interface BlockchainNotFoundErrorResponse
- */
 export interface BlockchainNotFoundErrorResponse {
     /**
      * Not found error code
-     * @type {string}
-     * @memberof BlockchainNotFoundErrorResponse
      */
     'message': string;
     /**
      * Error code
-     * @type {number}
-     * @memberof BlockchainNotFoundErrorResponse
      */
     'code': number;
 }

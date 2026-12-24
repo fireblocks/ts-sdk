@@ -14,16 +14,9 @@
 
 
 
-/**
- * 
- * @export
- * @interface FeePayerInfo
- */
 export interface FeePayerInfo {
     /**
      * The account ID of the fee payer
-     * @type {string}
-     * @memberof FeePayerInfo
      */
     'feePayerAccountId'?: string;
 }

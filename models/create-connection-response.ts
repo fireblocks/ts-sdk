@@ -15,24 +15,15 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { SessionMetadata } from './session-metadata';
+import type { SessionMetadata } from './session-metadata';
 
-/**
- * 
- * @export
- * @interface CreateConnectionResponse
- */
 export interface CreateConnectionResponse {
     /**
      * The ID of the Web3 connection initiated.
-     * @type {string}
-     * @memberof CreateConnectionResponse
      */
     'id': string;
     /**
      * Metadata of the Web3 connection (provided by the DApp).
-     * @type {SessionMetadata}
-     * @memberof CreateConnectionResponse
      */
     'sessionMetadata': SessionMetadata;
 }

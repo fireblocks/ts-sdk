@@ -15,30 +15,16 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { AccountHolderDetails } from './account-holder-details';
+import type { AccountHolderDetails } from './account-holder-details';
 
-/**
- * 
- * @export
- * @interface FpsUkAddress
- */
 export interface FpsUkAddress {
-    /**
-     * 
-     * @type {AccountHolderDetails}
-     * @memberof FpsUkAddress
-     */
     'accountHolder': AccountHolderDetails;
     /**
      * UK bank account number
-     * @type {string}
-     * @memberof FpsUkAddress
      */
     'accountNumber': string;
     /**
      * UK sort code (format XX-XX-XX)
-     * @type {string}
-     * @memberof FpsUkAddress
      */
     'sortCode': string;
 }

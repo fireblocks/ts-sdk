@@ -14,16 +14,9 @@
 
 
 
-/**
- * 
- * @export
- * @interface CollectionMintResponseDto
- */
 export interface CollectionMintResponseDto {
     /**
      * Transaction Id for the mint operation
-     * @type {string}
-     * @memberof CollectionMintResponseDto
      */
     'txId': string;
 }

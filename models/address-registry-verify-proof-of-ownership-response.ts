@@ -16,20 +16,14 @@
 
 /**
  * Online verification result. Authenticated calls always return HTTP 200 with this body (`valid: true` or `valid: false`); unknown/expired exports do not use 404.
- * @export
- * @interface AddressRegistryVerifyProofOfOwnershipResponse
  */
 export interface AddressRegistryVerifyProofOfOwnershipResponse {
     /**
      * Whether the stored export matches the supplied verification hash and address within retention.
-     * @type {boolean}
-     * @memberof AddressRegistryVerifyProofOfOwnershipResponse
      */
     'valid': boolean;
     /**
      * Inclusive last UTC calendar day (`YYYY-MM-DD`) when `valid` is true; empty string when `valid` is false.
-     * @type {string}
-     * @memberof AddressRegistryVerifyProofOfOwnershipResponse
      */
     'expiresAt': string;
 }

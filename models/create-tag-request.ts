@@ -15,48 +15,28 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { TagType } from './tag-type';
+import type { TagType } from './tag-type';
 
-/**
- * 
- * @export
- * @interface CreateTagRequest
- */
 export interface CreateTagRequest {
     /**
      * The tag label
-     * @type {string}
-     * @memberof CreateTagRequest
      */
     'label': string;
     /**
      * Description for the tag
-     * @type {string}
-     * @memberof CreateTagRequest
      */
     'description'?: string;
     /**
      * The tag color in hex format
-     * @type {string}
-     * @memberof CreateTagRequest
      */
     'color'?: string;
     /**
      * Indication if the tag is protected tag
-     * @type {boolean}
-     * @memberof CreateTagRequest
      */
     'isProtected'?: boolean;
-    /**
-     * 
-     * @type {TagType}
-     * @memberof CreateTagRequest
-     */
     'type'?: TagType;
     /**
      * Allow-list of entity types this tag may be attached to. Soft-defaults to [\'vault_account\'] when omitted, and is immutable after creation. Known values: vault_account (default), contact.
-     * @type {Array<string>}
-     * @memberof CreateTagRequest
      */
     'allowedEntityTypes'?: Array<string>;
 }

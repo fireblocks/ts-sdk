@@ -16,20 +16,14 @@
 
 /**
  * The blockchain address information.
- * @export
- * @interface BlockchainAddress
  */
 export interface BlockchainAddress {
     /**
      * The blockchain address.
-     * @type {string}
-     * @memberof BlockchainAddress
      */
     'blockchainAddress': string;
     /**
      * The tag of the blockchain address. It is used to identify the address in the blockchain. It is optional.
-     * @type {string}
-     * @memberof BlockchainAddress
      */
     'tag'?: string;
 }

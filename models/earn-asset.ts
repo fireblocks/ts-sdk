@@ -14,34 +14,21 @@
 
 
 
-/**
- * 
- * @export
- * @interface EarnAsset
- */
 export interface EarnAsset {
     /**
      * Contract address of the token on-chain.
-     * @type {string}
-     * @memberof EarnAsset
      */
     'address'?: string;
     /**
      * Human-readable ticker (e.g. USDC).
-     * @type {string}
-     * @memberof EarnAsset
      */
     'symbol'?: string;
     /**
      * Token decimals used when interpreting on-chain amounts.
-     * @type {number}
-     * @memberof EarnAsset
      */
     'decimals'?: number;
     /**
      * Fireblocks legacy asset identifier (e.g. USDC_ETH, PYUSD).
-     * @type {string}
-     * @memberof EarnAsset
      */
     'assetId'?: string;
 }

@@ -15,30 +15,18 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { NequiAddress } from './nequi-address';
+import type { NequiAddress } from './nequi-address';
 
-/**
- * 
- * @export
- * @interface NequiDestination
- */
 export interface NequiDestination {
     /**
      * The transfer rail type for the destination
-     * @type {string}
-     * @memberof NequiDestination
      */
     'type': NequiDestinationTypeEnum;
-    /**
-     * 
-     * @type {NequiAddress}
-     * @memberof NequiDestination
-     */
     'address': NequiAddress;
 }
 
 export const NequiDestinationTypeEnum = {
-    Nequi: 'NEQUI'
+    Nequi: 'NEQUI',
 } as const;
 
 export type NequiDestinationTypeEnum = typeof NequiDestinationTypeEnum[keyof typeof NequiDestinationTypeEnum];

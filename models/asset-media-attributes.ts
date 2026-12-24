@@ -16,14 +16,10 @@
 
 /**
  * Media attributes
- * @export
- * @interface AssetMediaAttributes
  */
 export interface AssetMediaAttributes {
     /**
      * Monochrome flag
-     * @type {boolean}
-     * @memberof AssetMediaAttributes
      */
     'monochrome'?: boolean;
 }

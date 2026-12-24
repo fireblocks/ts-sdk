@@ -15,19 +15,12 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { CantonCallJsCommands } from './canton-call-js-commands';
+import type { CantonCallJsCommands } from './canton-call-js-commands';
 
 /**
  * The payload of a `GENERIC_CANTON_CALL`. Fields other than `commands` are accepted and ignored.
- * @export
- * @interface CantonCallGenericPayload
  */
 export interface CantonCallGenericPayload {
-    /**
-     * 
-     * @type {CantonCallJsCommands}
-     * @memberof CantonCallGenericPayload
-     */
     'commands': CantonCallJsCommands;
 }
 

@@ -4,8 +4,8 @@
 
 |Name | Type | Description | Notes|
 |------------ | ------------- | ------------- | -------------|
-|**sendConfig** | [**ChannelDvnConfigWithConfirmationsSendConfig**](ChannelDvnConfigWithConfirmationsSendConfig.md) |  | [optional] [default to undefined]|
-|**receiveConfig** | [**ChannelDvnConfigWithConfirmationsReceiveConfig**](ChannelDvnConfigWithConfirmationsReceiveConfig.md) |  | [optional] [default to undefined]|
+|**sendConfig** | [**DvnConfigWithConfirmations**](DvnConfigWithConfirmations.md) | Outbound (source → peer) DVN config with confirmations. | [optional] [default to undefined]|
+|**receiveConfig** | [**DvnConfigWithConfirmations**](DvnConfigWithConfirmations.md) | Inbound (peer → source) DVN config with confirmations. | [optional] [default to undefined]|
 
 
 

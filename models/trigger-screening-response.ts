@@ -15,25 +15,16 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { ComplianceScreeningStatusEnum } from './compliance-screening-status-enum';
+import type { ComplianceScreeningStatusEnum } from './compliance-screening-status-enum';
 
 /**
  * Acknowledgement that a screening was accepted and is now running.
- * @export
- * @interface TriggerScreeningResponse
  */
 export interface TriggerScreeningResponse {
     /**
      * Identifier of the screening that was created. Poll `GET /v1/compliance/orchestrator/screenings/{screeningId}` with it for the verdict.
-     * @type {string}
-     * @memberof TriggerScreeningResponse
      */
     'screeningId': string;
-    /**
-     * 
-     * @type {ComplianceScreeningStatusEnum}
-     * @memberof TriggerScreeningResponse
-     */
     'screeningStatus': ComplianceScreeningStatusEnum;
 }
 

@@ -15,85 +15,42 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { CreateQuoteScopeInner } from './create-quote-scope-inner';
+import type { CreateQuoteScopeInner } from './create-quote-scope-inner';
 // May contain unused imports in some cases
 // @ts-ignore
-import { DVPSettlement } from './dvpsettlement';
+import type { DVPSettlement } from './dvpsettlement';
 // May contain unused imports in some cases
 // @ts-ignore
-import { ParticipantsIdentification } from './participants-identification';
+import type { ParticipantsIdentification } from './participants-identification';
 // May contain unused imports in some cases
 // @ts-ignore
-import { PricingSide } from './pricing-side';
+import type { PricingSide } from './pricing-side';
 // May contain unused imports in some cases
 // @ts-ignore
-import { TransferRail } from './transfer-rail';
+import type { TransferRail } from './transfer-rail';
 
-/**
- * 
- * @export
- * @interface CreateQuote
- */
 export interface CreateQuote {
-    /**
-     * 
-     * @type {Array<CreateQuoteScopeInner>}
-     * @memberof CreateQuote
-     */
     'scope': Array<CreateQuoteScopeInner>;
     /**
      * The asset you receive on BUY / give on SELL.
-     * @type {string}
-     * @memberof CreateQuote
      */
     'baseAssetId': string;
     /**
      * The counter asset used to pay/receive.
-     * @type {string}
-     * @memberof CreateQuote
      */
     'quoteAssetId': string;
     /**
      * Amount in baseAssetId. BUY = base amount to receive; SELL = base amount to sell.
-     * @type {string}
-     * @memberof CreateQuote
      */
     'baseAmount': string;
-    /**
-     * 
-     * @type {TransferRail}
-     * @memberof CreateQuote
-     */
     'baseAssetRail'?: TransferRail;
-    /**
-     * 
-     * @type {TransferRail}
-     * @memberof CreateQuote
-     */
     'quoteAssetRail'?: TransferRail;
     /**
      * Slippage tolerance in basis points (bps) for defi quotes - 1 is 0.01% and 10000 is 100%
-     * @type {number}
-     * @memberof CreateQuote
      */
     'slippageBps'?: number;
-    /**
-     * 
-     * @type {DVPSettlement}
-     * @memberof CreateQuote
-     */
     'settlement'?: DVPSettlement;
-    /**
-     * 
-     * @type {PricingSide}
-     * @memberof CreateQuote
-     */
     'side'?: PricingSide;
-    /**
-     * 
-     * @type {ParticipantsIdentification}
-     * @memberof CreateQuote
-     */
     'participantsIdentification'?: ParticipantsIdentification;
 }
 

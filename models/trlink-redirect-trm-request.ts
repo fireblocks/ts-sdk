@@ -14,16 +14,9 @@
 
 
 
-/**
- * 
- * @export
- * @interface TRLinkRedirectTrmRequest
- */
 export interface TRLinkRedirectTrmRequest {
     /**
      * ID of the subsidiary VASP to redirect the TRM to
-     * @type {string}
-     * @memberof TRLinkRedirectTrmRequest
      */
     'subsidiaryVaspId': string;
 }

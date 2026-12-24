@@ -15,43 +15,24 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { AssetScope } from './asset-scope';
+import type { AssetScope } from './asset-scope';
 // May contain unused imports in some cases
 // @ts-ignore
-import { BlockchainExplorer } from './blockchain-explorer';
+import type { BlockchainExplorer } from './blockchain-explorer';
 // May contain unused imports in some cases
 // @ts-ignore
-import { BlockchainMedia } from './blockchain-media';
+import type { BlockchainMedia } from './blockchain-media';
 
-/**
- * 
- * @export
- * @interface BlockchainMetadata
- */
 export interface BlockchainMetadata {
-    /**
-     * 
-     * @type {AssetScope}
-     * @memberof BlockchainMetadata
-     */
     'scope': AssetScope;
     /**
      * Is blockchain deprecated
-     * @type {boolean}
-     * @memberof BlockchainMetadata
      */
     'deprecated': boolean;
     /**
      * Blockchain’s media
-     * @type {Array<BlockchainMedia>}
-     * @memberof BlockchainMetadata
      */
     'media'?: Array<BlockchainMedia>;
-    /**
-     * 
-     * @type {BlockchainExplorer}
-     * @memberof BlockchainMetadata
-     */
     'explorer'?: BlockchainExplorer;
 }
 

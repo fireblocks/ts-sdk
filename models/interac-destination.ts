@@ -15,30 +15,15 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { InteracAddress } from './interac-address';
+import type { InteracAddress } from './interac-address';
 
-/**
- * 
- * @export
- * @interface InteracDestination
- */
 export interface InteracDestination {
-    /**
-     * 
-     * @type {string}
-     * @memberof InteracDestination
-     */
     'type': InteracDestinationTypeEnum;
-    /**
-     * 
-     * @type {InteracAddress}
-     * @memberof InteracDestination
-     */
     'address': InteracAddress;
 }
 
 export const InteracDestinationTypeEnum = {
-    Interac: 'INTERAC'
+    Interac: 'INTERAC',
 } as const;
 
 export type InteracDestinationTypeEnum = typeof InteracDestinationTypeEnum[keyof typeof InteracDestinationTypeEnum];

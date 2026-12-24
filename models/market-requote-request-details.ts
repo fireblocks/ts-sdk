@@ -15,19 +15,9 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { MarketRequoteTypeEnum } from './market-requote-type-enum';
+import type { MarketRequoteTypeEnum } from './market-requote-type-enum';
 
-/**
- * 
- * @export
- * @interface MarketRequoteRequestDetails
- */
 export interface MarketRequoteRequestDetails {
-    /**
-     * 
-     * @type {MarketRequoteTypeEnum}
-     * @memberof MarketRequoteRequestDetails
-     */
     'type': MarketRequoteTypeEnum;
 }
 

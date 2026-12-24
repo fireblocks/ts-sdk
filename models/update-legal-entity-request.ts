@@ -14,16 +14,9 @@
 
 
 
-/**
- * 
- * @export
- * @interface UpdateLegalEntityRequest
- */
 export interface UpdateLegalEntityRequest {
     /**
      * Whether to set this registration as the workspace default
-     * @type {boolean}
-     * @memberof UpdateLegalEntityRequest
      */
     'isDefault': boolean;
 }

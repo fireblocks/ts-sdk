@@ -16,21 +16,17 @@
 
 /**
  * Program call configuration
- * @export
- * @interface ProgramCallConfig
  */
 export interface ProgramCallConfig {
     /**
      * Whether Solana program calls are allowed
-     * @type {string}
-     * @memberof ProgramCallConfig
      */
     'allowedSolanaProgramCalls': ProgramCallConfigAllowedSolanaProgramCallsEnum;
 }
 
 export const ProgramCallConfigAllowedSolanaProgramCallsEnum = {
     Star: '*',
-    Whitelisted: 'WHITELISTED'
+    Whitelisted: 'WHITELISTED',
 } as const;
 
 export type ProgramCallConfigAllowedSolanaProgramCallsEnum = typeof ProgramCallConfigAllowedSolanaProgramCallsEnum[keyof typeof ProgramCallConfigAllowedSolanaProgramCallsEnum];

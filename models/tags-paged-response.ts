@@ -15,30 +15,16 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { Tag } from './tag';
+import type { Tag } from './tag';
 
-/**
- * 
- * @export
- * @interface TagsPagedResponse
- */
 export interface TagsPagedResponse {
-    /**
-     * 
-     * @type {Array<Tag>}
-     * @memberof TagsPagedResponse
-     */
     'data': Array<Tag>;
     /**
      * Cursor to the next page
-     * @type {string}
-     * @memberof TagsPagedResponse
      */
     'next': string | null;
     /**
      * Cursor to the previous page. Pass it as `pageCursor` to get that page. Null on the first page.
-     * @type {string}
-     * @memberof TagsPagedResponse
      */
     'prev'?: string | null;
 }

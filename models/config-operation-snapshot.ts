@@ -15,23 +15,22 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { ConfigConversionOperationSnapshot } from './config-conversion-operation-snapshot';
+import type { ConfigConversionOperationSnapshot } from './config-conversion-operation-snapshot';
 // May contain unused imports in some cases
 // @ts-ignore
-import { ConfigDisbursementOperationSnapshot } from './config-disbursement-operation-snapshot';
+import type { ConfigDisbursementOperationSnapshot } from './config-disbursement-operation-snapshot';
 // May contain unused imports in some cases
 // @ts-ignore
-import { ConfigTransferOperationSnapshot } from './config-transfer-operation-snapshot';
+import type { ConfigTransferOperationSnapshot } from './config-transfer-operation-snapshot';
 // May contain unused imports in some cases
 // @ts-ignore
-import { DisbursementOperationConfigParams } from './disbursement-operation-config-params';
+import type { DisbursementOperationConfigParams } from './disbursement-operation-config-params';
 // May contain unused imports in some cases
 // @ts-ignore
-import { DisbursementOperationType } from './disbursement-operation-type';
+import type { DisbursementOperationType } from './disbursement-operation-type';
 
 /**
  * @type ConfigOperationSnapshot
- * @export
  */
 export type ConfigOperationSnapshot = ConfigConversionOperationSnapshot | ConfigDisbursementOperationSnapshot | ConfigTransferOperationSnapshot;
 

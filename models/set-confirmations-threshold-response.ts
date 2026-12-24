@@ -14,23 +14,8 @@
 
 
 
-/**
- * 
- * @export
- * @interface SetConfirmationsThresholdResponse
- */
 export interface SetConfirmationsThresholdResponse {
-    /**
-     * 
-     * @type {boolean}
-     * @memberof SetConfirmationsThresholdResponse
-     */
     'success'?: boolean;
-    /**
-     * 
-     * @type {Array<string>}
-     * @memberof SetConfirmationsThresholdResponse
-     */
     'transactions'?: Array<string>;
 }
 

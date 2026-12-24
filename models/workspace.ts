@@ -14,22 +14,13 @@
 
 
 
-/**
- * 
- * @export
- * @interface Workspace
- */
 export interface Workspace {
     /**
      * The ID of the workspace
-     * @type {string}
-     * @memberof Workspace
      */
     'id': string;
     /**
      * The name of the workspace
-     * @type {string}
-     * @memberof Workspace
      */
     'name': string;
 }

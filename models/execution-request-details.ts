@@ -15,33 +15,32 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { LimitExecutionRequestDetails } from './limit-execution-request-details';
+import type { LimitExecutionRequestDetails } from './limit-execution-request-details';
 // May contain unused imports in some cases
 // @ts-ignore
-import { LimitTypeEnum } from './limit-type-enum';
+import type { LimitTypeEnum } from './limit-type-enum';
 // May contain unused imports in some cases
 // @ts-ignore
-import { MarketExecutionRequestDetails } from './market-execution-request-details';
+import type { MarketExecutionRequestDetails } from './market-execution-request-details';
 // May contain unused imports in some cases
 // @ts-ignore
-import { QuoteExecutionWithRequoteRequestDetails } from './quote-execution-with-requote-request-details';
+import type { QuoteExecutionWithRequoteRequestDetails } from './quote-execution-with-requote-request-details';
 // May contain unused imports in some cases
 // @ts-ignore
-import { ReQuoteDetailsReQuote } from './re-quote-details-re-quote';
+import type { ReQuoteDetailsReQuote } from './re-quote-details-re-quote';
 // May contain unused imports in some cases
 // @ts-ignore
-import { Side } from './side';
+import type { Side } from './side';
 // May contain unused imports in some cases
 // @ts-ignore
-import { TimeInForce } from './time-in-force';
+import type { TimeInForce } from './time-in-force';
 // May contain unused imports in some cases
 // @ts-ignore
-import { TransferRail } from './transfer-rail';
+import type { TransferRail } from './transfer-rail';
 
 /**
  * @type ExecutionRequestDetails
  * Order execution details
- * @export
  */
 export type ExecutionRequestDetails = { type: 'LIMIT' } & LimitExecutionRequestDetails | { type: 'MARKET' } & MarketExecutionRequestDetails | { type: 'QUOTE' } & QuoteExecutionWithRequoteRequestDetails;
 

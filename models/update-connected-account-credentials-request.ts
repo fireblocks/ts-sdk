@@ -14,22 +14,13 @@
 
 
 
-/**
- * 
- * @export
- * @interface UpdateConnectedAccountCredentialsRequest
- */
 export interface UpdateConnectedAccountCredentialsRequest {
     /**
      * Base64-encoded RSA-encrypted credential blob (the new secret). Encrypt using the public key from GET /connected_accounts/credentials/public_key.
-     * @type {string}
-     * @memberof UpdateConnectedAccountCredentialsRequest
      */
     'creds': string;
     /**
      * The new account-level API key. Mandatory for credential update.
-     * @type {string}
-     * @memberof UpdateConnectedAccountCredentialsRequest
      */
     'apiKey': string;
 }

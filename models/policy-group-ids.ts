@@ -16,8 +16,6 @@
 
 /**
  * List of policy group IDs
- * @export
- * @interface PolicyGroupIds
  */
 export interface PolicyGroupIds extends Array<string> {
 }

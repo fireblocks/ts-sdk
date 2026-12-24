@@ -16,32 +16,22 @@
 
 /**
  * Represents a national identifier for a person or entity
- * @export
- * @interface TravelRuleValidateNationalIdentification
  */
 export interface TravelRuleValidateNationalIdentification {
     /**
      * Country that issued the national identifier (ISO-3166 Alpha-2 country code)
-     * @type {string}
-     * @memberof TravelRuleValidateNationalIdentification
      */
     'countryOfIssue'?: string;
     /**
      * National identifier (max 35 characters)
-     * @type {string}
-     * @memberof TravelRuleValidateNationalIdentification
      */
     'nationalIdentifier'?: string;
     /**
      * Type of national identifier. Acceptable values include: - \'PASSPORT\': Passport number - \'NATIONAL_ID\': National identification number - \'TAX_ID\': Tax identification number - \'SOCIAL_SECURITY\': Social security number
-     * @type {string}
-     * @memberof TravelRuleValidateNationalIdentification
      */
     'nationalIdentifierType'?: TravelRuleValidateNationalIdentificationNationalIdentifierTypeEnum;
     /**
      * Registration authority (format -> RA followed by 6 digits)
-     * @type {string}
-     * @memberof TravelRuleValidateNationalIdentification
      */
     'registrationAuthority'?: string;
 }
@@ -50,7 +40,7 @@ export const TravelRuleValidateNationalIdentificationNationalIdentifierTypeEnum 
     Passport: 'PASSPORT',
     NationalId: 'NATIONAL_ID',
     TaxId: 'TAX_ID',
-    SocialSecurity: 'SOCIAL_SECURITY'
+    SocialSecurity: 'SOCIAL_SECURITY',
 } as const;
 
 export type TravelRuleValidateNationalIdentificationNationalIdentifierTypeEnum = typeof TravelRuleValidateNationalIdentificationNationalIdentifierTypeEnum[keyof typeof TravelRuleValidateNationalIdentificationNationalIdentifierTypeEnum];

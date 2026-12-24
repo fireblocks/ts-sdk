@@ -14,29 +14,9 @@
 
 
 
-/**
- * 
- * @export
- * @interface AmlRegistrationResult
- */
 export interface AmlRegistrationResult {
-    /**
-     * 
-     * @type {string}
-     * @memberof AmlRegistrationResult
-     */
     'provider'?: string;
-    /**
-     * 
-     * @type {boolean}
-     * @memberof AmlRegistrationResult
-     */
     'success'?: boolean;
-    /**
-     * 
-     * @type {number}
-     * @memberof AmlRegistrationResult
-     */
     'timestamp'?: number;
 }
 

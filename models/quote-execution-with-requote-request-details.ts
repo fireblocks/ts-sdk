@@ -15,20 +15,19 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { QuoteExecutionRequestDetails } from './quote-execution-request-details';
+import type { QuoteExecutionRequestDetails } from './quote-execution-request-details';
 // May contain unused imports in some cases
 // @ts-ignore
-import { QuoteExecutionTypeEnum } from './quote-execution-type-enum';
+import type { QuoteExecutionTypeEnum } from './quote-execution-type-enum';
 // May contain unused imports in some cases
 // @ts-ignore
-import { ReQuoteDetails } from './re-quote-details';
+import type { ReQuoteDetails } from './re-quote-details';
 // May contain unused imports in some cases
 // @ts-ignore
-import { ReQuoteDetailsReQuote } from './re-quote-details-re-quote';
+import type { ReQuoteDetailsReQuote } from './re-quote-details-re-quote';
 
 /**
  * @type QuoteExecutionWithRequoteRequestDetails
- * @export
  */
 export type QuoteExecutionWithRequoteRequestDetails = QuoteExecutionRequestDetails & ReQuoteDetails;
 

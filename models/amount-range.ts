@@ -15,19 +15,12 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { AmountRangeMinMax2 } from './amount-range-min-max2';
+import type { AmountRangeMinMax2 } from './amount-range-min-max2';
 
 /**
  * Amount range with minimum and maximum values
- * @export
- * @interface AmountRange
  */
 export interface AmountRange {
-    /**
-     * 
-     * @type {AmountRangeMinMax2}
-     * @memberof AmountRange
-     */
     'range': AmountRangeMinMax2;
 }
 

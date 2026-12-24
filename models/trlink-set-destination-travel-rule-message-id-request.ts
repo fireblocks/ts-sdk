@@ -15,30 +15,19 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { TRLinkTransferPeerPath } from './trlink-transfer-peer-path';
+import type { TRLinkTransferPeerPath } from './trlink-transfer-peer-path';
 
 /**
  * Request to set TRM ID for specific transaction destination
- * @export
- * @interface TRLinkSetDestinationTravelRuleMessageIdRequest
  */
 export interface TRLinkSetDestinationTravelRuleMessageIdRequest {
     /**
      * Destination amount for matching
-     * @type {string}
-     * @memberof TRLinkSetDestinationTravelRuleMessageIdRequest
      */
     'amount': string;
-    /**
-     * 
-     * @type {TRLinkTransferPeerPath}
-     * @memberof TRLinkSetDestinationTravelRuleMessageIdRequest
-     */
     'destination': TRLinkTransferPeerPath;
     /**
      * Travel Rule Message ID to associate with destination (null to unset)
-     * @type {string}
-     * @memberof TRLinkSetDestinationTravelRuleMessageIdRequest
      */
     'travelRuleMessageId': string | null;
 }

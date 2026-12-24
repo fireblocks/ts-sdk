@@ -16,8 +16,6 @@
 
 /**
  * List of asset IDs the rule applies to
- * @export
- * @interface AssetTypesConfig
  */
 export interface AssetTypesConfig extends Array<string> {
 }

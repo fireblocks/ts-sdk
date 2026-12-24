@@ -16,32 +16,22 @@
 
 /**
  * Policy metadata entry (per policy type)
- * @export
- * @interface PolicyMetadataEntry
  */
 export interface PolicyMetadataEntry {
     /**
      * The user ID of the user who last edited the policy
-     * @type {string}
-     * @memberof PolicyMetadataEntry
      */
     'editedBy'?: string;
     /**
      * The timestamp of the last edit of the policy
-     * @type {string}
-     * @memberof PolicyMetadataEntry
      */
     'editedAt'?: string;
     /**
      * The user ID of the user who last published the policy
-     * @type {string}
-     * @memberof PolicyMetadataEntry
      */
     'publishedBy'?: string;
     /**
      * The timestamp of the last publish of the policy
-     * @type {string}
-     * @memberof PolicyMetadataEntry
      */
     'publishedAt'?: string;
 }

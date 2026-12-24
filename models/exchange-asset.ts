@@ -14,71 +14,31 @@
 
 
 
-/**
- * 
- * @export
- * @interface ExchangeAsset
- */
 export interface ExchangeAsset {
     /**
      * Deprecated. Use assetId or assetLegacyId instead.
-     * @type {string}
-     * @memberof ExchangeAsset
      * @deprecated
      */
     'id'?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof ExchangeAsset
-     */
     'balance'?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof ExchangeAsset
-     */
     'lockedAmount'?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof ExchangeAsset
-     */
     'total'?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof ExchangeAsset
-     */
     'available'?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof ExchangeAsset
-     */
     'credit'?: string;
     /**
      * The Fireblocks asset id. Present only when Fireblocks can identify the exchange asset.
-     * @type {string}
-     * @memberof ExchangeAsset
      */
     'assetId'?: string;
     /**
      * The symbol used by the exchange provider to identify the asset.
-     * @type {string}
-     * @memberof ExchangeAsset
      */
     'providerSymbol'?: string;
     /**
      * The Fireblocks asset symbol. Present only when Fireblocks can identify the exchange asset.
-     * @type {string}
-     * @memberof ExchangeAsset
      */
     'assetSymbol'?: string;
     /**
      * The Fireblocks legacy asset id. Present only when Fireblocks can identify the exchange asset.
-     * @type {string}
-     * @memberof ExchangeAsset
      */
     'assetLegacyId'?: string;
 }

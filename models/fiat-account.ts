@@ -15,46 +15,19 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { FiatAccountType } from './fiat-account-type';
+import type { FiatAccountType } from './fiat-account-type';
 // May contain unused imports in some cases
 // @ts-ignore
-import { FiatAsset } from './fiat-asset';
+import type { FiatAsset } from './fiat-asset';
 
-/**
- * 
- * @export
- * @interface FiatAccount
- */
 export interface FiatAccount {
-    /**
-     * 
-     * @type {string}
-     * @memberof FiatAccount
-     */
     'id'?: string;
-    /**
-     * 
-     * @type {FiatAccountType}
-     * @memberof FiatAccount
-     */
     'type'?: FiatAccountType;
     /**
      * Display name of the fiat account
-     * @type {string}
-     * @memberof FiatAccount
      */
     'name'?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof FiatAccount
-     */
     'address'?: string | null;
-    /**
-     * 
-     * @type {Array<FiatAsset>}
-     * @memberof FiatAccount
-     */
     'assets'?: Array<FiatAsset>;
 }
 

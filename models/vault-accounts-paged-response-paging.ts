@@ -14,23 +14,8 @@
 
 
 
-/**
- * 
- * @export
- * @interface VaultAccountsPagedResponsePaging
- */
 export interface VaultAccountsPagedResponsePaging {
-    /**
-     * 
-     * @type {string}
-     * @memberof VaultAccountsPagedResponsePaging
-     */
     'before'?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof VaultAccountsPagedResponsePaging
-     */
     'after'?: string;
 }
 

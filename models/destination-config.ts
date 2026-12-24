@@ -15,63 +15,38 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { AccountIdentifier } from './account-identifier';
+import type { AccountIdentifier } from './account-identifier';
 // May contain unused imports in some cases
 // @ts-ignore
-import { AccountType2 } from './account-type2';
+import type { AccountType2 } from './account-type2';
 // May contain unused imports in some cases
 // @ts-ignore
-import { PolicyOperator } from './policy-operator';
+import type { PolicyOperator } from './policy-operator';
 // May contain unused imports in some cases
 // @ts-ignore
-import { PolicyTag } from './policy-tag';
+import type { PolicyTag } from './policy-tag';
 
 /**
  * Destination configuration for policy rules
- * @export
- * @interface DestinationConfig
  */
 export interface DestinationConfig {
-    /**
-     * 
-     * @type {PolicyOperator}
-     * @memberof DestinationConfig
-     */
     'operator': PolicyOperator;
     /**
      * Type of destination addresses allowed
-     * @type {string}
-     * @memberof DestinationConfig
      */
     'addressType': DestinationConfigAddressTypeEnum;
     /**
      * Destination account types
-     * @type {Array<AccountType2>}
-     * @memberof DestinationConfig
      */
     'type'?: Array<AccountType2>;
-    /**
-     * 
-     * @type {Array<AccountIdentifier>}
-     * @memberof DestinationConfig
-     */
     'subType'?: Array<AccountIdentifier>;
-    /**
-     * 
-     * @type {Array<AccountIdentifier>}
-     * @memberof DestinationConfig
-     */
     'ids'?: Array<AccountIdentifier>;
     /**
      * Tags for destination matching
-     * @type {Array<PolicyTag>}
-     * @memberof DestinationConfig
      */
     'tags'?: Array<PolicyTag>;
     /**
      * Whether to match from account or source (relevant only for ORDER policy type). If set to ACCOUNT, only matchFrom is allowed and other fields are not required.
-     * @type {string}
-     * @memberof DestinationConfig
      */
     'matchFrom'?: DestinationConfigMatchFromEnum;
 }
@@ -79,13 +54,13 @@ export interface DestinationConfig {
 export const DestinationConfigAddressTypeEnum = {
     Star: '*',
     Whitelisted: 'WHITELISTED',
-    OneTime: 'ONE_TIME'
+    OneTime: 'ONE_TIME',
 } as const;
 
 export type DestinationConfigAddressTypeEnum = typeof DestinationConfigAddressTypeEnum[keyof typeof DestinationConfigAddressTypeEnum];
 export const DestinationConfigMatchFromEnum = {
     Account: 'ACCOUNT',
-    Source: 'SOURCE'
+    Source: 'SOURCE',
 } as const;
 
 export type DestinationConfigMatchFromEnum = typeof DestinationConfigMatchFromEnum[keyof typeof DestinationConfigMatchFromEnum];

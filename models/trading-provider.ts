@@ -15,20 +15,19 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { AccountBase } from './account-base';
+import type { AccountBase } from './account-base';
 // May contain unused imports in some cases
 // @ts-ignore
-import { AccountBasedAccessProvider } from './account-based-access-provider';
+import type { AccountBasedAccessProvider } from './account-based-access-provider';
 // May contain unused imports in some cases
 // @ts-ignore
-import { DirectAccessProvider } from './direct-access-provider';
+import type { DirectAccessProvider } from './direct-access-provider';
 // May contain unused imports in some cases
 // @ts-ignore
-import { Manifest } from './manifest';
+import type { Manifest } from './manifest';
 
 /**
  * @type TradingProvider
- * @export
  */
 export type TradingProvider = AccountBasedAccessProvider | DirectAccessProvider;
 

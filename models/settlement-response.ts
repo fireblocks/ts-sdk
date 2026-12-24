@@ -15,43 +15,13 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { ExchangeSettlementTransactionsResponse } from './exchange-settlement-transactions-response';
+import type { ExchangeSettlementTransactionsResponse } from './exchange-settlement-transactions-response';
 
-/**
- * 
- * @export
- * @interface SettlementResponse
- */
 export interface SettlementResponse {
-    /**
-     * 
-     * @type {string}
-     * @memberof SettlementResponse
-     */
     'id'?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof SettlementResponse
-     */
     'initiator'?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof SettlementResponse
-     */
     'exchangeReply'?: string;
-    /**
-     * 
-     * @type {object}
-     * @memberof SettlementResponse
-     */
     'fireblocksInitiatedTransactions'?: object;
-    /**
-     * 
-     * @type {ExchangeSettlementTransactionsResponse}
-     * @memberof SettlementResponse
-     */
     'exchangeRequestedTransactions'?: ExchangeSettlementTransactionsResponse;
 }
 

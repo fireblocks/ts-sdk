@@ -16,20 +16,14 @@
 
 /**
  * ARS (Address Registry Screening) configuration for the tenant: active flag and last update time.
- * @export
- * @interface ArsConfigResponse
  */
 export interface ArsConfigResponse {
     /**
      * Whether ARS is active for the tenant
-     * @type {boolean}
-     * @memberof ArsConfigResponse
      */
     'active'?: boolean;
     /**
      * Last update timestamp of the configuration
-     * @type {string}
-     * @memberof ArsConfigResponse
      */
     'lastUpdate'?: string;
 }

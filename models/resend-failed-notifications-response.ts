@@ -14,16 +14,9 @@
 
 
 
-/**
- * 
- * @export
- * @interface ResendFailedNotificationsResponse
- */
 export interface ResendFailedNotificationsResponse {
     /**
      * The total number of failed notifications that are scheduled to be resent.
-     * @type {number}
-     * @memberof ResendFailedNotificationsResponse
      */
     'total'?: number;
 }

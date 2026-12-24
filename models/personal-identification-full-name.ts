@@ -14,23 +14,8 @@
 
 
 
-/**
- * 
- * @export
- * @interface PersonalIdentificationFullName
- */
 export interface PersonalIdentificationFullName {
-    /**
-     * 
-     * @type {string}
-     * @memberof PersonalIdentificationFullName
-     */
     'firstName': string;
-    /**
-     * 
-     * @type {string}
-     * @memberof PersonalIdentificationFullName
-     */
     'lastName': string;
 }
 

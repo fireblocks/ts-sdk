@@ -14,17 +14,7 @@
 
 
 
-/**
- * 
- * @export
- * @interface ResendWebhooksResponse
- */
 export interface ResendWebhooksResponse {
-    /**
-     * 
-     * @type {number}
-     * @memberof ResendWebhooksResponse
-     */
     'messagesCount'?: number;
 }
 

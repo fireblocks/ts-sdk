@@ -14,17 +14,7 @@
 
 
 
-/**
- * 
- * @export
- * @interface SetNetworkIdDiscoverabilityRequest
- */
 export interface SetNetworkIdDiscoverabilityRequest {
-    /**
-     * 
-     * @type {boolean}
-     * @memberof SetNetworkIdDiscoverabilityRequest
-     */
     'isDiscoverable': boolean;
 }
 

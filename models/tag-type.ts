@@ -16,12 +16,10 @@
 
 /**
  * The tag type, indicating the domain that owns the tag
- * @export
- * @enum {string}
  */
 
 export const TagType = {
-    WalletPool: 'WALLET_POOL'
+    WalletPool: 'WALLET_POOL',
 } as const;
 
 export type TagType = typeof TagType[keyof typeof TagType];

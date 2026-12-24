@@ -16,8 +16,6 @@
 
 /**
  * The VASP\'s progress through the Travel Rule compliance onboarding milestones, as a map keyed by milestone code.  Each value indicates whether that milestone has been completed. The set of milestone codes is defined by the Travel Rule provider and may change over time, so clients must not assume any particular key is present. Examples of milestone codes include `TX_SENT`, `TX_NOTIFY_API`, `TF_VASP_VERIFIED`, `RULES_CUSTOM_INCOMING` and `INTEGRATIONS_WIDGET`.
- * @export
- * @interface TravelRuleVASPCompliancePhaseData
  */
 export interface TravelRuleVASPCompliancePhaseData {
     [key: string]: boolean;

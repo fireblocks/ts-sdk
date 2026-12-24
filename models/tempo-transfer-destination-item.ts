@@ -15,36 +15,23 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { TempoTransferDestination } from './tempo-transfer-destination';
+import type { TempoTransferDestination } from './tempo-transfer-destination';
 
 /**
  * One destination in a multi-destination transfer. `destination.type` is narrowed the same way as the top-level `destination` field.
- * @export
- * @interface TempoTransferDestinationItem
  */
 export interface TempoTransferDestinationItem {
     /**
      * The amount to transfer to this destination, as a numeric string.
-     * @type {string}
-     * @memberof TempoTransferDestinationItem
      */
     'amount'?: string;
-    /**
-     * 
-     * @type {TempoTransferDestination}
-     * @memberof TempoTransferDestinationItem
-     */
     'destination'?: TempoTransferDestination;
     /**
      * Early availability. An identifier of a TravelRule message, already sent to the TravelRule provider.
-     * @type {string}
-     * @memberof TempoTransferDestinationItem
      */
     'travelRuleMessageId'?: string;
     /**
      * The ID for AML providers to associate the owner of funds with transactions.
-     * @type {string}
-     * @memberof TempoTransferDestinationItem
      */
     'customerRefId'?: string;
 }

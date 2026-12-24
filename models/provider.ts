@@ -15,60 +15,39 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { Validator } from './validator';
+import type { Validator } from './validator';
 
-/**
- * 
- * @export
- * @interface Provider
- */
 export interface Provider {
     /**
      * The ID of the provider
-     * @type {string}
-     * @memberof Provider
      */
     'id': string;
     /**
      * Name of the provider
-     * @type {string}
-     * @memberof Provider
      */
     'providerName': string;
     /**
      * An array of objects that includes chain descriptors and the corresponding fee percentages for validators supported by the provider
-     * @type {Array<Validator>}
-     * @memberof Provider
      */
     'validators': Array<Validator>;
     /**
      * Indicates whether the terms of service are approved
-     * @type {boolean}
-     * @memberof Provider
      */
     'isTermsOfServiceApproved': boolean;
     /**
      * Is the provider a liquid staking provider
-     * @type {boolean}
-     * @memberof Provider
      */
     'isLiquidStaking': boolean;
     /**
      * URL to the validator\'s icon
-     * @type {string}
-     * @memberof Provider
      */
     'iconUrl'?: string;
     /**
      * URL to the terms of service
-     * @type {string}
-     * @memberof Provider
      */
     'termsOfServiceUrl'?: string;
     /**
      * Is the provider private, i.e created by the user
-     * @type {boolean}
-     * @memberof Provider
      */
     'isPrivate'?: boolean;
 }

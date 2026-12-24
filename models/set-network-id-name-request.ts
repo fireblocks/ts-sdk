@@ -14,17 +14,7 @@
 
 
 
-/**
- * 
- * @export
- * @interface SetNetworkIdNameRequest
- */
 export interface SetNetworkIdNameRequest {
-    /**
-     * 
-     * @type {string}
-     * @memberof SetNetworkIdNameRequest
-     */
     'name': string;
 }
 

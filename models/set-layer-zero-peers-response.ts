@@ -14,16 +14,9 @@
 
 
 
-/**
- * 
- * @export
- * @interface SetLayerZeroPeersResponse
- */
 export interface SetLayerZeroPeersResponse {
     /**
      * Array of fireblocks transaction IDs, each corresponding to an on-chain transaction to set peers
-     * @type {Array<string>}
-     * @memberof SetLayerZeroPeersResponse
      */
     'txnIds': Array<string>;
 }

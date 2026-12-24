@@ -15,79 +15,48 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { ScreeningTRLinkPrescreeningRule } from './screening-trlink-prescreening-rule';
+import type { ScreeningTRLinkPrescreeningRule } from './screening-trlink-prescreening-rule';
 // May contain unused imports in some cases
 // @ts-ignore
-import { TRLinkProviderResult } from './trlink-provider-result';
+import type { TRLinkProviderResult } from './trlink-provider-result';
 // May contain unused imports in some cases
 // @ts-ignore
-import { TRLinkRegistrationStatusEnum } from './trlink-registration-status-enum';
+import type { TRLinkRegistrationStatusEnum } from './trlink-registration-status-enum';
 
 /**
  * TRLink registration result containing status and metadata
- * @export
- * @interface TRLinkRegistrationResultFullPayload
  */
 export interface TRLinkRegistrationResultFullPayload {
-    /**
-     * 
-     * @type {TRLinkRegistrationStatusEnum}
-     * @memberof TRLinkRegistrationResultFullPayload
-     */
     'status': TRLinkRegistrationStatusEnum;
     /**
      * Unix timestamp of the registration
-     * @type {number}
-     * @memberof TRLinkRegistrationResultFullPayload
      */
     'timestamp': number;
     /**
      * The TRLink provider name
-     * @type {string}
-     * @memberof TRLinkRegistrationResultFullPayload
      */
     'provider'?: string;
     /**
      * Whether the registration was successful
-     * @type {boolean}
-     * @memberof TRLinkRegistrationResultFullPayload
      */
     'success'?: boolean;
     /**
      * Destination record identifier
-     * @type {string}
-     * @memberof TRLinkRegistrationResultFullPayload
      */
     'destRecordId'?: string;
     /**
      * Travel rule message identifier for linking
-     * @type {string}
-     * @memberof TRLinkRegistrationResultFullPayload
      */
     'travelRuleMessageId'?: string;
     /**
      * Customer integration identifier
-     * @type {string}
-     * @memberof TRLinkRegistrationResultFullPayload
      */
     'customerIntegrationId'?: string;
     /**
      * Customer short name
-     * @type {string}
-     * @memberof TRLinkRegistrationResultFullPayload
      */
     'customerShortName'?: string;
-    /**
-     * 
-     * @type {TRLinkProviderResult}
-     * @memberof TRLinkRegistrationResultFullPayload
-     */
     'result'?: TRLinkProviderResult;
-    /**
-     * 
-     * @type {ScreeningTRLinkPrescreeningRule}
-     * @memberof TRLinkRegistrationResultFullPayload
-     */
     'matchedPrescreeningRule'?: ScreeningTRLinkPrescreeningRule;
 }
 

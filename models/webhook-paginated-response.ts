@@ -15,24 +15,15 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { Webhook } from './webhook';
+import type { Webhook } from './webhook';
 
-/**
- * 
- * @export
- * @interface WebhookPaginatedResponse
- */
 export interface WebhookPaginatedResponse {
     /**
      * The data of the current page
-     * @type {Array<Webhook>}
-     * @memberof WebhookPaginatedResponse
      */
     'data': Array<Webhook>;
     /**
      * The ID of the next page
-     * @type {string}
-     * @memberof WebhookPaginatedResponse
      */
     'next'?: string | null;
 }

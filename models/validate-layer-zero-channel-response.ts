@@ -14,22 +14,13 @@
 
 
 
-/**
- * 
- * @export
- * @interface ValidateLayerZeroChannelResponse
- */
 export interface ValidateLayerZeroChannelResponse {
     /**
      * Indicates whether the LayerZero channel configuration is valid.
-     * @type {boolean}
-     * @memberof ValidateLayerZeroChannelResponse
      */
     'correct': boolean;
     /**
      * List of errors found during validation. An empty array indicates no errors.
-     * @type {Array<string>}
-     * @memberof ValidateLayerZeroChannelResponse
      */
     'errors': Array<string>;
 }

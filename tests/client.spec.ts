@@ -36,6 +36,7 @@ FiatAccountsApi,
 GasStationsApi, 
 GenieApi, 
 InternalWalletsApi, 
+InvestApi, 
 KeyLinkApi, 
 KeysApi, 
 NFTsApi, 
@@ -98,6 +99,7 @@ let mockFiatAccountsApi: jest.Mock;
 let mockGasStationsApi: jest.Mock;
 let mockGenieApi: jest.Mock;
 let mockInternalWalletsApi: jest.Mock;
+let mockInvestApi: jest.Mock;
 let mockKeyLinkApi: jest.Mock;
 let mockKeysApi: jest.Mock;
 let mockNFTsApi: jest.Mock;
@@ -156,6 +158,7 @@ jest.mock('../api', () => {
     mockGasStationsApi = jest.fn();
     mockGenieApi = jest.fn();
     mockInternalWalletsApi = jest.fn();
+    mockInvestApi = jest.fn();
     mockKeyLinkApi = jest.fn();
     mockKeysApi = jest.fn();
     mockNFTsApi = jest.fn();
@@ -215,6 +218,7 @@ jest.mock('../api', () => {
         GasStationsApi: mockGasStationsApi,
         GenieApi: mockGenieApi,
         InternalWalletsApi: mockInternalWalletsApi,
+        InvestApi: mockInvestApi,
         KeyLinkApi: mockKeyLinkApi,
         KeysApi: mockKeysApi,
         NFTsApi: mockNFTsApi,
@@ -483,6 +487,10 @@ describe("Fireblocks Client Tests", () => {
         it('Should return InternalWalletsApi', async () => {
             expect(fireblocks.internalWallets).toBeInstanceOf(InternalWalletsApi);
             expect(mockInternalWalletsApi).toHaveBeenCalledWith(expectedConfig, undefined, mockAxios);
+        });
+        it('Should return InvestApi', async () => {
+            expect(fireblocks.invest).toBeInstanceOf(InvestApi);
+            expect(mockInvestApi).toHaveBeenCalledWith(expectedConfig, undefined, mockAxios);
         });
         it('Should return KeyLinkApi', async () => {
             expect(fireblocks.keyLink).toBeInstanceOf(KeyLinkApi);

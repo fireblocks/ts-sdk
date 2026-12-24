@@ -15,15 +15,14 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { AcceptFindingRequest } from './accept-finding-request';
+import type { AcceptFindingRequest } from './accept-finding-request';
 // May contain unused imports in some cases
 // @ts-ignore
-import { ReopenFindingRequest } from './reopen-finding-request';
+import type { ReopenFindingRequest } from './reopen-finding-request';
 
 /**
  * @type UpdateFindingExternalRequest
  * Request to update the status of a FSPM finding. Only OPEN (reopen) and ACCEPTED (accept) are settable; findings become RESOLVED via automated detection, not through this API. `statusUpdatedReason` is required when accepting a finding and ignored when reopening.
- * @export
  */
 export type UpdateFindingExternalRequest = { status: 'ACCEPTED' } & AcceptFindingRequest | { status: 'OPEN' } & ReopenFindingRequest;
 

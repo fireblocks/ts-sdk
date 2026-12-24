@@ -15,34 +15,19 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { ConversionOperationExecutionParams } from './conversion-operation-execution-params';
+import type { ConversionOperationExecutionParams } from './conversion-operation-execution-params';
 // May contain unused imports in some cases
 // @ts-ignore
-import { DisbursementOperationExecutionParams } from './disbursement-operation-execution-params';
+import type { DisbursementOperationExecutionParams } from './disbursement-operation-execution-params';
 // May contain unused imports in some cases
 // @ts-ignore
-import { DisbursementOperationExecutionParamsExecutionParams } from './disbursement-operation-execution-params-execution-params';
+import type { DisbursementOperationExecutionParamsExecutionParams } from './disbursement-operation-execution-params-execution-params';
 // May contain unused imports in some cases
 // @ts-ignore
-import { TransferOperationExecutionParams } from './transfer-operation-execution-params';
+import type { TransferOperationExecutionParams } from './transfer-operation-execution-params';
 
-/**
- * 
- * @export
- * @interface CreateWorkflowExecutionRequestParamsInner
- */
 export interface CreateWorkflowExecutionRequestParamsInner {
-    /**
-     * 
-     * @type {string}
-     * @memberof CreateWorkflowExecutionRequestParamsInner
-     */
     'configOperationId': string;
-    /**
-     * 
-     * @type {DisbursementOperationExecutionParamsExecutionParams}
-     * @memberof CreateWorkflowExecutionRequestParamsInner
-     */
     'executionParams'?: DisbursementOperationExecutionParamsExecutionParams;
 }
 

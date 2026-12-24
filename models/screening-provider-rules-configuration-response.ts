@@ -14,47 +14,12 @@
 
 
 
-/**
- * 
- * @export
- * @interface ScreeningProviderRulesConfigurationResponse
- */
 export interface ScreeningProviderRulesConfigurationResponse {
-    /**
-     * 
-     * @type {string}
-     * @memberof ScreeningProviderRulesConfigurationResponse
-     */
     'action': ScreeningProviderRulesConfigurationResponseActionEnum;
-    /**
-     * 
-     * @type {string}
-     * @memberof ScreeningProviderRulesConfigurationResponse
-     */
     'direction'?: ScreeningProviderRulesConfigurationResponseDirectionEnum;
-    /**
-     * 
-     * @type {string}
-     * @memberof ScreeningProviderRulesConfigurationResponse
-     */
     'status'?: ScreeningProviderRulesConfigurationResponseStatusEnum;
-    /**
-     * 
-     * @type {number}
-     * @memberof ScreeningProviderRulesConfigurationResponse
-     */
     'amountUSD'?: number;
-    /**
-     * 
-     * @type {number}
-     * @memberof ScreeningProviderRulesConfigurationResponse
-     */
     'amount'?: number;
-    /**
-     * 
-     * @type {string}
-     * @memberof ScreeningProviderRulesConfigurationResponse
-     */
     'asset'?: string;
 }
 
@@ -64,13 +29,13 @@ export const ScreeningProviderRulesConfigurationResponseActionEnum = {
     Alert: 'ALERT',
     Wait: 'WAIT',
     Freeze: 'FREEZE',
-    Cancel: 'CANCEL'
+    Cancel: 'CANCEL',
 } as const;
 
 export type ScreeningProviderRulesConfigurationResponseActionEnum = typeof ScreeningProviderRulesConfigurationResponseActionEnum[keyof typeof ScreeningProviderRulesConfigurationResponseActionEnum];
 export const ScreeningProviderRulesConfigurationResponseDirectionEnum = {
     Inbound: 'INBOUND',
-    Outbound: 'OUTBOUND'
+    Outbound: 'OUTBOUND',
 } as const;
 
 export type ScreeningProviderRulesConfigurationResponseDirectionEnum = typeof ScreeningProviderRulesConfigurationResponseDirectionEnum[keyof typeof ScreeningProviderRulesConfigurationResponseDirectionEnum];
@@ -80,7 +45,7 @@ export const ScreeningProviderRulesConfigurationResponseStatusEnum = {
     Rejected: 'REJECTED',
     Failed: 'FAILED',
     Canceled: 'CANCELED',
-    BlockingTimeExpired: 'BLOCKING_TIME_EXPIRED'
+    BlockingTimeExpired: 'BLOCKING_TIME_EXPIRED',
 } as const;
 
 export type ScreeningProviderRulesConfigurationResponseStatusEnum = typeof ScreeningProviderRulesConfigurationResponseStatusEnum[keyof typeof ScreeningProviderRulesConfigurationResponseStatusEnum];

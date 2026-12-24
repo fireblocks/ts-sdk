@@ -15,42 +15,24 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { ExchangeType } from './exchange-type';
+import type { ExchangeType } from './exchange-type';
 
-/**
- * 
- * @export
- * @interface AddExchangeAccountRequest
- */
 export interface AddExchangeAccountRequest {
-    /**
-     * 
-     * @type {ExchangeType}
-     * @memberof AddExchangeAccountRequest
-     */
     'exchangeType': ExchangeType;
     /**
      * Display name of the exchange account
-     * @type {string}
-     * @memberof AddExchangeAccountRequest
      */
     'name': string;
     /**
      * Encrypted credentials
-     * @type {string}
-     * @memberof AddExchangeAccountRequest
      */
     'creds'?: string;
     /**
      * Api key of the exchange
-     * @type {string}
-     * @memberof AddExchangeAccountRequest
      */
     'key'?: string;
     /**
      * Optional - main account id of the exchange
-     * @type {string}
-     * @memberof AddExchangeAccountRequest
      */
     'mainAccountId'?: string;
 }

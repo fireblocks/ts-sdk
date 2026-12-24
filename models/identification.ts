@@ -15,32 +15,31 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { BusinessEntityTypeEnum } from './business-entity-type-enum';
+import type { BusinessEntityTypeEnum } from './business-entity-type-enum';
 // May contain unused imports in some cases
 // @ts-ignore
-import { BusinessIdentification } from './business-identification';
+import type { BusinessIdentification } from './business-identification';
 // May contain unused imports in some cases
 // @ts-ignore
-import { ParticipantRelationshipType } from './participant-relationship-type';
+import type { ParticipantRelationshipType } from './participant-relationship-type';
 // May contain unused imports in some cases
 // @ts-ignore
-import { PersonalIdentification } from './personal-identification';
+import type { PersonalIdentification } from './personal-identification';
 // May contain unused imports in some cases
 // @ts-ignore
-import { PersonalIdentificationDocument } from './personal-identification-document';
+import type { PersonalIdentificationDocument } from './personal-identification-document';
 // May contain unused imports in some cases
 // @ts-ignore
-import { PersonalIdentificationFullName } from './personal-identification-full-name';
+import type { PersonalIdentificationFullName } from './personal-identification-full-name';
 // May contain unused imports in some cases
 // @ts-ignore
-import { PersonalIdentificationType } from './personal-identification-type';
+import type { PersonalIdentificationType } from './personal-identification-type';
 // May contain unused imports in some cases
 // @ts-ignore
-import { PostalAddress } from './postal-address';
+import type { PostalAddress } from './postal-address';
 
 /**
  * @type Identification
- * @export
  */
 export type Identification = { entityType: 'BUSINESS' } & BusinessIdentification | { entityType: 'INDIVIDUAL' } & PersonalIdentification;
 

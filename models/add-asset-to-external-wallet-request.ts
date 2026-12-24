@@ -15,18 +15,17 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { AdditionalInfoRequest } from './additional-info-request';
+import type { AdditionalInfoRequest } from './additional-info-request';
 // May contain unused imports in some cases
 // @ts-ignore
-import { AdditionalInfoRequestAdditionalInfo } from './additional-info-request-additional-info';
+import type { AdditionalInfoRequestAdditionalInfo } from './additional-info-request-additional-info';
 // May contain unused imports in some cases
 // @ts-ignore
-import { BasicAddressRequest } from './basic-address-request';
+import type { BasicAddressRequest } from './basic-address-request';
 
 /**
  * @type AddAssetToExternalWalletRequest
  * Request schema for adding an asset to an external wallet
- * @export
  */
 export type AddAssetToExternalWalletRequest = AdditionalInfoRequest | BasicAddressRequest;
 

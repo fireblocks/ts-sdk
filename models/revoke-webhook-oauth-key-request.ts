@@ -16,14 +16,10 @@
 
 /**
  * Which key to revoke. Omit `kid`, or send an empty body, to revoke the key Fireblocks is signing with.
- * @export
- * @interface RevokeWebhookOauthKeyRequest
  */
 export interface RevokeWebhookOauthKeyRequest {
     /**
      * The `kid` of the key to revoke, as the JWKS at `jwksUri` lists it: the signing key, its successor, or a key rotated out and still published. Omit to revoke the signing key; `null` is refused rather than read as omitted.
-     * @type {string}
-     * @memberof RevokeWebhookOauthKeyRequest
      */
     'kid'?: string;
 }

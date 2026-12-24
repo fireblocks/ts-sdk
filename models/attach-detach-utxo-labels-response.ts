@@ -15,18 +15,11 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { UtxoOutput } from './utxo-output';
+import type { UtxoOutput } from './utxo-output';
 
-/**
- * 
- * @export
- * @interface AttachDetachUtxoLabelsResponse
- */
 export interface AttachDetachUtxoLabelsResponse {
     /**
      * Modified UTXOs with updated labels
-     * @type {Array<UtxoOutput>}
-     * @memberof AttachDetachUtxoLabelsResponse
      */
     'utxos'?: Array<UtxoOutput>;
 }

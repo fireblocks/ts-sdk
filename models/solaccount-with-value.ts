@@ -14,34 +14,21 @@
 
 
 
-/**
- * 
- * @export
- * @interface SOLAccountWithValue
- */
 export interface SOLAccountWithValue {
     /**
      * The name of the account
-     * @type {string}
-     * @memberof SOLAccountWithValue
      */
     'name': string;
     /**
      * The address of the account
-     * @type {string}
-     * @memberof SOLAccountWithValue
      */
     'address': string;
     /**
      * Indicates if the account needs to sign the instruction. If true a signature for this account must be provided
-     * @type {boolean}
-     * @memberof SOLAccountWithValue
      */
     'signer'?: boolean;
     /**
      * Indicates if the account\'s data can be changed by the instruction.
-     * @type {boolean}
-     * @memberof SOLAccountWithValue
      */
     'writable'?: boolean;
 }

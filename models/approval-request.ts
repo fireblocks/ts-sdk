@@ -16,26 +16,18 @@
 
 /**
  * Approval request details
- * @export
- * @interface ApprovalRequest
  */
 export interface ApprovalRequest {
     /**
      * The approval request identifier
-     * @type {string}
-     * @memberof ApprovalRequest
      */
     'id': string;
     /**
      * The approval request type
-     * @type {string}
-     * @memberof ApprovalRequest
      */
     'type': ApprovalRequestTypeEnum;
     /**
      * The approval request state
-     * @type {string}
-     * @memberof ApprovalRequest
      */
     'state': ApprovalRequestStateEnum;
 }
@@ -43,7 +35,7 @@ export interface ApprovalRequest {
 export const ApprovalRequestTypeEnum = {
     Update: 'TAG_UPDATE',
     Delete: 'TAG_DELETE',
-    AttachDetach: 'TAG_ATTACH_DETACH'
+    AttachDetach: 'TAG_ATTACH_DETACH',
 } as const;
 
 export type ApprovalRequestTypeEnum = typeof ApprovalRequestTypeEnum[keyof typeof ApprovalRequestTypeEnum];
@@ -53,7 +45,7 @@ export const ApprovalRequestStateEnum = {
     Rejected: 'REJECTED',
     Failed: 'FAILED',
     Cancelled: 'CANCELLED',
-    Expired: 'EXPIRED'
+    Expired: 'EXPIRED',
 } as const;
 
 export type ApprovalRequestStateEnum = typeof ApprovalRequestStateEnum[keyof typeof ApprovalRequestStateEnum];

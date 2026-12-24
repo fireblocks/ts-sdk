@@ -14,28 +14,17 @@
 
 
 
-/**
- * 
- * @export
- * @interface TRLinkTxnInfo
- */
 export interface TRLinkTxnInfo {
     /**
      * Originator\'s blockchain wallet address
-     * @type {string}
-     * @memberof TRLinkTxnInfo
      */
     'originatorWalletAddress': string;
     /**
      * Beneficiary\'s blockchain wallet address
-     * @type {string}
-     * @memberof TRLinkTxnInfo
      */
     'beneficiaryWalletAddress': string;
     /**
      * Blockchain transaction hash
-     * @type {string}
-     * @memberof TRLinkTxnInfo
      */
     'txHash': string;
 }

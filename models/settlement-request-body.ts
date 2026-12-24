@@ -14,17 +14,7 @@
 
 
 
-/**
- * 
- * @export
- * @interface SettlementRequestBody
- */
 export interface SettlementRequestBody {
-    /**
-     * 
-     * @type {string}
-     * @memberof SettlementRequestBody
-     */
     'mainExchangeAccountId'?: string;
 }
 

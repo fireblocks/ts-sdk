@@ -14,22 +14,13 @@
 
 
 
-/**
- * 
- * @export
- * @interface TRLinkProviderData
- */
 export interface TRLinkProviderData {
     /**
      * Provider name
-     * @type {string}
-     * @memberof TRLinkProviderData
      */
     'provider'?: string | null;
     /**
      * Provider-specific data
-     * @type {{ [key: string]: any; }}
-     * @memberof TRLinkProviderData
      */
     'data'?: { [key: string]: any; } | null;
 }

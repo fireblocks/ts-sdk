@@ -15,31 +15,14 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { FeeBreakdown } from './fee-breakdown';
+import type { FeeBreakdown } from './fee-breakdown';
 
 /**
  * Optional detailed fee breakdown for high/medium/low estimates
- * @export
- * @interface EstimatedFeeDetails
  */
 export interface EstimatedFeeDetails {
-    /**
-     * 
-     * @type {FeeBreakdown}
-     * @memberof EstimatedFeeDetails
-     */
     'low'?: FeeBreakdown;
-    /**
-     * 
-     * @type {FeeBreakdown}
-     * @memberof EstimatedFeeDetails
-     */
     'medium'?: FeeBreakdown;
-    /**
-     * 
-     * @type {FeeBreakdown}
-     * @memberof EstimatedFeeDetails
-     */
     'high'?: FeeBreakdown;
 }
 

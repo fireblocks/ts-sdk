@@ -15,46 +15,28 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { PricingSide } from './pricing-side';
+import type { PricingSide } from './pricing-side';
 // May contain unused imports in some cases
 // @ts-ignore
-import { ScopeItem } from './scope-item';
+import type { ScopeItem } from './scope-item';
 
-/**
- * 
- * @export
- * @interface RatesRequest
- */
 export interface RatesRequest {
     /**
      * One or more providers/accounts to request rates from. At least one scope item is required.
-     * @type {Array<ScopeItem>}
-     * @memberof RatesRequest
      */
     'scope': Array<ScopeItem>;
     /**
      * The source asset identifier.
-     * @type {string}
-     * @memberof RatesRequest
      */
     'baseAssetId': string;
     /**
      * The target asset identifier.
-     * @type {string}
-     * @memberof RatesRequest
      */
     'quoteAssetId': string;
     /**
      * The amount to convert from
-     * @type {string}
-     * @memberof RatesRequest
      */
     'baseAmount'?: string;
-    /**
-     * 
-     * @type {PricingSide}
-     * @memberof RatesRequest
-     */
     'side'?: PricingSide;
 }
 

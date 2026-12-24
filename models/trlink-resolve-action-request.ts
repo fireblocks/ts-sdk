@@ -15,25 +15,16 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { TRLinkResolveActionData } from './trlink-resolve-action-data';
+import type { TRLinkResolveActionData } from './trlink-resolve-action-data';
 
 /**
  * Request to resolve a pending TRM action
- * @export
- * @interface TRLinkResolveActionRequest
  */
 export interface TRLinkResolveActionRequest {
     /**
      * The action type identifier as defined by the Travel Rule provider. Must match one of the types returned by the get required actions endpoint. Values are provider-specific and may vary across different TRP implementations.
-     * @type {string}
-     * @memberof TRLinkResolveActionRequest
      */
     'type': string;
-    /**
-     * 
-     * @type {TRLinkResolveActionData}
-     * @memberof TRLinkResolveActionRequest
-     */
     'data'?: TRLinkResolveActionData | null;
 }
 

@@ -15,36 +15,23 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { QuorumApprovalState } from './quorum-approval-state';
+import type { QuorumApprovalState } from './quorum-approval-state';
 
 /**
  * A single tier of a ruleset: a threshold and the approvals collected toward it.
- * @export
- * @interface QuorumGroup
  */
 export interface QuorumGroup {
     /**
      * Number of approvals this tier requires.
-     * @type {number}
-     * @memberof QuorumGroup
      */
     'threshold': number;
     /**
      * Approvals collected so far toward `threshold`.
-     * @type {number}
-     * @memberof QuorumGroup
      */
     'currentApprovalCount': number;
-    /**
-     * 
-     * @type {QuorumApprovalState}
-     * @memberof QuorumGroup
-     */
     'status': QuorumApprovalState;
     /**
      * Indexes into the top-level `users` array identifying the users who belong to this tier. Returned only for `quorumStatusMode=FULL`; omitted otherwise.
-     * @type {Array<number>}
-     * @memberof QuorumGroup
      */
     'members'?: Array<number>;
 }

@@ -15,34 +15,14 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { ConversionOperationConfigParams } from './conversion-operation-config-params';
+import type { ConversionOperationConfigParams } from './conversion-operation-config-params';
 // May contain unused imports in some cases
 // @ts-ignore
-import { ConversionOperationType } from './conversion-operation-type';
+import type { ConversionOperationType } from './conversion-operation-type';
 
-/**
- * 
- * @export
- * @interface ConfigConversionOperationSnapshot
- */
 export interface ConfigConversionOperationSnapshot {
-    /**
-     * 
-     * @type {string}
-     * @memberof ConfigConversionOperationSnapshot
-     */
     'operationId': string;
-    /**
-     * 
-     * @type {ConversionOperationType}
-     * @memberof ConfigConversionOperationSnapshot
-     */
     'type': ConversionOperationType;
-    /**
-     * 
-     * @type {ConversionOperationConfigParams}
-     * @memberof ConfigConversionOperationSnapshot
-     */
     'params': ConversionOperationConfigParams;
 }
 

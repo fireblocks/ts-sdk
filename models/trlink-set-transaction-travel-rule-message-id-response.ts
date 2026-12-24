@@ -14,16 +14,9 @@
 
 
 
-/**
- * 
- * @export
- * @interface TRLinkSetTransactionTravelRuleMessageIdResponse
- */
 export interface TRLinkSetTransactionTravelRuleMessageIdResponse {
     /**
      * Whether the operation was successful
-     * @type {boolean}
-     * @memberof TRLinkSetTransactionTravelRuleMessageIdResponse
      */
     'success': boolean;
 }

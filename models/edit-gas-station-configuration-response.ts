@@ -14,16 +14,9 @@
 
 
 
-/**
- * 
- * @export
- * @interface EditGasStationConfigurationResponse
- */
 export interface EditGasStationConfigurationResponse {
     /**
      * Indicates whether editing the gas station configuration was successful
-     * @type {boolean}
-     * @memberof EditGasStationConfigurationResponse
      */
     'success': boolean;
 }

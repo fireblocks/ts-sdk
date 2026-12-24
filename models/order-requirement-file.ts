@@ -15,30 +15,22 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { OrderRequirementAllowedFileType } from './order-requirement-allowed-file-type';
+import type { OrderRequirementAllowedFileType } from './order-requirement-allowed-file-type';
 
 /**
  * A file the provider requires as part of the order requirement response.
- * @export
- * @interface OrderRequirementFile
  */
 export interface OrderRequirementFile {
     /**
      * Stable identifier for this required file. Used to correlate uploads on submission.
-     * @type {string}
-     * @memberof OrderRequirementFile
      */
     'fileKey': string;
     /**
      * Human-readable description of what the file should contain.
-     * @type {string}
-     * @memberof OrderRequirementFile
      */
     'description': string;
     /**
      * File formats the provider accepts for this entry.
-     * @type {Array<OrderRequirementAllowedFileType>}
-     * @memberof OrderRequirementFile
      */
     'allowedFileTypes': Array<OrderRequirementAllowedFileType>;
 }

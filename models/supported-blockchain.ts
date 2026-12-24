@@ -14,34 +14,21 @@
 
 
 
-/**
- * 
- * @export
- * @interface SupportedBlockchain
- */
 export interface SupportedBlockchain {
     /**
      * The ID of the blockchain
-     * @type {string}
-     * @memberof SupportedBlockchain
      */
     'id': string;
     /**
      * The old blockchain ID representation of the blockchain
-     * @type {string}
-     * @memberof SupportedBlockchain
      */
     'legacyId': string;
     /**
      * The name of the blockchain
-     * @type {string}
-     * @memberof SupportedBlockchain
      */
     'displayName': string;
     /**
      * Native asset ID of this blockchain
-     * @type {string}
-     * @memberof SupportedBlockchain
      */
     'nativeAssetId': string;
 }

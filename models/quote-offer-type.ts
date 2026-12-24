@@ -14,22 +14,15 @@
 
 
 
-/**
- * 
- * @export
- * @interface QuoteOfferType
- */
 export interface QuoteOfferType {
     /**
      * The type of offer — QUOTE for executable committed quotes.
-     * @type {string}
-     * @memberof QuoteOfferType
      */
     'offerType': QuoteOfferTypeOfferTypeEnum;
 }
 
 export const QuoteOfferTypeOfferTypeEnum = {
-    Quote: 'QUOTE'
+    Quote: 'QUOTE',
 } as const;
 
 export type QuoteOfferTypeOfferTypeEnum = typeof QuoteOfferTypeOfferTypeEnum[keyof typeof QuoteOfferTypeOfferTypeEnum];

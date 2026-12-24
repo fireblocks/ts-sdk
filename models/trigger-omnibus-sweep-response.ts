@@ -14,16 +14,9 @@
 
 
 
-/**
- * 
- * @export
- * @interface TriggerOmnibusSweepResponse
- */
 export interface TriggerOmnibusSweepResponse {
     /**
      * The ID of the sweep transaction
-     * @type {string}
-     * @memberof TriggerOmnibusSweepResponse
      */
     'txId': string;
 }

@@ -14,29 +14,9 @@
 
 
 
-/**
- * 
- * @export
- * @interface AuditorData
- */
 export interface AuditorData {
-    /**
-     * 
-     * @type {string}
-     * @memberof AuditorData
-     */
     'name': string;
-    /**
-     * 
-     * @type {string}
-     * @memberof AuditorData
-     */
     'imageURL': string;
-    /**
-     * 
-     * @type {string}
-     * @memberof AuditorData
-     */
     'link': string;
 }
 

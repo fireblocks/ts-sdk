@@ -14,16 +14,9 @@
 
 
 
-/**
- * 
- * @export
- * @interface ContractAddressResponse
- */
 export interface ContractAddressResponse {
     /**
      * The contract\'s onchain address
-     * @type {string}
-     * @memberof ContractAddressResponse
      */
     'contractAddress': string;
 }

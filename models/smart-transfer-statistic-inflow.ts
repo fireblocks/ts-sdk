@@ -15,25 +15,13 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { SmartTransferCoinStatistic } from './smart-transfer-coin-statistic';
+import type { SmartTransferCoinStatistic } from './smart-transfer-coin-statistic';
 
 /**
  * Inflow tickets data
- * @export
- * @interface SmartTransferStatisticInflow
  */
 export interface SmartTransferStatisticInflow {
-    /**
-     * 
-     * @type {Array<SmartTransferCoinStatistic>}
-     * @memberof SmartTransferStatisticInflow
-     */
     'coins'?: Array<SmartTransferCoinStatistic>;
-    /**
-     * 
-     * @type {number}
-     * @memberof SmartTransferStatisticInflow
-     */
     'ticketCount'?: number;
 }
 

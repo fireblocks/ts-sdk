@@ -15,36 +15,23 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { OneTimeAddress } from './one-time-address';
+import type { OneTimeAddress } from './one-time-address';
 
 /**
  * The transfer\'s destination. Mutually exclusive with `destinations`.
- * @export
- * @interface TempoTransferDestination
  */
 export interface TempoTransferDestination {
     /**
      * The kind of destination.
-     * @type {string}
-     * @memberof TempoTransferDestination
      */
     'type': TempoTransferDestinationTypeEnum;
     /**
      * Required when type is VAULT_ACCOUNT or UNMANAGED_WALLET.
-     * @type {string}
-     * @memberof TempoTransferDestination
      */
     'id'?: string;
-    /**
-     * 
-     * @type {OneTimeAddress}
-     * @memberof TempoTransferDestination
-     */
     'oneTimeAddress'?: OneTimeAddress;
     /**
      * Tempo TIP-20 memo, sent on-chain with the transfer to this destination. Exactly 32 bytes once UTF-8 encoded.  NOTES:     - The memo is public and permanent on-chain, so do not put sensitive data in it.     - A memo is currently supported only for a transfer with a single destination
-     * @type {string}
-     * @memberof TempoTransferDestination
      */
     'memo'?: string;
 }
@@ -52,7 +39,7 @@ export interface TempoTransferDestination {
 export const TempoTransferDestinationTypeEnum = {
     VaultAccount: 'VAULT_ACCOUNT',
     OneTimeAddress: 'ONE_TIME_ADDRESS',
-    UnmanagedWallet: 'UNMANAGED_WALLET'
+    UnmanagedWallet: 'UNMANAGED_WALLET',
 } as const;
 
 export type TempoTransferDestinationTypeEnum = typeof TempoTransferDestinationTypeEnum[keyof typeof TempoTransferDestinationTypeEnum];

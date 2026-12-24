@@ -15,55 +15,32 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { TravelRuleDirectionEnum } from './travel-rule-direction-enum';
+import type { TravelRuleDirectionEnum } from './travel-rule-direction-enum';
 // May contain unused imports in some cases
 // @ts-ignore
-import { TravelRuleStatusEnum } from './travel-rule-status-enum';
+import type { TravelRuleStatusEnum } from './travel-rule-status-enum';
 // May contain unused imports in some cases
 // @ts-ignore
-import { TravelRuleVerdictEnum } from './travel-rule-verdict-enum';
+import type { TravelRuleVerdictEnum } from './travel-rule-verdict-enum';
 
 /**
  * The travel rule configuration that was matched
- * @export
- * @interface TravelRuleMatchedRule
  */
 export interface TravelRuleMatchedRule {
-    /**
-     * 
-     * @type {TravelRuleDirectionEnum}
-     * @memberof TravelRuleMatchedRule
-     */
     'direction'?: TravelRuleDirectionEnum;
-    /**
-     * 
-     * @type {TravelRuleStatusEnum}
-     * @memberof TravelRuleMatchedRule
-     */
     'status'?: TravelRuleStatusEnum;
     /**
      * Amount in USD
-     * @type {number}
-     * @memberof TravelRuleMatchedRule
      */
     'amountUSD'?: number;
     /**
      * Amount in base currency
-     * @type {number}
-     * @memberof TravelRuleMatchedRule
      */
     'amount'?: number;
     /**
      * Asset identifier
-     * @type {string}
-     * @memberof TravelRuleMatchedRule
      */
     'asset'?: string;
-    /**
-     * 
-     * @type {TravelRuleVerdictEnum}
-     * @memberof TravelRuleMatchedRule
-     */
     'action'?: TravelRuleVerdictEnum;
 }
 

@@ -14,34 +14,21 @@
 
 
 
-/**
- * 
- * @export
- * @interface TravelRuleAddress
- */
 export interface TravelRuleAddress {
     /**
      * Street address
-     * @type {string}
-     * @memberof TravelRuleAddress
      */
     'street'?: string;
     /**
      * City
-     * @type {string}
-     * @memberof TravelRuleAddress
      */
     'city'?: string;
     /**
      * State or province
-     * @type {string}
-     * @memberof TravelRuleAddress
      */
     'state'?: string;
     /**
      * Postal or ZIP code
-     * @type {string}
-     * @memberof TravelRuleAddress
      */
     'postalCode'?: string;
 }

@@ -15,25 +15,10 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { PaymentAccountType } from './payment-account-type';
+import type { PaymentAccountType } from './payment-account-type';
 
-/**
- * 
- * @export
- * @interface PaymentAccountResponse
- */
 export interface PaymentAccountResponse {
-    /**
-     * 
-     * @type {string}
-     * @memberof PaymentAccountResponse
-     */
     'id'?: string;
-    /**
-     * 
-     * @type {PaymentAccountType}
-     * @memberof PaymentAccountResponse
-     */
     'type'?: PaymentAccountType;
 }
 

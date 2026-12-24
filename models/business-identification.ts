@@ -15,78 +15,32 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { BusinessEntityTypeEnum } from './business-entity-type-enum';
+import type { BusinessEntityTypeEnum } from './business-entity-type-enum';
 // May contain unused imports in some cases
 // @ts-ignore
-import { ParticipantRelationshipType } from './participant-relationship-type';
+import type { ParticipantRelationshipType } from './participant-relationship-type';
 // May contain unused imports in some cases
 // @ts-ignore
-import { PostalAddress } from './postal-address';
+import type { PostalAddress } from './postal-address';
 
-/**
- * 
- * @export
- * @interface BusinessIdentification
- */
 export interface BusinessIdentification {
-    /**
-     * 
-     * @type {string}
-     * @memberof BusinessIdentification
-     */
     'externalReferenceId': string;
-    /**
-     * 
-     * @type {BusinessEntityTypeEnum}
-     * @memberof BusinessIdentification
-     */
     'entityType': BusinessEntityTypeEnum;
-    /**
-     * 
-     * @type {ParticipantRelationshipType}
-     * @memberof BusinessIdentification
-     */
     'participantRelationshipType': ParticipantRelationshipType;
-    /**
-     * 
-     * @type {string}
-     * @memberof BusinessIdentification
-     */
     'businessName': string;
-    /**
-     * 
-     * @type {string}
-     * @memberof BusinessIdentification
-     */
     'registrationNumber': string;
-    /**
-     * 
-     * @type {PostalAddress}
-     * @memberof BusinessIdentification
-     */
     'postalAddress': PostalAddress;
-    /**
-     * 
-     * @type {string}
-     * @memberof BusinessIdentification
-     */
     'email'?: string;
     /**
      * Mobile phone number in E.164 format
-     * @type {string}
-     * @memberof BusinessIdentification
      */
     'phone'?: string;
     /**
      * The date the business was registered.
-     * @type {string}
-     * @memberof BusinessIdentification
      */
     'dateOfRegistration'?: string;
     /**
      * The ISO-3166 Alpha-2 country code where the business is registered.
-     * @type {string}
-     * @memberof BusinessIdentification
      */
     'countryOfRegistration'?: string;
 }

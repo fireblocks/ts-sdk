@@ -14,16 +14,9 @@
 
 
 
-/**
- * 
- * @export
- * @interface ResendWebhooksByTransactionIdResponse
- */
 export interface ResendWebhooksByTransactionIdResponse {
     /**
      * Indicates whether the webhooks were successfully resent
-     * @type {boolean}
-     * @memberof ResendWebhooksByTransactionIdResponse
      */
     'success': boolean;
 }

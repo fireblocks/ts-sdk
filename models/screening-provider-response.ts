@@ -16,8 +16,6 @@
 
 /**
  * Complete response from the screening provider. This is a dynamic object that varies significantly between different providers (Chainalysis, Elliptic, NOTABENE, etc.). Each provider has their own proprietary response format and schema.  For AML providers: Contains risk scores, alerts, entity information For Travel Rule providers: Contains VASP information, PII data, protocol-specific fields  The structure is provider-dependent and cannot be standardized as each vendor implements their own proprietary data models and response formats. 
- * @export
- * @interface ScreeningProviderResponse
  */
 export interface ScreeningProviderResponse {
     [key: string]: any;

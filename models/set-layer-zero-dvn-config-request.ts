@@ -15,43 +15,22 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { DvnConfig } from './dvn-config';
+import type { DvnConfig } from './dvn-config';
 
-/**
- * 
- * @export
- * @interface SetLayerZeroDvnConfigRequest
- */
 export interface SetLayerZeroDvnConfigRequest {
     /**
      * Vault account that pays gas
-     * @type {string}
-     * @memberof SetLayerZeroDvnConfigRequest
      */
     'vaultAccountId': string;
     /**
      * Source adapter TokenLink ID
-     * @type {string}
-     * @memberof SetLayerZeroDvnConfigRequest
      */
     'sourceAdapterTokenLinkId': string;
     /**
      * Destination adapter TokenLink ID
-     * @type {string}
-     * @memberof SetLayerZeroDvnConfigRequest
      */
     'destinationAdapterTokenLinkId': string;
-    /**
-     * 
-     * @type {DvnConfig}
-     * @memberof SetLayerZeroDvnConfigRequest
-     */
     'sendConfig': DvnConfig;
-    /**
-     * 
-     * @type {DvnConfig}
-     * @memberof SetLayerZeroDvnConfigRequest
-     */
     'receiveConfig': DvnConfig;
 }
 

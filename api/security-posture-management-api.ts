@@ -22,21 +22,20 @@ import { convertToFireblocksResponse } from "../response/fireblocksResponse";
 import { URL, URLSearchParams } from 'url';
 // Some imports not used depending on template conditions
 // @ts-ignore
-import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction } from '../common';
+import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction, replaceWithSerializableTypeIfNeeded } from '../common';
 import { assertParamExistsAndNotEmpty } from '../utils/validation_utils';
 // @ts-ignore
-import { BASE_PATH, COLLECTION_FORMATS, RequestArgs, BaseAPI, RequiredError, operationServerMap } from '../base';
+import { BASE_PATH, COLLECTION_FORMATS, type RequestArgs, BaseAPI, RequiredError, operationServerMap } from '../base';
 // @ts-ignore
-import { ErrorSchema } from '../models';
+import type { ErrorSchema } from '../models';
 // @ts-ignore
-import { GetFindingsExternalResponse } from '../models';
+import type { GetFindingsExternalResponse } from '../models';
 // @ts-ignore
-import { SecurityFindingDetailed } from '../models';
+import type { SecurityFindingDetailed } from '../models';
 // @ts-ignore
-import { UpdateFindingExternalRequest } from '../models';
+import type { UpdateFindingExternalRequest } from '../models';
 /**
  * SecurityPostureManagementApi - axios parameter creator
- * @export
  */
 export const SecurityPostureManagementApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
@@ -50,7 +49,7 @@ export const SecurityPostureManagementApiAxiosParamCreator = function (configura
         getSecurityFindingById: async (id: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             assertParamExistsAndNotEmpty('getSecurityFindingById', 'id', id)
             const localVarPath = `/security/fspm/findings/{id}`
-                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+                .replace('{id}', encodeURIComponent(String(id)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -66,8 +65,8 @@ export const SecurityPostureManagementApiAxiosParamCreator = function (configura
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -125,8 +124,8 @@ export const SecurityPostureManagementApiAxiosParamCreator = function (configura
                 localVarQueryParameter['status'] = status;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -149,7 +148,7 @@ export const SecurityPostureManagementApiAxiosParamCreator = function (configura
             assertParamExists('updateSecurityFindingById', 'updateFindingExternalRequest', updateFindingExternalRequest)
             assertParamExistsAndNotEmpty('updateSecurityFindingById', 'id', id)
             const localVarPath = `/security/fspm/findings/{id}`
-                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+                .replace('{id}', encodeURIComponent(String(id)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -165,14 +164,12 @@ export const SecurityPostureManagementApiAxiosParamCreator = function (configura
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -188,7 +185,6 @@ export const SecurityPostureManagementApiAxiosParamCreator = function (configura
 
 /**
  * SecurityPostureManagementApi - functional programming interface
- * @export
  */
 export const SecurityPostureManagementApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = SecurityPostureManagementApiAxiosParamCreator(configuration)
@@ -243,7 +239,6 @@ export const SecurityPostureManagementApiFp = function(configuration?: Configura
 
 /**
  * SecurityPostureManagementApi - factory interface
- * @export
  */
 export const SecurityPostureManagementApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = SecurityPostureManagementApiFp(configuration)
@@ -283,93 +278,63 @@ export const SecurityPostureManagementApiFactory = function (configuration?: Con
 
 /**
  * Request parameters for getSecurityFindingById operation in SecurityPostureManagementApi.
- * @export
- * @interface SecurityPostureManagementApiGetSecurityFindingByIdRequest
  */
 export interface SecurityPostureManagementApiGetSecurityFindingByIdRequest {
     /**
      * Unique identifier of the finding
-     * @type {string}
-     * @memberof SecurityPostureManagementApiGetSecurityFindingById
      */
     readonly id: string
 }
 
 /**
  * Request parameters for getSecurityFindings operation in SecurityPostureManagementApi.
- * @export
- * @interface SecurityPostureManagementApiGetSecurityFindingsRequest
  */
 export interface SecurityPostureManagementApiGetSecurityFindingsRequest {
     /**
      * Cursor indicating the page position. Omit to fetch the first page.
-     * @type {string}
-     * @memberof SecurityPostureManagementApiGetSecurityFindings
      */
     readonly pageCursor?: string
 
     /**
      * Number of results per page
-     * @type {number}
-     * @memberof SecurityPostureManagementApiGetSecurityFindings
      */
     readonly pageSize?: number
 
     /**
      * Filter by severity level
-     * @type {'INFO' | 'LOW' | 'MEDIUM' | 'HIGH'}
-     * @memberof SecurityPostureManagementApiGetSecurityFindings
      */
     readonly severity?: GetSecurityFindingsSeverityEnum
 
     /**
      * Filter by finding category
-     * @type {'USER_MANAGEMENT' | 'APPROVAL_GROUP_MANAGEMENT' | 'POLICY_ENGINE_UTILIZATION' | 'WORKSPACE_CONFIGURATION' | 'DEFI_ACCESS' | 'FLEET_MANAGEMENT'}
-     * @memberof SecurityPostureManagementApiGetSecurityFindings
      */
     readonly category?: GetSecurityFindingsCategoryEnum
 
     /**
      * Filter by finding status
-     * @type {'OPEN' | 'ACCEPTED' | 'RESOLVED'}
-     * @memberof SecurityPostureManagementApiGetSecurityFindings
      */
     readonly status?: GetSecurityFindingsStatusEnum
 }
 
 /**
  * Request parameters for updateSecurityFindingById operation in SecurityPostureManagementApi.
- * @export
- * @interface SecurityPostureManagementApiUpdateSecurityFindingByIdRequest
  */
 export interface SecurityPostureManagementApiUpdateSecurityFindingByIdRequest {
-    /**
-     * 
-     * @type {UpdateFindingExternalRequest}
-     * @memberof SecurityPostureManagementApiUpdateSecurityFindingById
-     */
     readonly updateFindingExternalRequest: UpdateFindingExternalRequest
 
     /**
      * Unique identifier of the finding
-     * @type {string}
-     * @memberof SecurityPostureManagementApiUpdateSecurityFindingById
      */
     readonly id: string
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof SecurityPostureManagementApiUpdateSecurityFindingById
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * SecurityPostureManagementApi - object-oriented interface
- * @export
- * @class SecurityPostureManagementApi
- * @extends {BaseAPI}
  */
 export class SecurityPostureManagementApi extends BaseAPI {
     /**
@@ -378,7 +343,6 @@ export class SecurityPostureManagementApi extends BaseAPI {
      * @param {SecurityPostureManagementApiGetSecurityFindingByIdRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof SecurityPostureManagementApi
      */
     public getSecurityFindingById(requestParameters: SecurityPostureManagementApiGetSecurityFindingByIdRequest) {
         return SecurityPostureManagementApiFp(this.configuration).getSecurityFindingById(requestParameters.id).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -390,7 +354,6 @@ export class SecurityPostureManagementApi extends BaseAPI {
      * @param {SecurityPostureManagementApiGetSecurityFindingsRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof SecurityPostureManagementApi
      */
     public getSecurityFindings(requestParameters: SecurityPostureManagementApiGetSecurityFindingsRequest = {}) {
         return SecurityPostureManagementApiFp(this.configuration).getSecurityFindings(requestParameters.pageCursor, requestParameters.pageSize, requestParameters.severity, requestParameters.category, requestParameters.status).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -402,41 +365,31 @@ export class SecurityPostureManagementApi extends BaseAPI {
      * @param {SecurityPostureManagementApiUpdateSecurityFindingByIdRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof SecurityPostureManagementApi
      */
     public updateSecurityFindingById(requestParameters: SecurityPostureManagementApiUpdateSecurityFindingByIdRequest) {
         return SecurityPostureManagementApiFp(this.configuration).updateSecurityFindingById(requestParameters.updateFindingExternalRequest, requestParameters.id, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
     }
 }
 
-/**
- * @export
- */
 export const GetSecurityFindingsSeverityEnum = {
     Info: 'INFO',
     Low: 'LOW',
     Medium: 'MEDIUM',
-    High: 'HIGH'
+    High: 'HIGH',
 } as const;
 export type GetSecurityFindingsSeverityEnum = typeof GetSecurityFindingsSeverityEnum[keyof typeof GetSecurityFindingsSeverityEnum];
-/**
- * @export
- */
 export const GetSecurityFindingsCategoryEnum = {
     UserManagement: 'USER_MANAGEMENT',
     ApprovalGroupManagement: 'APPROVAL_GROUP_MANAGEMENT',
     PolicyEngineUtilization: 'POLICY_ENGINE_UTILIZATION',
     WorkspaceConfiguration: 'WORKSPACE_CONFIGURATION',
     DefiAccess: 'DEFI_ACCESS',
-    FleetManagement: 'FLEET_MANAGEMENT'
+    FleetManagement: 'FLEET_MANAGEMENT',
 } as const;
 export type GetSecurityFindingsCategoryEnum = typeof GetSecurityFindingsCategoryEnum[keyof typeof GetSecurityFindingsCategoryEnum];
-/**
- * @export
- */
 export const GetSecurityFindingsStatusEnum = {
     Open: 'OPEN',
     Accepted: 'ACCEPTED',
-    Resolved: 'RESOLVED'
+    Resolved: 'RESOLVED',
 } as const;
 export type GetSecurityFindingsStatusEnum = typeof GetSecurityFindingsStatusEnum[keyof typeof GetSecurityFindingsStatusEnum];

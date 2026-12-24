@@ -14,29 +14,20 @@
 
 
 
-/**
- * 
- * @export
- * @interface UsdcGatewayWalletStatusResponse
- */
 export interface UsdcGatewayWalletStatusResponse {
     /**
      * The USDC Gateway wallet identifier
-     * @type {string}
-     * @memberof UsdcGatewayWalletStatusResponse
      */
     'walletId': string;
     /**
      * Current activation status of the USDC Gateway wallet
-     * @type {string}
-     * @memberof UsdcGatewayWalletStatusResponse
      */
     'status': UsdcGatewayWalletStatusResponseStatusEnum;
 }
 
 export const UsdcGatewayWalletStatusResponseStatusEnum = {
     Activated: 'ACTIVATED',
-    Deactivated: 'DEACTIVATED'
+    Deactivated: 'DEACTIVATED',
 } as const;
 
 export type UsdcGatewayWalletStatusResponseStatusEnum = typeof UsdcGatewayWalletStatusResponseStatusEnum[keyof typeof UsdcGatewayWalletStatusResponseStatusEnum];

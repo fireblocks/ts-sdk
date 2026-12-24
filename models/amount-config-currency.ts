@@ -15,19 +15,12 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { PolicyCurrency } from './policy-currency';
+import type { PolicyCurrency } from './policy-currency';
 
 /**
  * Currency property for amount configuration
- * @export
- * @interface AmountConfigCurrency
  */
 export interface AmountConfigCurrency {
-    /**
-     * 
-     * @type {PolicyCurrency}
-     * @memberof AmountConfigCurrency
-     */
     'currency'?: PolicyCurrency;
 }
 

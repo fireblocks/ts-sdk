@@ -15,30 +15,29 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { ScreeningTRLinkAmount } from './screening-trlink-amount';
+import type { ScreeningTRLinkAmount } from './screening-trlink-amount';
 // May contain unused imports in some cases
 // @ts-ignore
-import { ScreeningTRLinkRuleBase } from './screening-trlink-rule-base';
+import type { ScreeningTRLinkRuleBase } from './screening-trlink-rule-base';
 // May contain unused imports in some cases
 // @ts-ignore
-import { TRLinkPreScreeningActionEnum } from './trlink-pre-screening-action-enum';
+import type { TRLinkPreScreeningActionEnum } from './trlink-pre-screening-action-enum';
 // May contain unused imports in some cases
 // @ts-ignore
-import { TransactionOperationEnum } from './transaction-operation-enum';
+import type { TransactionOperationEnum } from './transaction-operation-enum';
 // May contain unused imports in some cases
 // @ts-ignore
-import { TransferPeerSubTypeEnum } from './transfer-peer-sub-type-enum';
+import type { TransferPeerSubTypeEnum } from './transfer-peer-sub-type-enum';
 // May contain unused imports in some cases
 // @ts-ignore
-import { TransferPeerTypeEnum2 } from './transfer-peer-type-enum2';
+import type { TransferPeerTypeEnum2 } from './transfer-peer-type-enum2';
 // May contain unused imports in some cases
 // @ts-ignore
-import { TravelRuleDirectionEnum } from './travel-rule-direction-enum';
+import type { TravelRuleDirectionEnum } from './travel-rule-direction-enum';
 
 /**
  * @type ScreeningTRLinkPrescreeningRule
  * TRLink pre-screening rule definition
- * @export
  */
 export type ScreeningTRLinkPrescreeningRule = ScreeningTRLinkRuleBase;
 

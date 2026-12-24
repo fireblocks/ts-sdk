@@ -15,42 +15,27 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { TRLinkPublicAssetInfo } from './trlink-public-asset-info';
+import type { TRLinkPublicAssetInfo } from './trlink-public-asset-info';
 
 /**
  * Response for getting a single supported asset by ID
- * @export
- * @interface TRLinkGetSupportedAssetResponse
  */
 export interface TRLinkGetSupportedAssetResponse {
-    /**
-     * 
-     * @type {TRLinkPublicAssetInfo}
-     * @memberof TRLinkGetSupportedAssetResponse
-     */
     'fireblocksAsset': TRLinkPublicAssetInfo;
     /**
      * Raw partner response data
-     * @type {{ [key: string]: any; }}
-     * @memberof TRLinkGetSupportedAssetResponse
      */
     'partnerResponse': { [key: string]: any; } | null;
     /**
      * Whether partner can handle any asset (not just explicitly listed ones)
-     * @type {boolean}
-     * @memberof TRLinkGetSupportedAssetResponse
      */
     'partnerCanHandleAnyAsset': boolean;
     /**
      * Note about asset support capabilities
-     * @type {string}
-     * @memberof TRLinkGetSupportedAssetResponse
      */
     'note': string;
     /**
      * Whether the asset is supported by the partner
-     * @type {boolean}
-     * @memberof TRLinkGetSupportedAssetResponse
      */
     'supported': boolean;
 }

@@ -14,34 +14,21 @@
 
 
 
-/**
- * 
- * @export
- * @interface UsdcGatewayWalletAsset
- */
 export interface UsdcGatewayWalletAsset {
     /**
      * Fireblocks asset ID
-     * @type {string}
-     * @memberof UsdcGatewayWalletAsset
      */
     'id': string;
     /**
      * Asset balance
-     * @type {string}
-     * @memberof UsdcGatewayWalletAsset
      */
     'balance': string;
     /**
      * Blockchain name
-     * @type {string}
-     * @memberof UsdcGatewayWalletAsset
      */
     'chain': string;
     /**
      * Network name
-     * @type {string}
-     * @memberof UsdcGatewayWalletAsset
      */
     'network': string;
 }

@@ -16,14 +16,12 @@
 
 /**
  * Whether the step\'s trigger rules caused its connector to run. This is a decision about running, not about risk — `ACCEPT`/`REJECT` belong to the outcome fields.  - `EXECUTE` — a rule called for screening, so the connector ran - `PASS` — a rule let the subject through without screening - `FAIL` — the step could not run; see `bypassReason` 
- * @export
- * @enum {string}
  */
 
 export const TriggerRuleOutcomeEnum = {
     Execute: 'EXECUTE',
     Pass: 'PASS',
-    Fail: 'FAIL'
+    Fail: 'FAIL',
 } as const;
 
 export type TriggerRuleOutcomeEnum = typeof TriggerRuleOutcomeEnum[keyof typeof TriggerRuleOutcomeEnum];

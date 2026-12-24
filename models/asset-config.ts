@@ -15,34 +15,20 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { AssetTypesConfig } from './asset-types-config';
+import type { AssetTypesConfig } from './asset-types-config';
 // May contain unused imports in some cases
 // @ts-ignore
-import { PolicyOperator } from './policy-operator';
+import type { PolicyOperator } from './policy-operator';
 
 /**
  * Policy asset configuration
- * @export
- * @interface AssetConfig
  */
 export interface AssetConfig {
     /**
      * Whether this is an NFT transfer
-     * @type {boolean}
-     * @memberof AssetConfig
      */
     'nftTransfer': boolean;
-    /**
-     * 
-     * @type {AssetTypesConfig}
-     * @memberof AssetConfig
-     */
     'assetTypes'?: AssetTypesConfig;
-    /**
-     * 
-     * @type {PolicyOperator}
-     * @memberof AssetConfig
-     */
     'operator'?: PolicyOperator;
 }
 

@@ -14,28 +14,17 @@
 
 
 
-/**
- * 
- * @export
- * @interface EmbeddedWalletDevice
- */
 export interface EmbeddedWalletDevice {
     /**
      * deviceId
-     * @type {string}
-     * @memberof EmbeddedWalletDevice
      */
     'deviceId': string;
     /**
      * enabled
-     * @type {boolean}
-     * @memberof EmbeddedWalletDevice
      */
     'enabled': boolean;
     /**
      * physicalDeviceId
-     * @type {string}
-     * @memberof EmbeddedWalletDevice
      */
     'physicalDeviceId': string;
 }

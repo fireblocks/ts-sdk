@@ -16,13 +16,11 @@
 
 /**
  * Alert exposure type (AlertExposureType enum)
- * @export
- * @enum {string}
  */
 
 export const AlertExposureTypeEnum = {
     Direct: 'DIRECT',
-    Indirect: 'INDIRECT'
+    Indirect: 'INDIRECT',
 } as const;
 
 export type AlertExposureTypeEnum = typeof AlertExposureTypeEnum[keyof typeof AlertExposureTypeEnum];

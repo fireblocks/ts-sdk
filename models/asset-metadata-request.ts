@@ -15,19 +15,9 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { AssetNoteRequest } from './asset-note-request';
+import type { AssetNoteRequest } from './asset-note-request';
 
-/**
- * 
- * @export
- * @interface AssetMetadataRequest
- */
 export interface AssetMetadataRequest {
-    /**
-     * 
-     * @type {AssetNoteRequest}
-     * @memberof AssetMetadataRequest
-     */
     'note'?: AssetNoteRequest;
 }
 

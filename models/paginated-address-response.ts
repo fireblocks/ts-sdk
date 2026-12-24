@@ -15,28 +15,13 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { PaginatedAddressResponsePaging } from './paginated-address-response-paging';
+import type { PaginatedAddressResponsePaging } from './paginated-address-response-paging';
 // May contain unused imports in some cases
 // @ts-ignore
-import { VaultWalletAddress } from './vault-wallet-address';
+import type { VaultWalletAddress } from './vault-wallet-address';
 
-/**
- * 
- * @export
- * @interface PaginatedAddressResponse
- */
 export interface PaginatedAddressResponse {
-    /**
-     * 
-     * @type {Array<VaultWalletAddress>}
-     * @memberof PaginatedAddressResponse
-     */
     'addresses'?: Array<VaultWalletAddress>;
-    /**
-     * 
-     * @type {PaginatedAddressResponsePaging}
-     * @memberof PaginatedAddressResponse
-     */
     'paging'?: PaginatedAddressResponsePaging;
 }
 

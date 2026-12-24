@@ -15,12 +15,10 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { WebhookMtlsConfig } from './webhook-mtls-config';
+import type { WebhookMtlsConfig } from './webhook-mtls-config';
 
 /**
  * Every mTLS configuration belonging to the workspace, newest first.
- * @export
- * @interface WebhookMtlsConfigsList
  */
 export interface WebhookMtlsConfigsList extends Array<WebhookMtlsConfig> {
 }

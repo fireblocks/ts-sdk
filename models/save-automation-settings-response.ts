@@ -14,16 +14,9 @@
 
 
 
-/**
- * 
- * @export
- * @interface SaveAutomationSettingsResponse
- */
 export interface SaveAutomationSettingsResponse {
     /**
      * The ID of the newly created deposit automation.
-     * @type {string}
-     * @memberof SaveAutomationSettingsResponse
      */
     'automationId': string;
 }

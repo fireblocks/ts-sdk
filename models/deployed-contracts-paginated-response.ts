@@ -15,24 +15,15 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { LeanDeployedContractResponseDto } from './lean-deployed-contract-response-dto';
+import type { LeanDeployedContractResponseDto } from './lean-deployed-contract-response-dto';
 
-/**
- * 
- * @export
- * @interface DeployedContractsPaginatedResponse
- */
 export interface DeployedContractsPaginatedResponse {
     /**
      * The data of the current page
-     * @type {Array<LeanDeployedContractResponseDto>}
-     * @memberof DeployedContractsPaginatedResponse
      */
     'data': Array<LeanDeployedContractResponseDto>;
     /**
      * The ID of the next page
-     * @type {string}
-     * @memberof DeployedContractsPaginatedResponse
      */
     'next'?: string | null;
 }

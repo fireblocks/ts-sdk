@@ -14,17 +14,7 @@
 
 
 
-/**
- * 
- * @export
- * @interface CancelTransactionResponse
- */
 export interface CancelTransactionResponse {
-    /**
-     * 
-     * @type {boolean}
-     * @memberof CancelTransactionResponse
-     */
     'success'?: boolean;
 }
 

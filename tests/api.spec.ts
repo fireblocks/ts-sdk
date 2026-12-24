@@ -79,7 +79,7 @@ describe("Api Tests", () => {
             });
             await fireblocks.blockchainsAssets.getSupportedAssets();
             expect(mockAxios.request).toHaveBeenCalledTimes(1);
-            expect(mockAxios.request).toHaveBeenCalledWith(expect.objectContaining({headers: {"X-My-Header": "my-header-value"}}));
+            expect(mockAxios.request).toHaveBeenCalledWith(expect.objectContaining({headers: {"Accept": "application/json", "X-My-Header": "my-header-value"}}));
         });
 
         it('Should return fireblocks response when response is axios response', async () => {

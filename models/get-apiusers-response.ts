@@ -15,19 +15,9 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { APIUsers } from './apiusers';
+import type { APIUsers } from './apiusers';
 
-/**
- * 
- * @export
- * @interface GetAPIUsersResponse
- */
 export interface GetAPIUsersResponse {
-    /**
-     * 
-     * @type {APIUsers}
-     * @memberof GetAPIUsersResponse
-     */
     'users': APIUsers;
 }
 

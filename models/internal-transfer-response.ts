@@ -15,36 +15,23 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { SystemMessageInfo } from './system-message-info';
+import type { SystemMessageInfo } from './system-message-info';
 
-/**
- * 
- * @export
- * @interface InternalTransferResponse
- */
 export interface InternalTransferResponse {
     /**
      * Indicates whether the transfer was successful
-     * @type {boolean}
-     * @memberof InternalTransferResponse
      */
     'success': boolean;
     /**
      * The transaction ID of the internal transfer
-     * @type {string}
-     * @memberof InternalTransferResponse
      */
     'id'?: string | null;
     /**
-     * The transfer status returned by the transaction manager. Only present when the transfer was processed via the transaction manager flow.
-     * @type {string}
-     * @memberof InternalTransferResponse
+     * The internal transfer request status code. A value of `0` means the request succeeded, not that the transfer has completed. Only present for asynchronous internal transfers.
      */
-    'status'?: string | null;
+    'status'?: number | null;
     /**
      * System messages returned by the transaction manager about the health of the transfer being performed. Only present when the transfer was processed via the transaction manager flow.
-     * @type {Array<SystemMessageInfo>}
-     * @memberof InternalTransferResponse
      */
     'systemMessages'?: Array<SystemMessageInfo> | null;
 }

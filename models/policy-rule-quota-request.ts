@@ -15,37 +15,18 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { PolicyRuleQuotaParticipant } from './policy-rule-quota-participant';
+import type { PolicyRuleQuotaParticipant } from './policy-rule-quota-participant';
 
-/**
- * 
- * @export
- * @interface PolicyRuleQuotaRequest
- */
 export interface PolicyRuleQuotaRequest {
     /**
      * The ID of the policy rule to calculate AOT quota for
-     * @type {string}
-     * @memberof PolicyRuleQuotaRequest
      */
     'ruleId': string;
     /**
      * Optional initiator identifier for the AOT calculation
-     * @type {string}
-     * @memberof PolicyRuleQuotaRequest
      */
     'initiator'?: string;
-    /**
-     * 
-     * @type {PolicyRuleQuotaParticipant}
-     * @memberof PolicyRuleQuotaRequest
-     */
     'source'?: PolicyRuleQuotaParticipant;
-    /**
-     * 
-     * @type {PolicyRuleQuotaParticipant}
-     * @memberof PolicyRuleQuotaRequest
-     */
     'destination'?: PolicyRuleQuotaParticipant;
 }
 

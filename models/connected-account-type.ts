@@ -14,16 +14,11 @@
 
 
 
-/**
- * 
- * @export
- * @enum {string}
- */
 
 export const ConnectedAccountType = {
     Exchange: 'EXCHANGE',
     Fiat: 'FIAT',
-    ConnectedAccount: 'CONNECTED_ACCOUNT'
+    ConnectedAccount: 'CONNECTED_ACCOUNT',
 } as const;
 
 export type ConnectedAccountType = typeof ConnectedAccountType[keyof typeof ConnectedAccountType];

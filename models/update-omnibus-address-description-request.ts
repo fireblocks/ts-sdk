@@ -14,16 +14,9 @@
 
 
 
-/**
- * 
- * @export
- * @interface UpdateOmnibusAddressDescriptionRequest
- */
 export interface UpdateOmnibusAddressDescriptionRequest {
     /**
      * The new description of the address. Surrounding whitespace is trimmed; an empty string clears the description.
-     * @type {string}
-     * @memberof UpdateOmnibusAddressDescriptionRequest
      */
     'description': string;
 }

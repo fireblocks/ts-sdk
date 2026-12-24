@@ -16,49 +16,37 @@
 
 /**
  * JSON Web Key (JWK) format public key
- * @export
- * @interface TRLinkJwkPublicKey
  */
 export interface TRLinkJwkPublicKey {
     /**
      * Key type
-     * @type {string}
-     * @memberof TRLinkJwkPublicKey
      */
     'kty': TRLinkJwkPublicKeyKtyEnum;
     /**
      * RSA public exponent
-     * @type {string}
-     * @memberof TRLinkJwkPublicKey
      */
     'e': string;
     /**
      * Public key use (encryption)
-     * @type {string}
-     * @memberof TRLinkJwkPublicKey
      */
     'use': TRLinkJwkPublicKeyUseEnum;
     /**
      * Key ID
-     * @type {string}
-     * @memberof TRLinkJwkPublicKey
      */
     'kid': string;
     /**
      * RSA modulus
-     * @type {string}
-     * @memberof TRLinkJwkPublicKey
      */
     'n': string;
 }
 
 export const TRLinkJwkPublicKeyKtyEnum = {
-    Rsa: 'RSA'
+    Rsa: 'RSA',
 } as const;
 
 export type TRLinkJwkPublicKeyKtyEnum = typeof TRLinkJwkPublicKeyKtyEnum[keyof typeof TRLinkJwkPublicKeyKtyEnum];
 export const TRLinkJwkPublicKeyUseEnum = {
-    Enc: 'enc'
+    Enc: 'enc',
 } as const;
 
 export type TRLinkJwkPublicKeyUseEnum = typeof TRLinkJwkPublicKeyUseEnum[keyof typeof TRLinkJwkPublicKeyUseEnum];

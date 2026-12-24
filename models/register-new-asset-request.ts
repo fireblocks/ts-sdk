@@ -14,28 +14,17 @@
 
 
 
-/**
- * 
- * @export
- * @interface RegisterNewAssetRequest
- */
 export interface RegisterNewAssetRequest {
     /**
      * Native asset ID of the blockchain
-     * @type {string}
-     * @memberof RegisterNewAssetRequest
      */
     'blockchainId': string;
     /**
      * Asset address. - EVM-based chains: token contract address - Stellar (XLM): issuer address - Algorand (ALGO): asset ID - TRON (TRX): token contract address - NEAR: token address - Solana: token\'s mint account address - Sui: token\'s type - TON: token\'s address 
-     * @type {string}
-     * @memberof RegisterNewAssetRequest
      */
     'address': string;
     /**
      * Required for Stellar only, asset code is expected.
-     * @type {string}
-     * @memberof RegisterNewAssetRequest
      */
     'symbol'?: string;
 }

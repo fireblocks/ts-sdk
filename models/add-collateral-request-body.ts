@@ -15,24 +15,12 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { TransactionRequest } from './transaction-request';
+import type { TransactionRequest } from './transaction-request';
 
-/**
- * 
- * @export
- * @interface AddCollateralRequestBody
- */
 export interface AddCollateralRequestBody {
-    /**
-     * 
-     * @type {TransactionRequest}
-     * @memberof AddCollateralRequestBody
-     */
     'transactionRequest'?: TransactionRequest;
     /**
      * optional
-     * @type {boolean}
-     * @memberof AddCollateralRequestBody
      */
     'isSrcCollateral'?: boolean;
 }

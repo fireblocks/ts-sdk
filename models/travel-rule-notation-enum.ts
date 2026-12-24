@@ -14,11 +14,6 @@
 
 
 
-/**
- * 
- * @export
- * @interface TravelRuleNotationEnum
- */
 export interface TravelRuleNotationEnum extends Array<string> {
 }
 

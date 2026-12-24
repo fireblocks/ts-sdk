@@ -15,36 +15,22 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { QuorumRequestState } from './quorum-request-state';
+import type { QuorumRequestState } from './quorum-request-state';
 // May contain unused imports in some cases
 // @ts-ignore
-import { QuorumStatusQuorum } from './quorum-status-quorum';
+import type { QuorumStatusQuorum } from './quorum-status-quorum';
 // May contain unused imports in some cases
 // @ts-ignore
-import { QuorumUser } from './quorum-user';
+import type { QuorumUser } from './quorum-user';
 
 /**
  * The approval quorum\'s structure and progress for this request.  `null` when `quorumStatusMode` is omitted or `NONE`. Also `null` on an otherwise successful response when the quorum cannot be reported faithfully — a multi-tier request in a workspace that does not maintain per-tier approval counts — so absence here does not imply the request has no quorum.  The object may carry additional backend-defined fields beyond those documented.
- * @export
- * @interface QuorumStatus
  */
 export interface QuorumStatus {
-    /**
-     * 
-     * @type {QuorumRequestState}
-     * @memberof QuorumStatus
-     */
     'requestStatus': QuorumRequestState;
-    /**
-     * 
-     * @type {QuorumStatusQuorum}
-     * @memberof QuorumStatus
-     */
     'quorum': QuorumStatusQuorum;
     /**
      * Every user participating in this request\'s quorum. Returned only for `quorumStatusMode=FULL`; omitted otherwise.
-     * @type {Array<QuorumUser>}
-     * @memberof QuorumStatus
      */
     'users'?: Array<QuorumUser>;
 }

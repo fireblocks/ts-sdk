@@ -15,24 +15,15 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { CollectionLinkDto } from './collection-link-dto';
+import type { CollectionLinkDto } from './collection-link-dto';
 
-/**
- * 
- * @export
- * @interface GetLinkedCollectionsPaginatedResponse
- */
 export interface GetLinkedCollectionsPaginatedResponse {
     /**
      * The data of the current page
-     * @type {Array<CollectionLinkDto>}
-     * @memberof GetLinkedCollectionsPaginatedResponse
      */
     'data'?: Array<CollectionLinkDto>;
     /**
      * The ID of the next page
-     * @type {string}
-     * @memberof GetLinkedCollectionsPaginatedResponse
      */
     'next'?: string | null;
 }

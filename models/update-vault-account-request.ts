@@ -14,16 +14,9 @@
 
 
 
-/**
- * 
- * @export
- * @interface UpdateVaultAccountRequest
- */
 export interface UpdateVaultAccountRequest {
     /**
      * Account Name
-     * @type {string}
-     * @memberof UpdateVaultAccountRequest
      */
     'name'?: string;
 }

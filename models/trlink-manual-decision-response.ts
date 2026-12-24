@@ -15,63 +15,38 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { TRLinkManualDecisionAction } from './trlink-manual-decision-action';
+import type { TRLinkManualDecisionAction } from './trlink-manual-decision-action';
 // May contain unused imports in some cases
 // @ts-ignore
-import { TRLinkManualDecisionDestinationDetail } from './trlink-manual-decision-destination-detail';
+import type { TRLinkManualDecisionDestinationDetail } from './trlink-manual-decision-destination-detail';
 // May contain unused imports in some cases
 // @ts-ignore
-import { TRLinkManualDecisionResponseStatusEnum } from './trlink-manual-decision-response-status-enum';
+import type { TRLinkManualDecisionResponseStatusEnum } from './trlink-manual-decision-response-status-enum';
 // May contain unused imports in some cases
 // @ts-ignore
-import { TRLinkManualDecisionSource } from './trlink-manual-decision-source';
+import type { TRLinkManualDecisionSource } from './trlink-manual-decision-source';
 
 /**
  * Response containing the result of a manual missing-TRM decision (POST write or GET read).
- * @export
- * @interface TRLinkManualDecisionResponse
  */
 export interface TRLinkManualDecisionResponse {
-    /**
-     * 
-     * @type {TRLinkManualDecisionResponseStatusEnum}
-     * @memberof TRLinkManualDecisionResponse
-     */
     'status': TRLinkManualDecisionResponseStatusEnum;
-    /**
-     * 
-     * @type {TRLinkManualDecisionAction}
-     * @memberof TRLinkManualDecisionResponse
-     */
     'action': TRLinkManualDecisionAction;
-    /**
-     * 
-     * @type {TRLinkManualDecisionSource}
-     * @memberof TRLinkManualDecisionResponse
-     */
     'source': TRLinkManualDecisionSource;
     /**
      * Transaction ID
-     * @type {string}
-     * @memberof TRLinkManualDecisionResponse
      */
     'txId': string;
     /**
      * Number of destinations where the decision was applied
-     * @type {number}
-     * @memberof TRLinkManualDecisionResponse
      */
     'destinationsAffected': number;
     /**
      * Number of destinations that were skipped
-     * @type {number}
-     * @memberof TRLinkManualDecisionResponse
      */
     'destinationsSkipped': number;
     /**
      * Per-destination details
-     * @type {Array<TRLinkManualDecisionDestinationDetail>}
-     * @memberof TRLinkManualDecisionResponse
      */
     'details': Array<TRLinkManualDecisionDestinationDetail>;
 }

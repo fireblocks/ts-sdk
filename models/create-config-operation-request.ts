@@ -15,23 +15,22 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { CreateConversionConfigOperationRequest } from './create-conversion-config-operation-request';
+import type { CreateConversionConfigOperationRequest } from './create-conversion-config-operation-request';
 // May contain unused imports in some cases
 // @ts-ignore
-import { CreateDisbursementConfigOperationRequest } from './create-disbursement-config-operation-request';
+import type { CreateDisbursementConfigOperationRequest } from './create-disbursement-config-operation-request';
 // May contain unused imports in some cases
 // @ts-ignore
-import { CreateTransferConfigOperationRequest } from './create-transfer-config-operation-request';
+import type { CreateTransferConfigOperationRequest } from './create-transfer-config-operation-request';
 // May contain unused imports in some cases
 // @ts-ignore
-import { DisbursementOperationConfigParams } from './disbursement-operation-config-params';
+import type { DisbursementOperationConfigParams } from './disbursement-operation-config-params';
 // May contain unused imports in some cases
 // @ts-ignore
-import { DisbursementOperationType } from './disbursement-operation-type';
+import type { DisbursementOperationType } from './disbursement-operation-type';
 
 /**
  * @type CreateConfigOperationRequest
- * @export
  */
 export type CreateConfigOperationRequest = CreateConversionConfigOperationRequest | CreateDisbursementConfigOperationRequest | CreateTransferConfigOperationRequest;
 

@@ -14,11 +14,6 @@
 
 
 
-/**
- * 
- * @export
- * @enum {string}
- */
 
 export const WebhookEvent = {
     TransactionCreated: 'transaction.created',
@@ -79,7 +74,7 @@ export const WebhookEvent = {
     SettlementCreated: 'settlement.created',
     OrderUpdated: 'order.updated',
     AutomationExecutionUpdate: 'automation_execution.update',
-    LedgerCantonDevelopmentFundCouponReceived: 'ledger.canton.development_fund_coupon_received'
+    LedgerCantonDevelopmentFundCouponReceived: 'ledger.canton.development_fund_coupon_received',
 } as const;
 
 export type WebhookEvent = typeof WebhookEvent[keyof typeof WebhookEvent];

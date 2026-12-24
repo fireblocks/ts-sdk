@@ -16,15 +16,13 @@
 
 /**
  * Dimension along which trading pairs are collapsed into one entry. Combine values by repeating the `aggregateBy` query parameter.   - `ACCOUNT`: one entry per pair across a provider\'s accounts.   - `PROVIDER`: one entry per pair across providers. Implies `ACCOUNT` (an account belongs to exactly one provider), so `PROVIDER` alone behaves as `PROVIDER` + `ACCOUNT`.   - `BASE_ASSET`: groups the base leg by `baseSymbol` instead of `baseAssetId` + `baseChain`.   - `QUOTE_ASSET`: groups the quote leg by `quoteSymbol` instead of `quoteAssetId` + `quoteChain`. 
- * @export
- * @enum {string}
  */
 
 export const TradingPairAggregation = {
     Account: 'ACCOUNT',
     Provider: 'PROVIDER',
     BaseAsset: 'BASE_ASSET',
-    QuoteAsset: 'QUOTE_ASSET'
+    QuoteAsset: 'QUOTE_ASSET',
 } as const;
 
 export type TradingPairAggregation = typeof TradingPairAggregation[keyof typeof TradingPairAggregation];

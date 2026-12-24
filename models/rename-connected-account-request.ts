@@ -14,16 +14,9 @@
 
 
 
-/**
- * 
- * @export
- * @interface RenameConnectedAccountRequest
- */
 export interface RenameConnectedAccountRequest {
     /**
      * The new name for the connected account
-     * @type {string}
-     * @memberof RenameConnectedAccountRequest
      */
     'accountName': string;
 }

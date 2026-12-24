@@ -15,30 +15,15 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { LocalBankTransferAfricaAddress } from './local-bank-transfer-africa-address';
+import type { LocalBankTransferAfricaAddress } from './local-bank-transfer-africa-address';
 
-/**
- * 
- * @export
- * @interface LocalBankTransferAfricaDestination
- */
 export interface LocalBankTransferAfricaDestination {
-    /**
-     * 
-     * @type {string}
-     * @memberof LocalBankTransferAfricaDestination
-     */
     'type': LocalBankTransferAfricaDestinationTypeEnum;
-    /**
-     * 
-     * @type {LocalBankTransferAfricaAddress}
-     * @memberof LocalBankTransferAfricaDestination
-     */
     'address': LocalBankTransferAfricaAddress;
 }
 
 export const LocalBankTransferAfricaDestinationTypeEnum = {
-    LocalBankTransfer: 'LOCAL_BANK_TRANSFER'
+    LocalBankTransfer: 'LOCAL_BANK_TRANSFER',
 } as const;
 
 export type LocalBankTransferAfricaDestinationTypeEnum = typeof LocalBankTransferAfricaDestinationTypeEnum[keyof typeof LocalBankTransferAfricaDestinationTypeEnum];

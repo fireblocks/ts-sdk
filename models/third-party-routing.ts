@@ -14,23 +14,8 @@
 
 
 
-/**
- * 
- * @export
- * @interface ThirdPartyRouting
- */
 export interface ThirdPartyRouting {
-    /**
-     * 
-     * @type {boolean}
-     * @memberof ThirdPartyRouting
-     */
     'isThirdPartyRouting'?: boolean;
-    /**
-     * 
-     * @type {string}
-     * @memberof ThirdPartyRouting
-     */
     'description'?: string;
 }
 

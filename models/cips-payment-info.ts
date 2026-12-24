@@ -16,73 +16,53 @@
 
 /**
  * CIPS payment information for Cross-Border Interbank Payment System transfers (CNY)
- * @export
- * @interface CipsPaymentInfo
  */
 export interface CipsPaymentInfo {
     /**
      * The payment rail type for CIPS transfers
-     * @type {string}
-     * @memberof CipsPaymentInfo
      */
     'rail': CipsPaymentInfoRailEnum;
     /**
      * The addressing system used for CIPS transfers
-     * @type {string}
-     * @memberof CipsPaymentInfo
      */
     'addressingSystem': CipsPaymentInfoAddressingSystemEnum;
     /**
      * The given name (first name) of the account holder
-     * @type {string}
-     * @memberof CipsPaymentInfo
      */
     'accountHolderGivenName': string;
     /**
      * Name of the recipient\'s bank
-     * @type {string}
-     * @memberof CipsPaymentInfo
      */
     'bankName': string;
     /**
      * ISO 3166-1 alpha-2 country code of the bank
-     * @type {string}
-     * @memberof CipsPaymentInfo
      */
     'bankCountry': string;
     /**
      * SWIFT/BIC code of the recipient bank
-     * @type {string}
-     * @memberof CipsPaymentInfo
      */
     'swiftCode': string;
     /**
      * Recipient bank account number
-     * @type {string}
-     * @memberof CipsPaymentInfo
      */
     'accountNumber': string;
     /**
      * The surname (last name) of the account holder
-     * @type {string}
-     * @memberof CipsPaymentInfo
      */
     'accountHolderSurname'?: string;
     /**
      * Optional payment reference
-     * @type {string}
-     * @memberof CipsPaymentInfo
      */
     'referenceId'?: string;
 }
 
 export const CipsPaymentInfoRailEnum = {
-    Cips: 'CIPS'
+    Cips: 'CIPS',
 } as const;
 
 export type CipsPaymentInfoRailEnum = typeof CipsPaymentInfoRailEnum[keyof typeof CipsPaymentInfoRailEnum];
 export const CipsPaymentInfoAddressingSystemEnum = {
-    Cips: 'CIPS'
+    Cips: 'CIPS',
 } as const;
 
 export type CipsPaymentInfoAddressingSystemEnum = typeof CipsPaymentInfoAddressingSystemEnum[keyof typeof CipsPaymentInfoAddressingSystemEnum];

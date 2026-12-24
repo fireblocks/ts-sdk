@@ -15,27 +15,18 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { PolicyRule } from './policy-rule';
+import type { PolicyRule } from './policy-rule';
 // May contain unused imports in some cases
 // @ts-ignore
-import { PolicyType } from './policy-type';
+import type { PolicyType } from './policy-type';
 
 /**
  * Request schema for updating draft with policy types and rules
- * @export
- * @interface UpdateDraftRequest
  */
 export interface UpdateDraftRequest {
-    /**
-     * 
-     * @type {Array<PolicyType>}
-     * @memberof UpdateDraftRequest
-     */
     'policyTypes': Array<PolicyType>;
     /**
      * Array of policy rules. Each rule can include amount or amountOverTime, but not both. Neither field is required.
-     * @type {Array<PolicyRule>}
-     * @memberof UpdateDraftRequest
      */
     'rules': Array<PolicyRule>;
 }

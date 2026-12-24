@@ -16,13 +16,11 @@
 
 /**
  * Type of the bank account.
- * @export
- * @enum {string}
  */
 
 export const AchAccountType = {
     Checking: 'CHECKING',
-    Savings: 'SAVINGS'
+    Savings: 'SAVINGS',
 } as const;
 
 export type AchAccountType = typeof AchAccountType[keyof typeof AchAccountType];

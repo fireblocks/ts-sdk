@@ -15,138 +15,87 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { ScreeningPolicyAmount } from './screening-policy-amount';
+import type { ScreeningPolicyAmount } from './screening-policy-amount';
 // May contain unused imports in some cases
 // @ts-ignore
-import { TRLinkMissingTrmAction2 } from './trlink-missing-trm-action2';
+import type { TRLinkMissingTrmAction2 } from './trlink-missing-trm-action2';
 // May contain unused imports in some cases
 // @ts-ignore
-import { TRLinkTransactionDirection } from './trlink-transaction-direction';
+import type { TRLinkTransactionDirection } from './trlink-transaction-direction';
 
 /**
  * Rule for handling transactions when TRM screening data is missing or unavailable
- * @export
- * @interface TRLinkMissingTrmRule2
  */
 export interface TRLinkMissingTrmRule2 {
-    /**
-     * 
-     * @type {TRLinkMissingTrmAction2}
-     * @memberof TRLinkMissingTrmRule2
-     */
     'action': TRLinkMissingTrmAction2;
     /**
      * Customer identifier
-     * @type {string}
-     * @memberof TRLinkMissingTrmRule2
      */
     'customerId'?: string | null;
-    /**
-     * 
-     * @type {TRLinkTransactionDirection}
-     * @memberof TRLinkMissingTrmRule2
-     */
     'direction'?: TRLinkTransactionDirection;
     /**
      * Source entity type
-     * @type {string}
-     * @memberof TRLinkMissingTrmRule2
      */
     'sourceType'?: string | null;
     /**
      * Source entity subtype
-     * @type {string}
-     * @memberof TRLinkMissingTrmRule2
      */
     'sourceSubType'?: string | null;
     /**
      * Source blockchain address
-     * @type {string}
-     * @memberof TRLinkMissingTrmRule2
      */
     'sourceAddress'?: string | null;
     /**
      * Destination entity type
-     * @type {string}
-     * @memberof TRLinkMissingTrmRule2
      */
     'destType'?: string | null;
     /**
      * Destination entity subtype
-     * @type {string}
-     * @memberof TRLinkMissingTrmRule2
      */
     'destSubType'?: string | null;
     /**
      * Destination blockchain address
-     * @type {string}
-     * @memberof TRLinkMissingTrmRule2
      */
     'destAddress'?: string | null;
     /**
      * Source identifier
-     * @type {string}
-     * @memberof TRLinkMissingTrmRule2
      */
     'sourceId'?: string | null;
     /**
      * Destination identifier
-     * @type {string}
-     * @memberof TRLinkMissingTrmRule2
      */
     'destId'?: string | null;
     /**
      * Asset or cryptocurrency type
-     * @type {string}
-     * @memberof TRLinkMissingTrmRule2
      */
     'asset'?: string | null;
     /**
      * Base asset for derivatives
-     * @type {string}
-     * @memberof TRLinkMissingTrmRule2
      */
     'baseAsset'?: string | null;
-    /**
-     * 
-     * @type {ScreeningPolicyAmount}
-     * @memberof TRLinkMissingTrmRule2
-     */
     'amount'?: ScreeningPolicyAmount;
     /**
      * Network protocol identifier
-     * @type {string}
-     * @memberof TRLinkMissingTrmRule2
      */
     'networkProtocol'?: string | null;
     /**
      * Operation type
-     * @type {string}
-     * @memberof TRLinkMissingTrmRule2
      */
     'operation'?: string | null;
     /**
      * Rule description
-     * @type {string}
-     * @memberof TRLinkMissingTrmRule2
      */
     'description'?: string | null;
     /**
      * Whether this is a default rule
-     * @type {boolean}
-     * @memberof TRLinkMissingTrmRule2
      */
     'isDefault'?: boolean | null;
     /**
      * Rule expires once this many seconds have elapsed since the wait/screening step started
-     * @type {number}
-     * @memberof TRLinkMissingTrmRule2
      */
     'validBefore'?: number | null;
     /**
      * Rule applies only after this many seconds have elapsed since the wait/screening step started
-     * @type {number}
-     * @memberof TRLinkMissingTrmRule2
      */
     'validAfter'?: number | null;
 }

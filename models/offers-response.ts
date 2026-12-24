@@ -15,27 +15,18 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { Offer } from './offer';
+import type { Offer } from './offer';
 // May contain unused imports in some cases
 // @ts-ignore
-import { ScopeItemFailure } from './scope-item-failure';
+import type { ScopeItemFailure } from './scope-item-failure';
 
-/**
- * 
- * @export
- * @interface OffersResponse
- */
 export interface OffersResponse {
     /**
      * List of offers returned for the requested asset pair.
-     * @type {Array<Offer>}
-     * @memberof OffersResponse
      */
     'offers': Array<Offer>;
     /**
      * Partial failures encountered while requesting offers. Empty when all offer requests succeed.
-     * @type {Array<ScopeItemFailure>}
-     * @memberof OffersResponse
      */
     'errors': Array<ScopeItemFailure>;
 }

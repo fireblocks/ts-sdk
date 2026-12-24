@@ -16,104 +16,70 @@
 
 /**
  * Data object with result data
- * @export
- * @interface SmartTransferTicketTerm
  */
 export interface SmartTransferTicketTerm {
     /**
      * Unique id of Smart Transfer ticket term
-     * @type {string}
-     * @memberof SmartTransferTicketTerm
      */
     'id': string;
     /**
      * Unique id of Smart Transfer ticket
-     * @type {string}
-     * @memberof SmartTransferTicketTerm
      */
     'ticketId': string;
     /**
      * Asset name
-     * @type {string}
-     * @memberof SmartTransferTicketTerm
      */
     'asset': string;
     /**
      * Amount
-     * @type {string}
-     * @memberof SmartTransferTicketTerm
      */
     'amount': string;
     /**
      * Identifier of the origination Network Profile
-     * @type {string}
-     * @memberof SmartTransferTicketTerm
      */
     'fromNetworkId': string;
     /**
      * Source network name
-     * @type {string}
-     * @memberof SmartTransferTicketTerm
      */
     'fromNetworkIdName': string;
     /**
      * Identifier of the destination Network Profile
-     * @type {string}
-     * @memberof SmartTransferTicketTerm
      */
     'toNetworkId': string;
     /**
      * Destination network name
-     * @type {string}
-     * @memberof SmartTransferTicketTerm
      */
     'toNetworkIdName': string;
     /**
      * Blockchain TX hash
-     * @type {string}
-     * @memberof SmartTransferTicketTerm
      */
     'txHash': string | null;
     /**
      * Fireblocks transaction ID. It is set when the funding transaction is created.
-     * @type {string}
-     * @memberof SmartTransferTicketTerm
      */
     'fbTxId': string | null;
     /**
      * Ticket term transaction status
-     * @type {string}
-     * @memberof SmartTransferTicketTerm
      */
     'txStatus': SmartTransferTicketTermTxStatusEnum | null;
     /**
      * Ticket term status
-     * @type {string}
-     * @memberof SmartTransferTicketTerm
      */
     'status': SmartTransferTicketTermStatusEnum;
     /**
      * Date and time when the term is created.
-     * @type {string}
-     * @memberof SmartTransferTicketTerm
      */
     'createdAt': string;
     /**
      * Date and time of last term update.
-     * @type {string}
-     * @memberof SmartTransferTicketTerm
      */
     'updatedAt': string;
     /**
      * Identifier of the source and destination vault for DVP execution
-     * @type {string}
-     * @memberof SmartTransferTicketTerm
      */
     'dvpSrcDstVaultId'?: string;
     /**
      * Amount USD
-     * @type {string}
-     * @memberof SmartTransferTicketTerm
      */
     'amountUsd'?: string;
 }
@@ -134,7 +100,7 @@ export const SmartTransferTicketTermTxStatusEnum = {
     ThirdPartyPendingManualApproval: 'thirdPartyPendingManualApproval',
     ThirdPartyPending: 'thirdPartyPending',
     PartiallyCompleted: 'partiallyCompleted',
-    Cancelling: 'cancelling'
+    Cancelling: 'cancelling',
 } as const;
 
 export type SmartTransferTicketTermTxStatusEnum = typeof SmartTransferTicketTermTxStatusEnum[keyof typeof SmartTransferTicketTermTxStatusEnum];
@@ -143,7 +109,7 @@ export const SmartTransferTicketTermStatusEnum = {
     Funding: 'FUNDING',
     FundingFailed: 'FUNDING_FAILED',
     Funded: 'FUNDED',
-    Rejected: 'REJECTED'
+    Rejected: 'REJECTED',
 } as const;
 
 export type SmartTransferTicketTermStatusEnum = typeof SmartTransferTicketTermStatusEnum[keyof typeof SmartTransferTicketTermStatusEnum];

@@ -14,17 +14,7 @@
 
 
 
-/**
- * 
- * @export
- * @interface ModifySigningKeyDto
- */
 export interface ModifySigningKeyDto {
-    /**
-     * 
-     * @type {number}
-     * @memberof ModifySigningKeyDto
-     */
     'vaultAccountId': number;
 }
 

@@ -14,22 +14,13 @@
 
 
 
-/**
- * 
- * @export
- * @interface TotalSupplyItemDto
- */
 export interface TotalSupplyItemDto {
     /**
      * Timestamp of the data point
-     * @type {string}
-     * @memberof TotalSupplyItemDto
      */
     'timestamp': string;
     /**
      * Total supply at the given timestamp
-     * @type {string}
-     * @memberof TotalSupplyItemDto
      */
     'totalSupply': string;
 }

@@ -16,12 +16,10 @@
 
 /**
  * Indicates that the order should be re-quoted if the original quote is expired, trying to match the original quote.
- * @export
- * @enum {string}
  */
 
 export const RetryRequoteTypeEnum = {
-    Retry: 'RETRY'
+    Retry: 'RETRY',
 } as const;
 
 export type RetryRequoteTypeEnum = typeof RetryRequoteTypeEnum[keyof typeof RetryRequoteTypeEnum];

@@ -15,147 +15,67 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { AccessTypeResponse } from './access-type-response';
+import type { AccessTypeResponse } from './access-type-response';
 // May contain unused imports in some cases
 // @ts-ignore
-import { ExecutionResponseDetails } from './execution-response-details';
+import type { ExecutionResponseDetails } from './execution-response-details';
 // May contain unused imports in some cases
 // @ts-ignore
-import { Failure } from './failure';
+import type { Failure } from './failure';
 // May contain unused imports in some cases
 // @ts-ignore
-import { Fee } from './fee';
+import type { Fee } from './fee';
 // May contain unused imports in some cases
 // @ts-ignore
-import { OrderExecutionStep } from './order-execution-step';
+import type { OrderExecutionStep } from './order-execution-step';
 // May contain unused imports in some cases
 // @ts-ignore
-import { OrderStatus } from './order-status';
+import type { OrderStatus } from './order-status';
 // May contain unused imports in some cases
 // @ts-ignore
-import { ParticipantsIdentification } from './participants-identification';
+import type { ParticipantsIdentification } from './participants-identification';
 // May contain unused imports in some cases
 // @ts-ignore
-import { PaymentInstructions } from './payment-instructions';
+import type { PaymentInstructions } from './payment-instructions';
 // May contain unused imports in some cases
 // @ts-ignore
-import { Settlement } from './settlement';
+import type { Settlement } from './settlement';
 // May contain unused imports in some cases
 // @ts-ignore
-import { TransferReceipt } from './transfer-receipt';
+import type { TransferReceipt } from './transfer-receipt';
 
-/**
- * 
- * @export
- * @interface OrderDetails
- */
 export interface OrderDetails {
-    /**
-     * 
-     * @type {string}
-     * @memberof OrderDetails
-     */
     'id': string;
-    /**
-     * 
-     * @type {AccessTypeResponse}
-     * @memberof OrderDetails
-     */
     'via': AccessTypeResponse;
-    /**
-     * 
-     * @type {OrderStatus}
-     * @memberof OrderDetails
-     */
     'status': OrderStatus;
-    /**
-     * 
-     * @type {string}
-     * @memberof OrderDetails
-     */
     'createdAt': string;
-    /**
-     * 
-     * @type {Array<OrderExecutionStep>}
-     * @memberof OrderDetails
-     */
     'executionSteps': Array<OrderExecutionStep>;
-    /**
-     * 
-     * @type {ExecutionResponseDetails}
-     * @memberof OrderDetails
-     */
     'executionResponseDetails': ExecutionResponseDetails;
-    /**
-     * 
-     * @type {Settlement}
-     * @memberof OrderDetails
-     */
     'settlement': Settlement;
     /**
      * The ID of the user who created the order
-     * @type {string}
-     * @memberof OrderDetails
      */
     'createdBy': string;
-    /**
-     * 
-     * @type {string}
-     * @memberof OrderDetails
-     */
     'updatedAt'?: string;
-    /**
-     * 
-     * @type {TransferReceipt}
-     * @memberof OrderDetails
-     */
     'receipt'?: TransferReceipt;
-    /**
-     * 
-     * @type {Array<Fee>}
-     * @memberof OrderDetails
-     */
     'generalFees'?: Array<Fee>;
-    /**
-     * 
-     * @type {ParticipantsIdentification}
-     * @memberof OrderDetails
-     */
     'participantsIdentification'?: ParticipantsIdentification;
     /**
      * Payment instructions for the order, the client can use one of these to pay the order.
-     * @type {Array<PaymentInstructions>}
-     * @memberof OrderDetails
      */
     'paymentInstructions'?: Array<PaymentInstructions>;
     /**
      * Internal reference ID for the customer
-     * @type {string}
-     * @memberof OrderDetails
      */
     'customerInternalReferenceId'?: string;
     /**
      * Optional note for the Order
-     * @type {string}
-     * @memberof OrderDetails
      */
     'note'?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof OrderDetails
-     */
     'expiresAt'?: string;
-    /**
-     * 
-     * @type {Failure}
-     * @memberof OrderDetails
-     */
     'failure'?: Failure;
     /**
      * The order\'s own identifier at the provider, when the provider supplies one
-     * @type {string}
-     * @memberof OrderDetails
      */
     'providerOrderId'?: string;
 }

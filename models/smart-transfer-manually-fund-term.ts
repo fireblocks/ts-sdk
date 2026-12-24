@@ -14,17 +14,7 @@
 
 
 
-/**
- * 
- * @export
- * @interface SmartTransferManuallyFundTerm
- */
 export interface SmartTransferManuallyFundTerm {
-    /**
-     * 
-     * @type {string}
-     * @memberof SmartTransferManuallyFundTerm
-     */
     'txHash': string;
 }
 

@@ -5,7 +5,7 @@
 |Name | Type | Description | Notes|
 |------------ | ------------- | ------------- | -------------|
 |**type** | **string** |  | [default to undefined]|
-|**address** | [**PesonetAddress**](PesonetAddress.md) |  | [default to undefined]|
+|**address** | [**FedwireAddress**](FedwireAddress.md) |  | [default to undefined]|
 |**referenceId** | **string** | Optional payment reference | [optional] [default to undefined]|
 
 
@@ -51,6 +51,8 @@
 * `InstaPay` (value: `'INSTA_PAY'`)
 
 * `Pesonet` (value: `'PESONET'`)
+
+* `Fedwire` (value: `'FEDWIRE'`)
 
 
 

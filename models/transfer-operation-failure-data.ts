@@ -14,29 +14,9 @@
 
 
 
-/**
- * 
- * @export
- * @interface TransferOperationFailureData
- */
 export interface TransferOperationFailureData {
-    /**
-     * 
-     * @type {string}
-     * @memberof TransferOperationFailureData
-     */
     'txId': string;
-    /**
-     * 
-     * @type {string}
-     * @memberof TransferOperationFailureData
-     */
     'txStatus': string;
-    /**
-     * 
-     * @type {string}
-     * @memberof TransferOperationFailureData
-     */
     'txSubStatus'?: string;
 }
 

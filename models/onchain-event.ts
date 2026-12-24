@@ -15,108 +15,68 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { DecodedLog } from './decoded-log';
+import type { DecodedLog } from './decoded-log';
 
-/**
- * 
- * @export
- * @interface OnchainEvent
- */
 export interface OnchainEvent {
     /**
      * Unique identifier for the event
-     * @type {string}
-     * @memberof OnchainEvent
      */
     'id': string;
     /**
      * Hash of the transaction that emitted this event
-     * @type {string}
-     * @memberof OnchainEvent
      */
     'transactionHash': string;
     /**
      * Address of the contract that emitted the event
-     * @type {string}
-     * @memberof OnchainEvent
      */
     'contractAddress': string;
     /**
      * Chain ID of the blockchain
-     * @type {number}
-     * @memberof OnchainEvent
      */
     'chainId': number;
     /**
      * The blockchain base asset identifier
-     * @type {string}
-     * @memberof OnchainEvent
      */
     'baseAssetId': string;
     /**
      * Block number containing this event
-     * @type {number}
-     * @memberof OnchainEvent
      */
     'blockNumber': number;
     /**
      * Index of the log within the transaction
-     * @type {number}
-     * @memberof OnchainEvent
      */
     'logIndex': number;
     /**
      * Raw (non-indexed) event data
-     * @type {string}
-     * @memberof OnchainEvent
      */
     'data': string;
     /**
      * First topic of the event log (typically the event signature hash)
-     * @type {string}
-     * @memberof OnchainEvent
      */
     'topics0': string | null;
     /**
      * Second topic of the event log
-     * @type {string}
-     * @memberof OnchainEvent
      */
     'topics1': string | null;
     /**
      * Third topic of the event log
-     * @type {string}
-     * @memberof OnchainEvent
      */
     'topics2': string | null;
     /**
      * Fourth topic of the event log
-     * @type {string}
-     * @memberof OnchainEvent
      */
     'topics3': string | null;
     /**
      * Decoded name of the event (e.g. \"Transfer\", \"Approval\"), if recognized
-     * @type {string}
-     * @memberof OnchainEvent
      */
     'eventName': string | null;
-    /**
-     * 
-     * @type {DecodedLog}
-     * @memberof OnchainEvent
-     */
     'decodedLog': DecodedLog | null;
     /**
      * Timestamp when the block was mined
-     * @type {string}
-     * @memberof OnchainEvent
      */
     'blockTimestamp': string;
     /**
      * Timestamp when this record was created
-     * @type {string}
-     * @memberof OnchainEvent
      */
     'createdAt': string;
 }

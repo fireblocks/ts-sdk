@@ -16,8 +16,6 @@
 
 /**
  * Status of the rename operation
- * @export
- * @enum {string}
  */
 
 export const RenameConnectedAccountResponse = {
@@ -56,7 +54,7 @@ export const RenameConnectedAccountResponse = {
     SchemaAlreadyExists: 'SCHEMA_ALREADY_EXISTS',
     SchemaIdOutOfRange: 'SCHEMA_ID_OUT_OF_RANGE',
     ForbiddenSsoIdpDomain: 'FORBIDDEN_SSO_IDP_DOMAIN',
-    UnknownError: 'UNKNOWN_ERROR'
+    UnknownError: 'UNKNOWN_ERROR',
 } as const;
 
 export type RenameConnectedAccountResponse = typeof RenameConnectedAccountResponse[keyof typeof RenameConnectedAccountResponse];

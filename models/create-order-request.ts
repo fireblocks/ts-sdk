@@ -15,66 +15,32 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { AccessType } from './access-type';
+import type { AccessType } from './access-type';
 // May contain unused imports in some cases
 // @ts-ignore
-import { ExecutionRequestDetails } from './execution-request-details';
+import type { ExecutionRequestDetails } from './execution-request-details';
 // May contain unused imports in some cases
 // @ts-ignore
-import { ParticipantsIdentification } from './participants-identification';
+import type { ParticipantsIdentification } from './participants-identification';
 // May contain unused imports in some cases
 // @ts-ignore
-import { Settlement } from './settlement';
+import type { Settlement } from './settlement';
 // May contain unused imports in some cases
 // @ts-ignore
-import { SourceOfFunds } from './source-of-funds';
+import type { SourceOfFunds } from './source-of-funds';
 
-/**
- * 
- * @export
- * @interface CreateOrderRequest
- */
 export interface CreateOrderRequest {
-    /**
-     * 
-     * @type {AccessType}
-     * @memberof CreateOrderRequest
-     */
     'via': AccessType;
-    /**
-     * 
-     * @type {ExecutionRequestDetails}
-     * @memberof CreateOrderRequest
-     */
     'executionRequestDetails': ExecutionRequestDetails;
-    /**
-     * 
-     * @type {Settlement}
-     * @memberof CreateOrderRequest
-     */
     'settlement': Settlement;
-    /**
-     * 
-     * @type {ParticipantsIdentification}
-     * @memberof CreateOrderRequest
-     */
     'participantsIdentification'?: ParticipantsIdentification;
-    /**
-     * 
-     * @type {SourceOfFunds}
-     * @memberof CreateOrderRequest
-     */
     'sourceOfFunds'?: SourceOfFunds;
     /**
      * Internal reference ID for the customer
-     * @type {string}
-     * @memberof CreateOrderRequest
      */
     'customerInternalReferenceId'?: string;
     /**
      * Optional note for the order
-     * @type {string}
-     * @memberof CreateOrderRequest
      */
     'note'?: string;
 }

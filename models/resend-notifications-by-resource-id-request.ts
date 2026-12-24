@@ -15,24 +15,15 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { NotificationStatus } from './notification-status';
+import type { NotificationStatus } from './notification-status';
 
-/**
- * 
- * @export
- * @interface ResendNotificationsByResourceIdRequest
- */
 export interface ResendNotificationsByResourceIdRequest {
     /**
      * The resource id to resend notifications for
-     * @type {string}
-     * @memberof ResendNotificationsByResourceIdRequest
      */
     'resourceId': string;
     /**
      * (optional) List of notification statuses to exclude from the resend operation     - Empty array means all statuses will be included     - If you want to exclude some statuses, you can use the following example: [ IN_PROGRESS, FAILED ]     - Default if missing, means all statuses other than \"COMPLETED\" will be included 
-     * @type {Array<NotificationStatus>}
-     * @memberof ResendNotificationsByResourceIdRequest
      */
     'excludeStatuses'?: Array<NotificationStatus>;
 }

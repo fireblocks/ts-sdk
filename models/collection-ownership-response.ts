@@ -14,46 +14,29 @@
 
 
 
-/**
- * 
- * @export
- * @interface CollectionOwnershipResponse
- */
 export interface CollectionOwnershipResponse {
     /**
      * Fireblocks collection id
-     * @type {string}
-     * @memberof CollectionOwnershipResponse
      */
     'id': string;
     /**
      * Collection\'s blockchain
-     * @type {string}
-     * @memberof CollectionOwnershipResponse
      */
     'blockchainDescriptor': CollectionOwnershipResponseBlockchainDescriptorEnum;
     /**
      * Collection name
-     * @type {string}
-     * @memberof CollectionOwnershipResponse
      */
     'name'?: string;
     /**
      * Collection symbol
-     * @type {string}
-     * @memberof CollectionOwnershipResponse
      */
     'symbol'?: string;
     /**
      * Collection contract standard
-     * @type {string}
-     * @memberof CollectionOwnershipResponse
      */
     'standard'?: string;
     /**
      * Collection contract standard
-     * @type {string}
-     * @memberof CollectionOwnershipResponse
      */
     'contractAddress'?: string;
 }
@@ -87,7 +70,7 @@ export const CollectionOwnershipResponseBlockchainDescriptorEnum = {
     Cronos: 'CRONOS',
     CronosTest: 'CRONOS_TEST',
     RobinhoodChainTestnetTest: 'ROBINHOOD_CHAIN_TESTNET_TEST',
-    Arb: 'ARB'
+    Arb: 'ARB',
 } as const;
 
 export type CollectionOwnershipResponseBlockchainDescriptorEnum = typeof CollectionOwnershipResponseBlockchainDescriptorEnum[keyof typeof CollectionOwnershipResponseBlockchainDescriptorEnum];

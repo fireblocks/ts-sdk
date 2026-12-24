@@ -15,48 +15,32 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { AllowListPayload } from './allow-list-payload';
+import type { AllowListPayload } from './allow-list-payload';
 
-/**
- * 
- * @export
- * @interface CantonCallAllowListRemove
- */
 export interface CantonCallAllowListRemove {
     /**
      * Which call to make. Selects the shape of `payload`.
-     * @type {string}
-     * @memberof CantonCallAllowListRemove
      */
     'type': CantonCallAllowListRemoveTypeEnum;
     /**
      * The vault account whose Canton wallet makes this call.
-     * @type {string}
-     * @memberof CantonCallAllowListRemove
      */
     'vaultAccountId': string;
     /**
      * The blockchain the vault account\'s Canton party is connected to — `CANTON` or `CANTON_TEST`.
-     * @type {string}
-     * @memberof CantonCallAllowListRemove
      */
     'blockchainId': CantonCallAllowListRemoveBlockchainIdEnum;
-    /**
-     * 
-     * @type {AllowListPayload}
-     * @memberof CantonCallAllowListRemove
-     */
     'payload': AllowListPayload;
 }
 
 export const CantonCallAllowListRemoveTypeEnum = {
-    DtccAllowListRemove: 'DTCC_ALLOW_LIST_REMOVE'
+    DtccAllowListRemove: 'DTCC_ALLOW_LIST_REMOVE',
 } as const;
 
 export type CantonCallAllowListRemoveTypeEnum = typeof CantonCallAllowListRemoveTypeEnum[keyof typeof CantonCallAllowListRemoveTypeEnum];
 export const CantonCallAllowListRemoveBlockchainIdEnum = {
     Canton: 'CANTON',
-    CantonTest: 'CANTON_TEST'
+    CantonTest: 'CANTON_TEST',
 } as const;
 
 export type CantonCallAllowListRemoveBlockchainIdEnum = typeof CantonCallAllowListRemoveBlockchainIdEnum[keyof typeof CantonCallAllowListRemoveBlockchainIdEnum];

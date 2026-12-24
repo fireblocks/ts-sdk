@@ -15,24 +15,12 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { FixedAmountTypeEnum } from './fixed-amount-type-enum';
+import type { FixedAmountTypeEnum } from './fixed-amount-type-enum';
 
-/**
- * 
- * @export
- * @interface FixedFee
- */
 export interface FixedFee {
-    /**
-     * 
-     * @type {FixedAmountTypeEnum}
-     * @memberof FixedFee
-     */
     'amountType': FixedAmountTypeEnum;
     /**
      * The fixed amount of the fee
-     * @type {string}
-     * @memberof FixedFee
      */
     'amount': string;
 }

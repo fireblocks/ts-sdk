@@ -14,22 +14,13 @@
 
 
 
-/**
- * 
- * @export
- * @interface AdapterProcessingResult
- */
 export interface AdapterProcessingResult {
     /**
      * The input token link ID
-     * @type {string}
-     * @memberof AdapterProcessingResult
      */
     'inputTokenLinkId': string;
     /**
      * The adapter link ID
-     * @type {string}
-     * @memberof AdapterProcessingResult
      */
     'adapterLinkId': string;
 }

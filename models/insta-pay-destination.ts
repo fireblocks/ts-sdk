@@ -15,30 +15,18 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { InstaPayAddress } from './insta-pay-address';
+import type { InstaPayAddress } from './insta-pay-address';
 
-/**
- * 
- * @export
- * @interface InstaPayDestination
- */
 export interface InstaPayDestination {
     /**
      * The transfer rail type for the destination
-     * @type {string}
-     * @memberof InstaPayDestination
      */
     'type': InstaPayDestinationTypeEnum;
-    /**
-     * 
-     * @type {InstaPayAddress}
-     * @memberof InstaPayDestination
-     */
     'address': InstaPayAddress;
 }
 
 export const InstaPayDestinationTypeEnum = {
-    InstaPay: 'INSTA_PAY'
+    InstaPay: 'INSTA_PAY',
 } as const;
 
 export type InstaPayDestinationTypeEnum = typeof InstaPayDestinationTypeEnum[keyof typeof InstaPayDestinationTypeEnum];

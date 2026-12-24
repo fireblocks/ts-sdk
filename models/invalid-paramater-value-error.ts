@@ -14,22 +14,13 @@
 
 
 
-/**
- * 
- * @export
- * @interface InvalidParamaterValueError
- */
 export interface InvalidParamaterValueError {
     /**
      * Bad request error message
-     * @type {string}
-     * @memberof InvalidParamaterValueError
      */
     'message': string;
     /**
      * Error code
-     * @type {number}
-     * @memberof InvalidParamaterValueError
      */
     'code': number;
 }

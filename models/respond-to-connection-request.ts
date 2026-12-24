@@ -14,16 +14,9 @@
 
 
 
-/**
- * 
- * @export
- * @interface RespondToConnectionRequest
- */
 export interface RespondToConnectionRequest {
     /**
      * Approval of the initiated Web3 connection.
-     * @type {boolean}
-     * @memberof RespondToConnectionRequest
      */
     'approve': boolean;
 }

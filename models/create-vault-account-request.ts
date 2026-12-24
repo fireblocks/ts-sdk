@@ -14,53 +14,40 @@
 
 
 
-/**
- * 
- * @export
- * @interface CreateVaultAccountRequest
- */
 export interface CreateVaultAccountRequest {
     /**
      * Account Name
-     * @type {string}
-     * @memberof CreateVaultAccountRequest
      */
     'name'?: string;
     /**
      * Optional - if true, the created account and all related transactions will not be shown on Fireblocks console
-     * @type {boolean}
-     * @memberof CreateVaultAccountRequest
      */
     'hiddenOnUI'?: boolean;
     /**
      * Optional - Sets a customer reference ID
-     * @type {string}
-     * @memberof CreateVaultAccountRequest
      */
     'customerRefId'?: string;
     /**
      * Optional - Sets the autoFuel property of the vault account
-     * @type {boolean}
-     * @memberof CreateVaultAccountRequest
      */
     'autoFuel'?: boolean;
     /**
      * Type of vault account. The default type will be set to MPC. If the workspace does not support the selected type, it will return an error. 
-     * @type {string}
-     * @memberof CreateVaultAccountRequest
      */
     'vaultType'?: CreateVaultAccountRequestVaultTypeEnum;
     /**
      * Applicable only when the vault account type is KEY_LINK. For MPC, this parameter will be ignored. If set to true and there are available keys, random keys will be assigned to the newly created vault account. If set to true and there are no available keys to be assigned, it will return an error. If set to false, the vault account will be created without any keys. 
-     * @type {boolean}
-     * @memberof CreateVaultAccountRequest
      */
     'autoAssign'?: boolean;
+    /**
+     * Optional - IDs of the tags to attach to the new vault account. The vault account and its tags are created together; if the tags cannot be attached, the vault account is not created.
+     */
+    'tagIds'?: Set<string> | null;
 }
 
 export const CreateVaultAccountRequestVaultTypeEnum = {
     Mpc: 'MPC',
-    KeyLink: 'KEY_LINK'
+    KeyLink: 'KEY_LINK',
 } as const;
 
 export type CreateVaultAccountRequestVaultTypeEnum = typeof CreateVaultAccountRequestVaultTypeEnum[keyof typeof CreateVaultAccountRequestVaultTypeEnum];

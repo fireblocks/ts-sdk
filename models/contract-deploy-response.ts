@@ -14,16 +14,9 @@
 
 
 
-/**
- * 
- * @export
- * @interface ContractDeployResponse
- */
 export interface ContractDeployResponse {
     /**
      * The transaction id of the deployment request
-     * @type {string}
-     * @memberof ContractDeployResponse
      */
     'txId': string;
 }

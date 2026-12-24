@@ -15,14 +15,13 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { BlockchainTransfer } from './blockchain-transfer';
+import type { BlockchainTransfer } from './blockchain-transfer';
 // May contain unused imports in some cases
 // @ts-ignore
-import { FiatTransfer } from './fiat-transfer';
+import type { FiatTransfer } from './fiat-transfer';
 
 /**
  * @type TransferReceipt
- * @export
  */
 export type TransferReceipt = { type: 'BLOCKCHAIN' } & BlockchainTransfer | { type: 'FIAT' } & FiatTransfer;
 

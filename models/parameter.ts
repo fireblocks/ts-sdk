@@ -14,41 +14,23 @@
 
 
 
-/**
- * 
- * @export
- * @interface Parameter
- */
 export interface Parameter {
     /**
      * The name of the parameter as it appears in the ABI
-     * @type {string}
-     * @memberof Parameter
      */
     'name': string;
     /**
      * The type of the parameter as it appears in the ABI
-     * @type {string}
-     * @memberof Parameter
      */
     'type': string;
     /**
      * A description of the parameter, fetched from the devdoc of this contract
-     * @type {string}
-     * @memberof Parameter
      */
     'description'?: string;
     /**
      * The internal type of the parameter as it appears in the ABI
-     * @type {string}
-     * @memberof Parameter
      */
     'internalType'?: string;
-    /**
-     * 
-     * @type {Array<Parameter>}
-     * @memberof Parameter
-     */
     'components'?: Array<Parameter>;
 }
 

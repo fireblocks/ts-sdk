@@ -16,73 +16,53 @@
 
 /**
  * Advanced SPEI payment information for Mexican bank transfers with full details
- * @export
- * @interface SpeiAdvancedPaymentInfo
  */
 export interface SpeiAdvancedPaymentInfo {
     /**
      * The payment rail type for SPEI transfers
-     * @type {string}
-     * @memberof SpeiAdvancedPaymentInfo
      */
     'rail': SpeiAdvancedPaymentInfoRailEnum;
     /**
      * The addressing system used for SPEI transfers
-     * @type {string}
-     * @memberof SpeiAdvancedPaymentInfo
      */
     'addressingSystem': SpeiAdvancedPaymentInfoAddressingSystemEnum;
     /**
      * The given name (first name) of the account holder
-     * @type {string}
-     * @memberof SpeiAdvancedPaymentInfo
      */
     'accountHolderGivenName': string;
     /**
      * The surname (last name) of the account holder
-     * @type {string}
-     * @memberof SpeiAdvancedPaymentInfo
      */
     'accountHolderSurname': string;
     /**
      * The country for the transfer (ISO 3166-1 alpha-2 code)
-     * @type {string}
-     * @memberof SpeiAdvancedPaymentInfo
      */
     'country': string;
     /**
      * The CLABE (Clave Bancaria Estandarizada) number
-     * @type {string}
-     * @memberof SpeiAdvancedPaymentInfo
      */
     'clabe': string;
     /**
      * The name of the bank
-     * @type {string}
-     * @memberof SpeiAdvancedPaymentInfo
      */
     'bankName'?: string;
     /**
      * The RFC (Registro Federal de Contribuyentes) of the beneficiary
-     * @type {string}
-     * @memberof SpeiAdvancedPaymentInfo
      */
     'beneficiaryRfc'?: string;
     /**
      * The document ID of the sender
-     * @type {string}
-     * @memberof SpeiAdvancedPaymentInfo
      */
     'senderDocumentId'?: string;
 }
 
 export const SpeiAdvancedPaymentInfoRailEnum = {
-    Spei: 'SPEI'
+    Spei: 'SPEI',
 } as const;
 
 export type SpeiAdvancedPaymentInfoRailEnum = typeof SpeiAdvancedPaymentInfoRailEnum[keyof typeof SpeiAdvancedPaymentInfoRailEnum];
 export const SpeiAdvancedPaymentInfoAddressingSystemEnum = {
-    Clabe: 'CLABE'
+    Clabe: 'CLABE',
 } as const;
 
 export type SpeiAdvancedPaymentInfoAddressingSystemEnum = typeof SpeiAdvancedPaymentInfoAddressingSystemEnum[keyof typeof SpeiAdvancedPaymentInfoAddressingSystemEnum];

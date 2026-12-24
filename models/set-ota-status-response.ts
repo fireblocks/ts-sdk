@@ -15,11 +15,10 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { SetOtaStatusResponseOneOf } from './set-ota-status-response-one-of';
+import type { SetOtaStatusResponseOneOf } from './set-ota-status-response-one-of';
 
 /**
  * @type SetOtaStatusResponse
- * @export
  */
 export type SetOtaStatusResponse = SetOtaStatusResponseOneOf | string;
 

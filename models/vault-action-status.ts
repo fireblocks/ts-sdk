@@ -14,17 +14,7 @@
 
 
 
-/**
- * 
- * @export
- * @interface VaultActionStatus
- */
 export interface VaultActionStatus {
-    /**
-     * 
-     * @type {boolean}
-     * @memberof VaultActionStatus
-     */
     'success'?: boolean;
 }
 

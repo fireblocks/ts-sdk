@@ -15,37 +15,21 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { CreateSigningKeyDtoProofOfOwnership } from './create-signing-key-dto-proof-of-ownership';
+import type { CreateSigningKeyDtoProofOfOwnership } from './create-signing-key-dto-proof-of-ownership';
 
-/**
- * 
- * @export
- * @interface CreateSigningKeyDto
- */
 export interface CreateSigningKeyDto {
     /**
      * The ID, name or label of the key specified on the customer\'s signing device.
-     * @type {string}
-     * @memberof CreateSigningKeyDto
      */
     'signingDeviceKeyId': string;
     /**
      * The signed certificate that includes the public key PEM of the signing key, signed by a validation key.
-     * @type {string}
-     * @memberof CreateSigningKeyDto
      */
     'signedCertPem': string;
     /**
      * Id of user to which this key belongs
-     * @type {string}
-     * @memberof CreateSigningKeyDto
      */
     'agentUserId': string;
-    /**
-     * 
-     * @type {CreateSigningKeyDtoProofOfOwnership}
-     * @memberof CreateSigningKeyDto
-     */
     'proofOfOwnership'?: CreateSigningKeyDtoProofOfOwnership;
 }
 

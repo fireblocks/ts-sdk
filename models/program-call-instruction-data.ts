@@ -16,8 +16,6 @@
 
 /**
  * Decoded instruction arguments. Keys and values depend on the instruction type — values may be strings, numbers, or nested objects (e.g. `args`, `accounts`, `name`).
- * @export
- * @interface ProgramCallInstructionData
  */
 export interface ProgramCallInstructionData {
     [key: string]: any;

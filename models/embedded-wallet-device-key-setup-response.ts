@@ -15,39 +15,23 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { EmbeddedWalletDeviceKeySetupResponseSetupStatusInner } from './embedded-wallet-device-key-setup-response-setup-status-inner';
+import type { EmbeddedWalletDeviceKeySetupResponseSetupStatusInner } from './embedded-wallet-device-key-setup-response-setup-status-inner';
 // May contain unused imports in some cases
 // @ts-ignore
-import { EmbeddedWalletSetUpStatus } from './embedded-wallet-set-up-status';
+import type { EmbeddedWalletSetUpStatus } from './embedded-wallet-set-up-status';
 
-/**
- * 
- * @export
- * @interface EmbeddedWalletDeviceKeySetupResponse
- */
 export interface EmbeddedWalletDeviceKeySetupResponse {
-    /**
-     * 
-     * @type {EmbeddedWalletSetUpStatus}
-     * @memberof EmbeddedWalletDeviceKeySetupResponse
-     */
     'status': EmbeddedWalletSetUpStatus;
     /**
      * deviceId
-     * @type {string}
-     * @memberof EmbeddedWalletDeviceKeySetupResponse
      */
     'deviceId': string;
     /**
      * enabled
-     * @type {boolean}
-     * @memberof EmbeddedWalletDeviceKeySetupResponse
      */
     'enabled': boolean;
     /**
      * setupStatus
-     * @type {Array<EmbeddedWalletDeviceKeySetupResponseSetupStatusInner>}
-     * @memberof EmbeddedWalletDeviceKeySetupResponse
      */
     'setupStatus': Array<EmbeddedWalletDeviceKeySetupResponseSetupStatusInner>;
 }

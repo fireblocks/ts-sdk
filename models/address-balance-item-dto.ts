@@ -14,28 +14,17 @@
 
 
 
-/**
- * 
- * @export
- * @interface AddressBalanceItemDto
- */
 export interface AddressBalanceItemDto {
     /**
      * The account address
-     * @type {string}
-     * @memberof AddressBalanceItemDto
      */
     'accountAddress': string;
     /**
      * The current balance of the account
-     * @type {string}
-     * @memberof AddressBalanceItemDto
      */
     'balance': string;
     /**
      * The timestamp when this balance was last updated
-     * @type {string}
-     * @memberof AddressBalanceItemDto
      */
     'lastUpdated': string;
 }

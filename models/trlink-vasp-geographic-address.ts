@@ -14,46 +14,29 @@
 
 
 
-/**
- * 
- * @export
- * @interface TRLinkVaspGeographicAddress
- */
 export interface TRLinkVaspGeographicAddress {
     /**
      * Complete formatted address
-     * @type {string}
-     * @memberof TRLinkVaspGeographicAddress
      */
     'formattedAddress'?: string | null;
     /**
      * Country code or name
-     * @type {string}
-     * @memberof TRLinkVaspGeographicAddress
      */
     'country'?: string | null;
     /**
      * Street name
-     * @type {string}
-     * @memberof TRLinkVaspGeographicAddress
      */
     'streetName'?: string | null;
     /**
      * Building number
-     * @type {string}
-     * @memberof TRLinkVaspGeographicAddress
      */
     'buildingNumber'?: string | null;
     /**
      * City name
-     * @type {string}
-     * @memberof TRLinkVaspGeographicAddress
      */
     'city'?: string | null;
     /**
      * Postal/ZIP code
-     * @type {string}
-     * @memberof TRLinkVaspGeographicAddress
      */
     'postalCode'?: string | null;
 }

@@ -15,55 +15,20 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { TransferOperationConfigParams } from './transfer-operation-config-params';
+import type { TransferOperationConfigParams } from './transfer-operation-config-params';
 // May contain unused imports in some cases
 // @ts-ignore
-import { TransferOperationExecutionOutput } from './transfer-operation-execution-output';
+import type { TransferOperationExecutionOutput } from './transfer-operation-execution-output';
 // May contain unused imports in some cases
 // @ts-ignore
-import { TransferOperationFailure } from './transfer-operation-failure';
+import type { TransferOperationFailure } from './transfer-operation-failure';
 
-/**
- * 
- * @export
- * @interface TransferOperationExecution
- */
 export interface TransferOperationExecution {
-    /**
-     * 
-     * @type {TransferOperationConfigParams}
-     * @memberof TransferOperationExecution
-     */
     'input': TransferOperationConfigParams;
-    /**
-     * 
-     * @type {number}
-     * @memberof TransferOperationExecution
-     */
     'startedAt': number;
-    /**
-     * 
-     * @type {TransferOperationExecutionOutput}
-     * @memberof TransferOperationExecution
-     */
     'output'?: TransferOperationExecutionOutput;
-    /**
-     * 
-     * @type {string}
-     * @memberof TransferOperationExecution
-     */
     'txId'?: string;
-    /**
-     * 
-     * @type {number}
-     * @memberof TransferOperationExecution
-     */
     'finishedAt'?: number;
-    /**
-     * 
-     * @type {TransferOperationFailure}
-     * @memberof TransferOperationExecution
-     */
     'failure'?: TransferOperationFailure;
 }
 

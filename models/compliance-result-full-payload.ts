@@ -15,66 +15,35 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { AmlRegistrationResultFullPayload } from './aml-registration-result-full-payload';
+import type { AmlRegistrationResultFullPayload } from './aml-registration-result-full-payload';
 // May contain unused imports in some cases
 // @ts-ignore
-import { ComplianceResultStatusesEnum } from './compliance-result-statuses-enum';
+import type { ComplianceResultStatusesEnum } from './compliance-result-statuses-enum';
 // May contain unused imports in some cases
 // @ts-ignore
-import { ComplianceScreeningResultFullPayload } from './compliance-screening-result-full-payload';
+import type { ComplianceScreeningResultFullPayload } from './compliance-screening-result-full-payload';
 // May contain unused imports in some cases
 // @ts-ignore
-import { TRLinkRegistrationResultFullPayload } from './trlink-registration-result-full-payload';
+import type { TRLinkRegistrationResultFullPayload } from './trlink-registration-result-full-payload';
 // May contain unused imports in some cases
 // @ts-ignore
-import { TRLinkResultFullPayload } from './trlink-result-full-payload';
+import type { TRLinkResultFullPayload } from './trlink-result-full-payload';
 
 /**
  * The result of the Compliance AML/Travel Rule screening.
- * @export
- * @interface ComplianceResultFullPayload
  */
 export interface ComplianceResultFullPayload {
-    /**
-     * 
-     * @type {ComplianceScreeningResultFullPayload}
-     * @memberof ComplianceResultFullPayload
-     */
     'aml'?: ComplianceScreeningResultFullPayload;
-    /**
-     * 
-     * @type {ComplianceScreeningResultFullPayload}
-     * @memberof ComplianceResultFullPayload
-     */
     'tr'?: ComplianceScreeningResultFullPayload;
     /**
      * The list of all results of the AML screening.
-     * @type {Array<ComplianceScreeningResultFullPayload>}
-     * @memberof ComplianceResultFullPayload
      */
     'amlList'?: Array<ComplianceScreeningResultFullPayload>;
-    /**
-     * 
-     * @type {ComplianceResultStatusesEnum}
-     * @memberof ComplianceResultFullPayload
-     */
     'status'?: ComplianceResultStatusesEnum;
-    /**
-     * 
-     * @type {AmlRegistrationResultFullPayload}
-     * @memberof ComplianceResultFullPayload
-     */
     'amlRegistration'?: AmlRegistrationResultFullPayload;
-    /**
-     * 
-     * @type {TRLinkRegistrationResultFullPayload}
-     * @memberof ComplianceResultFullPayload
-     */
     'trlinkRegistration'?: TRLinkRegistrationResultFullPayload;
     /**
      * The list of TRLink destination screening results.
-     * @type {Array<TRLinkResultFullPayload>}
-     * @memberof ComplianceResultFullPayload
      */
     'trlinkDestinations'?: Array<TRLinkResultFullPayload>;
 }

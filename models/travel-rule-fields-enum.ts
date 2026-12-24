@@ -16,8 +16,6 @@
 
 /**
  * The VASP fields to return. Pass `all` for the complete record.  Behaviour differs between the two endpoints when this parameter is omitted: Get VASP details returns the complete record, while Get All VASPs returns a six-field subset per VASP. Passing `all` returns the complete record from both.  Combining `all` with specific field names is not defined; pass either `all` alone or a list of specific names.  This list is not exhaustive. Some field names the API accepts are intentionally undocumented, and an unrecognised name causes an error.
- * @export
- * @interface TravelRuleFieldsEnum
  */
 export interface TravelRuleFieldsEnum extends Array<string> {
 }

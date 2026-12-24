@@ -15,36 +15,17 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { DestinationTransferPeerPath } from './destination-transfer-peer-path';
+import type { DestinationTransferPeerPath } from './destination-transfer-peer-path';
 
-/**
- * 
- * @export
- * @interface TransactionRequestDestination
- */
 export interface TransactionRequestDestination {
-    /**
-     * 
-     * @type {string}
-     * @memberof TransactionRequestDestination
-     */
     'amount'?: string;
-    /**
-     * 
-     * @type {DestinationTransferPeerPath}
-     * @memberof TransactionRequestDestination
-     */
     'destination'?: DestinationTransferPeerPath;
     /**
      * The ID of the travel rule message from any travel rule provider. Used for travel rule supporting functionality to associate transactions with existing travel rule messages.
-     * @type {string}
-     * @memberof TransactionRequestDestination
      */
     'travelRuleMessageId'?: string;
     /**
      * The ID for AML providers to associate the owner of funds with transactions.
-     * @type {string}
-     * @memberof TransactionRequestDestination
      */
     'customerRefId'?: string;
 }

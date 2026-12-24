@@ -14,22 +14,13 @@
 
 
 
-/**
- * 
- * @export
- * @interface AmountAndChainDescriptor
- */
 export interface AmountAndChainDescriptor {
     /**
      * The protocol identifier (e.g. \"ETH\"/\"SOL\") for summary
-     * @type {string}
-     * @memberof AmountAndChainDescriptor
      */
     'chainDescriptor': string;
     /**
      * Cryptocurrency quantity
-     * @type {string}
-     * @memberof AmountAndChainDescriptor
      */
     'amount': string;
 }

@@ -14,28 +14,17 @@
 
 
 
-/**
- * 
- * @export
- * @interface StellarRippleCreateParamsDto
- */
 export interface StellarRippleCreateParamsDto {
     /**
      * The symbol of the token
-     * @type {string}
-     * @memberof StellarRippleCreateParamsDto
      */
     'symbol': string;
     /**
      * The name of the token
-     * @type {string}
-     * @memberof StellarRippleCreateParamsDto
      */
     'name': string;
     /**
      * The address of the issuer of this token. Will be part of the identifier of this token on chain.
-     * @type {string}
-     * @memberof StellarRippleCreateParamsDto
      */
     'issuerAddress': string;
 }

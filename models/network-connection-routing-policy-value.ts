@@ -15,17 +15,16 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { CustomRoutingDest } from './custom-routing-dest';
+import type { CustomRoutingDest } from './custom-routing-dest';
 // May contain unused imports in some cases
 // @ts-ignore
-import { DefaultNetworkRoutingDest } from './default-network-routing-dest';
+import type { DefaultNetworkRoutingDest } from './default-network-routing-dest';
 // May contain unused imports in some cases
 // @ts-ignore
-import { NoneNetworkRoutingDest } from './none-network-routing-dest';
+import type { NoneNetworkRoutingDest } from './none-network-routing-dest';
 
 /**
  * @type NetworkConnectionRoutingPolicyValue
- * @export
  */
 export type NetworkConnectionRoutingPolicyValue = CustomRoutingDest | DefaultNetworkRoutingDest | NoneNetworkRoutingDest;
 

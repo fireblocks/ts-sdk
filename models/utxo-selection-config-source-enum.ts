@@ -16,14 +16,12 @@
 
 /**
  * Where the effective strategy was resolved from. `DEFAULT` means no stored row applies at this scope or any scope it inherits from - `effective.strategy` reports whichever strategy currently applies. `WORKSPACE` and `VAULT_ASSET` are stored rows.
- * @export
- * @enum {string}
  */
 
 export const UtxoSelectionConfigSourceEnum = {
     Default: 'DEFAULT',
     Workspace: 'WORKSPACE',
-    VaultAsset: 'VAULT_ASSET'
+    VaultAsset: 'VAULT_ASSET',
 } as const;
 
 export type UtxoSelectionConfigSourceEnum = typeof UtxoSelectionConfigSourceEnum[keyof typeof UtxoSelectionConfigSourceEnum];

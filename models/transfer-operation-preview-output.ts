@@ -15,37 +15,12 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { AssetAmount } from './asset-amount';
+import type { AssetAmount } from './asset-amount';
 
-/**
- * 
- * @export
- * @interface TransferOperationPreviewOutput
- */
 export interface TransferOperationPreviewOutput {
-    /**
-     * 
-     * @type {AssetAmount}
-     * @memberof TransferOperationPreviewOutput
-     */
     'amount': AssetAmount;
-    /**
-     * 
-     * @type {AssetAmount}
-     * @memberof TransferOperationPreviewOutput
-     */
     'fee': AssetAmount;
-    /**
-     * 
-     * @type {boolean}
-     * @memberof TransferOperationPreviewOutput
-     */
     'isSignRequired': boolean;
-    /**
-     * 
-     * @type {number}
-     * @memberof TransferOperationPreviewOutput
-     */
     'timeSeconds': number;
 }
 

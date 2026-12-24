@@ -14,22 +14,13 @@
 
 
 
-/**
- * 
- * @export
- * @interface CreateInternalWalletAssetRequest
- */
 export interface CreateInternalWalletAssetRequest {
     /**
      * The wallet\'s address or, for EOS wallets, the account name
-     * @type {string}
-     * @memberof CreateInternalWalletAssetRequest
      */
     'address': string;
     /**
      * for XRP wallets, the destination tag; for EOS, the memo; for the fiat providers (BLINC by BCB Group), the Bank Transfer Description
-     * @type {string}
-     * @memberof CreateInternalWalletAssetRequest
      */
     'tag'?: string;
 }

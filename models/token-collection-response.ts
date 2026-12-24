@@ -14,29 +14,9 @@
 
 
 
-/**
- * 
- * @export
- * @interface TokenCollectionResponse
- */
 export interface TokenCollectionResponse {
-    /**
-     * 
-     * @type {string}
-     * @memberof TokenCollectionResponse
-     */
     'id': string;
-    /**
-     * 
-     * @type {string}
-     * @memberof TokenCollectionResponse
-     */
     'name'?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof TokenCollectionResponse
-     */
     'symbol'?: string;
 }
 

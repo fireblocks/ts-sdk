@@ -16,8 +16,6 @@
 
 /**
  * Reason for bypassing AML screening, when applicable.
- * @export
- * @enum {string}
  */
 
 export const AmlBypassReasonEnum = {
@@ -30,7 +28,7 @@ export const AmlBypassReasonEnum = {
     BadCredentials: 'BAD_CREDENTIALS',
     ConfigurationError: 'CONFIGURATION_ERROR',
     DroppedByBlockchain: 'DROPPED_BY_BLOCKCHAIN',
-    ProcessDismissed: 'PROCESS_DISMISSED'
+    ProcessDismissed: 'PROCESS_DISMISSED',
 } as const;
 
 export type AmlBypassReasonEnum = typeof AmlBypassReasonEnum[keyof typeof AmlBypassReasonEnum];

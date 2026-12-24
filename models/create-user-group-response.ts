@@ -14,35 +14,10 @@
 
 
 
-/**
- * 
- * @export
- * @interface CreateUserGroupResponse
- */
 export interface CreateUserGroupResponse {
-    /**
-     * 
-     * @type {string}
-     * @memberof CreateUserGroupResponse
-     */
     'id'?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof CreateUserGroupResponse
-     */
     'name'?: string;
-    /**
-     * 
-     * @type {Array<string>}
-     * @memberof CreateUserGroupResponse
-     */
     'memberIds'?: Array<string>;
-    /**
-     * 
-     * @type {string}
-     * @memberof CreateUserGroupResponse
-     */
     'status'?: string;
 }
 

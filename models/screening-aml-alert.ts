@@ -15,69 +15,43 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { AlertLevelEnum } from './alert-level-enum';
+import type { AlertLevelEnum } from './alert-level-enum';
 // May contain unused imports in some cases
 // @ts-ignore
-import { ScreeningAlertExposureTypeEnum } from './screening-alert-exposure-type-enum';
+import type { ScreeningAlertExposureTypeEnum } from './screening-alert-exposure-type-enum';
 
 /**
  * AML alert information
- * @export
- * @interface ScreeningAmlAlert
  */
 export interface ScreeningAmlAlert {
-    /**
-     * 
-     * @type {AlertLevelEnum}
-     * @memberof ScreeningAmlAlert
-     */
     'alertLevel': AlertLevelEnum;
     /**
      * External identifier for the alert
-     * @type {string}
-     * @memberof ScreeningAmlAlert
      */
     'externalId': string;
     /**
      * Amount associated with the alert
-     * @type {number}
-     * @memberof ScreeningAmlAlert
      */
     'alertAmount': number;
-    /**
-     * 
-     * @type {ScreeningAlertExposureTypeEnum}
-     * @memberof ScreeningAmlAlert
-     */
     'exposureType': ScreeningAlertExposureTypeEnum;
     /**
      * Name or type of the alert
-     * @type {string}
-     * @memberof ScreeningAmlAlert
      */
     'alertName'?: string;
     /**
      * Alert category
-     * @type {string}
-     * @memberof ScreeningAmlAlert
      */
     'category'?: string;
     /**
      * Service that generated the alert
-     * @type {string}
-     * @memberof ScreeningAmlAlert
      */
     'service'?: string;
     /**
      * Recommended action based on policy
-     * @type {string}
-     * @memberof ScreeningAmlAlert
      */
     'policyAction'?: string;
     /**
      * Category identifier
-     * @type {number}
-     * @memberof ScreeningAmlAlert
      */
     'categoryId'?: number;
 }

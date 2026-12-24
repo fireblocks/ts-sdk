@@ -15,37 +15,23 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { AssetMediaAttributes } from './asset-media-attributes';
+import type { AssetMediaAttributes } from './asset-media-attributes';
 
-/**
- * 
- * @export
- * @interface AssetMedia
- */
 export interface AssetMedia {
     /**
      * Media URL
-     * @type {string}
-     * @memberof AssetMedia
      */
     'url': string;
     /**
      * Media type
-     * @type {string}
-     * @memberof AssetMedia
      */
     'type': AssetMediaTypeEnum;
-    /**
-     * 
-     * @type {AssetMediaAttributes}
-     * @memberof AssetMedia
-     */
     'attributes'?: AssetMediaAttributes;
 }
 
 export const AssetMediaTypeEnum = {
     Svgxml: 'image/svg+xml',
-    Png: 'image/png'
+    Png: 'image/png',
 } as const;
 
 export type AssetMediaTypeEnum = typeof AssetMediaTypeEnum[keyof typeof AssetMediaTypeEnum];

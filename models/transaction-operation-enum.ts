@@ -16,8 +16,6 @@
 
 /**
  * Transaction operation type
- * @export
- * @enum {string}
  */
 
 export const TransactionOperationEnum = {
@@ -34,7 +32,7 @@ export const TransactionOperationEnum = {
     RedeemFromCompound: 'REDEEM_FROM_COMPOUND',
     SupplyToCompound: 'SUPPLY_TO_COMPOUND',
     ProgramCall: 'PROGRAM_CALL',
-    Approve: 'APPROVE'
+    Approve: 'APPROVE',
 } as const;
 
 export type TransactionOperationEnum = typeof TransactionOperationEnum[keyof typeof TransactionOperationEnum];

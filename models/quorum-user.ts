@@ -15,36 +15,23 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { QuorumApprovalState } from './quorum-approval-state';
+import type { QuorumApprovalState } from './quorum-approval-state';
 
 /**
  * A user who participates in this request\'s approval quorum, and their approval state.
- * @export
- * @interface QuorumUser
  */
 export interface QuorumUser {
     /**
      * Zero-based position of this user within the `users` array. The `members` arrays elsewhere in the document reference users by this index rather than repeating the user ID.
-     * @type {number}
-     * @memberof QuorumUser
      */
     'index': number;
     /**
      * The participating user\'s ID.
-     * @type {string}
-     * @memberof QuorumUser
      */
     'userId': string;
-    /**
-     * 
-     * @type {QuorumApprovalState}
-     * @memberof QuorumUser
-     */
     'status': QuorumApprovalState;
     /**
      * Present and `true` only for the workspace owner, when this request additionally requires the owner\'s approval. Absent for every other participant.
-     * @type {boolean}
-     * @memberof QuorumUser
      */
     'isMandatoryOwner'?: boolean;
 }

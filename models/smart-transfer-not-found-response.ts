@@ -14,22 +14,13 @@
 
 
 
-/**
- * 
- * @export
- * @interface SmartTransferNotFoundResponse
- */
 export interface SmartTransferNotFoundResponse {
     /**
      * Not found error message
-     * @type {string}
-     * @memberof SmartTransferNotFoundResponse
      */
     'message': string;
     /**
      * Error code
-     * @type {string}
-     * @memberof SmartTransferNotFoundResponse
      */
     'code': string;
 }

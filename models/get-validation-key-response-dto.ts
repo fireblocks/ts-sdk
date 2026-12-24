@@ -15,24 +15,15 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { ValidationKeyDto } from './validation-key-dto';
+import type { ValidationKeyDto } from './validation-key-dto';
 
-/**
- * 
- * @export
- * @interface GetValidationKeyResponseDto
- */
 export interface GetValidationKeyResponseDto {
     /**
      * Response object for getting external validation keys.
-     * @type {Array<ValidationKeyDto>}
-     * @memberof GetValidationKeyResponseDto
      */
     'data': Array<ValidationKeyDto>;
     /**
      * The ID of the next page
-     * @type {string}
-     * @memberof GetValidationKeyResponseDto
      */
     'next'?: string;
 }

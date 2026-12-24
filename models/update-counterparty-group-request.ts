@@ -16,32 +16,22 @@
 
 /**
  * Request body for updating an existing counterparty group
- * @export
- * @interface UpdateCounterpartyGroupRequest
  */
 export interface UpdateCounterpartyGroupRequest {
     /**
      * Updated human-readable name of the group
-     * @type {string}
-     * @memberof UpdateCounterpartyGroupRequest
      */
     'name'?: string;
     /**
      * Updated description of the group
-     * @type {string}
-     * @memberof UpdateCounterpartyGroupRequest
      */
     'description'?: string;
     /**
      * Updated list of jurisdiction codes for the group
-     * @type {Array<string>}
-     * @memberof UpdateCounterpartyGroupRequest
      */
     'jurisdictionCodes'?: Array<string>;
     /**
      * Whether the counterparty group should be active
-     * @type {boolean}
-     * @memberof UpdateCounterpartyGroupRequest
      */
     'isActive'?: boolean;
 }

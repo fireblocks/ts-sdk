@@ -14,40 +14,25 @@
 
 
 
-/**
- * 
- * @export
- * @interface TRLinkAssetData
- */
 export interface TRLinkAssetData {
     /**
      * Network identifier from Fireblocks (e.g., ETH, BTC)
-     * @type {string}
-     * @memberof TRLinkAssetData
      */
     'network': string;
     /**
      * Asset ticker symbol (e.g., BTC, ETH, USDT)
-     * @type {string}
-     * @memberof TRLinkAssetData
      */
     'ticker'?: string | null;
     /**
      * CoinMarketCap unique coin ID
-     * @type {number}
-     * @memberof TRLinkAssetData
      */
     'ucid'?: number | null;
     /**
      * Contract address for tokens
-     * @type {string}
-     * @memberof TRLinkAssetData
      */
     'contractAddress'?: string | null;
     /**
      * Fireblocks asset ID
-     * @type {string}
-     * @memberof TRLinkAssetData
      */
     'id'?: string | null;
 }

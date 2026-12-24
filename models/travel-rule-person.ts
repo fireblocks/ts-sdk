@@ -15,28 +15,13 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { TravelRuleLegalPerson } from './travel-rule-legal-person';
+import type { TravelRuleLegalPerson } from './travel-rule-legal-person';
 // May contain unused imports in some cases
 // @ts-ignore
-import { TravelRuleNaturalPerson } from './travel-rule-natural-person';
+import type { TravelRuleNaturalPerson } from './travel-rule-natural-person';
 
-/**
- * 
- * @export
- * @interface TravelRulePerson
- */
 export interface TravelRulePerson {
-    /**
-     * 
-     * @type {TravelRuleNaturalPerson}
-     * @memberof TravelRulePerson
-     */
     'naturalPerson'?: TravelRuleNaturalPerson;
-    /**
-     * 
-     * @type {TravelRuleLegalPerson}
-     * @memberof TravelRulePerson
-     */
     'legalPerson'?: TravelRuleLegalPerson;
 }
 

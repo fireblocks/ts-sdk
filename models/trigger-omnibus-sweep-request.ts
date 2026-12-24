@@ -15,18 +15,11 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { OmnibusAddressAmount } from './omnibus-address-amount';
+import type { OmnibusAddressAmount } from './omnibus-address-amount';
 
-/**
- * 
- * @export
- * @interface TriggerOmnibusSweepRequest
- */
 export interface TriggerOmnibusSweepRequest {
     /**
      * The amount to sweep from each address, for a partial sweep. Omit to sweep the available balance of every deposit address. Addresses must be unique.
-     * @type {Array<OmnibusAddressAmount>}
-     * @memberof TriggerOmnibusSweepRequest
      */
     'addressesAmounts'?: Array<OmnibusAddressAmount>;
 }

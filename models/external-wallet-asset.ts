@@ -15,64 +15,19 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { ConfigChangeRequestStatus } from './config-change-request-status';
+import type { ConfigChangeRequestStatus } from './config-change-request-status';
 // May contain unused imports in some cases
 // @ts-ignore
-import { WalletAssetAdditionalInfo } from './wallet-asset-additional-info';
+import type { WalletAssetAdditionalInfo } from './wallet-asset-additional-info';
 
-/**
- * 
- * @export
- * @interface ExternalWalletAsset
- */
 export interface ExternalWalletAsset {
-    /**
-     * 
-     * @type {string}
-     * @memberof ExternalWalletAsset
-     */
     'id'?: string;
-    /**
-     * 
-     * @type {ConfigChangeRequestStatus}
-     * @memberof ExternalWalletAsset
-     */
     'status'?: ConfigChangeRequestStatus;
-    /**
-     * 
-     * @type {string}
-     * @memberof ExternalWalletAsset
-     */
     'address'?: string;
-    /**
-     * 
-     * @type {number}
-     * @memberof ExternalWalletAsset
-     */
     'balance'?: number;
-    /**
-     * 
-     * @type {number}
-     * @memberof ExternalWalletAsset
-     */
     'lockedAmount'?: number;
-    /**
-     * 
-     * @type {string}
-     * @memberof ExternalWalletAsset
-     */
     'tag'?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof ExternalWalletAsset
-     */
     'activationTime'?: string;
-    /**
-     * 
-     * @type {Array<WalletAssetAdditionalInfo>}
-     * @memberof ExternalWalletAsset
-     */
     'additionalInfo'?: Array<WalletAssetAdditionalInfo>;
 }
 

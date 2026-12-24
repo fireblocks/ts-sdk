@@ -14,22 +14,13 @@
 
 
 
-/**
- * 
- * @export
- * @interface VersionSummary
- */
 export interface VersionSummary {
     /**
      * The version hash of the cosigner
-     * @type {string}
-     * @memberof VersionSummary
      */
     'hash': string;
     /**
      * The name of the version
-     * @type {string}
-     * @memberof VersionSummary
      */
     'name'?: string;
 }

@@ -16,8 +16,6 @@
 
 /**
  * The type of the parameter
- * @export
- * @enum {string}
  */
 
 export const IdlType = {
@@ -38,7 +36,7 @@ export const IdlType = {
     I256: 'i256',
     Bytes: 'bytes',
     String: 'string',
-    Pubkey: 'pubkey'
+    Pubkey: 'pubkey',
 } as const;
 
 export type IdlType = typeof IdlType[keyof typeof IdlType];

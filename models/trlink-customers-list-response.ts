@@ -15,13 +15,8 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { TRLinkCustomerResponse } from './trlink-customer-response';
+import type { TRLinkCustomerResponse } from './trlink-customer-response';
 
-/**
- * 
- * @export
- * @interface TRLinkCustomersListResponse
- */
 export interface TRLinkCustomersListResponse extends Array<TRLinkCustomerResponse> {
 }
 

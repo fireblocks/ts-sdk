@@ -16,50 +16,31 @@
 
 /**
  * Legal entity details for a blockchain address.
- * @export
- * @interface AddressRegistryLegalEntity
  */
 export interface AddressRegistryLegalEntity {
     /**
      * Indicates whether LEI (Legal Entity Identifier) data is available for this address from a verified public registry. A value of `false` means no LEI record was found.
-     * @type {boolean}
-     * @memberof AddressRegistryLegalEntity
      */
     'leiData': boolean;
     /**
      * Legal entity display name.
-     * @type {string}
-     * @memberof AddressRegistryLegalEntity
      */
     'entityName': string;
     /**
      * Jurisdiction (e.g. ISO 3166-1 alpha-2 country code).
-     * @type {string}
-     * @memberof AddressRegistryLegalEntity
      */
     'jurisdiction': string;
     /**
      * Legal Entity Identifier when available. Empty when `leiData` is `false`.
-     * @type {string}
-     * @memberof AddressRegistryLegalEntity
      */
     'lei': string;
-    /**
-     * 
-     * @type {Array<string>}
-     * @memberof AddressRegistryLegalEntity
-     */
     'travelRuleProviders': Array<string>;
     /**
      * Travel Rule contact email when available.
-     * @type {string}
-     * @memberof AddressRegistryLegalEntity
      */
     'email': string;
     /**
      * Whether the caller can currently create a Proof of Ownership PDF for this address (`POST /v1/address_registry/proof_of_ownership_exports`).
-     * @type {boolean}
-     * @memberof AddressRegistryLegalEntity
      */
     'proofOfOwnershipAvailable': boolean;
 }

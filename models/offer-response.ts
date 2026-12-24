@@ -15,41 +15,40 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { DtccOnboardingRejectPayload } from './dtcc-onboarding-reject-payload';
+import type { DtccOnboardingRejectPayload } from './dtcc-onboarding-reject-payload';
 // May contain unused imports in some cases
 // @ts-ignore
-import { OfferResponseAllocationAccept } from './offer-response-allocation-accept';
+import type { OfferResponseAllocationAccept } from './offer-response-allocation-accept';
 // May contain unused imports in some cases
 // @ts-ignore
-import { OfferResponseAllocationReject } from './offer-response-allocation-reject';
+import type { OfferResponseAllocationReject } from './offer-response-allocation-reject';
 // May contain unused imports in some cases
 // @ts-ignore
-import { OfferResponseAllocationWithdraw } from './offer-response-allocation-withdraw';
+import type { OfferResponseAllocationWithdraw } from './offer-response-allocation-withdraw';
 // May contain unused imports in some cases
 // @ts-ignore
-import { OfferResponseDtccOnboardingAccept } from './offer-response-dtcc-onboarding-accept';
+import type { OfferResponseDtccOnboardingAccept } from './offer-response-dtcc-onboarding-accept';
 // May contain unused imports in some cases
 // @ts-ignore
-import { OfferResponseDtccOnboardingReject } from './offer-response-dtcc-onboarding-reject';
+import type { OfferResponseDtccOnboardingReject } from './offer-response-dtcc-onboarding-reject';
 // May contain unused imports in some cases
 // @ts-ignore
-import { OfferResponseTradewebAccept } from './offer-response-tradeweb-accept';
+import type { OfferResponseTradewebAccept } from './offer-response-tradeweb-accept';
 // May contain unused imports in some cases
 // @ts-ignore
-import { OfferResponseTradewebReject } from './offer-response-tradeweb-reject';
+import type { OfferResponseTradewebReject } from './offer-response-tradeweb-reject';
 // May contain unused imports in some cases
 // @ts-ignore
-import { OfferResponseTransferAccept } from './offer-response-transfer-accept';
+import type { OfferResponseTransferAccept } from './offer-response-transfer-accept';
 // May contain unused imports in some cases
 // @ts-ignore
-import { OfferResponseTransferReject } from './offer-response-transfer-reject';
+import type { OfferResponseTransferReject } from './offer-response-transfer-reject';
 // May contain unused imports in some cases
 // @ts-ignore
-import { OfferResponseTransferWithdraw } from './offer-response-transfer-withdraw';
+import type { OfferResponseTransferWithdraw } from './offer-response-transfer-withdraw';
 
 /**
  * @type OfferResponse
- * @export
  */
 export type OfferResponse = { responseType: 'ALLOCATION_ACCEPT' } & OfferResponseAllocationAccept | { responseType: 'ALLOCATION_REJECT' } & OfferResponseAllocationReject | { responseType: 'ALLOCATION_WITHDRAW' } & OfferResponseAllocationWithdraw | { responseType: 'DTCC_END_INVESTOR_ONBOARDING_ACCEPT' } & OfferResponseDtccOnboardingAccept | { responseType: 'DTCC_END_INVESTOR_ONBOARDING_REJECT' } & OfferResponseDtccOnboardingReject | { responseType: 'TRADEWEB_COSIGNING_DELEGATION_ACCEPT' } & OfferResponseTradewebAccept | { responseType: 'TRADEWEB_COSIGNING_DELEGATION_REJECT' } & OfferResponseTradewebReject | { responseType: 'TRANSFER_ACCEPT' } & OfferResponseTransferAccept | { responseType: 'TRANSFER_REJECT' } & OfferResponseTransferReject | { responseType: 'TRANSFER_WITHDRAW' } & OfferResponseTransferWithdraw;
 

@@ -15,25 +15,16 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { ApprovalApiPublicKey } from './approval-api-public-key';
+import type { ApprovalApiPublicKey } from './approval-api-public-key';
 
 /**
  * The approval API key to register.
- * @export
- * @interface RegisterApprovalApiKeyRequest
  */
 export interface RegisterApprovalApiKeyRequest {
     /**
      * A human-readable label for the key.
-     * @type {string}
-     * @memberof RegisterApprovalApiKeyRequest
      */
     'name': string;
-    /**
-     * 
-     * @type {ApprovalApiPublicKey}
-     * @memberof RegisterApprovalApiKeyRequest
-     */
     'approvalApiPublicKey': ApprovalApiPublicKey;
 }
 

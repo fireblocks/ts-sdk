@@ -14,16 +14,9 @@
 
 
 
-/**
- * 
- * @export
- * @interface AccessRegistrySummaryResponse
- */
 export interface AccessRegistrySummaryResponse {
     /**
      * The total number of active addresses in the access registry
-     * @type {number}
-     * @memberof AccessRegistrySummaryResponse
      */
     'totalActiveAddresses': number;
 }

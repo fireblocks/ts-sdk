@@ -22,19 +22,18 @@ import { convertToFireblocksResponse } from "../response/fireblocksResponse";
 import { URL, URLSearchParams } from 'url';
 // Some imports not used depending on template conditions
 // @ts-ignore
-import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction } from '../common';
+import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction, replaceWithSerializableTypeIfNeeded } from '../common';
 import { assertParamExistsAndNotEmpty } from '../utils/validation_utils';
 // @ts-ignore
-import { BASE_PATH, COLLECTION_FORMATS, RequestArgs, BaseAPI, RequiredError, operationServerMap } from '../base';
+import { BASE_PATH, COLLECTION_FORMATS, type RequestArgs, BaseAPI, RequiredError, operationServerMap } from '../base';
 // @ts-ignore
-import { GetOtaStatusResponse } from '../models';
+import type { GetOtaStatusResponse } from '../models';
 // @ts-ignore
-import { SetOtaStatusRequest } from '../models';
+import type { SetOtaStatusRequest } from '../models';
 // @ts-ignore
-import { SetOtaStatusResponse } from '../models';
+import type { SetOtaStatusResponse } from '../models';
 /**
  * OTAApi - axios parameter creator
- * @export
  */
 export const OTAApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
@@ -61,8 +60,8 @@ export const OTAApiAxiosParamCreator = function (configuration?: Configuration) 
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -98,14 +97,12 @@ export const OTAApiAxiosParamCreator = function (configuration?: Configuration) 
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -121,7 +118,6 @@ export const OTAApiAxiosParamCreator = function (configuration?: Configuration) 
 
 /**
  * OTAApi - functional programming interface
- * @export
  */
 export const OTAApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = OTAApiAxiosParamCreator(configuration)
@@ -157,7 +153,6 @@ export const OTAApiFp = function(configuration?: Configuration) {
 
 /**
  * OTAApi - factory interface
- * @export
  */
 export const OTAApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = OTAApiFp(configuration)
@@ -186,30 +181,18 @@ export const OTAApiFactory = function (configuration?: Configuration, basePath?:
 
 /**
  * Request parameters for setOtaStatus operation in OTAApi.
- * @export
- * @interface OTAApiSetOtaStatusRequest
  */
 export interface OTAApiSetOtaStatusRequest {
-    /**
-     * 
-     * @type {SetOtaStatusRequest}
-     * @memberof OTAApiSetOtaStatus
-     */
     readonly setOtaStatusRequest: SetOtaStatusRequest
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof OTAApiSetOtaStatus
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * OTAApi - object-oriented interface
- * @export
- * @class OTAApi
- * @extends {BaseAPI}
  */
 export class OTAApi extends BaseAPI {
     /**
@@ -217,7 +200,6 @@ export class OTAApi extends BaseAPI {
      * @summary Returns current OTA status
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof OTAApi
      */
     public getOtaStatus() {
         return OTAApiFp(this.configuration).getOtaStatus().then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -229,7 +211,6 @@ export class OTAApi extends BaseAPI {
      * @param {OTAApiSetOtaStatusRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof OTAApi
      */
     public setOtaStatus(requestParameters: OTAApiSetOtaStatusRequest) {
         return OTAApiFp(this.configuration).setOtaStatus(requestParameters.setOtaStatusRequest, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);

@@ -15,31 +15,11 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { OneTimeAddressPeerType } from './one-time-address-peer-type';
+import type { OneTimeAddressPeerType } from './one-time-address-peer-type';
 
-/**
- * 
- * @export
- * @interface OneTimeAddressReference
- */
 export interface OneTimeAddressReference {
-    /**
-     * 
-     * @type {OneTimeAddressPeerType}
-     * @memberof OneTimeAddressReference
-     */
     'type': OneTimeAddressPeerType;
-    /**
-     * 
-     * @type {string}
-     * @memberof OneTimeAddressReference
-     */
     'address': string;
-    /**
-     * 
-     * @type {string}
-     * @memberof OneTimeAddressReference
-     */
     'tag'?: string;
 }
 

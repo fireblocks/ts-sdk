@@ -15,30 +15,22 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { TravelRulePerson } from './travel-rule-person';
+import type { TravelRulePerson } from './travel-rule-person';
 
 /**
  * Personal identifiable information related to the transaction
- * @export
- * @interface TravelRulePiiIVMS
  */
 export interface TravelRulePiiIVMS {
     /**
      * Information about the originator of the transaction
-     * @type {Array<TravelRulePerson>}
-     * @memberof TravelRulePiiIVMS
      */
     'originatorPersons'?: Array<TravelRulePerson>;
     /**
      * Information about the beneficiary of the transaction
-     * @type {Array<TravelRulePerson>}
-     * @memberof TravelRulePiiIVMS
      */
     'beneficiaryPersons'?: Array<TravelRulePerson>;
     /**
      * Beneficiary account number. The value must be encrypted.
-     * @type {Array<string>}
-     * @memberof TravelRulePiiIVMS
      */
     'accountNumber'?: Array<string>;
 }

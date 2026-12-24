@@ -15,13 +15,8 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { AssetTypeResponse } from './asset-type-response';
+import type { AssetTypeResponse } from './asset-type-response';
 
-/**
- * 
- * @export
- * @interface GetSupportedAssetsResponse
- */
 export interface GetSupportedAssetsResponse extends Array<AssetTypeResponse> {
 }
 

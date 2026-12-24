@@ -15,25 +15,10 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { TransferOperationExecutionParamsExecutionParams } from './transfer-operation-execution-params-execution-params';
+import type { TransferOperationExecutionParamsExecutionParams } from './transfer-operation-execution-params-execution-params';
 
-/**
- * 
- * @export
- * @interface TransferOperationExecutionParams
- */
 export interface TransferOperationExecutionParams {
-    /**
-     * 
-     * @type {string}
-     * @memberof TransferOperationExecutionParams
-     */
     'configOperationId': string;
-    /**
-     * 
-     * @type {TransferOperationExecutionParamsExecutionParams}
-     * @memberof TransferOperationExecutionParams
-     */
     'executionParams'?: TransferOperationExecutionParamsExecutionParams;
 }
 

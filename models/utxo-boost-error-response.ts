@@ -15,15 +15,14 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { UtxoBoostErrorResponseOneOf } from './utxo-boost-error-response-one-of';
+import type { UtxoBoostErrorResponseOneOf } from './utxo-boost-error-response-one-of';
 // May contain unused imports in some cases
 // @ts-ignore
-import { UtxoBoostTransactionResponse } from './utxo-boost-transaction-response';
+import type { UtxoBoostTransactionResponse } from './utxo-boost-transaction-response';
 
 /**
  * @type UtxoBoostErrorResponse
  * A refused boost (boostStatus says why, with the figures needed to retry) or a malformed request (a message, with no boostStatus).
- * @export
  */
 export type UtxoBoostErrorResponse = UtxoBoostErrorResponseOneOf | UtxoBoostTransactionResponse;
 

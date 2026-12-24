@@ -14,17 +14,7 @@
 
 
 
-/**
- * 
- * @export
- * @interface PreScreening
- */
 export interface PreScreening {
-    /**
-     * 
-     * @type {boolean}
-     * @memberof PreScreening
-     */
     'enabled': boolean;
 }
 

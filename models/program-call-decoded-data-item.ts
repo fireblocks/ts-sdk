@@ -15,31 +15,20 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { ProgramCallInstructionData } from './program-call-instruction-data';
+import type { ProgramCallInstructionData } from './program-call-instruction-data';
 
 /**
  * A single decoded Solana instruction from a PROGRAM_CALL transaction.
- * @export
- * @interface ProgramCallDecodedDataItem
  */
 export interface ProgramCallDecodedDataItem {
     /**
      * The on-chain program address that owns this instruction.
-     * @type {string}
-     * @memberof ProgramCallDecodedDataItem
      */
     'programId': string;
     /**
      * Human-readable program name (e.g. `SystemProgram`, `ComputeBudget`).
-     * @type {string}
-     * @memberof ProgramCallDecodedDataItem
      */
     'programName': string;
-    /**
-     * 
-     * @type {ProgramCallInstructionData}
-     * @memberof ProgramCallDecodedDataItem
-     */
     'instructionData': ProgramCallInstructionData;
 }
 

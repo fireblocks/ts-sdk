@@ -15,28 +15,16 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { ScreeningPolicyAmountRange } from './screening-policy-amount-range';
+import type { ScreeningPolicyAmountRange } from './screening-policy-amount-range';
 // May contain unused imports in some cases
 // @ts-ignore
-import { ScreeningPolicyCurrency } from './screening-policy-currency';
+import type { ScreeningPolicyCurrency } from './screening-policy-currency';
 
 /**
  * Amount specification with range and currency type (screening policy rules – BYORK, TRLink, etc.)
- * @export
- * @interface ScreeningPolicyAmount
  */
 export interface ScreeningPolicyAmount {
-    /**
-     * 
-     * @type {ScreeningPolicyAmountRange}
-     * @memberof ScreeningPolicyAmount
-     */
     'range': ScreeningPolicyAmountRange;
-    /**
-     * 
-     * @type {ScreeningPolicyCurrency}
-     * @memberof ScreeningPolicyAmount
-     */
     'currency': ScreeningPolicyCurrency;
 }
 

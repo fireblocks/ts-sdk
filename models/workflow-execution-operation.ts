@@ -15,35 +15,34 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { DisbursementOperationExecution } from './disbursement-operation-execution';
+import type { DisbursementOperationExecution } from './disbursement-operation-execution';
 // May contain unused imports in some cases
 // @ts-ignore
-import { DisbursementOperationPreview } from './disbursement-operation-preview';
+import type { DisbursementOperationPreview } from './disbursement-operation-preview';
 // May contain unused imports in some cases
 // @ts-ignore
-import { DisbursementOperationType } from './disbursement-operation-type';
+import type { DisbursementOperationType } from './disbursement-operation-type';
 // May contain unused imports in some cases
 // @ts-ignore
-import { DisbursementValidationFailure } from './disbursement-validation-failure';
+import type { DisbursementValidationFailure } from './disbursement-validation-failure';
 // May contain unused imports in some cases
 // @ts-ignore
-import { ExecutionConversionOperation } from './execution-conversion-operation';
+import type { ExecutionConversionOperation } from './execution-conversion-operation';
 // May contain unused imports in some cases
 // @ts-ignore
-import { ExecutionDisbursementOperation } from './execution-disbursement-operation';
+import type { ExecutionDisbursementOperation } from './execution-disbursement-operation';
 // May contain unused imports in some cases
 // @ts-ignore
-import { ExecutionOperationStatus } from './execution-operation-status';
+import type { ExecutionOperationStatus } from './execution-operation-status';
 // May contain unused imports in some cases
 // @ts-ignore
-import { ExecutionScreeningOperation } from './execution-screening-operation';
+import type { ExecutionScreeningOperation } from './execution-screening-operation';
 // May contain unused imports in some cases
 // @ts-ignore
-import { ExecutionTransferOperation } from './execution-transfer-operation';
+import type { ExecutionTransferOperation } from './execution-transfer-operation';
 
 /**
  * @type WorkflowExecutionOperation
- * @export
  */
 export type WorkflowExecutionOperation = ExecutionConversionOperation | ExecutionDisbursementOperation | ExecutionScreeningOperation | ExecutionTransferOperation;
 

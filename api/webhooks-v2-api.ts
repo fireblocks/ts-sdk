@@ -22,85 +22,84 @@ import { convertToFireblocksResponse } from "../response/fireblocksResponse";
 import { URL, URLSearchParams } from 'url';
 // Some imports not used depending on template conditions
 // @ts-ignore
-import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction } from '../common';
+import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction, replaceWithSerializableTypeIfNeeded } from '../common';
 import { assertParamExistsAndNotEmpty } from '../utils/validation_utils';
 // @ts-ignore
-import { BASE_PATH, COLLECTION_FORMATS, RequestArgs, BaseAPI, RequiredError, operationServerMap } from '../base';
+import { BASE_PATH, COLLECTION_FORMATS, type RequestArgs, BaseAPI, RequiredError, operationServerMap } from '../base';
 // @ts-ignore
-import { CreateWebhookCustomHeadersRequest } from '../models';
+import type { CreateWebhookCustomHeadersRequest } from '../models';
 // @ts-ignore
-import { CreateWebhookMtlsConfigRequest } from '../models';
+import type { CreateWebhookMtlsConfigRequest } from '../models';
 // @ts-ignore
-import { CreateWebhookOauthRequest } from '../models';
+import type { CreateWebhookOauthRequest } from '../models';
 // @ts-ignore
-import { CreateWebhookRequest } from '../models';
+import type { CreateWebhookRequest } from '../models';
 // @ts-ignore
-import { DeleteWebhookCustomHeadersResponse } from '../models';
+import type { DeleteWebhookCustomHeadersResponse } from '../models';
 // @ts-ignore
-import { DeleteWebhookMtlsConfigResponse } from '../models';
+import type { DeleteWebhookMtlsConfigResponse } from '../models';
 // @ts-ignore
-import { DeleteWebhookOauthResponse } from '../models';
+import type { DeleteWebhookOauthResponse } from '../models';
 // @ts-ignore
-import { ErrorSchema } from '../models';
+import type { ErrorSchema } from '../models';
 // @ts-ignore
-import { NotificationAttemptsPaginatedResponse } from '../models';
+import type { NotificationAttemptsPaginatedResponse } from '../models';
 // @ts-ignore
-import { NotificationPaginatedResponse } from '../models';
+import type { NotificationPaginatedResponse } from '../models';
 // @ts-ignore
-import { NotificationStatus } from '../models';
+import type { NotificationStatus } from '../models';
 // @ts-ignore
-import { NotificationWithData } from '../models';
+import type { NotificationWithData } from '../models';
 // @ts-ignore
-import { ResendByQueryRequest } from '../models';
+import type { ResendByQueryRequest } from '../models';
 // @ts-ignore
-import { ResendByQueryResponse } from '../models';
+import type { ResendByQueryResponse } from '../models';
 // @ts-ignore
-import { ResendFailedNotificationsJobStatusResponse } from '../models';
+import type { ResendFailedNotificationsJobStatusResponse } from '../models';
 // @ts-ignore
-import { ResendFailedNotificationsRequest } from '../models';
+import type { ResendFailedNotificationsRequest } from '../models';
 // @ts-ignore
-import { ResendFailedNotificationsResponse } from '../models';
+import type { ResendFailedNotificationsResponse } from '../models';
 // @ts-ignore
-import { ResendNotificationsByResourceIdRequest } from '../models';
+import type { ResendNotificationsByResourceIdRequest } from '../models';
 // @ts-ignore
-import { RevokeWebhookOauthKeyRequest } from '../models';
+import type { RevokeWebhookOauthKeyRequest } from '../models';
 // @ts-ignore
-import { RevokeWebhookOauthKeyResponse } from '../models';
+import type { RevokeWebhookOauthKeyResponse } from '../models';
 // @ts-ignore
-import { RotateWebhookOauthKeyResponse } from '../models';
+import type { RotateWebhookOauthKeyResponse } from '../models';
 // @ts-ignore
-import { UpdateWebhookCustomHeadersRequest } from '../models';
+import type { UpdateWebhookCustomHeadersRequest } from '../models';
 // @ts-ignore
-import { UpdateWebhookMtlsConfigRequest } from '../models';
+import type { UpdateWebhookMtlsConfigRequest } from '../models';
 // @ts-ignore
-import { UpdateWebhookOauthRequest } from '../models';
+import type { UpdateWebhookOauthRequest } from '../models';
 // @ts-ignore
-import { UpdateWebhookRequest } from '../models';
+import type { UpdateWebhookRequest } from '../models';
 // @ts-ignore
-import { Webhook } from '../models';
+import type { Webhook } from '../models';
 // @ts-ignore
-import { WebhookCustomHeadersSet } from '../models';
+import type { WebhookCustomHeadersSet } from '../models';
 // @ts-ignore
-import { WebhookCustomHeadersSetList } from '../models';
+import type { WebhookCustomHeadersSetList } from '../models';
 // @ts-ignore
-import { WebhookEvent } from '../models';
+import type { WebhookEvent } from '../models';
 // @ts-ignore
-import { WebhookMetric } from '../models';
+import type { WebhookMetric } from '../models';
 // @ts-ignore
-import { WebhookMtlsConfig } from '../models';
+import type { WebhookMtlsConfig } from '../models';
 // @ts-ignore
-import { WebhookMtlsConfigsList } from '../models';
+import type { WebhookMtlsConfigsList } from '../models';
 // @ts-ignore
-import { WebhookMtlsCsrResponse } from '../models';
+import type { WebhookMtlsCsrResponse } from '../models';
 // @ts-ignore
-import { WebhookOauthCredentials } from '../models';
+import type { WebhookOauthCredentials } from '../models';
 // @ts-ignore
-import { WebhookOauthList } from '../models';
+import type { WebhookOauthList } from '../models';
 // @ts-ignore
-import { WebhookPaginatedResponse } from '../models';
+import type { WebhookPaginatedResponse } from '../models';
 /**
  * WebhooksV2Api - axios parameter creator
- * @export
  */
 export const WebhooksV2ApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
@@ -130,14 +129,12 @@ export const WebhooksV2ApiAxiosParamCreator = function (configuration?: Configur
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -174,14 +171,12 @@ export const WebhooksV2ApiAxiosParamCreator = function (configuration?: Configur
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -218,14 +213,12 @@ export const WebhooksV2ApiAxiosParamCreator = function (configuration?: Configur
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -262,14 +255,12 @@ export const WebhooksV2ApiAxiosParamCreator = function (configuration?: Configur
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -290,7 +281,7 @@ export const WebhooksV2ApiAxiosParamCreator = function (configuration?: Configur
         deleteWebhook: async (webhookId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             assertParamExistsAndNotEmpty('deleteWebhook', 'webhookId', webhookId)
             const localVarPath = `/webhooks/{webhookId}`
-                .replace(`{${"webhookId"}}`, encodeURIComponent(String(webhookId)));
+                .replace('{webhookId}', encodeURIComponent(String(webhookId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -306,8 +297,8 @@ export const WebhooksV2ApiAxiosParamCreator = function (configuration?: Configur
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -328,7 +319,7 @@ export const WebhooksV2ApiAxiosParamCreator = function (configuration?: Configur
         deleteWebhookCustomHeaders: async (webhookCustomHeadersId: string, forceDelete?: boolean, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             assertParamExistsAndNotEmpty('deleteWebhookCustomHeaders', 'webhookCustomHeadersId', webhookCustomHeadersId)
             const localVarPath = `/webhooks_settings/custom_headers/{webhookCustomHeadersId}`
-                .replace(`{${"webhookCustomHeadersId"}}`, encodeURIComponent(String(webhookCustomHeadersId)));
+                .replace('{webhookCustomHeadersId}', encodeURIComponent(String(webhookCustomHeadersId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -348,8 +339,8 @@ export const WebhooksV2ApiAxiosParamCreator = function (configuration?: Configur
                 localVarQueryParameter['forceDelete'] = forceDelete;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -370,7 +361,7 @@ export const WebhooksV2ApiAxiosParamCreator = function (configuration?: Configur
         deleteWebhookMtlsConfig: async (webhookMtlsId: string, forceDelete?: boolean, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             assertParamExistsAndNotEmpty('deleteWebhookMtlsConfig', 'webhookMtlsId', webhookMtlsId)
             const localVarPath = `/webhooks_settings/mtls/{webhookMtlsId}`
-                .replace(`{${"webhookMtlsId"}}`, encodeURIComponent(String(webhookMtlsId)));
+                .replace('{webhookMtlsId}', encodeURIComponent(String(webhookMtlsId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -390,8 +381,8 @@ export const WebhooksV2ApiAxiosParamCreator = function (configuration?: Configur
                 localVarQueryParameter['forceDelete'] = forceDelete;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -412,7 +403,7 @@ export const WebhooksV2ApiAxiosParamCreator = function (configuration?: Configur
         deleteWebhookOauth: async (webhookOauthId: string, forceDelete?: boolean, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             assertParamExistsAndNotEmpty('deleteWebhookOauth', 'webhookOauthId', webhookOauthId)
             const localVarPath = `/webhooks_settings/oauth/{webhookOauthId}`
-                .replace(`{${"webhookOauthId"}}`, encodeURIComponent(String(webhookOauthId)));
+                .replace('{webhookOauthId}', encodeURIComponent(String(webhookOauthId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -432,8 +423,8 @@ export const WebhooksV2ApiAxiosParamCreator = function (configuration?: Configur
                 localVarQueryParameter['forceDelete'] = forceDelete;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -455,8 +446,8 @@ export const WebhooksV2ApiAxiosParamCreator = function (configuration?: Configur
             assertParamExistsAndNotEmpty('getMetrics', 'webhookId', webhookId)
             assertParamExistsAndNotEmpty('getMetrics', 'metricName', metricName)
             const localVarPath = `/webhooks/{webhookId}/metrics/{metricName}`
-                .replace(`{${"webhookId"}}`, encodeURIComponent(String(webhookId)))
-                .replace(`{${"metricName"}}`, encodeURIComponent(String(metricName)));
+                .replace('{webhookId}', encodeURIComponent(String(webhookId)))
+                .replace('{metricName}', encodeURIComponent(String(metricName)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -472,8 +463,8 @@ export const WebhooksV2ApiAxiosParamCreator = function (configuration?: Configur
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -511,8 +502,8 @@ export const WebhooksV2ApiAxiosParamCreator = function (configuration?: Configur
                 localVarQueryParameter['keyAlgorithm'] = keyAlgorithm;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -535,8 +526,8 @@ export const WebhooksV2ApiAxiosParamCreator = function (configuration?: Configur
             assertParamExistsAndNotEmpty('getNotification', 'webhookId', webhookId)
             assertParamExistsAndNotEmpty('getNotification', 'notificationId', notificationId)
             const localVarPath = `/webhooks/{webhookId}/notifications/{notificationId}`
-                .replace(`{${"webhookId"}}`, encodeURIComponent(String(webhookId)))
-                .replace(`{${"notificationId"}}`, encodeURIComponent(String(notificationId)));
+                .replace('{webhookId}', encodeURIComponent(String(webhookId)))
+                .replace('{notificationId}', encodeURIComponent(String(notificationId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -556,8 +547,8 @@ export const WebhooksV2ApiAxiosParamCreator = function (configuration?: Configur
                 localVarQueryParameter['includeData'] = includeData;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -581,8 +572,8 @@ export const WebhooksV2ApiAxiosParamCreator = function (configuration?: Configur
             assertParamExistsAndNotEmpty('getNotificationAttempts', 'webhookId', webhookId)
             assertParamExistsAndNotEmpty('getNotificationAttempts', 'notificationId', notificationId)
             const localVarPath = `/webhooks/{webhookId}/notifications/{notificationId}/attempts`
-                .replace(`{${"webhookId"}}`, encodeURIComponent(String(webhookId)))
-                .replace(`{${"notificationId"}}`, encodeURIComponent(String(notificationId)));
+                .replace('{webhookId}', encodeURIComponent(String(webhookId)))
+                .replace('{notificationId}', encodeURIComponent(String(notificationId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -606,8 +597,8 @@ export const WebhooksV2ApiAxiosParamCreator = function (configuration?: Configur
                 localVarQueryParameter['pageSize'] = pageSize;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -636,7 +627,7 @@ export const WebhooksV2ApiAxiosParamCreator = function (configuration?: Configur
         getNotifications: async (webhookId: string, order?: GetNotificationsOrderEnum, sortBy?: GetNotificationsSortByEnum, pageCursor?: string, pageSize?: number, startTime?: number, endTime?: number, statuses?: Array<NotificationStatus>, events?: Array<WebhookEvent>, resourceId?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             assertParamExistsAndNotEmpty('getNotifications', 'webhookId', webhookId)
             const localVarPath = `/webhooks/{webhookId}/notifications`
-                .replace(`{${"webhookId"}}`, encodeURIComponent(String(webhookId)));
+                .replace('{webhookId}', encodeURIComponent(String(webhookId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -688,8 +679,8 @@ export const WebhooksV2ApiAxiosParamCreator = function (configuration?: Configur
                 localVarQueryParameter['resourceId'] = resourceId;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -711,8 +702,8 @@ export const WebhooksV2ApiAxiosParamCreator = function (configuration?: Configur
             assertParamExistsAndNotEmpty('getResendByQueryJobStatus', 'webhookId', webhookId)
             assertParamExistsAndNotEmpty('getResendByQueryJobStatus', 'jobId', jobId)
             const localVarPath = `/webhooks/{webhookId}/notifications/resend_by_query/jobs/{jobId}`
-                .replace(`{${"webhookId"}}`, encodeURIComponent(String(webhookId)))
-                .replace(`{${"jobId"}}`, encodeURIComponent(String(jobId)));
+                .replace('{webhookId}', encodeURIComponent(String(webhookId)))
+                .replace('{jobId}', encodeURIComponent(String(jobId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -728,8 +719,8 @@ export const WebhooksV2ApiAxiosParamCreator = function (configuration?: Configur
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -751,8 +742,8 @@ export const WebhooksV2ApiAxiosParamCreator = function (configuration?: Configur
             assertParamExistsAndNotEmpty('getResendJobStatus', 'webhookId', webhookId)
             assertParamExistsAndNotEmpty('getResendJobStatus', 'jobId', jobId)
             const localVarPath = `/webhooks/{webhookId}/notifications/resend_failed/jobs/{jobId}`
-                .replace(`{${"webhookId"}}`, encodeURIComponent(String(webhookId)))
-                .replace(`{${"jobId"}}`, encodeURIComponent(String(jobId)));
+                .replace('{webhookId}', encodeURIComponent(String(webhookId)))
+                .replace('{jobId}', encodeURIComponent(String(jobId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -768,8 +759,8 @@ export const WebhooksV2ApiAxiosParamCreator = function (configuration?: Configur
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -789,7 +780,7 @@ export const WebhooksV2ApiAxiosParamCreator = function (configuration?: Configur
         getWebhook: async (webhookId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             assertParamExistsAndNotEmpty('getWebhook', 'webhookId', webhookId)
             const localVarPath = `/webhooks/{webhookId}`
-                .replace(`{${"webhookId"}}`, encodeURIComponent(String(webhookId)));
+                .replace('{webhookId}', encodeURIComponent(String(webhookId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -805,8 +796,8 @@ export const WebhooksV2ApiAxiosParamCreator = function (configuration?: Configur
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -826,7 +817,7 @@ export const WebhooksV2ApiAxiosParamCreator = function (configuration?: Configur
         getWebhookCustomHeaders: async (webhookCustomHeadersId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             assertParamExistsAndNotEmpty('getWebhookCustomHeaders', 'webhookCustomHeadersId', webhookCustomHeadersId)
             const localVarPath = `/webhooks_settings/custom_headers/{webhookCustomHeadersId}`
-                .replace(`{${"webhookCustomHeadersId"}}`, encodeURIComponent(String(webhookCustomHeadersId)));
+                .replace('{webhookCustomHeadersId}', encodeURIComponent(String(webhookCustomHeadersId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -842,8 +833,8 @@ export const WebhooksV2ApiAxiosParamCreator = function (configuration?: Configur
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -876,8 +867,8 @@ export const WebhooksV2ApiAxiosParamCreator = function (configuration?: Configur
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -897,7 +888,7 @@ export const WebhooksV2ApiAxiosParamCreator = function (configuration?: Configur
         getWebhookMtlsConfig: async (webhookMtlsId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             assertParamExistsAndNotEmpty('getWebhookMtlsConfig', 'webhookMtlsId', webhookMtlsId)
             const localVarPath = `/webhooks_settings/mtls/{webhookMtlsId}`
-                .replace(`{${"webhookMtlsId"}}`, encodeURIComponent(String(webhookMtlsId)));
+                .replace('{webhookMtlsId}', encodeURIComponent(String(webhookMtlsId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -913,8 +904,8 @@ export const WebhooksV2ApiAxiosParamCreator = function (configuration?: Configur
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -952,8 +943,8 @@ export const WebhooksV2ApiAxiosParamCreator = function (configuration?: Configur
                 localVarQueryParameter['ids'] = ids;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -973,7 +964,7 @@ export const WebhooksV2ApiAxiosParamCreator = function (configuration?: Configur
         getWebhookOauth: async (webhookOauthId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             assertParamExistsAndNotEmpty('getWebhookOauth', 'webhookOauthId', webhookOauthId)
             const localVarPath = `/webhooks_settings/oauth/{webhookOauthId}`
-                .replace(`{${"webhookOauthId"}}`, encodeURIComponent(String(webhookOauthId)));
+                .replace('{webhookOauthId}', encodeURIComponent(String(webhookOauthId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -989,8 +980,8 @@ export const WebhooksV2ApiAxiosParamCreator = function (configuration?: Configur
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -1023,8 +1014,8 @@ export const WebhooksV2ApiAxiosParamCreator = function (configuration?: Configur
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -1072,8 +1063,8 @@ export const WebhooksV2ApiAxiosParamCreator = function (configuration?: Configur
                 localVarQueryParameter['pageSize'] = pageSize;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -1096,7 +1087,7 @@ export const WebhooksV2ApiAxiosParamCreator = function (configuration?: Configur
             assertParamExists('resendFailedNotifications', 'resendFailedNotificationsRequest', resendFailedNotificationsRequest)
             assertParamExistsAndNotEmpty('resendFailedNotifications', 'webhookId', webhookId)
             const localVarPath = `/webhooks/{webhookId}/notifications/resend_failed`
-                .replace(`{${"webhookId"}}`, encodeURIComponent(String(webhookId)));
+                .replace('{webhookId}', encodeURIComponent(String(webhookId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -1112,14 +1103,12 @@ export const WebhooksV2ApiAxiosParamCreator = function (configuration?: Configur
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -1143,8 +1132,8 @@ export const WebhooksV2ApiAxiosParamCreator = function (configuration?: Configur
             assertParamExistsAndNotEmpty('resendNotificationById', 'webhookId', webhookId)
             assertParamExistsAndNotEmpty('resendNotificationById', 'notificationId', notificationId)
             const localVarPath = `/webhooks/{webhookId}/notifications/{notificationId}/resend`
-                .replace(`{${"webhookId"}}`, encodeURIComponent(String(webhookId)))
-                .replace(`{${"notificationId"}}`, encodeURIComponent(String(notificationId)));
+                .replace('{webhookId}', encodeURIComponent(String(webhookId)))
+                .replace('{notificationId}', encodeURIComponent(String(notificationId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -1160,12 +1149,11 @@ export const WebhooksV2ApiAxiosParamCreator = function (configuration?: Configur
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -1188,7 +1176,7 @@ export const WebhooksV2ApiAxiosParamCreator = function (configuration?: Configur
             assertParamExists('resendNotificationsByQuery', 'resendByQueryRequest', resendByQueryRequest)
             assertParamExistsAndNotEmpty('resendNotificationsByQuery', 'webhookId', webhookId)
             const localVarPath = `/webhooks/{webhookId}/notifications/resend_by_query`
-                .replace(`{${"webhookId"}}`, encodeURIComponent(String(webhookId)));
+                .replace('{webhookId}', encodeURIComponent(String(webhookId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -1204,14 +1192,12 @@ export const WebhooksV2ApiAxiosParamCreator = function (configuration?: Configur
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -1235,7 +1221,7 @@ export const WebhooksV2ApiAxiosParamCreator = function (configuration?: Configur
             assertParamExists('resendNotificationsByResourceId', 'resendNotificationsByResourceIdRequest', resendNotificationsByResourceIdRequest)
             assertParamExistsAndNotEmpty('resendNotificationsByResourceId', 'webhookId', webhookId)
             const localVarPath = `/webhooks/{webhookId}/notifications/resend_by_resource`
-                .replace(`{${"webhookId"}}`, encodeURIComponent(String(webhookId)));
+                .replace('{webhookId}', encodeURIComponent(String(webhookId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -1251,14 +1237,12 @@ export const WebhooksV2ApiAxiosParamCreator = function (configuration?: Configur
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -1281,7 +1265,7 @@ export const WebhooksV2ApiAxiosParamCreator = function (configuration?: Configur
         revokeWebhookOauthKey: async (webhookOauthId: string, revokeWebhookOauthKeyRequest?: RevokeWebhookOauthKeyRequest, idempotencyKey?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             assertParamExistsAndNotEmpty('revokeWebhookOauthKey', 'webhookOauthId', webhookOauthId)
             const localVarPath = `/webhooks_settings/oauth/{webhookOauthId}/revoke_key`
-                .replace(`{${"webhookOauthId"}}`, encodeURIComponent(String(webhookOauthId)));
+                .replace('{webhookOauthId}', encodeURIComponent(String(webhookOauthId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -1297,14 +1281,12 @@ export const WebhooksV2ApiAxiosParamCreator = function (configuration?: Configur
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -1326,7 +1308,7 @@ export const WebhooksV2ApiAxiosParamCreator = function (configuration?: Configur
         rotateWebhookOauthKey: async (webhookOauthId: string, idempotencyKey?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             assertParamExistsAndNotEmpty('rotateWebhookOauthKey', 'webhookOauthId', webhookOauthId)
             const localVarPath = `/webhooks_settings/oauth/{webhookOauthId}/rotate_key`
-                .replace(`{${"webhookOauthId"}}`, encodeURIComponent(String(webhookOauthId)));
+                .replace('{webhookOauthId}', encodeURIComponent(String(webhookOauthId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -1342,12 +1324,11 @@ export const WebhooksV2ApiAxiosParamCreator = function (configuration?: Configur
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -1369,7 +1350,7 @@ export const WebhooksV2ApiAxiosParamCreator = function (configuration?: Configur
             assertParamExists('updateWebhook', 'updateWebhookRequest', updateWebhookRequest)
             assertParamExistsAndNotEmpty('updateWebhook', 'webhookId', webhookId)
             const localVarPath = `/webhooks/{webhookId}`
-                .replace(`{${"webhookId"}}`, encodeURIComponent(String(webhookId)));
+                .replace('{webhookId}', encodeURIComponent(String(webhookId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -1385,9 +1366,8 @@ export const WebhooksV2ApiAxiosParamCreator = function (configuration?: Configur
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
-
-    
             localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
@@ -1411,7 +1391,7 @@ export const WebhooksV2ApiAxiosParamCreator = function (configuration?: Configur
             assertParamExists('updateWebhookCustomHeaders', 'updateWebhookCustomHeadersRequest', updateWebhookCustomHeadersRequest)
             assertParamExistsAndNotEmpty('updateWebhookCustomHeaders', 'webhookCustomHeadersId', webhookCustomHeadersId)
             const localVarPath = `/webhooks_settings/custom_headers/{webhookCustomHeadersId}`
-                .replace(`{${"webhookCustomHeadersId"}}`, encodeURIComponent(String(webhookCustomHeadersId)));
+                .replace('{webhookCustomHeadersId}', encodeURIComponent(String(webhookCustomHeadersId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -1427,9 +1407,8 @@ export const WebhooksV2ApiAxiosParamCreator = function (configuration?: Configur
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
-
-    
             localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
@@ -1453,7 +1432,7 @@ export const WebhooksV2ApiAxiosParamCreator = function (configuration?: Configur
             assertParamExists('updateWebhookMtlsConfig', 'updateWebhookMtlsConfigRequest', updateWebhookMtlsConfigRequest)
             assertParamExistsAndNotEmpty('updateWebhookMtlsConfig', 'webhookMtlsId', webhookMtlsId)
             const localVarPath = `/webhooks_settings/mtls/{webhookMtlsId}`
-                .replace(`{${"webhookMtlsId"}}`, encodeURIComponent(String(webhookMtlsId)));
+                .replace('{webhookMtlsId}', encodeURIComponent(String(webhookMtlsId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -1469,9 +1448,8 @@ export const WebhooksV2ApiAxiosParamCreator = function (configuration?: Configur
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
-
-    
             localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
@@ -1495,7 +1473,7 @@ export const WebhooksV2ApiAxiosParamCreator = function (configuration?: Configur
             assertParamExists('updateWebhookOauth', 'updateWebhookOauthRequest', updateWebhookOauthRequest)
             assertParamExistsAndNotEmpty('updateWebhookOauth', 'webhookOauthId', webhookOauthId)
             const localVarPath = `/webhooks_settings/oauth/{webhookOauthId}`
-                .replace(`{${"webhookOauthId"}}`, encodeURIComponent(String(webhookOauthId)));
+                .replace('{webhookOauthId}', encodeURIComponent(String(webhookOauthId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -1511,9 +1489,8 @@ export const WebhooksV2ApiAxiosParamCreator = function (configuration?: Configur
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
-
-    
             localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
@@ -1530,7 +1507,6 @@ export const WebhooksV2ApiAxiosParamCreator = function (configuration?: Configur
 
 /**
  * WebhooksV2Api - functional programming interface
- * @export
  */
 export const WebhooksV2ApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = WebhooksV2ApiAxiosParamCreator(configuration)
@@ -2008,7 +1984,6 @@ export const WebhooksV2ApiFp = function(configuration?: Configuration) {
 
 /**
  * WebhooksV2Api - factory interface
- * @export
  */
 export const WebhooksV2ApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = WebhooksV2ApiFp(configuration)
@@ -2346,730 +2321,479 @@ export const WebhooksV2ApiFactory = function (configuration?: Configuration, bas
 
 /**
  * Request parameters for createWebhook operation in WebhooksV2Api.
- * @export
- * @interface WebhooksV2ApiCreateWebhookRequest
  */
 export interface WebhooksV2ApiCreateWebhookRequest {
-    /**
-     * 
-     * @type {CreateWebhookRequest}
-     * @memberof WebhooksV2ApiCreateWebhook
-     */
     readonly createWebhookRequest: CreateWebhookRequest
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof WebhooksV2ApiCreateWebhook
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for createWebhookCustomHeaders operation in WebhooksV2Api.
- * @export
- * @interface WebhooksV2ApiCreateWebhookCustomHeadersRequest
  */
 export interface WebhooksV2ApiCreateWebhookCustomHeadersRequest {
-    /**
-     * 
-     * @type {CreateWebhookCustomHeadersRequest}
-     * @memberof WebhooksV2ApiCreateWebhookCustomHeaders
-     */
     readonly createWebhookCustomHeadersRequest: CreateWebhookCustomHeadersRequest
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof WebhooksV2ApiCreateWebhookCustomHeaders
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for createWebhookMtlsConfig operation in WebhooksV2Api.
- * @export
- * @interface WebhooksV2ApiCreateWebhookMtlsConfigRequest
  */
 export interface WebhooksV2ApiCreateWebhookMtlsConfigRequest {
-    /**
-     * 
-     * @type {CreateWebhookMtlsConfigRequest}
-     * @memberof WebhooksV2ApiCreateWebhookMtlsConfig
-     */
     readonly createWebhookMtlsConfigRequest: CreateWebhookMtlsConfigRequest
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof WebhooksV2ApiCreateWebhookMtlsConfig
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for createWebhookOauth operation in WebhooksV2Api.
- * @export
- * @interface WebhooksV2ApiCreateWebhookOauthRequest
  */
 export interface WebhooksV2ApiCreateWebhookOauthRequest {
-    /**
-     * 
-     * @type {CreateWebhookOauthRequest}
-     * @memberof WebhooksV2ApiCreateWebhookOauth
-     */
     readonly createWebhookOauthRequest: CreateWebhookOauthRequest
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof WebhooksV2ApiCreateWebhookOauth
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for deleteWebhook operation in WebhooksV2Api.
- * @export
- * @interface WebhooksV2ApiDeleteWebhookRequest
  */
 export interface WebhooksV2ApiDeleteWebhookRequest {
     /**
      * The unique identifier of the webhook
-     * @type {string}
-     * @memberof WebhooksV2ApiDeleteWebhook
      */
     readonly webhookId: string
 }
 
 /**
  * Request parameters for deleteWebhookCustomHeaders operation in WebhooksV2Api.
- * @export
- * @interface WebhooksV2ApiDeleteWebhookCustomHeadersRequest
  */
 export interface WebhooksV2ApiDeleteWebhookCustomHeadersRequest {
     /**
      * The unique identifier of the custom headers set
-     * @type {string}
-     * @memberof WebhooksV2ApiDeleteWebhookCustomHeaders
      */
     readonly webhookCustomHeadersId: string
 
     /**
      * Delete the set even while webhooks or OAuth credentials still use it, detaching them instead of refusing. Leave it unset, or &#x60;false&#x60;, to get a &#x60;409 Conflict&#x60; whenever anything still uses the set.
-     * @type {boolean}
-     * @memberof WebhooksV2ApiDeleteWebhookCustomHeaders
      */
     readonly forceDelete?: boolean
 }
 
 /**
  * Request parameters for deleteWebhookMtlsConfig operation in WebhooksV2Api.
- * @export
- * @interface WebhooksV2ApiDeleteWebhookMtlsConfigRequest
  */
 export interface WebhooksV2ApiDeleteWebhookMtlsConfigRequest {
     /**
      * The unique identifier of the mTLS configuration
-     * @type {string}
-     * @memberof WebhooksV2ApiDeleteWebhookMtlsConfig
      */
     readonly webhookMtlsId: string
 
     /**
      * Delete the configuration even while webhooks or OAuth credentials still reference it, detaching them instead of refusing; their ids are returned in &#x60;detachedWebhookIds&#x60; and &#x60;detachedWebhookOauthIds&#x60;. Leave it unset, or &#x60;false&#x60;, to get a &#x60;409 Conflict&#x60; whenever anything still references the configuration.
-     * @type {boolean}
-     * @memberof WebhooksV2ApiDeleteWebhookMtlsConfig
      */
     readonly forceDelete?: boolean
 }
 
 /**
  * Request parameters for deleteWebhookOauth operation in WebhooksV2Api.
- * @export
- * @interface WebhooksV2ApiDeleteWebhookOauthRequest
  */
 export interface WebhooksV2ApiDeleteWebhookOauthRequest {
     /**
      * The unique identifier of the OAuth credentials
-     * @type {string}
-     * @memberof WebhooksV2ApiDeleteWebhookOauth
      */
     readonly webhookOauthId: string
 
     /**
      * Delete the credentials even while webhooks still reference them, detaching those webhooks instead of refusing. Leave it unset, or &#x60;false&#x60;, to get a &#x60;409 Conflict&#x60; whenever anything still references the credentials.
-     * @type {boolean}
-     * @memberof WebhooksV2ApiDeleteWebhookOauth
      */
     readonly forceDelete?: boolean
 }
 
 /**
  * Request parameters for getMetrics operation in WebhooksV2Api.
- * @export
- * @interface WebhooksV2ApiGetMetricsRequest
  */
 export interface WebhooksV2ApiGetMetricsRequest {
-    /**
-     * 
-     * @type {string}
-     * @memberof WebhooksV2ApiGetMetrics
-     */
     readonly webhookId: string
 
     /**
      * Name of the metric to retrieve
-     * @type {'LAST_ACTIVE_HOUR_ERROR_RATE'}
-     * @memberof WebhooksV2ApiGetMetrics
      */
     readonly metricName: GetMetricsMetricNameEnum
 }
 
 /**
  * Request parameters for getMtlsCsr operation in WebhooksV2Api.
- * @export
- * @interface WebhooksV2ApiGetMtlsCsrRequest
  */
 export interface WebhooksV2ApiGetMtlsCsrRequest {
     /**
      * Algorithm of the private key the CSR is generated for. ECDSA keys are smaller and quicker to issue, but the certificate authority signing the request has to accept an EC subject key, which some do not by default.
-     * @type {'RSA' | 'ECDSA'}
-     * @memberof WebhooksV2ApiGetMtlsCsr
      */
     readonly keyAlgorithm?: GetMtlsCsrKeyAlgorithmEnum
 }
 
 /**
  * Request parameters for getNotification operation in WebhooksV2Api.
- * @export
- * @interface WebhooksV2ApiGetNotificationRequest
  */
 export interface WebhooksV2ApiGetNotificationRequest {
     /**
      * The ID of the webhook to fetch
-     * @type {string}
-     * @memberof WebhooksV2ApiGetNotification
      */
     readonly webhookId: string
 
     /**
      * The ID of the notification to fetch
-     * @type {string}
-     * @memberof WebhooksV2ApiGetNotification
      */
     readonly notificationId: string
 
     /**
      * Include the data of the notification
-     * @type {boolean}
-     * @memberof WebhooksV2ApiGetNotification
      */
     readonly includeData?: boolean
 }
 
 /**
  * Request parameters for getNotificationAttempts operation in WebhooksV2Api.
- * @export
- * @interface WebhooksV2ApiGetNotificationAttemptsRequest
  */
 export interface WebhooksV2ApiGetNotificationAttemptsRequest {
     /**
      * The ID of the webhook to fetch
-     * @type {string}
-     * @memberof WebhooksV2ApiGetNotificationAttempts
      */
     readonly webhookId: string
 
     /**
      * The ID of the notification to fetch
-     * @type {string}
-     * @memberof WebhooksV2ApiGetNotificationAttempts
      */
     readonly notificationId: string
 
     /**
      * Cursor of the required page
-     * @type {string}
-     * @memberof WebhooksV2ApiGetNotificationAttempts
      */
     readonly pageCursor?: string
 
     /**
      * Maximum number of items in the page
-     * @type {number}
-     * @memberof WebhooksV2ApiGetNotificationAttempts
      */
     readonly pageSize?: number
 }
 
 /**
  * Request parameters for getNotifications operation in WebhooksV2Api.
- * @export
- * @interface WebhooksV2ApiGetNotificationsRequest
  */
 export interface WebhooksV2ApiGetNotificationsRequest {
-    /**
-     * 
-     * @type {string}
-     * @memberof WebhooksV2ApiGetNotifications
-     */
     readonly webhookId: string
 
     /**
      * ASC / DESC ordering (default DESC)
-     * @type {'ASC' | 'DESC'}
-     * @memberof WebhooksV2ApiGetNotifications
      */
     readonly order?: GetNotificationsOrderEnum
 
     /**
      * Sort by field
-     * @type {'id' | 'createdAt' | 'updatedAt' | 'status' | 'eventType' | 'resourceId'}
-     * @memberof WebhooksV2ApiGetNotifications
      */
     readonly sortBy?: GetNotificationsSortByEnum
 
     /**
      * Cursor of the required page
-     * @type {string}
-     * @memberof WebhooksV2ApiGetNotifications
      */
     readonly pageCursor?: string
 
     /**
      * Maximum number of items in the page
-     * @type {number}
-     * @memberof WebhooksV2ApiGetNotifications
      */
     readonly pageSize?: number
 
     /**
      * Start time in milliseconds since epoch to filter by notifications created after this time (default 31 days ago)
-     * @type {number}
-     * @memberof WebhooksV2ApiGetNotifications
      */
     readonly startTime?: number
 
     /**
      * End time in milliseconds since epoch to filter by notifications created before this time (default current time)
-     * @type {number}
-     * @memberof WebhooksV2ApiGetNotifications
      */
     readonly endTime?: number
 
     /**
      * List of notification statuses to filter by
-     * @type {Array<NotificationStatus>}
-     * @memberof WebhooksV2ApiGetNotifications
      */
     readonly statuses?: Array<NotificationStatus>
 
     /**
      * List of webhook event types to filter by
-     * @type {Array<WebhookEvent>}
-     * @memberof WebhooksV2ApiGetNotifications
      */
     readonly events?: Array<WebhookEvent>
 
     /**
      * Resource ID to filter by
-     * @type {string}
-     * @memberof WebhooksV2ApiGetNotifications
      */
     readonly resourceId?: string
 }
 
 /**
  * Request parameters for getResendByQueryJobStatus operation in WebhooksV2Api.
- * @export
- * @interface WebhooksV2ApiGetResendByQueryJobStatusRequest
  */
 export interface WebhooksV2ApiGetResendByQueryJobStatusRequest {
     /**
      * The ID of the webhook
-     * @type {string}
-     * @memberof WebhooksV2ApiGetResendByQueryJobStatus
      */
     readonly webhookId: string
 
     /**
      * The ID of the resend job
-     * @type {string}
-     * @memberof WebhooksV2ApiGetResendByQueryJobStatus
      */
     readonly jobId: string
 }
 
 /**
  * Request parameters for getResendJobStatus operation in WebhooksV2Api.
- * @export
- * @interface WebhooksV2ApiGetResendJobStatusRequest
  */
 export interface WebhooksV2ApiGetResendJobStatusRequest {
     /**
      * The ID of the webhook
-     * @type {string}
-     * @memberof WebhooksV2ApiGetResendJobStatus
      */
     readonly webhookId: string
 
     /**
      * The ID of the resend job
-     * @type {string}
-     * @memberof WebhooksV2ApiGetResendJobStatus
      */
     readonly jobId: string
 }
 
 /**
  * Request parameters for getWebhook operation in WebhooksV2Api.
- * @export
- * @interface WebhooksV2ApiGetWebhookRequest
  */
 export interface WebhooksV2ApiGetWebhookRequest {
     /**
      * The unique identifier of the webhook
-     * @type {string}
-     * @memberof WebhooksV2ApiGetWebhook
      */
     readonly webhookId: string
 }
 
 /**
  * Request parameters for getWebhookCustomHeaders operation in WebhooksV2Api.
- * @export
- * @interface WebhooksV2ApiGetWebhookCustomHeadersRequest
  */
 export interface WebhooksV2ApiGetWebhookCustomHeadersRequest {
     /**
      * The unique identifier of the custom headers set
-     * @type {string}
-     * @memberof WebhooksV2ApiGetWebhookCustomHeaders
      */
     readonly webhookCustomHeadersId: string
 }
 
 /**
  * Request parameters for getWebhookMtlsConfig operation in WebhooksV2Api.
- * @export
- * @interface WebhooksV2ApiGetWebhookMtlsConfigRequest
  */
 export interface WebhooksV2ApiGetWebhookMtlsConfigRequest {
     /**
      * The unique identifier of the mTLS configuration
-     * @type {string}
-     * @memberof WebhooksV2ApiGetWebhookMtlsConfig
      */
     readonly webhookMtlsId: string
 }
 
 /**
  * Request parameters for getWebhookMtlsConfigs operation in WebhooksV2Api.
- * @export
- * @interface WebhooksV2ApiGetWebhookMtlsConfigsRequest
  */
 export interface WebhooksV2ApiGetWebhookMtlsConfigsRequest {
     /**
      * Return only the configurations with these ids, instead of all of them. Repeat the parameter for each id. An id belonging to another workspace, or to nothing, is left out of the response rather than failing the request.
-     * @type {Array<string>}
-     * @memberof WebhooksV2ApiGetWebhookMtlsConfigs
      */
     readonly ids?: Array<string>
 }
 
 /**
  * Request parameters for getWebhookOauth operation in WebhooksV2Api.
- * @export
- * @interface WebhooksV2ApiGetWebhookOauthRequest
  */
 export interface WebhooksV2ApiGetWebhookOauthRequest {
     /**
      * The unique identifier of the OAuth credentials
-     * @type {string}
-     * @memberof WebhooksV2ApiGetWebhookOauth
      */
     readonly webhookOauthId: string
 }
 
 /**
  * Request parameters for getWebhooks operation in WebhooksV2Api.
- * @export
- * @interface WebhooksV2ApiGetWebhooksRequest
  */
 export interface WebhooksV2ApiGetWebhooksRequest {
     /**
      * ASC / DESC ordering (default DESC)
-     * @type {'ASC' | 'DESC'}
-     * @memberof WebhooksV2ApiGetWebhooks
      */
     readonly order?: GetWebhooksOrderEnum
 
     /**
      * Cursor of the required page
-     * @type {string}
-     * @memberof WebhooksV2ApiGetWebhooks
      */
     readonly pageCursor?: string
 
     /**
      * Maximum number of items in the page
-     * @type {number}
-     * @memberof WebhooksV2ApiGetWebhooks
      */
     readonly pageSize?: number
 }
 
 /**
  * Request parameters for resendFailedNotifications operation in WebhooksV2Api.
- * @export
- * @interface WebhooksV2ApiResendFailedNotificationsRequest
  */
 export interface WebhooksV2ApiResendFailedNotificationsRequest {
-    /**
-     * 
-     * @type {ResendFailedNotificationsRequest}
-     * @memberof WebhooksV2ApiResendFailedNotifications
-     */
     readonly resendFailedNotificationsRequest: ResendFailedNotificationsRequest
 
     /**
      * The ID of the webhook
-     * @type {string}
-     * @memberof WebhooksV2ApiResendFailedNotifications
      */
     readonly webhookId: string
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof WebhooksV2ApiResendFailedNotifications
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for resendNotificationById operation in WebhooksV2Api.
- * @export
- * @interface WebhooksV2ApiResendNotificationByIdRequest
  */
 export interface WebhooksV2ApiResendNotificationByIdRequest {
     /**
      * The ID of the webhook
-     * @type {string}
-     * @memberof WebhooksV2ApiResendNotificationById
      */
     readonly webhookId: string
 
     /**
      * The ID of the notification
-     * @type {string}
-     * @memberof WebhooksV2ApiResendNotificationById
      */
     readonly notificationId: string
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof WebhooksV2ApiResendNotificationById
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for resendNotificationsByQuery operation in WebhooksV2Api.
- * @export
- * @interface WebhooksV2ApiResendNotificationsByQueryRequest
  */
 export interface WebhooksV2ApiResendNotificationsByQueryRequest {
-    /**
-     * 
-     * @type {ResendByQueryRequest}
-     * @memberof WebhooksV2ApiResendNotificationsByQuery
-     */
     readonly resendByQueryRequest: ResendByQueryRequest
 
     /**
      * The ID of the webhook
-     * @type {string}
-     * @memberof WebhooksV2ApiResendNotificationsByQuery
      */
     readonly webhookId: string
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof WebhooksV2ApiResendNotificationsByQuery
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for resendNotificationsByResourceId operation in WebhooksV2Api.
- * @export
- * @interface WebhooksV2ApiResendNotificationsByResourceIdRequest
  */
 export interface WebhooksV2ApiResendNotificationsByResourceIdRequest {
-    /**
-     * 
-     * @type {ResendNotificationsByResourceIdRequest}
-     * @memberof WebhooksV2ApiResendNotificationsByResourceId
-     */
     readonly resendNotificationsByResourceIdRequest: ResendNotificationsByResourceIdRequest
 
     /**
      * The ID of the webhook
-     * @type {string}
-     * @memberof WebhooksV2ApiResendNotificationsByResourceId
      */
     readonly webhookId: string
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof WebhooksV2ApiResendNotificationsByResourceId
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for revokeWebhookOauthKey operation in WebhooksV2Api.
- * @export
- * @interface WebhooksV2ApiRevokeWebhookOauthKeyRequest
  */
 export interface WebhooksV2ApiRevokeWebhookOauthKeyRequest {
     /**
      * The unique identifier of the OAuth credentials
-     * @type {string}
-     * @memberof WebhooksV2ApiRevokeWebhookOauthKey
      */
     readonly webhookOauthId: string
 
-    /**
-     * 
-     * @type {RevokeWebhookOauthKeyRequest}
-     * @memberof WebhooksV2ApiRevokeWebhookOauthKey
-     */
     readonly revokeWebhookOauthKeyRequest?: RevokeWebhookOauthKeyRequest
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof WebhooksV2ApiRevokeWebhookOauthKey
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for rotateWebhookOauthKey operation in WebhooksV2Api.
- * @export
- * @interface WebhooksV2ApiRotateWebhookOauthKeyRequest
  */
 export interface WebhooksV2ApiRotateWebhookOauthKeyRequest {
     /**
      * The unique identifier of the OAuth credentials
-     * @type {string}
-     * @memberof WebhooksV2ApiRotateWebhookOauthKey
      */
     readonly webhookOauthId: string
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof WebhooksV2ApiRotateWebhookOauthKey
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for updateWebhook operation in WebhooksV2Api.
- * @export
- * @interface WebhooksV2ApiUpdateWebhookRequest
  */
 export interface WebhooksV2ApiUpdateWebhookRequest {
-    /**
-     * 
-     * @type {UpdateWebhookRequest}
-     * @memberof WebhooksV2ApiUpdateWebhook
-     */
     readonly updateWebhookRequest: UpdateWebhookRequest
 
     /**
      * The unique identifier of the webhook
-     * @type {string}
-     * @memberof WebhooksV2ApiUpdateWebhook
      */
     readonly webhookId: string
 }
 
 /**
  * Request parameters for updateWebhookCustomHeaders operation in WebhooksV2Api.
- * @export
- * @interface WebhooksV2ApiUpdateWebhookCustomHeadersRequest
  */
 export interface WebhooksV2ApiUpdateWebhookCustomHeadersRequest {
-    /**
-     * 
-     * @type {UpdateWebhookCustomHeadersRequest}
-     * @memberof WebhooksV2ApiUpdateWebhookCustomHeaders
-     */
     readonly updateWebhookCustomHeadersRequest: UpdateWebhookCustomHeadersRequest
 
     /**
      * The unique identifier of the custom headers set
-     * @type {string}
-     * @memberof WebhooksV2ApiUpdateWebhookCustomHeaders
      */
     readonly webhookCustomHeadersId: string
 }
 
 /**
  * Request parameters for updateWebhookMtlsConfig operation in WebhooksV2Api.
- * @export
- * @interface WebhooksV2ApiUpdateWebhookMtlsConfigRequest
  */
 export interface WebhooksV2ApiUpdateWebhookMtlsConfigRequest {
-    /**
-     * 
-     * @type {UpdateWebhookMtlsConfigRequest}
-     * @memberof WebhooksV2ApiUpdateWebhookMtlsConfig
-     */
     readonly updateWebhookMtlsConfigRequest: UpdateWebhookMtlsConfigRequest
 
     /**
      * The unique identifier of the mTLS configuration
-     * @type {string}
-     * @memberof WebhooksV2ApiUpdateWebhookMtlsConfig
      */
     readonly webhookMtlsId: string
 }
 
 /**
  * Request parameters for updateWebhookOauth operation in WebhooksV2Api.
- * @export
- * @interface WebhooksV2ApiUpdateWebhookOauthRequest
  */
 export interface WebhooksV2ApiUpdateWebhookOauthRequest {
-    /**
-     * 
-     * @type {UpdateWebhookOauthRequest}
-     * @memberof WebhooksV2ApiUpdateWebhookOauth
-     */
     readonly updateWebhookOauthRequest: UpdateWebhookOauthRequest
 
     /**
      * The unique identifier of the OAuth credentials
-     * @type {string}
-     * @memberof WebhooksV2ApiUpdateWebhookOauth
      */
     readonly webhookOauthId: string
 }
 
 /**
  * WebhooksV2Api - object-oriented interface
- * @export
- * @class WebhooksV2Api
- * @extends {BaseAPI}
  */
 export class WebhooksV2Api extends BaseAPI {
     /**
@@ -3078,7 +2802,6 @@ export class WebhooksV2Api extends BaseAPI {
      * @param {WebhooksV2ApiCreateWebhookRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof WebhooksV2Api
      */
     public createWebhook(requestParameters: WebhooksV2ApiCreateWebhookRequest) {
         return WebhooksV2ApiFp(this.configuration).createWebhook(requestParameters.createWebhookRequest, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -3090,7 +2813,6 @@ export class WebhooksV2Api extends BaseAPI {
      * @param {WebhooksV2ApiCreateWebhookCustomHeadersRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof WebhooksV2Api
      */
     public createWebhookCustomHeaders(requestParameters: WebhooksV2ApiCreateWebhookCustomHeadersRequest) {
         return WebhooksV2ApiFp(this.configuration).createWebhookCustomHeaders(requestParameters.createWebhookCustomHeadersRequest, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -3102,7 +2824,6 @@ export class WebhooksV2Api extends BaseAPI {
      * @param {WebhooksV2ApiCreateWebhookMtlsConfigRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof WebhooksV2Api
      */
     public createWebhookMtlsConfig(requestParameters: WebhooksV2ApiCreateWebhookMtlsConfigRequest) {
         return WebhooksV2ApiFp(this.configuration).createWebhookMtlsConfig(requestParameters.createWebhookMtlsConfigRequest, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -3114,7 +2835,6 @@ export class WebhooksV2Api extends BaseAPI {
      * @param {WebhooksV2ApiCreateWebhookOauthRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof WebhooksV2Api
      */
     public createWebhookOauth(requestParameters: WebhooksV2ApiCreateWebhookOauthRequest) {
         return WebhooksV2ApiFp(this.configuration).createWebhookOauth(requestParameters.createWebhookOauthRequest, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -3126,7 +2846,6 @@ export class WebhooksV2Api extends BaseAPI {
      * @param {WebhooksV2ApiDeleteWebhookRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof WebhooksV2Api
      */
     public deleteWebhook(requestParameters: WebhooksV2ApiDeleteWebhookRequest) {
         return WebhooksV2ApiFp(this.configuration).deleteWebhook(requestParameters.webhookId).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -3138,7 +2857,6 @@ export class WebhooksV2Api extends BaseAPI {
      * @param {WebhooksV2ApiDeleteWebhookCustomHeadersRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof WebhooksV2Api
      */
     public deleteWebhookCustomHeaders(requestParameters: WebhooksV2ApiDeleteWebhookCustomHeadersRequest) {
         return WebhooksV2ApiFp(this.configuration).deleteWebhookCustomHeaders(requestParameters.webhookCustomHeadersId, requestParameters.forceDelete).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -3150,7 +2868,6 @@ export class WebhooksV2Api extends BaseAPI {
      * @param {WebhooksV2ApiDeleteWebhookMtlsConfigRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof WebhooksV2Api
      */
     public deleteWebhookMtlsConfig(requestParameters: WebhooksV2ApiDeleteWebhookMtlsConfigRequest) {
         return WebhooksV2ApiFp(this.configuration).deleteWebhookMtlsConfig(requestParameters.webhookMtlsId, requestParameters.forceDelete).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -3162,7 +2879,6 @@ export class WebhooksV2Api extends BaseAPI {
      * @param {WebhooksV2ApiDeleteWebhookOauthRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof WebhooksV2Api
      */
     public deleteWebhookOauth(requestParameters: WebhooksV2ApiDeleteWebhookOauthRequest) {
         return WebhooksV2ApiFp(this.configuration).deleteWebhookOauth(requestParameters.webhookOauthId, requestParameters.forceDelete).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -3174,7 +2890,6 @@ export class WebhooksV2Api extends BaseAPI {
      * @param {WebhooksV2ApiGetMetricsRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof WebhooksV2Api
      */
     public getMetrics(requestParameters: WebhooksV2ApiGetMetricsRequest) {
         return WebhooksV2ApiFp(this.configuration).getMetrics(requestParameters.webhookId, requestParameters.metricName).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -3186,7 +2901,6 @@ export class WebhooksV2Api extends BaseAPI {
      * @param {WebhooksV2ApiGetMtlsCsrRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof WebhooksV2Api
      */
     public getMtlsCsr(requestParameters: WebhooksV2ApiGetMtlsCsrRequest = {}) {
         return WebhooksV2ApiFp(this.configuration).getMtlsCsr(requestParameters.keyAlgorithm).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -3198,7 +2912,6 @@ export class WebhooksV2Api extends BaseAPI {
      * @param {WebhooksV2ApiGetNotificationRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof WebhooksV2Api
      */
     public getNotification(requestParameters: WebhooksV2ApiGetNotificationRequest) {
         return WebhooksV2ApiFp(this.configuration).getNotification(requestParameters.webhookId, requestParameters.notificationId, requestParameters.includeData).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -3210,7 +2923,6 @@ export class WebhooksV2Api extends BaseAPI {
      * @param {WebhooksV2ApiGetNotificationAttemptsRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof WebhooksV2Api
      */
     public getNotificationAttempts(requestParameters: WebhooksV2ApiGetNotificationAttemptsRequest) {
         return WebhooksV2ApiFp(this.configuration).getNotificationAttempts(requestParameters.webhookId, requestParameters.notificationId, requestParameters.pageCursor, requestParameters.pageSize).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -3222,7 +2934,6 @@ export class WebhooksV2Api extends BaseAPI {
      * @param {WebhooksV2ApiGetNotificationsRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof WebhooksV2Api
      */
     public getNotifications(requestParameters: WebhooksV2ApiGetNotificationsRequest) {
         return WebhooksV2ApiFp(this.configuration).getNotifications(requestParameters.webhookId, requestParameters.order, requestParameters.sortBy, requestParameters.pageCursor, requestParameters.pageSize, requestParameters.startTime, requestParameters.endTime, requestParameters.statuses, requestParameters.events, requestParameters.resourceId).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -3234,7 +2945,6 @@ export class WebhooksV2Api extends BaseAPI {
      * @param {WebhooksV2ApiGetResendByQueryJobStatusRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof WebhooksV2Api
      */
     public getResendByQueryJobStatus(requestParameters: WebhooksV2ApiGetResendByQueryJobStatusRequest) {
         return WebhooksV2ApiFp(this.configuration).getResendByQueryJobStatus(requestParameters.webhookId, requestParameters.jobId).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -3246,7 +2956,6 @@ export class WebhooksV2Api extends BaseAPI {
      * @param {WebhooksV2ApiGetResendJobStatusRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof WebhooksV2Api
      */
     public getResendJobStatus(requestParameters: WebhooksV2ApiGetResendJobStatusRequest) {
         return WebhooksV2ApiFp(this.configuration).getResendJobStatus(requestParameters.webhookId, requestParameters.jobId).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -3258,7 +2967,6 @@ export class WebhooksV2Api extends BaseAPI {
      * @param {WebhooksV2ApiGetWebhookRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof WebhooksV2Api
      */
     public getWebhook(requestParameters: WebhooksV2ApiGetWebhookRequest) {
         return WebhooksV2ApiFp(this.configuration).getWebhook(requestParameters.webhookId).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -3270,7 +2978,6 @@ export class WebhooksV2Api extends BaseAPI {
      * @param {WebhooksV2ApiGetWebhookCustomHeadersRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof WebhooksV2Api
      */
     public getWebhookCustomHeaders(requestParameters: WebhooksV2ApiGetWebhookCustomHeadersRequest) {
         return WebhooksV2ApiFp(this.configuration).getWebhookCustomHeaders(requestParameters.webhookCustomHeadersId).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -3281,7 +2988,6 @@ export class WebhooksV2Api extends BaseAPI {
      * @summary Get all custom headers sets
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof WebhooksV2Api
      */
     public getWebhookCustomHeadersList() {
         return WebhooksV2ApiFp(this.configuration).getWebhookCustomHeadersList().then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -3293,7 +2999,6 @@ export class WebhooksV2Api extends BaseAPI {
      * @param {WebhooksV2ApiGetWebhookMtlsConfigRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof WebhooksV2Api
      */
     public getWebhookMtlsConfig(requestParameters: WebhooksV2ApiGetWebhookMtlsConfigRequest) {
         return WebhooksV2ApiFp(this.configuration).getWebhookMtlsConfig(requestParameters.webhookMtlsId).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -3305,7 +3010,6 @@ export class WebhooksV2Api extends BaseAPI {
      * @param {WebhooksV2ApiGetWebhookMtlsConfigsRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof WebhooksV2Api
      */
     public getWebhookMtlsConfigs(requestParameters: WebhooksV2ApiGetWebhookMtlsConfigsRequest = {}) {
         return WebhooksV2ApiFp(this.configuration).getWebhookMtlsConfigs(requestParameters.ids).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -3317,7 +3021,6 @@ export class WebhooksV2Api extends BaseAPI {
      * @param {WebhooksV2ApiGetWebhookOauthRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof WebhooksV2Api
      */
     public getWebhookOauth(requestParameters: WebhooksV2ApiGetWebhookOauthRequest) {
         return WebhooksV2ApiFp(this.configuration).getWebhookOauth(requestParameters.webhookOauthId).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -3328,7 +3031,6 @@ export class WebhooksV2Api extends BaseAPI {
      * @summary Get all OAuth credentials
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof WebhooksV2Api
      */
     public getWebhookOauths() {
         return WebhooksV2ApiFp(this.configuration).getWebhookOauths().then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -3340,7 +3042,6 @@ export class WebhooksV2Api extends BaseAPI {
      * @param {WebhooksV2ApiGetWebhooksRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof WebhooksV2Api
      */
     public getWebhooks(requestParameters: WebhooksV2ApiGetWebhooksRequest = {}) {
         return WebhooksV2ApiFp(this.configuration).getWebhooks(requestParameters.order, requestParameters.pageCursor, requestParameters.pageSize).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -3352,7 +3053,6 @@ export class WebhooksV2Api extends BaseAPI {
      * @param {WebhooksV2ApiResendFailedNotificationsRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof WebhooksV2Api
      */
     public resendFailedNotifications(requestParameters: WebhooksV2ApiResendFailedNotificationsRequest) {
         return WebhooksV2ApiFp(this.configuration).resendFailedNotifications(requestParameters.resendFailedNotificationsRequest, requestParameters.webhookId, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -3364,7 +3064,6 @@ export class WebhooksV2Api extends BaseAPI {
      * @param {WebhooksV2ApiResendNotificationByIdRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof WebhooksV2Api
      */
     public resendNotificationById(requestParameters: WebhooksV2ApiResendNotificationByIdRequest) {
         return WebhooksV2ApiFp(this.configuration).resendNotificationById(requestParameters.webhookId, requestParameters.notificationId, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -3376,7 +3075,6 @@ export class WebhooksV2Api extends BaseAPI {
      * @param {WebhooksV2ApiResendNotificationsByQueryRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof WebhooksV2Api
      */
     public resendNotificationsByQuery(requestParameters: WebhooksV2ApiResendNotificationsByQueryRequest) {
         return WebhooksV2ApiFp(this.configuration).resendNotificationsByQuery(requestParameters.resendByQueryRequest, requestParameters.webhookId, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -3388,7 +3086,6 @@ export class WebhooksV2Api extends BaseAPI {
      * @param {WebhooksV2ApiResendNotificationsByResourceIdRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof WebhooksV2Api
      */
     public resendNotificationsByResourceId(requestParameters: WebhooksV2ApiResendNotificationsByResourceIdRequest) {
         return WebhooksV2ApiFp(this.configuration).resendNotificationsByResourceId(requestParameters.resendNotificationsByResourceIdRequest, requestParameters.webhookId, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -3400,7 +3097,6 @@ export class WebhooksV2Api extends BaseAPI {
      * @param {WebhooksV2ApiRevokeWebhookOauthKeyRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof WebhooksV2Api
      */
     public revokeWebhookOauthKey(requestParameters: WebhooksV2ApiRevokeWebhookOauthKeyRequest) {
         return WebhooksV2ApiFp(this.configuration).revokeWebhookOauthKey(requestParameters.webhookOauthId, requestParameters.revokeWebhookOauthKeyRequest, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -3412,7 +3108,6 @@ export class WebhooksV2Api extends BaseAPI {
      * @param {WebhooksV2ApiRotateWebhookOauthKeyRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof WebhooksV2Api
      */
     public rotateWebhookOauthKey(requestParameters: WebhooksV2ApiRotateWebhookOauthKeyRequest) {
         return WebhooksV2ApiFp(this.configuration).rotateWebhookOauthKey(requestParameters.webhookOauthId, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -3424,7 +3119,6 @@ export class WebhooksV2Api extends BaseAPI {
      * @param {WebhooksV2ApiUpdateWebhookRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof WebhooksV2Api
      */
     public updateWebhook(requestParameters: WebhooksV2ApiUpdateWebhookRequest) {
         return WebhooksV2ApiFp(this.configuration).updateWebhook(requestParameters.updateWebhookRequest, requestParameters.webhookId).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -3436,7 +3130,6 @@ export class WebhooksV2Api extends BaseAPI {
      * @param {WebhooksV2ApiUpdateWebhookCustomHeadersRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof WebhooksV2Api
      */
     public updateWebhookCustomHeaders(requestParameters: WebhooksV2ApiUpdateWebhookCustomHeadersRequest) {
         return WebhooksV2ApiFp(this.configuration).updateWebhookCustomHeaders(requestParameters.updateWebhookCustomHeadersRequest, requestParameters.webhookCustomHeadersId).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -3448,7 +3141,6 @@ export class WebhooksV2Api extends BaseAPI {
      * @param {WebhooksV2ApiUpdateWebhookMtlsConfigRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof WebhooksV2Api
      */
     public updateWebhookMtlsConfig(requestParameters: WebhooksV2ApiUpdateWebhookMtlsConfigRequest) {
         return WebhooksV2ApiFp(this.configuration).updateWebhookMtlsConfig(requestParameters.updateWebhookMtlsConfigRequest, requestParameters.webhookMtlsId).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -3460,53 +3152,37 @@ export class WebhooksV2Api extends BaseAPI {
      * @param {WebhooksV2ApiUpdateWebhookOauthRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof WebhooksV2Api
      */
     public updateWebhookOauth(requestParameters: WebhooksV2ApiUpdateWebhookOauthRequest) {
         return WebhooksV2ApiFp(this.configuration).updateWebhookOauth(requestParameters.updateWebhookOauthRequest, requestParameters.webhookOauthId).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
     }
 }
 
-/**
- * @export
- */
 export const GetMetricsMetricNameEnum = {
-    LastActiveHourErrorRate: 'LAST_ACTIVE_HOUR_ERROR_RATE'
+    LastActiveHourErrorRate: 'LAST_ACTIVE_HOUR_ERROR_RATE',
 } as const;
 export type GetMetricsMetricNameEnum = typeof GetMetricsMetricNameEnum[keyof typeof GetMetricsMetricNameEnum];
-/**
- * @export
- */
 export const GetMtlsCsrKeyAlgorithmEnum = {
     Rsa: 'RSA',
-    Ecdsa: 'ECDSA'
+    Ecdsa: 'ECDSA',
 } as const;
 export type GetMtlsCsrKeyAlgorithmEnum = typeof GetMtlsCsrKeyAlgorithmEnum[keyof typeof GetMtlsCsrKeyAlgorithmEnum];
-/**
- * @export
- */
 export const GetNotificationsOrderEnum = {
     Asc: 'ASC',
-    Desc: 'DESC'
+    Desc: 'DESC',
 } as const;
 export type GetNotificationsOrderEnum = typeof GetNotificationsOrderEnum[keyof typeof GetNotificationsOrderEnum];
-/**
- * @export
- */
 export const GetNotificationsSortByEnum = {
     Id: 'id',
     CreatedAt: 'createdAt',
     UpdatedAt: 'updatedAt',
     Status: 'status',
     EventType: 'eventType',
-    ResourceId: 'resourceId'
+    ResourceId: 'resourceId',
 } as const;
 export type GetNotificationsSortByEnum = typeof GetNotificationsSortByEnum[keyof typeof GetNotificationsSortByEnum];
-/**
- * @export
- */
 export const GetWebhooksOrderEnum = {
     Asc: 'ASC',
-    Desc: 'DESC'
+    Desc: 'DESC',
 } as const;
 export type GetWebhooksOrderEnum = typeof GetWebhooksOrderEnum[keyof typeof GetWebhooksOrderEnum];

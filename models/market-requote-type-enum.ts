@@ -16,12 +16,10 @@
 
 /**
  * Indicates that the order should be re-quoted if the original quote is expired. This will lead to a market order.
- * @export
- * @enum {string}
  */
 
 export const MarketRequoteTypeEnum = {
-    Market: 'MARKET'
+    Market: 'MARKET',
 } as const;
 
 export type MarketRequoteTypeEnum = typeof MarketRequoteTypeEnum[keyof typeof MarketRequoteTypeEnum];

@@ -15,24 +15,15 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { Cosigner } from './cosigner';
+import type { Cosigner } from './cosigner';
 
-/**
- * 
- * @export
- * @interface CosignersPaginatedResponse
- */
 export interface CosignersPaginatedResponse {
     /**
      * The data of the current page
-     * @type {Array<Cosigner>}
-     * @memberof CosignersPaginatedResponse
      */
     'data': Array<Cosigner>;
     /**
      * The ID of the next page
-     * @type {string}
-     * @memberof CosignersPaginatedResponse
      */
     'next'?: string | null;
 }

@@ -15,25 +15,13 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { SmartTransferUserGroups } from './smart-transfer-user-groups';
+import type { SmartTransferUserGroups } from './smart-transfer-user-groups';
 
-/**
- * 
- * @export
- * @interface SmartTransferUserGroupsResponse
- */
 export interface SmartTransferUserGroupsResponse {
     /**
      * Result message
-     * @type {string}
-     * @memberof SmartTransferUserGroupsResponse
      */
     'message': string | null;
-    /**
-     * 
-     * @type {SmartTransferUserGroups}
-     * @memberof SmartTransferUserGroupsResponse
-     */
     'data'?: SmartTransferUserGroups | null;
 }
 

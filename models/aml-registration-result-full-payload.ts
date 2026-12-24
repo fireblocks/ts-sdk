@@ -16,27 +16,10 @@
 
 /**
  * The results of the AML address registration.
- * @export
- * @interface AmlRegistrationResultFullPayload
  */
 export interface AmlRegistrationResultFullPayload {
-    /**
-     * 
-     * @type {string}
-     * @memberof AmlRegistrationResultFullPayload
-     */
     'provider'?: string;
-    /**
-     * 
-     * @type {boolean}
-     * @memberof AmlRegistrationResultFullPayload
-     */
     'success'?: boolean;
-    /**
-     * 
-     * @type {number}
-     * @memberof AmlRegistrationResultFullPayload
-     */
     'timestamp'?: number;
 }
 

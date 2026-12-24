@@ -14,16 +14,9 @@
 
 
 
-/**
- * 
- * @export
- * @interface TRLinkSetTransactionTravelRuleMessageIdRequest
- */
 export interface TRLinkSetTransactionTravelRuleMessageIdRequest {
     /**
      * Travel Rule Message ID to associate with transaction (null to unset)
-     * @type {string}
-     * @memberof TRLinkSetTransactionTravelRuleMessageIdRequest
      */
     'travelRuleMessageId': string | null;
 }

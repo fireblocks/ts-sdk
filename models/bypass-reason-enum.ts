@@ -16,8 +16,6 @@
 
 /**
  * Why a step\'s screening did not run. A verbatim mirror of the platform\'s `BypassReason` vocabulary, shared with the rest of Fireblocks screening.  Only `PASSED_BY_POLICY` is an approval — the policy deliberately let the subject through. Every other value means the check could not be performed, and the step is rejected rather than passed. A bypass is not a pass.  - `MANUAL` — a person bypassed it - `UNSUPPORTED_ASSET` — the provider does not screen this asset or chain - `UNSUPPORTED_ROUTE` — the provider does not screen this route - `PASSED_BY_POLICY` — a policy rule let it through without screening - `BYPASSED_FAILURE` — screening failed and policy allowed a bypass - `TIMED_OUT` — the provider did not answer within the deadline - `BAD_CREDENTIALS` — the tenant\'s provider credentials were rejected - `CONFIGURATION_ERROR` — the connector is misconfigured for this tenant - `DROPPED_BY_BLOCKCHAIN` — the transaction never confirmed - `PROCESS_DISMISSED` — the surrounding process was cancelled 
- * @export
- * @enum {string}
  */
 
 export const BypassReasonEnum = {
@@ -30,7 +28,7 @@ export const BypassReasonEnum = {
     BadCredentials: 'BAD_CREDENTIALS',
     ConfigurationError: 'CONFIGURATION_ERROR',
     DroppedByBlockchain: 'DROPPED_BY_BLOCKCHAIN',
-    ProcessDismissed: 'PROCESS_DISMISSED'
+    ProcessDismissed: 'PROCESS_DISMISSED',
 } as const;
 
 export type BypassReasonEnum = typeof BypassReasonEnum[keyof typeof BypassReasonEnum];

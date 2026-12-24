@@ -14,22 +14,13 @@
 
 
 
-/**
- * 
- * @export
- * @interface GleifOtherLegalEntityName
- */
 export interface GleifOtherLegalEntityName {
     /**
      * Alternative name of the legal entity
-     * @type {string}
-     * @memberof GleifOtherLegalEntityName
      */
     'name': string;
     /**
      * Two-letter ISO 639-1 language code
-     * @type {string}
-     * @memberof GleifOtherLegalEntityName
      */
     'language': string;
 }

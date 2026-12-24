@@ -15,30 +15,16 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { EmbeddedWalletAlgoritm } from './embedded-wallet-algoritm';
+import type { EmbeddedWalletAlgoritm } from './embedded-wallet-algoritm';
 
-/**
- * 
- * @export
- * @interface EmbeddedWalletDeviceKeySetupResponseSetupStatusInner
- */
 export interface EmbeddedWalletDeviceKeySetupResponseSetupStatusInner {
-    /**
-     * 
-     * @type {EmbeddedWalletAlgoritm}
-     * @memberof EmbeddedWalletDeviceKeySetupResponseSetupStatusInner
-     */
     'algorithmName': EmbeddedWalletAlgoritm;
     /**
      * confirmed
-     * @type {boolean}
-     * @memberof EmbeddedWalletDeviceKeySetupResponseSetupStatusInner
      */
     'confirmed': boolean;
     /**
      * backedUp
-     * @type {boolean}
-     * @memberof EmbeddedWalletDeviceKeySetupResponseSetupStatusInner
      */
     'backedUp': boolean;
 }

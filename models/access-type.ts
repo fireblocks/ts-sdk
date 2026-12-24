@@ -15,14 +15,13 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { AccountAccess } from './account-access';
+import type { AccountAccess } from './account-access';
 // May contain unused imports in some cases
 // @ts-ignore
-import { DirectAccess } from './direct-access';
+import type { DirectAccess } from './direct-access';
 
 /**
  * @type AccessType
- * @export
  */
 export type AccessType = { type: 'PROVIDER' } & DirectAccess | { type: 'PROVIDER_ACCOUNT' } & AccountAccess;
 

@@ -15,25 +15,10 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { PeerType } from './peer-type';
+import type { PeerType } from './peer-type';
 
-/**
- * 
- * @export
- * @interface InternalReference
- */
 export interface InternalReference {
-    /**
-     * 
-     * @type {PeerType}
-     * @memberof InternalReference
-     */
     'type': PeerType;
-    /**
-     * 
-     * @type {string}
-     * @memberof InternalReference
-     */
     'accountId': string;
 }
 

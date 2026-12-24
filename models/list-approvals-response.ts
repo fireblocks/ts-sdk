@@ -15,30 +15,19 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { ApprovalRequestItem } from './approval-request-item';
+import type { ApprovalRequestItem } from './approval-request-item';
 
-/**
- * 
- * @export
- * @interface ListApprovalsResponse
- */
 export interface ListApprovalsResponse {
     /**
      * The approval requests the authenticated user is eligible to act on.
-     * @type {Array<ApprovalRequestItem>}
-     * @memberof ListApprovalsResponse
      */
     'data': Array<ApprovalRequestItem>;
     /**
      * Cursor for the next page of results. Pass it back as the `pageCursor` query param to fetch the next page. Empty or absent when this is the last page.
-     * @type {string}
-     * @memberof ListApprovalsResponse
      */
     'next'?: string;
     /**
      * Cursor for the previous page of results. Pass it back as the `pageCursor` query param to fetch the previous page. Empty or absent on the first page.
-     * @type {string}
-     * @memberof ListApprovalsResponse
      */
     'prev'?: string;
 }

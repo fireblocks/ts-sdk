@@ -15,24 +15,12 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { FeeTypeEnum } from './fee-type-enum';
+import type { FeeTypeEnum } from './fee-type-enum';
 
-/**
- * 
- * @export
- * @interface FeePropertiesDetails
- */
 export interface FeePropertiesDetails {
-    /**
-     * 
-     * @type {FeeTypeEnum}
-     * @memberof FeePropertiesDetails
-     */
     'feeType': FeeTypeEnum;
     /**
      * The asset identifier for the fee.
-     * @type {string}
-     * @memberof FeePropertiesDetails
      */
     'assetId': string;
 }

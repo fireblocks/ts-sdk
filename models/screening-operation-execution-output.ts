@@ -15,19 +15,9 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { ScreeningVerdict } from './screening-verdict';
+import type { ScreeningVerdict } from './screening-verdict';
 
-/**
- * 
- * @export
- * @interface ScreeningOperationExecutionOutput
- */
 export interface ScreeningOperationExecutionOutput {
-    /**
-     * 
-     * @type {Array<ScreeningVerdict>}
-     * @memberof ScreeningOperationExecutionOutput
-     */
     'verdicts': Array<ScreeningVerdict>;
 }
 

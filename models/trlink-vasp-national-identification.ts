@@ -14,28 +14,17 @@
 
 
 
-/**
- * 
- * @export
- * @interface TRLinkVaspNationalIdentification
- */
 export interface TRLinkVaspNationalIdentification {
     /**
      * National identification number
-     * @type {string}
-     * @memberof TRLinkVaspNationalIdentification
      */
     'identifier': string;
     /**
      * Type of national identification
-     * @type {string}
-     * @memberof TRLinkVaspNationalIdentification
      */
     'type'?: string | null;
     /**
      * Issuing authority
-     * @type {string}
-     * @memberof TRLinkVaspNationalIdentification
      */
     'authority'?: string | null;
 }

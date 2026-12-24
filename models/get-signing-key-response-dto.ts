@@ -15,24 +15,15 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { SigningKeyDto } from './signing-key-dto';
+import type { SigningKeyDto } from './signing-key-dto';
 
-/**
- * 
- * @export
- * @interface GetSigningKeyResponseDto
- */
 export interface GetSigningKeyResponseDto {
     /**
      * Response object for getting external signing keys.
-     * @type {Array<SigningKeyDto>}
-     * @memberof GetSigningKeyResponseDto
      */
     'data': Array<SigningKeyDto>;
     /**
      * The ID of the next page
-     * @type {string}
-     * @memberof GetSigningKeyResponseDto
      */
     'next'?: string;
 }

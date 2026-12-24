@@ -14,22 +14,13 @@
 
 
 
-/**
- * 
- * @export
- * @interface CreateWalletRequest
- */
 export interface CreateWalletRequest {
     /**
      * the wallet\'s display name
-     * @type {string}
-     * @memberof CreateWalletRequest
      */
     'name'?: string;
     /**
      * Optional - Sets a customer reference ID
-     * @type {string}
-     * @memberof CreateWalletRequest
      */
     'customerRefId'?: string;
 }

@@ -16,14 +16,12 @@
 
 /**
  * Side to price on a quote, rate or offer request. BUY: receive base / pay quote; SELL: give base / receive quote; BOTH: request pricing for both sides at once. Providers that support only one of the sides return entries for that side only. BOTH is accepted on requests only, never on order execution requests, and responses never return it: every returned quote, rate or offer carries a concrete BUY or SELL. When omitted, defaults to SELL.
- * @export
- * @enum {string}
  */
 
 export const PricingSide = {
     Buy: 'BUY',
     Sell: 'SELL',
-    Both: 'BOTH'
+    Both: 'BOTH',
 } as const;
 
 export type PricingSide = typeof PricingSide[keyof typeof PricingSide];

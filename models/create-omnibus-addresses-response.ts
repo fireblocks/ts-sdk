@@ -15,18 +15,11 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { OmnibusAddress } from './omnibus-address';
+import type { OmnibusAddress } from './omnibus-address';
 
-/**
- * 
- * @export
- * @interface CreateOmnibusAddressesResponse
- */
 export interface CreateOmnibusAddressesResponse {
     /**
      * The created deposit addresses
-     * @type {Array<OmnibusAddress>}
-     * @memberof CreateOmnibusAddressesResponse
      */
     'data': Array<OmnibusAddress>;
 }

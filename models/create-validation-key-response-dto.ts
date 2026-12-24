@@ -15,36 +15,23 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { ValidationKeyDto } from './validation-key-dto';
+import type { ValidationKeyDto } from './validation-key-dto';
 
-/**
- * 
- * @export
- * @interface CreateValidationKeyResponseDto
- */
 export interface CreateValidationKeyResponseDto {
     /**
      * Created validation key
-     * @type {ValidationKeyDto}
-     * @memberof CreateValidationKeyResponseDto
      */
     'validationKey': ValidationKeyDto;
     /**
      * Admins who have to approve the validation key addition
-     * @type {Array<string>}
-     * @memberof CreateValidationKeyResponseDto
      */
     'admins': Array<string>;
     /**
      * Minimal number of approvers required. 0 for all
-     * @type {number}
-     * @memberof CreateValidationKeyResponseDto
      */
     'approvalThreshold': number;
     /**
      * Approval request id. Can be cancelled
-     * @type {number}
-     * @memberof CreateValidationKeyResponseDto
      */
     'requestId': number;
 }

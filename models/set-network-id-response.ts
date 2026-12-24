@@ -14,17 +14,7 @@
 
 
 
-/**
- * 
- * @export
- * @interface SetNetworkIdResponse
- */
 export interface SetNetworkIdResponse {
-    /**
-     * 
-     * @type {boolean}
-     * @memberof SetNetworkIdResponse
-     */
     'success': boolean;
 }
 

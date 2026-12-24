@@ -14,17 +14,7 @@
 
 
 
-/**
- * 
- * @export
- * @interface SetRoutingPolicyResponse
- */
 export interface SetRoutingPolicyResponse {
-    /**
-     * 
-     * @type {boolean}
-     * @memberof SetRoutingPolicyResponse
-     */
     'success': boolean;
 }
 

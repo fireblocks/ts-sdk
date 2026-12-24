@@ -15,40 +15,15 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { ScreeningOperationExecutionOutput } from './screening-operation-execution-output';
+import type { ScreeningOperationExecutionOutput } from './screening-operation-execution-output';
 // May contain unused imports in some cases
 // @ts-ignore
-import { ScreeningOperationFailure } from './screening-operation-failure';
+import type { ScreeningOperationFailure } from './screening-operation-failure';
 
-/**
- * 
- * @export
- * @interface ScreeningOperationExecution
- */
 export interface ScreeningOperationExecution {
-    /**
-     * 
-     * @type {number}
-     * @memberof ScreeningOperationExecution
-     */
     'startedAt': number;
-    /**
-     * 
-     * @type {ScreeningOperationExecutionOutput}
-     * @memberof ScreeningOperationExecution
-     */
     'output'?: ScreeningOperationExecutionOutput;
-    /**
-     * 
-     * @type {number}
-     * @memberof ScreeningOperationExecution
-     */
     'finishedAt'?: number;
-    /**
-     * 
-     * @type {ScreeningOperationFailure}
-     * @memberof ScreeningOperationExecution
-     */
     'failure'?: ScreeningOperationFailure;
 }
 

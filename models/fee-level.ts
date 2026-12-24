@@ -16,14 +16,12 @@
 
 /**
  * Represents the fee level for a transaction, which can be set as slow, medium, or fast. Only one of fee/feeLevel is required.
- * @export
- * @enum {string}
  */
 
 export const FeeLevel = {
     Low: 'LOW',
     Medium: 'MEDIUM',
-    High: 'HIGH'
+    High: 'HIGH',
 } as const;
 
 export type FeeLevel = typeof FeeLevel[keyof typeof FeeLevel];

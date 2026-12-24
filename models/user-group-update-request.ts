@@ -14,23 +14,8 @@
 
 
 
-/**
- * 
- * @export
- * @interface UserGroupUpdateRequest
- */
 export interface UserGroupUpdateRequest {
-    /**
-     * 
-     * @type {string}
-     * @memberof UserGroupUpdateRequest
-     */
     'groupName'?: string;
-    /**
-     * 
-     * @type {Array<string>}
-     * @memberof UserGroupUpdateRequest
-     */
     'memberIds'?: Array<string>;
 }
 

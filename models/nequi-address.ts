@@ -14,16 +14,9 @@
 
 
 
-/**
- * 
- * @export
- * @interface NequiAddress
- */
 export interface NequiAddress {
     /**
      * Recipient phone number in E.164 format
-     * @type {string}
-     * @memberof NequiAddress
      */
     'phone': string;
 }

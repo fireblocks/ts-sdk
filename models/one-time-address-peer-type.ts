@@ -14,14 +14,9 @@
 
 
 
-/**
- * 
- * @export
- * @enum {string}
- */
 
 export const OneTimeAddressPeerType = {
-    OneTimeAddress: 'ONE_TIME_ADDRESS'
+    OneTimeAddress: 'ONE_TIME_ADDRESS',
 } as const;
 
 export type OneTimeAddressPeerType = typeof OneTimeAddressPeerType[keyof typeof OneTimeAddressPeerType];

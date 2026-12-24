@@ -14,34 +14,21 @@
 
 
 
-/**
- * 
- * @export
- * @interface OmnibusAddress
- */
 export interface OmnibusAddress {
     /**
      * The index of the deposit address within the omnibus account
-     * @type {number}
-     * @memberof OmnibusAddress
      */
     'index': number;
     /**
      * The deposit address
-     * @type {string}
-     * @memberof OmnibusAddress
      */
     'address': string;
     /**
      * The time the address was created, in epoch milliseconds
-     * @type {number}
-     * @memberof OmnibusAddress
      */
     'createdAt': number;
     /**
      * The caller-supplied label of the address. Absent when no label was set.
-     * @type {string}
-     * @memberof OmnibusAddress
      */
     'description'?: string;
 }

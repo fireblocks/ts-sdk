@@ -14,23 +14,8 @@
 
 
 
-/**
- * 
- * @export
- * @interface AssetAmount
- */
 export interface AssetAmount {
-    /**
-     * 
-     * @type {string}
-     * @memberof AssetAmount
-     */
     'amount': string;
-    /**
-     * 
-     * @type {string}
-     * @memberof AssetAmount
-     */
     'assetId': string;
 }
 

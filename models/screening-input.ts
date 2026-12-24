@@ -15,27 +15,18 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { ScreeningOperationEnum } from './screening-operation-enum';
+import type { ScreeningOperationEnum } from './screening-operation-enum';
 // May contain unused imports in some cases
 // @ts-ignore
-import { ScreeningPayload } from './screening-payload';
+import type { ScreeningPayload } from './screening-payload';
 
 /**
  * What the caller wants screened, and how.
- * @export
- * @interface ScreeningInput
  */
 export interface ScreeningInput {
-    /**
-     * 
-     * @type {ScreeningOperationEnum}
-     * @memberof ScreeningInput
-     */
     'operation': ScreeningOperationEnum;
     /**
      * The screening subjects. Up to 100 per request — the provider\'s own batch limit for address screening — so a bulk check does not need one call per address.
-     * @type {Array<ScreeningPayload>}
-     * @memberof ScreeningInput
      */
     'payload': Array<ScreeningPayload>;
 }

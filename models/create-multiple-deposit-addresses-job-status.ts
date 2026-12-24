@@ -15,31 +15,14 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { NewAddress } from './new-address';
+import type { NewAddress } from './new-address';
 
-/**
- * 
- * @export
- * @interface CreateMultipleDepositAddressesJobStatus
- */
 export interface CreateMultipleDepositAddressesJobStatus {
     /**
      * Status of the job. Possible values - Success, In Progress, Failed
-     * @type {string}
-     * @memberof CreateMultipleDepositAddressesJobStatus
      */
     'status': string;
-    /**
-     * 
-     * @type {Array<NewAddress>}
-     * @memberof CreateMultipleDepositAddressesJobStatus
-     */
     'addresses'?: Array<NewAddress>;
-    /**
-     * 
-     * @type {string}
-     * @memberof CreateMultipleDepositAddressesJobStatus
-     */
     'errorMessage'?: string;
 }
 

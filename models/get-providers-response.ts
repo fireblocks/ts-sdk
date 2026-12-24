@@ -15,36 +15,23 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { EarnProvider } from './earn-provider';
+import type { EarnProvider } from './earn-provider';
 
-/**
- * 
- * @export
- * @interface GetProvidersResponse
- */
 export interface GetProvidersResponse {
     /**
      * Page of integrated lending providers.
-     * @type {Array<EarnProvider>}
-     * @memberof GetProvidersResponse
      */
     'data': Array<EarnProvider>;
     /**
      * Total number of items matching the query.
-     * @type {number}
-     * @memberof GetProvidersResponse
      */
     'total': number;
     /**
      * Opaque cursor for the next page; empty when there is no next page.
-     * @type {string}
-     * @memberof GetProvidersResponse
      */
     'next'?: string;
     /**
      * Opaque cursor for the previous page; empty when there is no previous page.
-     * @type {string}
-     * @memberof GetProvidersResponse
      */
     'prev'?: string;
 }

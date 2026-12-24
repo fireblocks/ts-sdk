@@ -15,36 +15,23 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { Blockchain } from './blockchain';
+import type { Blockchain } from './blockchain';
 
-/**
- * 
- * @export
- * @interface ListBlockchainsResponse2
- */
 export interface ListBlockchainsResponse2 {
     /**
      * Blockchains for the current page.
-     * @type {Array<Blockchain>}
-     * @memberof ListBlockchainsResponse2
      */
     'data': Array<Blockchain>;
     /**
      * Total number of items across all pages, matching the current filter.
-     * @type {number}
-     * @memberof ListBlockchainsResponse2
      */
     'total': number;
     /**
      * Cursor for the next page; absent when the current page is the last. Opaque base64 blob bundling the target pageCursor and current query params (pageSize, search, status, statusExclude, blockchainEnv, sortBy, order).
-     * @type {string}
-     * @memberof ListBlockchainsResponse2
      */
     'next'?: string;
     /**
      * Cursor for the previous page; absent when the current page is the first.
-     * @type {string}
-     * @memberof ListBlockchainsResponse2
      */
     'prev'?: string;
 }

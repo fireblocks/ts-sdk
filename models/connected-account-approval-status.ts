@@ -14,18 +14,13 @@
 
 
 
-/**
- * 
- * @export
- * @enum {string}
- */
 
 export const ConnectedAccountApprovalStatus = {
     WaitingForApproval: 'WAITING_FOR_APPROVAL',
     Approved: 'APPROVED',
     Rejected: 'REJECTED',
     Cancelled: 'CANCELLED',
-    Failed: 'FAILED'
+    Failed: 'FAILED',
 } as const;
 
 export type ConnectedAccountApprovalStatus = typeof ConnectedAccountApprovalStatus[keyof typeof ConnectedAccountApprovalStatus];

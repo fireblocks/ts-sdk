@@ -15,36 +15,23 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { AbiFunction } from './abi-function';
+import type { AbiFunction } from './abi-function';
 
-/**
- * 
- * @export
- * @interface AddAbiRequestDto
- */
 export interface AddAbiRequestDto {
     /**
      * The address of deployed contract
-     * @type {string}
-     * @memberof AddAbiRequestDto
      */
     'contractAddress': string;
     /**
      * The blockchain base assetId
-     * @type {string}
-     * @memberof AddAbiRequestDto
      */
     'baseAssetId': string;
     /**
      * The ABI of the contract
-     * @type {Array<AbiFunction>}
-     * @memberof AddAbiRequestDto
      */
     'abi': Array<AbiFunction>;
     /**
      * The name of the contract
-     * @type {string}
-     * @memberof AddAbiRequestDto
      */
     'name'?: string;
 }

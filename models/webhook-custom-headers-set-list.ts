@@ -15,12 +15,10 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { WebhookCustomHeadersSet } from './webhook-custom-headers-set';
+import type { WebhookCustomHeadersSet } from './webhook-custom-headers-set';
 
 /**
  * Every custom headers set belonging to the workspace. Header values are never returned.
- * @export
- * @interface WebhookCustomHeadersSetList
  */
 export interface WebhookCustomHeadersSetList extends Array<WebhookCustomHeadersSet> {
 }

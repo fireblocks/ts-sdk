@@ -16,8 +16,6 @@
 
 /**
  * The role of the user
- * @export
- * @enum {string}
  */
 
 export const UserRole = {
@@ -33,7 +31,7 @@ export const UserRole = {
     NcwAdmin: 'NCW_ADMIN',
     NcwSigner: 'NCW_SIGNER',
     SecurityAdmin: 'SECURITY_ADMIN',
-    SecurityAuditor: 'SECURITY_AUDITOR'
+    SecurityAuditor: 'SECURITY_AUDITOR',
 } as const;
 
 export type UserRole = typeof UserRole[keyof typeof UserRole];

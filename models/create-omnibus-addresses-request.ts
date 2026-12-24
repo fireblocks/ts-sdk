@@ -14,22 +14,13 @@
 
 
 
-/**
- * 
- * @export
- * @interface CreateOmnibusAddressesRequest
- */
 export interface CreateOmnibusAddressesRequest {
     /**
      * The number of deposit addresses to create
-     * @type {number}
-     * @memberof CreateOmnibusAddressesRequest
      */
     'count': number;
     /**
      * Descriptions of the newly created addresses, in order. Must match `count` when provided. Each entry is trimmed; an empty string leaves that address without a description.
-     * @type {Array<string>}
-     * @memberof CreateOmnibusAddressesRequest
      */
     'descriptions'?: Array<string>;
 }

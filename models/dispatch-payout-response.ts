@@ -14,17 +14,7 @@
 
 
 
-/**
- * 
- * @export
- * @interface DispatchPayoutResponse
- */
 export interface DispatchPayoutResponse {
-    /**
-     * 
-     * @type {string}
-     * @memberof DispatchPayoutResponse
-     */
     'payoutId': string;
 }
 

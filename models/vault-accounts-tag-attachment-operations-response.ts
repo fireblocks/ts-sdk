@@ -15,36 +15,25 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { VaultAccountTagAttachmentOperation } from './vault-account-tag-attachment-operation';
+import type { VaultAccountTagAttachmentOperation } from './vault-account-tag-attachment-operation';
 // May contain unused imports in some cases
 // @ts-ignore
-import { VaultAccountTagAttachmentPendingOperation } from './vault-account-tag-attachment-pending-operation';
+import type { VaultAccountTagAttachmentPendingOperation } from './vault-account-tag-attachment-pending-operation';
 // May contain unused imports in some cases
 // @ts-ignore
-import { VaultAccountTagAttachmentRejectedOperation } from './vault-account-tag-attachment-rejected-operation';
+import type { VaultAccountTagAttachmentRejectedOperation } from './vault-account-tag-attachment-rejected-operation';
 
-/**
- * 
- * @export
- * @interface VaultAccountsTagAttachmentOperationsResponse
- */
 export interface VaultAccountsTagAttachmentOperationsResponse {
     /**
      * The operations that were applied
-     * @type {Array<VaultAccountTagAttachmentOperation>}
-     * @memberof VaultAccountsTagAttachmentOperationsResponse
      */
     'appliedOperations'?: Array<VaultAccountTagAttachmentOperation>;
     /**
      * The operations that are pending
-     * @type {Array<VaultAccountTagAttachmentPendingOperation>}
-     * @memberof VaultAccountsTagAttachmentOperationsResponse
      */
     'pendingOperations'?: Array<VaultAccountTagAttachmentPendingOperation>;
     /**
      * The operations that were rejected
-     * @type {Array<VaultAccountTagAttachmentRejectedOperation>}
-     * @memberof VaultAccountsTagAttachmentOperationsResponse
      */
     'rejectedOperations'?: Array<VaultAccountTagAttachmentRejectedOperation>;
 }

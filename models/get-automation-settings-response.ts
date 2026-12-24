@@ -15,18 +15,11 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { AutomationSettingsResponse } from './automation-settings-response';
+import type { AutomationSettingsResponse } from './automation-settings-response';
 
-/**
- * 
- * @export
- * @interface GetAutomationSettingsResponse
- */
 export interface GetAutomationSettingsResponse {
     /**
      * The deposit automations configured for the vault account.
-     * @type {Array<AutomationSettingsResponse>}
-     * @memberof GetAutomationSettingsResponse
      */
     'settings': Array<AutomationSettingsResponse>;
 }

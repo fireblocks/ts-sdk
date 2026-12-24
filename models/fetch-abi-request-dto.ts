@@ -14,22 +14,13 @@
 
 
 
-/**
- * 
- * @export
- * @interface FetchAbiRequestDto
- */
 export interface FetchAbiRequestDto {
     /**
      * The blockchain base assetId
-     * @type {string}
-     * @memberof FetchAbiRequestDto
      */
     'baseAssetId': string;
     /**
      * The contract\'s onchain address
-     * @type {string}
-     * @memberof FetchAbiRequestDto
      */
     'contractAddress': string;
 }

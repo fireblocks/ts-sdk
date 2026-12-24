@@ -15,55 +15,23 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { PolicyGroupIds } from './policy-group-ids';
+import type { PolicyGroupIds } from './policy-group-ids';
 // May contain unused imports in some cases
 // @ts-ignore
-import { PolicyOperator } from './policy-operator';
+import type { PolicyOperator } from './policy-operator';
 // May contain unused imports in some cases
 // @ts-ignore
-import { PolicyUserIds } from './policy-user-ids';
+import type { PolicyUserIds } from './policy-user-ids';
 
 /**
  * Policy rule initiator configuration
- * @export
- * @interface InitiatorConfig
  */
 export interface InitiatorConfig {
-    /**
-     * 
-     * @type {PolicyUserIds}
-     * @memberof InitiatorConfig
-     */
     'users'?: PolicyUserIds;
-    /**
-     * 
-     * @type {PolicyGroupIds}
-     * @memberof InitiatorConfig
-     */
     'groups'?: PolicyGroupIds;
-    /**
-     * 
-     * @type {Array<string>}
-     * @memberof InitiatorConfig
-     */
     'services'?: Array<string>;
-    /**
-     * 
-     * @type {Array<string>}
-     * @memberof InitiatorConfig
-     */
     'fbAdminGroups'?: Array<string>;
-    /**
-     * 
-     * @type {Array<string>}
-     * @memberof InitiatorConfig
-     */
     'exchange'?: Array<string>;
-    /**
-     * 
-     * @type {PolicyOperator}
-     * @memberof InitiatorConfig
-     */
     'operator'?: PolicyOperator;
 }
 

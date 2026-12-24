@@ -15,23 +15,22 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { AbiFunction } from './abi-function';
+import type { AbiFunction } from './abi-function';
 // May contain unused imports in some cases
 // @ts-ignore
-import { Parameter } from './parameter';
+import type { Parameter } from './parameter';
 // May contain unused imports in some cases
 // @ts-ignore
-import { SOLAccount } from './solaccount';
+import type { SOLAccount } from './solaccount';
 // May contain unused imports in some cases
 // @ts-ignore
-import { SolParameter } from './sol-parameter';
+import type { SolParameter } from './sol-parameter';
 // May contain unused imports in some cases
 // @ts-ignore
-import { SolanaInstruction } from './solana-instruction';
+import type { SolanaInstruction } from './solana-instruction';
 
 /**
  * @type ContractAbiResponseDtoAbiInner
- * @export
  */
 export type ContractAbiResponseDtoAbiInner = AbiFunction | SolanaInstruction;
 

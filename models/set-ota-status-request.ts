@@ -14,16 +14,9 @@
 
 
 
-/**
- * 
- * @export
- * @interface SetOtaStatusRequest
- */
 export interface SetOtaStatusRequest {
     /**
      * Set true or false to enable or disable OTA transactions
-     * @type {boolean}
-     * @memberof SetOtaStatusRequest
      */
     'enabled'?: boolean;
 }

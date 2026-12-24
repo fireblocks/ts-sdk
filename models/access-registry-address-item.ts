@@ -14,22 +14,13 @@
 
 
 
-/**
- * 
- * @export
- * @interface AccessRegistryAddressItem
- */
 export interface AccessRegistryAddressItem {
     /**
      * The address that was added to the access registry
-     * @type {string}
-     * @memberof AccessRegistryAddressItem
      */
     'address': string;
     /**
      * The date when the address was added to the access registry
-     * @type {string}
-     * @memberof AccessRegistryAddressItem
      */
     'dateAdded': string;
 }

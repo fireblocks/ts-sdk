@@ -14,40 +14,25 @@
 
 
 
-/**
- * 
- * @export
- * @interface TRLinkTestConnectionResponse
- */
 export interface TRLinkTestConnectionResponse {
     /**
      * Whether the connection test was successful
-     * @type {boolean}
-     * @memberof TRLinkTestConnectionResponse
      */
     'success': boolean;
     /**
      * Timestamp when the test was performed (ISO 8601 format)
-     * @type {string}
-     * @memberof TRLinkTestConnectionResponse
      */
     'timestamp': string;
     /**
      * Additional message about the connection test (present when success is false)
-     * @type {string}
-     * @memberof TRLinkTestConnectionResponse
      */
     'message'?: string | null;
     /**
      * Partner identification code
-     * @type {string}
-     * @memberof TRLinkTestConnectionResponse
      */
     'partnerIdent'?: string | null;
     /**
      * Partner display name
-     * @type {string}
-     * @memberof TRLinkTestConnectionResponse
      */
     'partnerName'?: string | null;
 }

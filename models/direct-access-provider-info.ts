@@ -14,34 +14,21 @@
 
 
 
-/**
- * 
- * @export
- * @interface DirectAccessProviderInfo
- */
 export interface DirectAccessProviderInfo {
     /**
      * Whether the provider has terms of service
-     * @type {boolean}
-     * @memberof DirectAccessProviderInfo
      */
     'hasTermsOfService': boolean;
     /**
      * Whether the provider was approved for use
-     * @type {boolean}
-     * @memberof DirectAccessProviderInfo
      */
     'approved'?: boolean;
     /**
      * URL to the terms of service document
-     * @type {string}
-     * @memberof DirectAccessProviderInfo
      */
     'termsOfServiceUrl'?: string;
     /**
      * URL to the privacy policy document
-     * @type {string}
-     * @memberof DirectAccessProviderInfo
      */
     'privacyPolicyUrl'?: string;
 }

@@ -15,24 +15,15 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { UtxoOutput } from './utxo-output';
+import type { UtxoOutput } from './utxo-output';
 
-/**
- * 
- * @export
- * @interface ListUtxosResponse
- */
 export interface ListUtxosResponse {
     /**
      * List of UTXOs
-     * @type {Array<UtxoOutput>}
-     * @memberof ListUtxosResponse
      */
     'data': Array<UtxoOutput>;
     /**
      * Cursor to the next page
-     * @type {string}
-     * @memberof ListUtxosResponse
      */
     'next'?: string | null;
 }

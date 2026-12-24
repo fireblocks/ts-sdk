@@ -14,34 +14,21 @@
 
 
 
-/**
- * 
- * @export
- * @interface SmartTransferUpdateTicketTerm
- */
 export interface SmartTransferUpdateTicketTerm {
     /**
      * Asset name
-     * @type {string}
-     * @memberof SmartTransferUpdateTicketTerm
      */
     'asset': string;
     /**
      * Amount
-     * @type {string}
-     * @memberof SmartTransferUpdateTicketTerm
      */
     'amount': string;
     /**
      * Identifier of the origination Network Profile
-     * @type {string}
-     * @memberof SmartTransferUpdateTicketTerm
      */
     'fromNetworkId': string;
     /**
      * Identifier of the destination Network Profile
-     * @type {string}
-     * @memberof SmartTransferUpdateTicketTerm
      */
     'toNetworkId': string;
 }

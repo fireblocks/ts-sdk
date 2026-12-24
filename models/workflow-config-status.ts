@@ -14,17 +14,12 @@
 
 
 
-/**
- * 
- * @export
- * @enum {string}
- */
 
 export const WorkflowConfigStatus = {
     Pending: 'PENDING',
     ValidationInProgress: 'VALIDATION_IN_PROGRESS',
     ValidationFailed: 'VALIDATION_FAILED',
-    ReadyForExecution: 'READY_FOR_EXECUTION'
+    ReadyForExecution: 'READY_FOR_EXECUTION',
 } as const;
 
 export type WorkflowConfigStatus = typeof WorkflowConfigStatus[keyof typeof WorkflowConfigStatus];

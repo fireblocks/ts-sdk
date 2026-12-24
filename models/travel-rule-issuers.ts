@@ -15,97 +15,22 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { TravelRuleIssuer } from './travel-rule-issuer';
+import type { TravelRuleIssuer } from './travel-rule-issuer';
 
-/**
- * 
- * @export
- * @interface TravelRuleIssuers
- */
 export interface TravelRuleIssuers {
-    /**
-     * 
-     * @type {TravelRuleIssuer}
-     * @memberof TravelRuleIssuers
-     */
     'yearFounded': TravelRuleIssuer;
-    /**
-     * 
-     * @type {TravelRuleIssuer}
-     * @memberof TravelRuleIssuers
-     */
     'isRegulated': TravelRuleIssuer;
-    /**
-     * 
-     * @type {TravelRuleIssuer}
-     * @memberof TravelRuleIssuers
-     */
     'name': TravelRuleIssuer;
-    /**
-     * 
-     * @type {TravelRuleIssuer}
-     * @memberof TravelRuleIssuers
-     */
     'website': TravelRuleIssuer;
-    /**
-     * 
-     * @type {TravelRuleIssuer}
-     * @memberof TravelRuleIssuers
-     */
     'legalName': TravelRuleIssuer;
-    /**
-     * 
-     * @type {TravelRuleIssuer}
-     * @memberof TravelRuleIssuers
-     */
     'legalStructure': TravelRuleIssuer;
-    /**
-     * 
-     * @type {TravelRuleIssuer}
-     * @memberof TravelRuleIssuers
-     */
     'incorporationCountry': TravelRuleIssuer;
-    /**
-     * 
-     * @type {TravelRuleIssuer}
-     * @memberof TravelRuleIssuers
-     */
     'businessNumber': TravelRuleIssuer;
-    /**
-     * 
-     * @type {TravelRuleIssuer}
-     * @memberof TravelRuleIssuers
-     */
     'addressLine1': TravelRuleIssuer;
-    /**
-     * 
-     * @type {TravelRuleIssuer}
-     * @memberof TravelRuleIssuers
-     */
     'city': TravelRuleIssuer;
-    /**
-     * 
-     * @type {TravelRuleIssuer}
-     * @memberof TravelRuleIssuers
-     */
     'country': TravelRuleIssuer;
-    /**
-     * 
-     * @type {TravelRuleIssuer}
-     * @memberof TravelRuleIssuers
-     */
     'regulatoryAuthorities'?: TravelRuleIssuer;
-    /**
-     * 
-     * @type {TravelRuleIssuer}
-     * @memberof TravelRuleIssuers
-     */
     'logo'?: TravelRuleIssuer;
-    /**
-     * 
-     * @type {TravelRuleIssuer}
-     * @memberof TravelRuleIssuers
-     */
     'description'?: TravelRuleIssuer;
 }
 

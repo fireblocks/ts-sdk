@@ -15,18 +15,14 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { Rule } from './rule';
+import type { Rule } from './rule';
 
 /**
  * An ordered set of rules. Rules are evaluated top to bottom, and the first one that matches wins.
- * @export
- * @interface RuleSet
  */
 export interface RuleSet {
     /**
      * Ordered rule list, evaluated top to bottom; the first match wins.
-     * @type {Array<Rule>}
-     * @memberof RuleSet
      */
     'rules'?: Array<Rule>;
 }

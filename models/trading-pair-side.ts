@@ -16,14 +16,12 @@
 
 /**
  * Side of a trading pair. Same as `Side`, plus `BOTH`, meaning the pair applies to both BUY and SELL.
- * @export
- * @enum {string}
  */
 
 export const TradingPairSide = {
     Buy: 'BUY',
     Sell: 'SELL',
-    Both: 'BOTH'
+    Both: 'BOTH',
 } as const;
 
 export type TradingPairSide = typeof TradingPairSide[keyof typeof TradingPairSide];

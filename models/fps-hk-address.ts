@@ -14,46 +14,29 @@
 
 
 
-/**
- * 
- * @export
- * @interface FpsHkAddress
- */
 export interface FpsHkAddress {
     /**
      * Full legal name of the recipient
-     * @type {string}
-     * @memberof FpsHkAddress
      */
     'recipientLegalName'?: string;
     /**
      * Recipient bank account number
-     * @type {string}
-     * @memberof FpsHkAddress
      */
     'accountNumber'?: string;
     /**
      * Hong Kong bank code
-     * @type {string}
-     * @memberof FpsHkAddress
      */
     'bankCode'?: string;
     /**
      * Recipient phone number in E.164 format
-     * @type {string}
-     * @memberof FpsHkAddress
      */
     'phone'?: string;
     /**
      * Recipient email address
-     * @type {string}
-     * @memberof FpsHkAddress
      */
     'email'?: string;
     /**
      * Hong Kong FPS identifier
-     * @type {string}
-     * @memberof FpsHkAddress
      */
     'fpsId'?: string;
 }

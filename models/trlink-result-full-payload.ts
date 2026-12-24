@@ -15,106 +15,64 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { ScreeningTRLinkMissingTrmDecision } from './screening-trlink-missing-trm-decision';
+import type { ScreeningTRLinkMissingTrmDecision } from './screening-trlink-missing-trm-decision';
 // May contain unused imports in some cases
 // @ts-ignore
-import { ScreeningTRLinkPrescreeningRule } from './screening-trlink-prescreening-rule';
+import type { ScreeningTRLinkPrescreeningRule } from './screening-trlink-prescreening-rule';
 // May contain unused imports in some cases
 // @ts-ignore
-import { TRLinkProviderResultWithRule2 } from './trlink-provider-result-with-rule2';
+import type { TRLinkProviderResultWithRule2 } from './trlink-provider-result-with-rule2';
 // May contain unused imports in some cases
 // @ts-ignore
-import { TRLinkVerdictEnum } from './trlink-verdict-enum';
+import type { TRLinkVerdictEnum } from './trlink-verdict-enum';
 
 /**
  * TRLink screening result
- * @export
- * @interface TRLinkResultFullPayload
  */
 export interface TRLinkResultFullPayload {
     /**
      * The TRLink provider name
-     * @type {string}
-     * @memberof TRLinkResultFullPayload
      */
     'provider': string;
     /**
      * Unix timestamp of the screening result
-     * @type {number}
-     * @memberof TRLinkResultFullPayload
      */
     'timestamp': number;
     /**
      * Status of the TRLink screening
-     * @type {string}
-     * @memberof TRLinkResultFullPayload
      */
     'status': TRLinkResultFullPayloadStatusEnum;
-    /**
-     * 
-     * @type {TRLinkVerdictEnum}
-     * @memberof TRLinkResultFullPayload
-     */
     'verdict'?: TRLinkVerdictEnum;
     /**
      * The destination address associated with the TRLink screening
-     * @type {string}
-     * @memberof TRLinkResultFullPayload
      */
     'destAddress'?: string;
     /**
      * Destination tag for the screening
-     * @type {string}
-     * @memberof TRLinkResultFullPayload
      */
     'destTag'?: string;
     /**
      * Reason for bypassing the TRLink screening
-     * @type {string}
-     * @memberof TRLinkResultFullPayload
      */
     'bypassReason'?: string;
     /**
      * Additional details message about the screening result
-     * @type {string}
-     * @memberof TRLinkResultFullPayload
      */
     'detailsMessage'?: string;
     /**
      * Customer integration identifier
-     * @type {string}
-     * @memberof TRLinkResultFullPayload
      */
     'customerIntegrationId'?: string;
     /**
      * Customer short name
-     * @type {string}
-     * @memberof TRLinkResultFullPayload
      */
     'customerShortName'?: string;
     /**
      * Travel rule message identifier for linking
-     * @type {string}
-     * @memberof TRLinkResultFullPayload
      */
     'travelRuleMessageId'?: string;
-    /**
-     * 
-     * @type {TRLinkProviderResultWithRule2}
-     * @memberof TRLinkResultFullPayload
-     */
     'result'?: TRLinkProviderResultWithRule2;
-    /**
-     * 
-     * @type {ScreeningTRLinkPrescreeningRule}
-     * @memberof TRLinkResultFullPayload
-     */
     'matchedPrescreeningRule'?: ScreeningTRLinkPrescreeningRule;
-    /**
-     * 
-     * @type {ScreeningTRLinkMissingTrmDecision}
-     * @memberof TRLinkResultFullPayload
-     */
     'matchedNoTrmScreeningRule'?: ScreeningTRLinkMissingTrmDecision;
 }
 
@@ -123,7 +81,7 @@ export const TRLinkResultFullPayloadStatusEnum = {
     Pending: 'PENDING',
     Bypassed: 'BYPASSED',
     Failed: 'FAILED',
-    Frozen: 'FROZEN'
+    Frozen: 'FROZEN',
 } as const;
 
 export type TRLinkResultFullPayloadStatusEnum = typeof TRLinkResultFullPayloadStatusEnum[keyof typeof TRLinkResultFullPayloadStatusEnum];

@@ -16,14 +16,10 @@
 
 /**
  * The end investor a call acts on.
- * @export
- * @interface EndInvestorPayload
  */
 export interface EndInvestorPayload {
     /**
      * The end investor\'s Canton party id.
-     * @type {string}
-     * @memberof EndInvestorPayload
      */
     'endInvestor': string;
 }

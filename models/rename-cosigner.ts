@@ -14,16 +14,9 @@
 
 
 
-/**
- * 
- * @export
- * @interface RenameCosigner
- */
 export interface RenameCosigner {
     /**
      * The new name of the cosigner
-     * @type {string}
-     * @memberof RenameCosigner
      */
     'name'?: string;
 }

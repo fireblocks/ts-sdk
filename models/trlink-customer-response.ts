@@ -15,87 +15,52 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { TRLinkDiscoverableStatus } from './trlink-discoverable-status';
+import type { TRLinkDiscoverableStatus } from './trlink-discoverable-status';
 // May contain unused imports in some cases
 // @ts-ignore
-import { TRLinkGeographicAddressRequest } from './trlink-geographic-address-request';
+import type { TRLinkGeographicAddressRequest } from './trlink-geographic-address-request';
 
-/**
- * 
- * @export
- * @interface TRLinkCustomerResponse
- */
 export interface TRLinkCustomerResponse {
     /**
      * Customer unique identifier
-     * @type {string}
-     * @memberof TRLinkCustomerResponse
      */
     'id': string;
-    /**
-     * 
-     * @type {TRLinkDiscoverableStatus}
-     * @memberof TRLinkCustomerResponse
-     */
     'discoverable': TRLinkDiscoverableStatus | null;
     /**
      * Short display name
-     * @type {string}
-     * @memberof TRLinkCustomerResponse
      */
     'shortName': string;
     /**
      * Full legal entity name
-     * @type {string}
-     * @memberof TRLinkCustomerResponse
      */
     'fullLegalName': string;
     /**
      * ISO 3166-1 alpha-2 country code where the entity is registered
-     * @type {string}
-     * @memberof TRLinkCustomerResponse
      */
     'countryOfRegistration': string;
     /**
      * Primary Travel Rule role for this customer; determines how the customer\'s Travel Rule messages are routed. Valid values: `notabene`, `trlink`.
-     * @type {string}
-     * @memberof TRLinkCustomerResponse
      */
     'trPrimaryPurpose': string;
     /**
      * Timestamp when the customer was created (ISO 8601 format)
-     * @type {string}
-     * @memberof TRLinkCustomerResponse
      */
     'createDate': string;
     /**
      * Timestamp when the customer was last updated (ISO 8601 format)
-     * @type {string}
-     * @memberof TRLinkCustomerResponse
      */
     'lastUpdate': string;
-    /**
-     * 
-     * @type {TRLinkGeographicAddressRequest}
-     * @memberof TRLinkCustomerResponse
-     */
     'geographicAddress'?: TRLinkGeographicAddressRequest | null;
     /**
      * National identification, returned exactly as stored: a compact, whitespace-free JSON-encoded string with these optional keys (in this order): `nationalIdentifier`, `nationalIdentifierType` (e.g. `LEIX` for an LEI), `countryOfIssue` (ISO 3166-1 alpha-2), `registrationAuthority`. Maximum length is 240 characters.
-     * @type {string}
-     * @memberof TRLinkCustomerResponse
      */
     'nationalIdentification'?: string | null;
     /**
      * Date of entity incorporation (ISO 8601 format)
-     * @type {string}
-     * @memberof TRLinkCustomerResponse
      */
     'dateOfIncorporation'?: string | null;
     /**
      * Associated Fireblocks vault account IDs
-     * @type {Array<number>}
-     * @memberof TRLinkCustomerResponse
      */
     'vaults'?: Array<number> | null;
 }

@@ -15,13 +15,8 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { DelegationSummary } from './delegation-summary';
+import type { DelegationSummary } from './delegation-summary';
 
-/**
- * 
- * @export
- * @interface StakingGetSummaryByVaultResponse
- */
 export interface StakingGetSummaryByVaultResponse {
     [key: string]: DelegationSummary;
 

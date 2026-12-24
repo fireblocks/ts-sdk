@@ -15,58 +15,23 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { Parameter } from './parameter';
+import type { Parameter } from './parameter';
 // May contain unused imports in some cases
 // @ts-ignore
-import { ParameterWithValue } from './parameter-with-value';
+import type { ParameterWithValue } from './parameter-with-value';
 
-/**
- * 
- * @export
- * @interface ReadAbiFunction
- */
 export interface ReadAbiFunction {
-    /**
-     * 
-     * @type {string}
-     * @memberof ReadAbiFunction
-     */
     'stateMutability': ReadAbiFunctionStateMutabilityEnum;
-    /**
-     * 
-     * @type {string}
-     * @memberof ReadAbiFunction
-     */
     'type': string;
-    /**
-     * 
-     * @type {Array<ParameterWithValue>}
-     * @memberof ReadAbiFunction
-     */
     'inputs': Array<ParameterWithValue>;
-    /**
-     * 
-     * @type {Array<Parameter>}
-     * @memberof ReadAbiFunction
-     */
     'outputs'?: Array<Parameter>;
-    /**
-     * 
-     * @type {string}
-     * @memberof ReadAbiFunction
-     */
     'name'?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof ReadAbiFunction
-     */
     'description'?: string;
 }
 
 export const ReadAbiFunctionStateMutabilityEnum = {
     Pure: 'pure',
-    View: 'view'
+    View: 'view',
 } as const;
 
 export type ReadAbiFunctionStateMutabilityEnum = typeof ReadAbiFunctionStateMutabilityEnum[keyof typeof ReadAbiFunctionStateMutabilityEnum];

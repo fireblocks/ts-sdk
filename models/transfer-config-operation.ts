@@ -15,52 +15,22 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { ConfigOperationStatus } from './config-operation-status';
+import type { ConfigOperationStatus } from './config-operation-status';
 // May contain unused imports in some cases
 // @ts-ignore
-import { TransferOperationConfigParams } from './transfer-operation-config-params';
+import type { TransferOperationConfigParams } from './transfer-operation-config-params';
 // May contain unused imports in some cases
 // @ts-ignore
-import { TransferOperationType } from './transfer-operation-type';
+import type { TransferOperationType } from './transfer-operation-type';
 // May contain unused imports in some cases
 // @ts-ignore
-import { TransferValidationFailure } from './transfer-validation-failure';
+import type { TransferValidationFailure } from './transfer-validation-failure';
 
-/**
- * 
- * @export
- * @interface TransferConfigOperation
- */
 export interface TransferConfigOperation {
-    /**
-     * 
-     * @type {string}
-     * @memberof TransferConfigOperation
-     */
     'operationId': string;
-    /**
-     * 
-     * @type {TransferOperationType}
-     * @memberof TransferConfigOperation
-     */
     'type': TransferOperationType;
-    /**
-     * 
-     * @type {TransferOperationConfigParams}
-     * @memberof TransferConfigOperation
-     */
     'params': TransferOperationConfigParams;
-    /**
-     * 
-     * @type {ConfigOperationStatus}
-     * @memberof TransferConfigOperation
-     */
     'status': ConfigOperationStatus;
-    /**
-     * 
-     * @type {TransferValidationFailure}
-     * @memberof TransferConfigOperation
-     */
     'validationFailure'?: TransferValidationFailure;
 }
 

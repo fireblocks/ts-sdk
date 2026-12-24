@@ -16,8 +16,6 @@
 
 /**
  * Status of compliance result screening
- * @export
- * @enum {string}
  */
 
 export const ComplianceResultStatusesEnum = {
@@ -68,7 +66,7 @@ export const ComplianceResultStatusesEnum = {
     AddressAmlProcessing: 'AddressAmlProcessing',
     AddressAmlSucceeded: 'AddressAmlSucceeded',
     AddressAmlFailed: 'AddressAmlFailed',
-    AddressAmlCompleted: 'AddressAmlCompleted'
+    AddressAmlCompleted: 'AddressAmlCompleted',
 } as const;
 
 export type ComplianceResultStatusesEnum = typeof ComplianceResultStatusesEnum[keyof typeof ComplianceResultStatusesEnum];

@@ -14,22 +14,13 @@
 
 
 
-/**
- * 
- * @export
- * @interface TRLinkThresholds
- */
 export interface TRLinkThresholds {
     /**
      * Threshold amount
-     * @type {string}
-     * @memberof TRLinkThresholds
      */
     'amount'?: string;
     /**
      * Currency code
-     * @type {string}
-     * @memberof TRLinkThresholds
      */
     'currency'?: string;
 }

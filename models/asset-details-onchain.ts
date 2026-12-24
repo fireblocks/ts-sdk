@@ -14,40 +14,25 @@
 
 
 
-/**
- * 
- * @export
- * @interface AssetDetailsOnchain
- */
 export interface AssetDetailsOnchain {
     /**
      * The asset symbol
-     * @type {string}
-     * @memberof AssetDetailsOnchain
      */
     'symbol': string;
     /**
      * The asset name
-     * @type {string}
-     * @memberof AssetDetailsOnchain
      */
     'name': string;
     /**
      * Number of decimals
-     * @type {number}
-     * @memberof AssetDetailsOnchain
      */
     'decimals': number;
     /**
      * The asset address
-     * @type {string}
-     * @memberof AssetDetailsOnchain
      */
     'address'?: string;
     /**
      * Supported standards
-     * @type {Array<string>}
-     * @memberof AssetDetailsOnchain
      */
     'standards'?: Array<string>;
 }

@@ -16,14 +16,10 @@
 
 /**
  * The result of deleting an approval API key.
- * @export
- * @interface DeleteApprovalApiKeyResponse
  */
 export interface DeleteApprovalApiKeyResponse {
     /**
      * Always returned. An empty string when the key was deleted immediately. Otherwise, the ID of the approval request that must be approved before the key is removed; the key stays active until then. The request appears in `GET /v1/approvals`.
-     * @type {string}
-     * @memberof DeleteApprovalApiKeyResponse
      */
     'ccrIdPendingDeletion': string;
 }

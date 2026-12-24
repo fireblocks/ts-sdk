@@ -16,20 +16,14 @@
 
 /**
  * The public key material and its signing algorithm.
- * @export
- * @interface ApprovalApiPublicKey
  */
 export interface ApprovalApiPublicKey {
     /**
      * The signature algorithm of the public key.
-     * @type {string}
-     * @memberof ApprovalApiPublicKey
      */
     'algorithm': ApprovalApiPublicKeyAlgorithmEnum;
     /**
      * The PEM-encoded public key.
-     * @type {string}
-     * @memberof ApprovalApiPublicKey
      */
     'publicKeyPem': string;
 }
@@ -38,7 +32,7 @@ export const ApprovalApiPublicKeyAlgorithmEnum = {
     RsaPs256: 'RSA_PS256',
     EcdsaSecp256R1: 'ECDSA_SECP256R1',
     EcdsaSecp384R1: 'ECDSA_SECP384R1',
-    EddsaEd25519: 'EDDSA_ED25519'
+    EddsaEd25519: 'EDDSA_ED25519',
 } as const;
 
 export type ApprovalApiPublicKeyAlgorithmEnum = typeof ApprovalApiPublicKeyAlgorithmEnum[keyof typeof ApprovalApiPublicKeyAlgorithmEnum];

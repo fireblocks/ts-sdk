@@ -15,42 +15,24 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { FeeLevel } from './fee-level';
+import type { FeeLevel } from './fee-level';
 
-/**
- * 
- * @export
- * @interface SplitRequest
- */
 export interface SplitRequest {
     /**
      * id of position to split
-     * @type {string}
-     * @memberof SplitRequest
      */
     'id': string;
     /**
      * Amount of tokens to be transferred to the new stake account.
-     * @type {string}
-     * @memberof SplitRequest
      */
     'amount': string;
     /**
      * Represents the fee for a transaction, which can be specified as a percentage value. Only one of fee/feeLevel is required.
-     * @type {string}
-     * @memberof SplitRequest
      */
     'fee'?: string;
-    /**
-     * 
-     * @type {FeeLevel}
-     * @memberof SplitRequest
-     */
     'feeLevel'?: FeeLevel;
     /**
      * The note to associate with the split transactions.
-     * @type {string}
-     * @memberof SplitRequest
      */
     'txNote'?: string;
 }

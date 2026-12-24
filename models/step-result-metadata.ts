@@ -16,8 +16,6 @@
 
 /**
  * Connector-specific data, keyed by the connector\'s configured outcomeMetaParameters for this operation.
- * @export
- * @interface StepResultMetadata
  */
 export interface StepResultMetadata {
     [key: string]: any;

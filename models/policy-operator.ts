@@ -16,12 +16,10 @@
 
 /**
  * Operator for selection
- * @export
- * @enum {string}
  */
 
 export const PolicyOperator = {
-    Includes: 'INCLUDES'
+    Includes: 'INCLUDES',
 } as const;
 
 export type PolicyOperator = typeof PolicyOperator[keyof typeof PolicyOperator];

@@ -16,14 +16,12 @@
 
 /**
  * Order side for trading operations
- * @export
- * @enum {string}
  */
 
 export const OrderSide = {
     Buy: 'BUY',
     Sell: 'SELL',
-    Any: 'ANY'
+    Any: 'ANY',
 } as const;
 
 export type OrderSide = typeof OrderSide[keyof typeof OrderSide];

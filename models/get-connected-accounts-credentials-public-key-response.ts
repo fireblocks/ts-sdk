@@ -14,16 +14,9 @@
 
 
 
-/**
- * 
- * @export
- * @interface GetConnectedAccountsCredentialsPublicKeyResponse
- */
 export interface GetConnectedAccountsCredentialsPublicKeyResponse {
     /**
      * RSA public key (PEM) used to encrypt credential payloads sent to POST /connected_accounts.
-     * @type {string}
-     * @memberof GetConnectedAccountsCredentialsPublicKeyResponse
      */
     'publicKey': string;
 }

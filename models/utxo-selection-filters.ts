@@ -16,44 +16,30 @@
 
 /**
  * Narrow the UTXO candidate pool. All specified filters are AND-ed together. 
- * @export
- * @interface UtxoSelectionFilters
  */
 export interface UtxoSelectionFilters {
     /**
      * Only include UTXOs that have ALL of these labels.
-     * @type {Array<string>}
-     * @memberof UtxoSelectionFilters
      */
     'includeAllLabels'?: Array<string>;
     /**
      * Only include UTXOs that have at least one of these labels.
-     * @type {Array<string>}
-     * @memberof UtxoSelectionFilters
      */
     'includeAnyLabels'?: Array<string>;
     /**
      * Exclude UTXOs that have any of these labels.
-     * @type {Array<string>}
-     * @memberof UtxoSelectionFilters
      */
     'excludeAnyLabels'?: Array<string>;
     /**
      * Only include UTXOs from this specific address.
-     * @type {string}
-     * @memberof UtxoSelectionFilters
      */
     'address'?: string;
     /**
      * Minimum UTXO amount in the asset\'s base unit (e.g., BTC).
-     * @type {string}
-     * @memberof UtxoSelectionFilters
      */
     'minAmount'?: string;
     /**
      * Maximum UTXO amount in the asset\'s base unit (e.g., BTC).
-     * @type {string}
-     * @memberof UtxoSelectionFilters
      */
     'maxAmount'?: string;
 }

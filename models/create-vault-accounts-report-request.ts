@@ -15,45 +15,29 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { ReportOutputFormat } from './report-output-format';
+import type { ReportOutputFormat } from './report-output-format';
 // May contain unused imports in some cases
 // @ts-ignore
-import { VaultAccountsFilters } from './vault-accounts-filters';
+import type { VaultAccountsFilters } from './vault-accounts-filters';
 
 /**
  * Request body for creating a new VAULT_ACCOUNTS report job. The report lists one row per vault account and asset, with the asset\'s total balance and when that balance was last updated.
- * @export
- * @interface CreateVaultAccountsReportRequest
  */
 export interface CreateVaultAccountsReportRequest {
     /**
      * The type of report to generate.
-     * @type {string}
-     * @memberof CreateVaultAccountsReportRequest
      */
     'reportType': CreateVaultAccountsReportRequestReportTypeEnum;
-    /**
-     * 
-     * @type {ReportOutputFormat}
-     * @memberof CreateVaultAccountsReportRequest
-     */
     'outputFormat': ReportOutputFormat;
     /**
      * Gzip the output file. Defaults to false.
-     * @type {boolean}
-     * @memberof CreateVaultAccountsReportRequest
      */
     'compress'?: boolean;
-    /**
-     * 
-     * @type {VaultAccountsFilters}
-     * @memberof CreateVaultAccountsReportRequest
-     */
     'filters'?: VaultAccountsFilters;
 }
 
 export const CreateVaultAccountsReportRequestReportTypeEnum = {
-    VaultAccounts: 'VAULT_ACCOUNTS'
+    VaultAccounts: 'VAULT_ACCOUNTS',
 } as const;
 
 export type CreateVaultAccountsReportRequestReportTypeEnum = typeof CreateVaultAccountsReportRequestReportTypeEnum[keyof typeof CreateVaultAccountsReportRequestReportTypeEnum];

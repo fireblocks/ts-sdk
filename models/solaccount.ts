@@ -16,32 +16,22 @@
 
 /**
  * The accounts involved in the instruction
- * @export
- * @interface SOLAccount
  */
 export interface SOLAccount {
     /**
      * The name of the account
-     * @type {string}
-     * @memberof SOLAccount
      */
     'name': string;
     /**
      * Indicates if the account needs to sign the instruction. If true a signature for this account must be provided
-     * @type {boolean}
-     * @memberof SOLAccount
      */
     'signer'?: boolean;
     /**
      * Indicates if the account\'s data can be changed by the instruction.
-     * @type {boolean}
-     * @memberof SOLAccount
      */
     'writable'?: boolean;
     /**
      * The address of the account
-     * @type {string}
-     * @memberof SOLAccount
      */
     'address'?: string;
 }

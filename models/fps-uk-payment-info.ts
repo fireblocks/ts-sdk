@@ -16,61 +16,45 @@
 
 /**
  * FPS UK payment information for UK Faster Payments transfers (GBP)
- * @export
- * @interface FpsUkPaymentInfo
  */
 export interface FpsUkPaymentInfo {
     /**
      * The payment rail type for UK Faster Payments transfers
-     * @type {string}
-     * @memberof FpsUkPaymentInfo
      */
     'rail': FpsUkPaymentInfoRailEnum;
     /**
      * The addressing system used for UK Faster Payments transfers
-     * @type {string}
-     * @memberof FpsUkPaymentInfo
      */
     'addressingSystem': FpsUkPaymentInfoAddressingSystemEnum;
     /**
      * The given name (first name) of the account holder
-     * @type {string}
-     * @memberof FpsUkPaymentInfo
      */
     'accountHolderGivenName': string;
     /**
      * The surname (last name) of the account holder
-     * @type {string}
-     * @memberof FpsUkPaymentInfo
      */
     'accountHolderSurname': string;
     /**
      * UK bank account number
-     * @type {string}
-     * @memberof FpsUkPaymentInfo
      */
     'accountNumber': string;
     /**
      * UK sort code (format XX-XX-XX)
-     * @type {string}
-     * @memberof FpsUkPaymentInfo
      */
     'sortCode': string;
     /**
      * ISO 3166-1 alpha-2 country code of the bank account
-     * @type {string}
-     * @memberof FpsUkPaymentInfo
      */
     'bankAccountCountry'?: string;
 }
 
 export const FpsUkPaymentInfoRailEnum = {
-    FpsUk: 'FPS_UK'
+    FpsUk: 'FPS_UK',
 } as const;
 
 export type FpsUkPaymentInfoRailEnum = typeof FpsUkPaymentInfoRailEnum[keyof typeof FpsUkPaymentInfoRailEnum];
 export const FpsUkPaymentInfoAddressingSystemEnum = {
-    FpsUk: 'FPS_UK'
+    FpsUk: 'FPS_UK',
 } as const;
 
 export type FpsUkPaymentInfoAddressingSystemEnum = typeof FpsUkPaymentInfoAddressingSystemEnum[keyof typeof FpsUkPaymentInfoAddressingSystemEnum];

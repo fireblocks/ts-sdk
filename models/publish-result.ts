@@ -15,46 +15,24 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { PolicyCheckResult } from './policy-check-result';
+import type { PolicyCheckResult } from './policy-check-result';
 // May contain unused imports in some cases
 // @ts-ignore
-import { PolicyMetadata } from './policy-metadata';
+import type { PolicyMetadata } from './policy-metadata';
 // May contain unused imports in some cases
 // @ts-ignore
-import { PolicyRule } from './policy-rule';
+import type { PolicyRule } from './policy-rule';
 // May contain unused imports in some cases
 // @ts-ignore
-import { PolicyStatus } from './policy-status';
+import type { PolicyStatus } from './policy-status';
 
 /**
  * Response object of the publish policy operation
- * @export
- * @interface PublishResult
  */
 export interface PublishResult {
-    /**
-     * 
-     * @type {PolicyStatus}
-     * @memberof PublishResult
-     */
     'status': PolicyStatus;
-    /**
-     * 
-     * @type {Array<PolicyRule>}
-     * @memberof PublishResult
-     */
     'rules': Array<PolicyRule>;
-    /**
-     * 
-     * @type {PolicyCheckResult}
-     * @memberof PublishResult
-     */
     'checkResult': PolicyCheckResult;
-    /**
-     * 
-     * @type {PolicyMetadata}
-     * @memberof PublishResult
-     */
     'metadata': PolicyMetadata;
 }
 

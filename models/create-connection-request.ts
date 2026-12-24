@@ -15,14 +15,13 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { CreateNcwConnectionRequest } from './create-ncw-connection-request';
+import type { CreateNcwConnectionRequest } from './create-ncw-connection-request';
 // May contain unused imports in some cases
 // @ts-ignore
-import { CreateVaultAccountConnectionRequest } from './create-vault-account-connection-request';
+import type { CreateVaultAccountConnectionRequest } from './create-vault-account-connection-request';
 
 /**
  * @type CreateConnectionRequest
- * @export
  */
 export type CreateConnectionRequest = CreateNcwConnectionRequest | CreateVaultAccountConnectionRequest;
 

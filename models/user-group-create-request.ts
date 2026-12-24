@@ -14,23 +14,8 @@
 
 
 
-/**
- * 
- * @export
- * @interface UserGroupCreateRequest
- */
 export interface UserGroupCreateRequest {
-    /**
-     * 
-     * @type {string}
-     * @memberof UserGroupCreateRequest
-     */
     'groupName'?: string;
-    /**
-     * 
-     * @type {Array<string>}
-     * @memberof UserGroupCreateRequest
-     */
     'memberIds'?: Array<string>;
 }
 

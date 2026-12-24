@@ -15,15 +15,14 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { AccountAccessResponse } from './account-access-response';
+import type { AccountAccessResponse } from './account-access-response';
 // May contain unused imports in some cases
 // @ts-ignore
-import { DirectAccessResponse } from './direct-access-response';
+import type { DirectAccessResponse } from './direct-access-response';
 
 /**
  * @type AccessTypeResponse
  * Response-only counterpart of AccessType. Used by the `via` field of response schemas (Quote, Rate, OrderDetails, OrderSummary — and therefore QuoteOffer, RateOffer and Offer) so that the PROVIDER variant can expose `subProviders` without that field ever becoming reachable from a request body. Request schemas (CreateOrderRequest.via) keep using AccessType.
- * @export
  */
 export type AccessTypeResponse = { type: 'PROVIDER' } & DirectAccessResponse | { type: 'PROVIDER_ACCOUNT' } & AccountAccessResponse;
 

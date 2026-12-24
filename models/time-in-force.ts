@@ -15,13 +15,12 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { FokTimeInForce } from './fok-time-in-force';
+import type { FokTimeInForce } from './fok-time-in-force';
 
 /**
  * @type TimeInForce
  * Time in force for limit orders
- * @export
  */
-export type TimeInForce = { type: 'FOK' } & FokTimeInForce;
+export type TimeInForce = FokTimeInForce;
 
 

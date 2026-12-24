@@ -15,28 +15,16 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { EffectiveUtxoSelectionConfig } from './effective-utxo-selection-config';
+import type { EffectiveUtxoSelectionConfig } from './effective-utxo-selection-config';
 // May contain unused imports in some cases
 // @ts-ignore
-import { UtxoSelectionConfigEntry } from './utxo-selection-config-entry';
+import type { UtxoSelectionConfigEntry } from './utxo-selection-config-entry';
 
 /**
  * `effective` is always present. `configured` is omitted when no row is stored at the requested scope (the server does not emit `\"configured\": null`). PUT responses always include `configured`.
- * @export
- * @interface UtxoSelectionConfigResponse
  */
 export interface UtxoSelectionConfigResponse {
-    /**
-     * 
-     * @type {EffectiveUtxoSelectionConfig}
-     * @memberof UtxoSelectionConfigResponse
-     */
     'effective': EffectiveUtxoSelectionConfig;
-    /**
-     * 
-     * @type {UtxoSelectionConfigEntry}
-     * @memberof UtxoSelectionConfigResponse
-     */
     'configured'?: UtxoSelectionConfigEntry;
 }
 

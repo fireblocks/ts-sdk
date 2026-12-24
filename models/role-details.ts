@@ -15,30 +15,19 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { RoleGrantee } from './role-grantee';
+import type { RoleGrantee } from './role-grantee';
 
-/**
- * 
- * @export
- * @interface RoleDetails
- */
 export interface RoleDetails {
     /**
      * The role hash identifier
-     * @type {string}
-     * @memberof RoleDetails
      */
     'roleHash': string;
     /**
      * Human-readable description of the role
-     * @type {string}
-     * @memberof RoleDetails
      */
     'description': string;
     /**
      * List of accounts that have been granted this role
-     * @type {Array<RoleGrantee>}
-     * @memberof RoleDetails
      */
     'accounts': Array<RoleGrantee>;
 }

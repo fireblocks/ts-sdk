@@ -16,27 +16,21 @@
 
 /**
  * An attach or detach of this tag to this contact awaiting a quorum decision. Null when the attachment is settled. Distinct from the tag\'s own `pendingApprovalRequest`, which covers a change to the tag itself rather than to this pairing. When both are open, this is the one to act on from a contact: cancelling a change to the tag\'s own definition belongs to the tag surface, and `pendingApprovalRequest.id` must not be used to cancel an attachment.
- * @export
- * @interface ContactTagAttachmentPending
  */
 export interface ContactTagAttachmentPending {
     /**
      * The operation awaiting approval. ATTACH means the tag is not yet attached; DETACH means it is still attached, pending removal.
-     * @type {string}
-     * @memberof ContactTagAttachmentPending
      */
     'action': ContactTagAttachmentPendingActionEnum;
     /**
      * The identifier of the approval request gating the operation
-     * @type {string}
-     * @memberof ContactTagAttachmentPending
      */
     'approvalRequestId'?: string;
 }
 
 export const ContactTagAttachmentPendingActionEnum = {
     Attach: 'ATTACH',
-    Detach: 'DETACH'
+    Detach: 'DETACH',
 } as const;
 
 export type ContactTagAttachmentPendingActionEnum = typeof ContactTagAttachmentPendingActionEnum[keyof typeof ContactTagAttachmentPendingActionEnum];

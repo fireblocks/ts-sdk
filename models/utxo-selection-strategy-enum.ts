@@ -16,14 +16,12 @@
 
 /**
  * UTXO selection strategy. `ADAPTIVE` is recommended: the engine chooses inputs at selection time. `ASC` spends smallest UTXOs first. `DESC` spends largest first.
- * @export
- * @enum {string}
  */
 
 export const UtxoSelectionStrategyEnum = {
     Asc: 'ASC',
     Desc: 'DESC',
-    Adaptive: 'ADAPTIVE'
+    Adaptive: 'ADAPTIVE',
 } as const;
 
 export type UtxoSelectionStrategyEnum = typeof UtxoSelectionStrategyEnum[keyof typeof UtxoSelectionStrategyEnum];

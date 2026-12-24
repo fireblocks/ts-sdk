@@ -14,17 +14,7 @@
 
 
 
-/**
- * 
- * @export
- * @interface SetConfirmationsThresholdRequest
- */
 export interface SetConfirmationsThresholdRequest {
-    /**
-     * 
-     * @type {number}
-     * @memberof SetConfirmationsThresholdRequest
-     */
     'numOfConfirmations'?: number;
 }
 

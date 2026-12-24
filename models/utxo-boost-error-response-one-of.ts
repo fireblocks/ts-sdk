@@ -14,22 +14,13 @@
 
 
 
-/**
- * 
- * @export
- * @interface UtxoBoostErrorResponseOneOf
- */
 export interface UtxoBoostErrorResponseOneOf {
     /**
      * What is wrong with the request.
-     * @type {string}
-     * @memberof UtxoBoostErrorResponseOneOf
      */
     'message': string;
     /**
      * The HTTP status, 400.
-     * @type {number}
-     * @memberof UtxoBoostErrorResponseOneOf
      */
     'statusCode'?: number;
 }

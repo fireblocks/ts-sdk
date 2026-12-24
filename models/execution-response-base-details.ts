@@ -15,52 +15,26 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { Side } from './side';
+import type { Side } from './side';
 // May contain unused imports in some cases
 // @ts-ignore
-import { TransferRail } from './transfer-rail';
+import type { TransferRail } from './transfer-rail';
 
-/**
- * 
- * @export
- * @interface ExecutionResponseBaseDetails
- */
 export interface ExecutionResponseBaseDetails {
-    /**
-     * 
-     * @type {Side}
-     * @memberof ExecutionResponseBaseDetails
-     */
     'side': Side;
     /**
      * Amount to convert
-     * @type {string}
-     * @memberof ExecutionResponseBaseDetails
      */
     'baseAmount': string;
     /**
      * Source asset identifier
-     * @type {string}
-     * @memberof ExecutionResponseBaseDetails
      */
     'baseAssetId': string;
     /**
      * Target asset identifier
-     * @type {string}
-     * @memberof ExecutionResponseBaseDetails
      */
     'quoteAssetId': string;
-    /**
-     * 
-     * @type {TransferRail}
-     * @memberof ExecutionResponseBaseDetails
-     */
     'baseAssetRail'?: TransferRail;
-    /**
-     * 
-     * @type {TransferRail}
-     * @memberof ExecutionResponseBaseDetails
-     */
     'quoteAssetRail'?: TransferRail;
 }
 

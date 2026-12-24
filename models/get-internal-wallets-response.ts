@@ -15,13 +15,8 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { UnmanagedWallet } from './unmanaged-wallet';
+import type { UnmanagedWallet } from './unmanaged-wallet';
 
-/**
- * 
- * @export
- * @interface GetInternalWalletsResponse
- */
 export interface GetInternalWalletsResponse extends Array<UnmanagedWallet> {
 }
 

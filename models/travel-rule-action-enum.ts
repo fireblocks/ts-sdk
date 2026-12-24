@@ -16,8 +16,6 @@
 
 /**
  * Travel rule action
- * @export
- * @enum {string}
  */
 
 export const TravelRuleActionEnum = {
@@ -25,7 +23,7 @@ export const TravelRuleActionEnum = {
     Bypass: 'BYPASS',
     Block: 'BLOCK',
     Pass: 'PASS',
-    Freeze: 'FREEZE'
+    Freeze: 'FREEZE',
 } as const;
 
 export type TravelRuleActionEnum = typeof TravelRuleActionEnum[keyof typeof TravelRuleActionEnum];

@@ -15,55 +15,20 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { DisbursementOperationExecutionOutput } from './disbursement-operation-execution-output';
+import type { DisbursementOperationExecutionOutput } from './disbursement-operation-execution-output';
 // May contain unused imports in some cases
 // @ts-ignore
-import { DisbursementOperationInput } from './disbursement-operation-input';
+import type { DisbursementOperationInput } from './disbursement-operation-input';
 // May contain unused imports in some cases
 // @ts-ignore
-import { OperationExecutionFailure } from './operation-execution-failure';
+import type { OperationExecutionFailure } from './operation-execution-failure';
 
-/**
- * 
- * @export
- * @interface DisbursementOperationExecution
- */
 export interface DisbursementOperationExecution {
-    /**
-     * 
-     * @type {DisbursementOperationInput}
-     * @memberof DisbursementOperationExecution
-     */
     'input': DisbursementOperationInput;
-    /**
-     * 
-     * @type {number}
-     * @memberof DisbursementOperationExecution
-     */
     'startedAt': number;
-    /**
-     * 
-     * @type {DisbursementOperationExecutionOutput}
-     * @memberof DisbursementOperationExecution
-     */
     'output'?: DisbursementOperationExecutionOutput;
-    /**
-     * 
-     * @type {string}
-     * @memberof DisbursementOperationExecution
-     */
     'payoutId'?: string;
-    /**
-     * 
-     * @type {number}
-     * @memberof DisbursementOperationExecution
-     */
     'finishedAt'?: number;
-    /**
-     * 
-     * @type {OperationExecutionFailure}
-     * @memberof DisbursementOperationExecution
-     */
     'failure'?: OperationExecutionFailure;
 }
 

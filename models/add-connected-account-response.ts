@@ -15,18 +15,11 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { AddedConnectedAccountItem } from './added-connected-account-item';
+import type { AddedConnectedAccountItem } from './added-connected-account-item';
 
-/**
- * 
- * @export
- * @interface AddConnectedAccountResponse
- */
 export interface AddConnectedAccountResponse {
     /**
      * Created accounts — main account first, sub-accounts after (NLV2 hierarchy).
-     * @type {Array<AddedConnectedAccountItem>}
-     * @memberof AddConnectedAccountResponse
      */
     'accounts': Array<AddedConnectedAccountItem>;
 }

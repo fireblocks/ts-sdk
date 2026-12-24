@@ -15,36 +15,23 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { AddressBalanceItemDto } from './address-balance-item-dto';
+import type { AddressBalanceItemDto } from './address-balance-item-dto';
 
-/**
- * 
- * @export
- * @interface AddressBalancePagedResponse
- */
 export interface AddressBalancePagedResponse {
     /**
      * Array of address balance data
-     * @type {Array<AddressBalanceItemDto>}
-     * @memberof AddressBalancePagedResponse
      */
     'data': Array<AddressBalanceItemDto>;
     /**
      * Cursor for next page
-     * @type {string}
-     * @memberof AddressBalancePagedResponse
      */
     'next'?: string;
     /**
      * Cursor for previous page (reserved for future support)
-     * @type {string}
-     * @memberof AddressBalancePagedResponse
      */
     'prev'?: string;
     /**
      * Total count of items
-     * @type {number}
-     * @memberof AddressBalancePagedResponse
      */
     'total'?: number;
 }

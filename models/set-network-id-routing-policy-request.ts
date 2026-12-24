@@ -15,19 +15,9 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { NetworkIdRoutingPolicy } from './network-id-routing-policy';
+import type { NetworkIdRoutingPolicy } from './network-id-routing-policy';
 
-/**
- * 
- * @export
- * @interface SetNetworkIdRoutingPolicyRequest
- */
 export interface SetNetworkIdRoutingPolicyRequest {
-    /**
-     * 
-     * @type {NetworkIdRoutingPolicy}
-     * @memberof SetNetworkIdRoutingPolicyRequest
-     */
     'routingPolicy': NetworkIdRoutingPolicy;
 }
 

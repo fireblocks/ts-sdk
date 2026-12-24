@@ -22,113 +22,112 @@ import { convertToFireblocksResponse } from "../response/fireblocksResponse";
 import { URL, URLSearchParams } from 'url';
 // Some imports not used depending on template conditions
 // @ts-ignore
-import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction } from '../common';
+import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction, replaceWithSerializableTypeIfNeeded } from '../common';
 import { assertParamExistsAndNotEmpty } from '../utils/validation_utils';
 // @ts-ignore
-import { BASE_PATH, COLLECTION_FORMATS, RequestArgs, BaseAPI, RequiredError, operationServerMap } from '../base';
+import { BASE_PATH, COLLECTION_FORMATS, type RequestArgs, BaseAPI, RequiredError, operationServerMap } from '../base';
 // @ts-ignore
-import { AccessRegistryCurrentStateResponse } from '../models';
+import type { AccessRegistryCurrentStateResponse } from '../models';
 // @ts-ignore
-import { AccessRegistrySummaryResponse } from '../models';
+import type { AccessRegistrySummaryResponse } from '../models';
 // @ts-ignore
-import { ActiveRolesResponse } from '../models';
+import type { ActiveRolesResponse } from '../models';
 // @ts-ignore
-import { AddressBalanceItemDto } from '../models';
+import type { AddressBalanceItemDto } from '../models';
 // @ts-ignore
-import { AddressBalancePagedResponse } from '../models';
+import type { AddressBalancePagedResponse } from '../models';
 // @ts-ignore
-import { AddressNotAvailableError } from '../models';
+import type { AddressNotAvailableError } from '../models';
 // @ts-ignore
-import { AssetAlreadyExistHttpError } from '../models';
+import type { AssetAlreadyExistHttpError } from '../models';
 // @ts-ignore
-import { BalanceHistoryPagedResponse } from '../models';
+import type { BalanceHistoryPagedResponse } from '../models';
 // @ts-ignore
-import { CollectionBurnRequestDto } from '../models';
+import type { CollectionBurnRequestDto } from '../models';
 // @ts-ignore
-import { CollectionBurnResponseDto } from '../models';
+import type { CollectionBurnResponseDto } from '../models';
 // @ts-ignore
-import { CollectionDeployRequestDto } from '../models';
+import type { CollectionDeployRequestDto } from '../models';
 // @ts-ignore
-import { CollectionLinkDto } from '../models';
+import type { CollectionLinkDto } from '../models';
 // @ts-ignore
-import { CollectionMintRequestDto } from '../models';
+import type { CollectionMintRequestDto } from '../models';
 // @ts-ignore
-import { CollectionMintResponseDto } from '../models';
+import type { CollectionMintResponseDto } from '../models';
 // @ts-ignore
-import { CreateMultichainTokenRequest } from '../models';
+import type { CreateMultichainTokenRequest } from '../models';
 // @ts-ignore
-import { CreateTokenRequestDto } from '../models';
+import type { CreateTokenRequestDto } from '../models';
 // @ts-ignore
-import { DeployLayerZeroAdaptersRequest } from '../models';
+import type { DeployLayerZeroAdaptersRequest } from '../models';
 // @ts-ignore
-import { DeployLayerZeroAdaptersResponse } from '../models';
+import type { DeployLayerZeroAdaptersResponse } from '../models';
 // @ts-ignore
-import { DeployableAddressResponse } from '../models';
+import type { DeployableAddressResponse } from '../models';
 // @ts-ignore
-import { DeployedContractNotFoundError } from '../models';
+import type { DeployedContractNotFoundError } from '../models';
 // @ts-ignore
-import { ErrorResponse } from '../models';
+import type { ErrorResponse } from '../models';
 // @ts-ignore
-import { ErrorSchema } from '../models';
+import type { ErrorSchema } from '../models';
 // @ts-ignore
-import { GetDeployableAddressRequest } from '../models';
+import type { GetDeployableAddressRequest } from '../models';
 // @ts-ignore
-import { GetLayerZeroDvnConfigResponse } from '../models';
+import type { GetLayerZeroDvnConfigResponse } from '../models';
 // @ts-ignore
-import { GetLayerZeroPeersResponse } from '../models';
+import type { GetLayerZeroPeersResponse } from '../models';
 // @ts-ignore
-import { GetLinkedCollectionsPaginatedResponse } from '../models';
+import type { GetLinkedCollectionsPaginatedResponse } from '../models';
 // @ts-ignore
-import { InvalidParamaterValueError } from '../models';
+import type { InvalidParamaterValueError } from '../models';
 // @ts-ignore
-import { IssueTokenMultichainResponse } from '../models';
+import type { IssueTokenMultichainResponse } from '../models';
 // @ts-ignore
-import { LinkedTokensCount } from '../models';
+import type { LinkedTokensCount } from '../models';
 // @ts-ignore
-import { NotFoundException } from '../models';
+import type { NotFoundException } from '../models';
 // @ts-ignore
-import { OnchainEventsPagedResponse } from '../models';
+import type { OnchainEventsPagedResponse } from '../models';
 // @ts-ignore
-import { OnchainTransactionsPagedResponse } from '../models';
+import type { OnchainTransactionsPagedResponse } from '../models';
 // @ts-ignore
-import { OnchainTransfersPagedResponse } from '../models';
+import type { OnchainTransfersPagedResponse } from '../models';
 // @ts-ignore
-import { ReissueMultichainTokenRequest } from '../models';
+import type { ReissueMultichainTokenRequest } from '../models';
 // @ts-ignore
-import { RemoveLayerZeroAdaptersRequest } from '../models';
+import type { RemoveLayerZeroAdaptersRequest } from '../models';
 // @ts-ignore
-import { RemoveLayerZeroAdaptersResponse } from '../models';
+import type { RemoveLayerZeroAdaptersResponse } from '../models';
 // @ts-ignore
-import { RemoveLayerZeroPeersRequest } from '../models';
+import type { RemoveLayerZeroPeersRequest } from '../models';
 // @ts-ignore
-import { RemoveLayerZeroPeersResponse } from '../models';
+import type { RemoveLayerZeroPeersResponse } from '../models';
 // @ts-ignore
-import { SetLayerZeroDvnConfigRequest } from '../models';
+import type { SetLayerZeroDvnConfigRequest } from '../models';
 // @ts-ignore
-import { SetLayerZeroDvnConfigResponse } from '../models';
+import type { SetLayerZeroDvnConfigResponse } from '../models';
 // @ts-ignore
-import { SetLayerZeroPeersRequest } from '../models';
+import type { SetLayerZeroPeersRequest } from '../models';
 // @ts-ignore
-import { SetLayerZeroPeersResponse } from '../models';
+import type { SetLayerZeroPeersResponse } from '../models';
 // @ts-ignore
-import { TokenContractSummaryResponse } from '../models';
+import type { TokenContractSummaryResponse } from '../models';
 // @ts-ignore
-import { TokenLinkDto } from '../models';
+import type { TokenLinkDto } from '../models';
 // @ts-ignore
-import { TokenLinkExistsHttpError } from '../models';
+import type { TokenLinkExistsHttpError } from '../models';
 // @ts-ignore
-import { TokenLinkNotMultichainCompatibleHttpError } from '../models';
+import type { TokenLinkNotMultichainCompatibleHttpError } from '../models';
 // @ts-ignore
-import { TokenLinkRequestDto } from '../models';
+import type { TokenLinkRequestDto } from '../models';
 // @ts-ignore
-import { TokensPaginatedResponse } from '../models';
+import type { TokensPaginatedResponse } from '../models';
 // @ts-ignore
-import { TotalSupplyPagedResponse } from '../models';
+import type { TotalSupplyPagedResponse } from '../models';
 // @ts-ignore
-import { ValidateLayerZeroChannelResponse } from '../models';
+import type { ValidateLayerZeroChannelResponse } from '../models';
 /**
  * TokenizationApi - axios parameter creator
- * @export
  */
 export const TokenizationApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
@@ -145,7 +144,7 @@ export const TokenizationApiAxiosParamCreator = function (configuration?: Config
             assertParamExists('burnCollectionToken', 'collectionBurnRequestDto', collectionBurnRequestDto)
             assertParamExistsAndNotEmpty('burnCollectionToken', 'id', id)
             const localVarPath = `/tokenization/collections/{id}/tokens/burn`
-                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+                .replace('{id}', encodeURIComponent(String(id)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -161,14 +160,12 @@ export const TokenizationApiAxiosParamCreator = function (configuration?: Config
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -205,14 +202,12 @@ export const TokenizationApiAxiosParamCreator = function (configuration?: Config
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -249,14 +244,12 @@ export const TokenizationApiAxiosParamCreator = function (configuration?: Config
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -293,14 +286,12 @@ export const TokenizationApiAxiosParamCreator = function (configuration?: Config
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -323,8 +314,8 @@ export const TokenizationApiAxiosParamCreator = function (configuration?: Config
             assertParamExistsAndNotEmpty('fetchCollectionTokenDetails', 'id', id)
             assertParamExistsAndNotEmpty('fetchCollectionTokenDetails', 'tokenId', tokenId)
             const localVarPath = `/tokenization/collections/{id}/tokens/{tokenId}`
-                .replace(`{${"id"}}`, encodeURIComponent(String(id)))
-                .replace(`{${"tokenId"}}`, encodeURIComponent(String(tokenId)));
+                .replace('{id}', encodeURIComponent(String(id)))
+                .replace('{tokenId}', encodeURIComponent(String(tokenId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -340,8 +331,8 @@ export const TokenizationApiAxiosParamCreator = function (configuration?: Config
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -361,7 +352,7 @@ export const TokenizationApiAxiosParamCreator = function (configuration?: Config
         getCollectionById: async (id: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             assertParamExistsAndNotEmpty('getCollectionById', 'id', id)
             const localVarPath = `/tokenization/collections/{id}`
-                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+                .replace('{id}', encodeURIComponent(String(id)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -377,8 +368,8 @@ export const TokenizationApiAxiosParamCreator = function (configuration?: Config
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -414,14 +405,12 @@ export const TokenizationApiAxiosParamCreator = function (configuration?: Config
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -443,7 +432,7 @@ export const TokenizationApiAxiosParamCreator = function (configuration?: Config
         getLayerZeroDvnConfig: async (adapterTokenLinkId: string, peerAdapterTokenLinkId?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             assertParamExistsAndNotEmpty('getLayerZeroDvnConfig', 'adapterTokenLinkId', adapterTokenLinkId)
             const localVarPath = `/tokenization/multichain/bridge/layerzero/config/{adapterTokenLinkId}/dvns`
-                .replace(`{${"adapterTokenLinkId"}}`, encodeURIComponent(String(adapterTokenLinkId)));
+                .replace('{adapterTokenLinkId}', encodeURIComponent(String(adapterTokenLinkId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -463,8 +452,8 @@ export const TokenizationApiAxiosParamCreator = function (configuration?: Config
                 localVarQueryParameter['peerAdapterTokenLinkId'] = peerAdapterTokenLinkId;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -484,7 +473,7 @@ export const TokenizationApiAxiosParamCreator = function (configuration?: Config
         getLayerZeroPeers: async (adapterTokenLinkId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             assertParamExistsAndNotEmpty('getLayerZeroPeers', 'adapterTokenLinkId', adapterTokenLinkId)
             const localVarPath = `/tokenization/multichain/bridge/layerzero/config/{adapterTokenLinkId}/peers`
-                .replace(`{${"adapterTokenLinkId"}}`, encodeURIComponent(String(adapterTokenLinkId)));
+                .replace('{adapterTokenLinkId}', encodeURIComponent(String(adapterTokenLinkId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -500,8 +489,8 @@ export const TokenizationApiAxiosParamCreator = function (configuration?: Config
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -551,8 +540,8 @@ export const TokenizationApiAxiosParamCreator = function (configuration?: Config
                 }
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -572,7 +561,7 @@ export const TokenizationApiAxiosParamCreator = function (configuration?: Config
         getLinkedToken: async (id: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             assertParamExistsAndNotEmpty('getLinkedToken', 'id', id)
             const localVarPath = `/tokenization/tokens/{id}`
-                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+                .replace('{id}', encodeURIComponent(String(id)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -588,8 +577,8 @@ export const TokenizationApiAxiosParamCreator = function (configuration?: Config
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -649,8 +638,8 @@ export const TokenizationApiAxiosParamCreator = function (configuration?: Config
                 localVarQueryParameter['search'] = search;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -683,8 +672,8 @@ export const TokenizationApiAxiosParamCreator = function (configuration?: Config
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -708,7 +697,7 @@ export const TokenizationApiAxiosParamCreator = function (configuration?: Config
         getTokenAccessRegistryAddresses: async (id: string, pageCursor?: string, pageSize?: number, sortBy?: GetTokenAccessRegistryAddressesSortByEnum, order?: GetTokenAccessRegistryAddressesOrderEnum, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             assertParamExistsAndNotEmpty('getTokenAccessRegistryAddresses', 'id', id)
             const localVarPath = `/tokenization/access_registries/{id}/addresses`
-                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+                .replace('{id}', encodeURIComponent(String(id)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -740,8 +729,8 @@ export const TokenizationApiAxiosParamCreator = function (configuration?: Config
                 localVarQueryParameter['order'] = order;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -761,7 +750,7 @@ export const TokenizationApiAxiosParamCreator = function (configuration?: Config
         getTokenAccessRegistrySummary: async (id: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             assertParamExistsAndNotEmpty('getTokenAccessRegistrySummary', 'id', id)
             const localVarPath = `/tokenization/access_registries/{id}/summary`
-                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+                .replace('{id}', encodeURIComponent(String(id)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -777,8 +766,8 @@ export const TokenizationApiAxiosParamCreator = function (configuration?: Config
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -800,8 +789,8 @@ export const TokenizationApiAxiosParamCreator = function (configuration?: Config
             assertParamExistsAndNotEmpty('getTokenBalanceForAccount', 'id', id)
             assertParamExistsAndNotEmpty('getTokenBalanceForAccount', 'accountAddress', accountAddress)
             const localVarPath = `/tokenization/tokens/{id}/balances/{accountAddress}`
-                .replace(`{${"id"}}`, encodeURIComponent(String(id)))
-                .replace(`{${"accountAddress"}}`, encodeURIComponent(String(accountAddress)));
+                .replace('{id}', encodeURIComponent(String(id)))
+                .replace('{accountAddress}', encodeURIComponent(String(accountAddress)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -817,8 +806,8 @@ export const TokenizationApiAxiosParamCreator = function (configuration?: Config
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -847,8 +836,8 @@ export const TokenizationApiAxiosParamCreator = function (configuration?: Config
             assertParamExistsAndNotEmpty('getTokenBalanceHistory', 'id', id)
             assertParamExistsAndNotEmpty('getTokenBalanceHistory', 'accountAddress', accountAddress)
             const localVarPath = `/tokenization/tokens/{id}/balances/{accountAddress}/history`
-                .replace(`{${"id"}}`, encodeURIComponent(String(id)))
-                .replace(`{${"accountAddress"}}`, encodeURIComponent(String(accountAddress)));
+                .replace('{id}', encodeURIComponent(String(id)))
+                .replace('{accountAddress}', encodeURIComponent(String(accountAddress)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -896,8 +885,8 @@ export const TokenizationApiAxiosParamCreator = function (configuration?: Config
                 localVarQueryParameter['order'] = order;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -921,7 +910,7 @@ export const TokenizationApiAxiosParamCreator = function (configuration?: Config
         getTokenBalances: async (id: string, pageCursor?: string, pageSize?: number, sortBy?: GetTokenBalancesSortByEnum, order?: GetTokenBalancesOrderEnum, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             assertParamExistsAndNotEmpty('getTokenBalances', 'id', id)
             const localVarPath = `/tokenization/tokens/{id}/balances`
-                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+                .replace('{id}', encodeURIComponent(String(id)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -953,8 +942,8 @@ export const TokenizationApiAxiosParamCreator = function (configuration?: Config
                 localVarQueryParameter['order'] = order;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -974,7 +963,7 @@ export const TokenizationApiAxiosParamCreator = function (configuration?: Config
         getTokenContractSummary: async (id: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             assertParamExistsAndNotEmpty('getTokenContractSummary', 'id', id)
             const localVarPath = `/tokenization/tokens/{id}/summary`
-                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+                .replace('{id}', encodeURIComponent(String(id)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -990,8 +979,8 @@ export const TokenizationApiAxiosParamCreator = function (configuration?: Config
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -1017,7 +1006,7 @@ export const TokenizationApiAxiosParamCreator = function (configuration?: Config
         getTokenEvents: async (id: string, startDate?: string, endDate?: string, pageCursor?: string, pageSize?: number, sortBy?: GetTokenEventsSortByEnum, order?: GetTokenEventsOrderEnum, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             assertParamExistsAndNotEmpty('getTokenEvents', 'id', id)
             const localVarPath = `/tokenization/tokens/{id}/events`
-                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+                .replace('{id}', encodeURIComponent(String(id)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -1061,8 +1050,8 @@ export const TokenizationApiAxiosParamCreator = function (configuration?: Config
                 localVarQueryParameter['order'] = order;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -1082,7 +1071,7 @@ export const TokenizationApiAxiosParamCreator = function (configuration?: Config
         getTokenRbac: async (id: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             assertParamExistsAndNotEmpty('getTokenRbac', 'id', id)
             const localVarPath = `/tokenization/tokens/{id}/rbac`
-                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+                .replace('{id}', encodeURIComponent(String(id)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -1098,8 +1087,8 @@ export const TokenizationApiAxiosParamCreator = function (configuration?: Config
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -1126,7 +1115,7 @@ export const TokenizationApiAxiosParamCreator = function (configuration?: Config
         getTokenTotalSupply: async (id: string, startDate?: string, endDate?: string, interval?: GetTokenTotalSupplyIntervalEnum, pageCursor?: string, pageSize?: number, sortBy?: GetTokenTotalSupplySortByEnum, order?: GetTokenTotalSupplyOrderEnum, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             assertParamExistsAndNotEmpty('getTokenTotalSupply', 'id', id)
             const localVarPath = `/tokenization/tokens/{id}/total_supply`
-                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+                .replace('{id}', encodeURIComponent(String(id)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -1174,8 +1163,8 @@ export const TokenizationApiAxiosParamCreator = function (configuration?: Config
                 localVarQueryParameter['order'] = order;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -1201,7 +1190,7 @@ export const TokenizationApiAxiosParamCreator = function (configuration?: Config
         getTokenTransactions: async (id: string, startDate?: string, endDate?: string, pageCursor?: string, pageSize?: number, sortBy?: GetTokenTransactionsSortByEnum, order?: GetTokenTransactionsOrderEnum, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             assertParamExistsAndNotEmpty('getTokenTransactions', 'id', id)
             const localVarPath = `/tokenization/tokens/{id}/transactions`
-                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+                .replace('{id}', encodeURIComponent(String(id)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -1245,8 +1234,8 @@ export const TokenizationApiAxiosParamCreator = function (configuration?: Config
                 localVarQueryParameter['order'] = order;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -1274,7 +1263,7 @@ export const TokenizationApiAxiosParamCreator = function (configuration?: Config
         getTokenTransfers: async (id: string, startDate?: string, endDate?: string, pageCursor?: string, pageSize?: number, sortBy?: GetTokenTransfersSortByEnum, order?: GetTokenTransfersOrderEnum, sender?: string, receiver?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             assertParamExistsAndNotEmpty('getTokenTransfers', 'id', id)
             const localVarPath = `/tokenization/tokens/{id}/transfers`
-                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+                .replace('{id}', encodeURIComponent(String(id)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -1326,8 +1315,8 @@ export const TokenizationApiAxiosParamCreator = function (configuration?: Config
                 localVarQueryParameter['receiver'] = receiver;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -1363,14 +1352,12 @@ export const TokenizationApiAxiosParamCreator = function (configuration?: Config
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -1407,14 +1394,12 @@ export const TokenizationApiAxiosParamCreator = function (configuration?: Config
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -1451,14 +1436,12 @@ export const TokenizationApiAxiosParamCreator = function (configuration?: Config
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -1482,7 +1465,7 @@ export const TokenizationApiAxiosParamCreator = function (configuration?: Config
             assertParamExists('mintCollectionToken', 'collectionMintRequestDto', collectionMintRequestDto)
             assertParamExistsAndNotEmpty('mintCollectionToken', 'id', id)
             const localVarPath = `/tokenization/collections/{id}/tokens/mint`
-                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+                .replace('{id}', encodeURIComponent(String(id)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -1498,14 +1481,12 @@ export const TokenizationApiAxiosParamCreator = function (configuration?: Config
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -1529,7 +1510,7 @@ export const TokenizationApiAxiosParamCreator = function (configuration?: Config
             assertParamExists('reIssueTokenMultiChain', 'reissueMultichainTokenRequest', reissueMultichainTokenRequest)
             assertParamExistsAndNotEmpty('reIssueTokenMultiChain', 'tokenLinkId', tokenLinkId)
             const localVarPath = `/tokenization/multichain/reissue/token/{tokenLinkId}`
-                .replace(`{${"tokenLinkId"}}`, encodeURIComponent(String(tokenLinkId)));
+                .replace('{tokenLinkId}', encodeURIComponent(String(tokenLinkId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -1545,14 +1526,12 @@ export const TokenizationApiAxiosParamCreator = function (configuration?: Config
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -1589,14 +1568,12 @@ export const TokenizationApiAxiosParamCreator = function (configuration?: Config
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -1633,14 +1610,12 @@ export const TokenizationApiAxiosParamCreator = function (configuration?: Config
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -1677,14 +1652,12 @@ export const TokenizationApiAxiosParamCreator = function (configuration?: Config
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -1705,7 +1678,7 @@ export const TokenizationApiAxiosParamCreator = function (configuration?: Config
         unlink: async (id: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             assertParamExistsAndNotEmpty('unlink', 'id', id)
             const localVarPath = `/tokenization/tokens/{id}`
-                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+                .replace('{id}', encodeURIComponent(String(id)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -1721,8 +1694,8 @@ export const TokenizationApiAxiosParamCreator = function (configuration?: Config
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -1742,7 +1715,7 @@ export const TokenizationApiAxiosParamCreator = function (configuration?: Config
         unlinkCollection: async (id: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             assertParamExistsAndNotEmpty('unlinkCollection', 'id', id)
             const localVarPath = `/tokenization/collections/{id}`
-                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+                .replace('{id}', encodeURIComponent(String(id)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -1758,8 +1731,8 @@ export const TokenizationApiAxiosParamCreator = function (configuration?: Config
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -1804,8 +1777,8 @@ export const TokenizationApiAxiosParamCreator = function (configuration?: Config
                 localVarQueryParameter['peerAdapterTokenLinkId'] = peerAdapterTokenLinkId;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -1820,7 +1793,6 @@ export const TokenizationApiAxiosParamCreator = function (configuration?: Config
 
 /**
  * TokenizationApi - functional programming interface
- * @export
  */
 export const TokenizationApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = TokenizationApiAxiosParamCreator(configuration)
@@ -2353,7 +2325,6 @@ export const TokenizationApiFp = function(configuration?: Configuration) {
 
 /**
  * TokenizationApi - factory interface
- * @export
  */
 export const TokenizationApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = TokenizationApiFp(configuration)
@@ -2712,968 +2683,652 @@ export const TokenizationApiFactory = function (configuration?: Configuration, b
 
 /**
  * Request parameters for burnCollectionToken operation in TokenizationApi.
- * @export
- * @interface TokenizationApiBurnCollectionTokenRequest
  */
 export interface TokenizationApiBurnCollectionTokenRequest {
-    /**
-     * 
-     * @type {CollectionBurnRequestDto}
-     * @memberof TokenizationApiBurnCollectionToken
-     */
     readonly collectionBurnRequestDto: CollectionBurnRequestDto
 
     /**
      * The collection link id
-     * @type {string}
-     * @memberof TokenizationApiBurnCollectionToken
      */
     readonly id: string
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof TokenizationApiBurnCollectionToken
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for createNewCollection operation in TokenizationApi.
- * @export
- * @interface TokenizationApiCreateNewCollectionRequest
  */
 export interface TokenizationApiCreateNewCollectionRequest {
-    /**
-     * 
-     * @type {CollectionDeployRequestDto}
-     * @memberof TokenizationApiCreateNewCollection
-     */
     readonly collectionDeployRequestDto: CollectionDeployRequestDto
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof TokenizationApiCreateNewCollection
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for deactivateAndUnlinkAdapters operation in TokenizationApi.
- * @export
- * @interface TokenizationApiDeactivateAndUnlinkAdaptersRequest
  */
 export interface TokenizationApiDeactivateAndUnlinkAdaptersRequest {
-    /**
-     * 
-     * @type {RemoveLayerZeroAdaptersRequest}
-     * @memberof TokenizationApiDeactivateAndUnlinkAdapters
-     */
     readonly removeLayerZeroAdaptersRequest: RemoveLayerZeroAdaptersRequest
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof TokenizationApiDeactivateAndUnlinkAdapters
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for deployAndLinkAdapters operation in TokenizationApi.
- * @export
- * @interface TokenizationApiDeployAndLinkAdaptersRequest
  */
 export interface TokenizationApiDeployAndLinkAdaptersRequest {
-    /**
-     * 
-     * @type {DeployLayerZeroAdaptersRequest}
-     * @memberof TokenizationApiDeployAndLinkAdapters
-     */
     readonly deployLayerZeroAdaptersRequest: DeployLayerZeroAdaptersRequest
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof TokenizationApiDeployAndLinkAdapters
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for fetchCollectionTokenDetails operation in TokenizationApi.
- * @export
- * @interface TokenizationApiFetchCollectionTokenDetailsRequest
  */
 export interface TokenizationApiFetchCollectionTokenDetailsRequest {
     /**
      * The collection link id
-     * @type {string}
-     * @memberof TokenizationApiFetchCollectionTokenDetails
      */
     readonly id: string
 
     /**
      * The tokenId as it appears on the blockchain
-     * @type {string}
-     * @memberof TokenizationApiFetchCollectionTokenDetails
      */
     readonly tokenId: string
 }
 
 /**
  * Request parameters for getCollectionById operation in TokenizationApi.
- * @export
- * @interface TokenizationApiGetCollectionByIdRequest
  */
 export interface TokenizationApiGetCollectionByIdRequest {
     /**
      * The token link id
-     * @type {string}
-     * @memberof TokenizationApiGetCollectionById
      */
     readonly id: string
 }
 
 /**
  * Request parameters for getDeployableAddress operation in TokenizationApi.
- * @export
- * @interface TokenizationApiGetDeployableAddressRequest
  */
 export interface TokenizationApiGetDeployableAddressRequest {
-    /**
-     * 
-     * @type {GetDeployableAddressRequest}
-     * @memberof TokenizationApiGetDeployableAddress
-     */
     readonly getDeployableAddressRequest: GetDeployableAddressRequest
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof TokenizationApiGetDeployableAddress
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for getLayerZeroDvnConfig operation in TokenizationApi.
- * @export
- * @interface TokenizationApiGetLayerZeroDvnConfigRequest
  */
 export interface TokenizationApiGetLayerZeroDvnConfigRequest {
     /**
      * The token link id of the adapter token link
-     * @type {string}
-     * @memberof TokenizationApiGetLayerZeroDvnConfig
      */
     readonly adapterTokenLinkId: string
 
     /**
      * Optional peer adapter token link ID to filter results
-     * @type {string}
-     * @memberof TokenizationApiGetLayerZeroDvnConfig
      */
     readonly peerAdapterTokenLinkId?: string
 }
 
 /**
  * Request parameters for getLayerZeroPeers operation in TokenizationApi.
- * @export
- * @interface TokenizationApiGetLayerZeroPeersRequest
  */
 export interface TokenizationApiGetLayerZeroPeersRequest {
     /**
      * The token link id of the adapter token link
-     * @type {string}
-     * @memberof TokenizationApiGetLayerZeroPeers
      */
     readonly adapterTokenLinkId: string
 }
 
 /**
  * Request parameters for getLinkedCollections operation in TokenizationApi.
- * @export
- * @interface TokenizationApiGetLinkedCollectionsRequest
  */
 export interface TokenizationApiGetLinkedCollectionsRequest {
     /**
      * Page cursor to get the next page, for example - \&quot;MjAyMy0xMi0xMyAyMDozNjowOC4zMDI&#x3D;:MTEwMA&#x3D;&#x3D;\&quot;
-     * @type {string}
-     * @memberof TokenizationApiGetLinkedCollections
      */
     readonly pageCursor?: string
 
     /**
      * Number of items per page (max 100), requesting more then 100 will return 100 items
-     * @type {number}
-     * @memberof TokenizationApiGetLinkedCollections
      */
     readonly pageSize?: number
 
     /**
      * A comma separated list of statuses to filter. Default is \&quot;COMPLETED\&quot;
-     * @type {any}
-     * @memberof TokenizationApiGetLinkedCollections
      */
     readonly status?: any
 }
 
 /**
  * Request parameters for getLinkedToken operation in TokenizationApi.
- * @export
- * @interface TokenizationApiGetLinkedTokenRequest
  */
 export interface TokenizationApiGetLinkedTokenRequest {
     /**
      * The token link id
-     * @type {string}
-     * @memberof TokenizationApiGetLinkedToken
      */
     readonly id: string
 }
 
 /**
  * Request parameters for getLinkedTokens operation in TokenizationApi.
- * @export
- * @interface TokenizationApiGetLinkedTokensRequest
  */
 export interface TokenizationApiGetLinkedTokensRequest {
     /**
      * Page cursor to get the next page
-     * @type {string}
-     * @memberof TokenizationApiGetLinkedTokens
      */
     readonly pageCursor?: string
 
     /**
      * Number of items per page, requesting more then max will return max items
-     * @type {number}
-     * @memberof TokenizationApiGetLinkedTokens
      */
     readonly pageSize?: number
 
     /**
      * A comma separated list of statuses to filter. Default is \&quot;COMPLETED\&quot;
-     * @type {any}
-     * @memberof TokenizationApiGetLinkedTokens
      */
     readonly status?: any
 
     /**
      * Filter by blockchain base asset ID. Repeat the key to match any of several base assets, for example &#x60;baseAssetId&#x3D;ETH&amp;baseAssetId&#x3D;MATIC&#x60;. Links created before the base asset ID was stored may be excluded by this filter.
-     * @type {Array<string>}
-     * @memberof TokenizationApiGetLinkedTokens
      */
     readonly baseAssetId?: Array<string>
 
     /**
      * Case-insensitive substring search over display name, contract address, and, for fungible and non-fungible tokens, name and symbol. Because matching ignores case, results can include contract addresses that differ only by case, which are distinct addresses on blockchains with case-sensitive addresses, such as Solana. Repeat the key to require all terms to match. Contract address matching is applied to each page after it is fetched, so a page can contain fewer than &#x60;pageSize&#x60; results while &#x60;next&#x60; is still set.
-     * @type {Array<string>}
-     * @memberof TokenizationApiGetLinkedTokens
      */
     readonly search?: Array<string>
 }
 
 /**
  * Request parameters for getTokenAccessRegistryAddresses operation in TokenizationApi.
- * @export
- * @interface TokenizationApiGetTokenAccessRegistryAddressesRequest
  */
 export interface TokenizationApiGetTokenAccessRegistryAddressesRequest {
     /**
      * The token link id
-     * @type {string}
-     * @memberof TokenizationApiGetTokenAccessRegistryAddresses
      */
     readonly id: string
 
     /**
      * Page cursor to get the next page
-     * @type {string}
-     * @memberof TokenizationApiGetTokenAccessRegistryAddresses
      */
     readonly pageCursor?: string
 
     /**
      * Number of items per page (max 100), requesting more than 100 will return 100 items
-     * @type {number}
-     * @memberof TokenizationApiGetTokenAccessRegistryAddresses
      */
     readonly pageSize?: number
 
     /**
      * Sorting field (enum).
-     * @type {'dateAdded' | 'address'}
-     * @memberof TokenizationApiGetTokenAccessRegistryAddresses
      */
     readonly sortBy?: GetTokenAccessRegistryAddressesSortByEnum
 
     /**
      * ASC / DESC ordering (default DESC)
-     * @type {'ASC' | 'DESC'}
-     * @memberof TokenizationApiGetTokenAccessRegistryAddresses
      */
     readonly order?: GetTokenAccessRegistryAddressesOrderEnum
 }
 
 /**
  * Request parameters for getTokenAccessRegistrySummary operation in TokenizationApi.
- * @export
- * @interface TokenizationApiGetTokenAccessRegistrySummaryRequest
  */
 export interface TokenizationApiGetTokenAccessRegistrySummaryRequest {
     /**
      * The token link id
-     * @type {string}
-     * @memberof TokenizationApiGetTokenAccessRegistrySummary
      */
     readonly id: string
 }
 
 /**
  * Request parameters for getTokenBalanceForAccount operation in TokenizationApi.
- * @export
- * @interface TokenizationApiGetTokenBalanceForAccountRequest
  */
 export interface TokenizationApiGetTokenBalanceForAccountRequest {
     /**
      * The token link id
-     * @type {string}
-     * @memberof TokenizationApiGetTokenBalanceForAccount
      */
     readonly id: string
 
     /**
      * The account address to get balance history for
-     * @type {string}
-     * @memberof TokenizationApiGetTokenBalanceForAccount
      */
     readonly accountAddress: string
 }
 
 /**
  * Request parameters for getTokenBalanceHistory operation in TokenizationApi.
- * @export
- * @interface TokenizationApiGetTokenBalanceHistoryRequest
  */
 export interface TokenizationApiGetTokenBalanceHistoryRequest {
     /**
      * The token link id
-     * @type {string}
-     * @memberof TokenizationApiGetTokenBalanceHistory
      */
     readonly id: string
 
     /**
      * The account address to get balance history for
-     * @type {string}
-     * @memberof TokenizationApiGetTokenBalanceHistory
      */
     readonly accountAddress: string
 
     /**
      * Start date of the time range in ISO 8601 format
-     * @type {string}
-     * @memberof TokenizationApiGetTokenBalanceHistory
      */
     readonly startDate?: string
 
     /**
      * End date of the time range in ISO 8601 format
-     * @type {string}
-     * @memberof TokenizationApiGetTokenBalanceHistory
      */
     readonly endDate?: string
 
     /**
      * Time interval for grouping data
-     * @type {'HOUR' | 'DAY' | 'WEEK' | 'MONTH'}
-     * @memberof TokenizationApiGetTokenBalanceHistory
      */
     readonly interval?: GetTokenBalanceHistoryIntervalEnum
 
     /**
      * Page cursor to get the next page
-     * @type {string}
-     * @memberof TokenizationApiGetTokenBalanceHistory
      */
     readonly pageCursor?: string
 
     /**
      * Number of items per page (max 100), requesting more than 100 will return 100 items
-     * @type {number}
-     * @memberof TokenizationApiGetTokenBalanceHistory
      */
     readonly pageSize?: number
 
     /**
      * Sorting field (enum). Sorting only supported by \&#39;blockTimestamp\&#39;
-     * @type {'blockTimestamp'}
-     * @memberof TokenizationApiGetTokenBalanceHistory
      */
     readonly sortBy?: GetTokenBalanceHistorySortByEnum
 
     /**
      * ASC / DESC ordering (default DESC)
-     * @type {'ASC' | 'DESC'}
-     * @memberof TokenizationApiGetTokenBalanceHistory
      */
     readonly order?: GetTokenBalanceHistoryOrderEnum
 }
 
 /**
  * Request parameters for getTokenBalances operation in TokenizationApi.
- * @export
- * @interface TokenizationApiGetTokenBalancesRequest
  */
 export interface TokenizationApiGetTokenBalancesRequest {
     /**
      * The token link id
-     * @type {string}
-     * @memberof TokenizationApiGetTokenBalances
      */
     readonly id: string
 
     /**
      * Page cursor to get the next page
-     * @type {string}
-     * @memberof TokenizationApiGetTokenBalances
      */
     readonly pageCursor?: string
 
     /**
      * Number of items per page (max 100), requesting more than 100 will return 100 items
-     * @type {number}
-     * @memberof TokenizationApiGetTokenBalances
      */
     readonly pageSize?: number
 
     /**
      * Sorting field for balances
-     * @type {'accountAddress' | 'blockTimestamp'}
-     * @memberof TokenizationApiGetTokenBalances
      */
     readonly sortBy?: GetTokenBalancesSortByEnum
 
     /**
      * ASC / DESC ordering (default DESC)
-     * @type {'ASC' | 'DESC'}
-     * @memberof TokenizationApiGetTokenBalances
      */
     readonly order?: GetTokenBalancesOrderEnum
 }
 
 /**
  * Request parameters for getTokenContractSummary operation in TokenizationApi.
- * @export
- * @interface TokenizationApiGetTokenContractSummaryRequest
  */
 export interface TokenizationApiGetTokenContractSummaryRequest {
     /**
      * The token link id
-     * @type {string}
-     * @memberof TokenizationApiGetTokenContractSummary
      */
     readonly id: string
 }
 
 /**
  * Request parameters for getTokenEvents operation in TokenizationApi.
- * @export
- * @interface TokenizationApiGetTokenEventsRequest
  */
 export interface TokenizationApiGetTokenEventsRequest {
     /**
      * The token link id
-     * @type {string}
-     * @memberof TokenizationApiGetTokenEvents
      */
     readonly id: string
 
     /**
      * Start date of the time range in ISO 8601 format
-     * @type {string}
-     * @memberof TokenizationApiGetTokenEvents
      */
     readonly startDate?: string
 
     /**
      * End date of the time range in ISO 8601 format
-     * @type {string}
-     * @memberof TokenizationApiGetTokenEvents
      */
     readonly endDate?: string
 
     /**
      * Page cursor to get the next page
-     * @type {string}
-     * @memberof TokenizationApiGetTokenEvents
      */
     readonly pageCursor?: string
 
     /**
      * Number of items per page (max 100), requesting more than 100 will return 100 items
-     * @type {number}
-     * @memberof TokenizationApiGetTokenEvents
      */
     readonly pageSize?: number
 
     /**
      * Sorting field for events
-     * @type {'blockTimestamp'}
-     * @memberof TokenizationApiGetTokenEvents
      */
     readonly sortBy?: GetTokenEventsSortByEnum
 
     /**
      * ASC / DESC ordering (default DESC)
-     * @type {'ASC' | 'DESC'}
-     * @memberof TokenizationApiGetTokenEvents
      */
     readonly order?: GetTokenEventsOrderEnum
 }
 
 /**
  * Request parameters for getTokenRbac operation in TokenizationApi.
- * @export
- * @interface TokenizationApiGetTokenRbacRequest
  */
 export interface TokenizationApiGetTokenRbacRequest {
     /**
      * The token link id
-     * @type {string}
-     * @memberof TokenizationApiGetTokenRbac
      */
     readonly id: string
 }
 
 /**
  * Request parameters for getTokenTotalSupply operation in TokenizationApi.
- * @export
- * @interface TokenizationApiGetTokenTotalSupplyRequest
  */
 export interface TokenizationApiGetTokenTotalSupplyRequest {
     /**
      * The token link id
-     * @type {string}
-     * @memberof TokenizationApiGetTokenTotalSupply
      */
     readonly id: string
 
     /**
      * Start date of the time range in ISO 8601 format
-     * @type {string}
-     * @memberof TokenizationApiGetTokenTotalSupply
      */
     readonly startDate?: string
 
     /**
      * End date of the time range in ISO 8601 format
-     * @type {string}
-     * @memberof TokenizationApiGetTokenTotalSupply
      */
     readonly endDate?: string
 
     /**
      * Time interval for grouping data
-     * @type {'HOUR' | 'DAY' | 'WEEK' | 'MONTH'}
-     * @memberof TokenizationApiGetTokenTotalSupply
      */
     readonly interval?: GetTokenTotalSupplyIntervalEnum
 
     /**
      * Page cursor to get the next page
-     * @type {string}
-     * @memberof TokenizationApiGetTokenTotalSupply
      */
     readonly pageCursor?: string
 
     /**
      * Number of items per page (max 100), requesting more than 100 will return 100 items
-     * @type {number}
-     * @memberof TokenizationApiGetTokenTotalSupply
      */
     readonly pageSize?: number
 
     /**
      * Sorting field (enum). Sorting only supported by \&#39;blockTimestamp\&#39;
-     * @type {'blockTimestamp'}
-     * @memberof TokenizationApiGetTokenTotalSupply
      */
     readonly sortBy?: GetTokenTotalSupplySortByEnum
 
     /**
      * ASC / DESC ordering (default DESC)
-     * @type {'ASC' | 'DESC'}
-     * @memberof TokenizationApiGetTokenTotalSupply
      */
     readonly order?: GetTokenTotalSupplyOrderEnum
 }
 
 /**
  * Request parameters for getTokenTransactions operation in TokenizationApi.
- * @export
- * @interface TokenizationApiGetTokenTransactionsRequest
  */
 export interface TokenizationApiGetTokenTransactionsRequest {
     /**
      * The token link id
-     * @type {string}
-     * @memberof TokenizationApiGetTokenTransactions
      */
     readonly id: string
 
     /**
      * Start date of the time range in ISO 8601 format
-     * @type {string}
-     * @memberof TokenizationApiGetTokenTransactions
      */
     readonly startDate?: string
 
     /**
      * End date of the time range in ISO 8601 format
-     * @type {string}
-     * @memberof TokenizationApiGetTokenTransactions
      */
     readonly endDate?: string
 
     /**
      * Page cursor to get the next page
-     * @type {string}
-     * @memberof TokenizationApiGetTokenTransactions
      */
     readonly pageCursor?: string
 
     /**
      * Number of items per page (max 100), requesting more than 100 will return 100 items
-     * @type {number}
-     * @memberof TokenizationApiGetTokenTransactions
      */
     readonly pageSize?: number
 
     /**
      * Sorting field (enum).
-     * @type {'blockTimestamp' | 'blockNumber' | 'transactionHash'}
-     * @memberof TokenizationApiGetTokenTransactions
      */
     readonly sortBy?: GetTokenTransactionsSortByEnum
 
     /**
      * ASC / DESC ordering (default DESC)
-     * @type {'ASC' | 'DESC'}
-     * @memberof TokenizationApiGetTokenTransactions
      */
     readonly order?: GetTokenTransactionsOrderEnum
 }
 
 /**
  * Request parameters for getTokenTransfers operation in TokenizationApi.
- * @export
- * @interface TokenizationApiGetTokenTransfersRequest
  */
 export interface TokenizationApiGetTokenTransfersRequest {
     /**
      * The token link id
-     * @type {string}
-     * @memberof TokenizationApiGetTokenTransfers
      */
     readonly id: string
 
     /**
      * Start date of the time range in ISO 8601 format
-     * @type {string}
-     * @memberof TokenizationApiGetTokenTransfers
      */
     readonly startDate?: string
 
     /**
      * End date of the time range in ISO 8601 format
-     * @type {string}
-     * @memberof TokenizationApiGetTokenTransfers
      */
     readonly endDate?: string
 
     /**
      * Page cursor to get the next page
-     * @type {string}
-     * @memberof TokenizationApiGetTokenTransfers
      */
     readonly pageCursor?: string
 
     /**
      * Number of items per page (max 100), requesting more than 100 will return 100 items
-     * @type {number}
-     * @memberof TokenizationApiGetTokenTransfers
      */
     readonly pageSize?: number
 
     /**
      * Sorting field for transfers
-     * @type {'blockTimeStamp'}
-     * @memberof TokenizationApiGetTokenTransfers
      */
     readonly sortBy?: GetTokenTransfersSortByEnum
 
     /**
      * ASC / DESC ordering (default DESC)
-     * @type {'ASC' | 'DESC'}
-     * @memberof TokenizationApiGetTokenTransfers
      */
     readonly order?: GetTokenTransfersOrderEnum
 
     /**
      * Filter transfers by sender address
-     * @type {string}
-     * @memberof TokenizationApiGetTokenTransfers
      */
     readonly sender?: string
 
     /**
      * Filter transfers by receiver address
-     * @type {string}
-     * @memberof TokenizationApiGetTokenTransfers
      */
     readonly receiver?: string
 }
 
 /**
  * Request parameters for issueNewToken operation in TokenizationApi.
- * @export
- * @interface TokenizationApiIssueNewTokenRequest
  */
 export interface TokenizationApiIssueNewTokenRequest {
-    /**
-     * 
-     * @type {CreateTokenRequestDto}
-     * @memberof TokenizationApiIssueNewToken
-     */
     readonly createTokenRequestDto: CreateTokenRequestDto
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof TokenizationApiIssueNewToken
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for issueTokenMultiChain operation in TokenizationApi.
- * @export
- * @interface TokenizationApiIssueTokenMultiChainRequest
  */
 export interface TokenizationApiIssueTokenMultiChainRequest {
-    /**
-     * 
-     * @type {CreateMultichainTokenRequest}
-     * @memberof TokenizationApiIssueTokenMultiChain
-     */
     readonly createMultichainTokenRequest: CreateMultichainTokenRequest
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof TokenizationApiIssueTokenMultiChain
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for link operation in TokenizationApi.
- * @export
- * @interface TokenizationApiLinkRequest
  */
 export interface TokenizationApiLinkRequest {
-    /**
-     * 
-     * @type {TokenLinkRequestDto}
-     * @memberof TokenizationApiLink
-     */
     readonly tokenLinkRequestDto: TokenLinkRequestDto
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof TokenizationApiLink
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for mintCollectionToken operation in TokenizationApi.
- * @export
- * @interface TokenizationApiMintCollectionTokenRequest
  */
 export interface TokenizationApiMintCollectionTokenRequest {
-    /**
-     * 
-     * @type {CollectionMintRequestDto}
-     * @memberof TokenizationApiMintCollectionToken
-     */
     readonly collectionMintRequestDto: CollectionMintRequestDto
 
     /**
      * The collection link id
-     * @type {string}
-     * @memberof TokenizationApiMintCollectionToken
      */
     readonly id: string
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof TokenizationApiMintCollectionToken
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for reIssueTokenMultiChain operation in TokenizationApi.
- * @export
- * @interface TokenizationApiReIssueTokenMultiChainRequest
  */
 export interface TokenizationApiReIssueTokenMultiChainRequest {
-    /**
-     * 
-     * @type {ReissueMultichainTokenRequest}
-     * @memberof TokenizationApiReIssueTokenMultiChain
-     */
     readonly reissueMultichainTokenRequest: ReissueMultichainTokenRequest
 
     /**
      * The ID of the token link
-     * @type {string}
-     * @memberof TokenizationApiReIssueTokenMultiChain
      */
     readonly tokenLinkId: string
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof TokenizationApiReIssueTokenMultiChain
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for removeLayerZeroPeers operation in TokenizationApi.
- * @export
- * @interface TokenizationApiRemoveLayerZeroPeersRequest
  */
 export interface TokenizationApiRemoveLayerZeroPeersRequest {
-    /**
-     * 
-     * @type {RemoveLayerZeroPeersRequest}
-     * @memberof TokenizationApiRemoveLayerZeroPeers
-     */
     readonly removeLayerZeroPeersRequest: RemoveLayerZeroPeersRequest
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof TokenizationApiRemoveLayerZeroPeers
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for setLayerZeroDvnConfig operation in TokenizationApi.
- * @export
- * @interface TokenizationApiSetLayerZeroDvnConfigRequest
  */
 export interface TokenizationApiSetLayerZeroDvnConfigRequest {
-    /**
-     * 
-     * @type {SetLayerZeroDvnConfigRequest}
-     * @memberof TokenizationApiSetLayerZeroDvnConfig
-     */
     readonly setLayerZeroDvnConfigRequest: SetLayerZeroDvnConfigRequest
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof TokenizationApiSetLayerZeroDvnConfig
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for setLayerZeroPeers operation in TokenizationApi.
- * @export
- * @interface TokenizationApiSetLayerZeroPeersRequest
  */
 export interface TokenizationApiSetLayerZeroPeersRequest {
-    /**
-     * 
-     * @type {SetLayerZeroPeersRequest}
-     * @memberof TokenizationApiSetLayerZeroPeers
-     */
     readonly setLayerZeroPeersRequest: SetLayerZeroPeersRequest
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof TokenizationApiSetLayerZeroPeers
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for unlink operation in TokenizationApi.
- * @export
- * @interface TokenizationApiUnlinkRequest
  */
 export interface TokenizationApiUnlinkRequest {
     /**
      * The token link id
-     * @type {string}
-     * @memberof TokenizationApiUnlink
      */
     readonly id: string
 }
 
 /**
  * Request parameters for unlinkCollection operation in TokenizationApi.
- * @export
- * @interface TokenizationApiUnlinkCollectionRequest
  */
 export interface TokenizationApiUnlinkCollectionRequest {
     /**
      * The token link id
-     * @type {string}
-     * @memberof TokenizationApiUnlinkCollection
      */
     readonly id: string
 }
 
 /**
  * Request parameters for validateLayerZeroChannelConfig operation in TokenizationApi.
- * @export
- * @interface TokenizationApiValidateLayerZeroChannelConfigRequest
  */
 export interface TokenizationApiValidateLayerZeroChannelConfigRequest {
     /**
      * The token link ID of the adapter
-     * @type {string}
-     * @memberof TokenizationApiValidateLayerZeroChannelConfig
      */
     readonly adapterTokenLinkId: string
 
     /**
      * Peer adapter token link ID to validate against
-     * @type {string}
-     * @memberof TokenizationApiValidateLayerZeroChannelConfig
      */
     readonly peerAdapterTokenLinkId: string
 }
 
 /**
  * TokenizationApi - object-oriented interface
- * @export
- * @class TokenizationApi
- * @extends {BaseAPI}
  */
 export class TokenizationApi extends BaseAPI {
     /**
@@ -3682,7 +3337,6 @@ export class TokenizationApi extends BaseAPI {
      * @param {TokenizationApiBurnCollectionTokenRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof TokenizationApi
      */
     public burnCollectionToken(requestParameters: TokenizationApiBurnCollectionTokenRequest) {
         return TokenizationApiFp(this.configuration).burnCollectionToken(requestParameters.collectionBurnRequestDto, requestParameters.id, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -3694,7 +3348,6 @@ export class TokenizationApi extends BaseAPI {
      * @param {TokenizationApiCreateNewCollectionRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof TokenizationApi
      */
     public createNewCollection(requestParameters: TokenizationApiCreateNewCollectionRequest) {
         return TokenizationApiFp(this.configuration).createNewCollection(requestParameters.collectionDeployRequestDto, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -3706,7 +3359,6 @@ export class TokenizationApi extends BaseAPI {
      * @param {TokenizationApiDeactivateAndUnlinkAdaptersRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof TokenizationApi
      */
     public deactivateAndUnlinkAdapters(requestParameters: TokenizationApiDeactivateAndUnlinkAdaptersRequest) {
         return TokenizationApiFp(this.configuration).deactivateAndUnlinkAdapters(requestParameters.removeLayerZeroAdaptersRequest, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -3718,7 +3370,6 @@ export class TokenizationApi extends BaseAPI {
      * @param {TokenizationApiDeployAndLinkAdaptersRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof TokenizationApi
      */
     public deployAndLinkAdapters(requestParameters: TokenizationApiDeployAndLinkAdaptersRequest) {
         return TokenizationApiFp(this.configuration).deployAndLinkAdapters(requestParameters.deployLayerZeroAdaptersRequest, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -3730,7 +3381,6 @@ export class TokenizationApi extends BaseAPI {
      * @param {TokenizationApiFetchCollectionTokenDetailsRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof TokenizationApi
      */
     public fetchCollectionTokenDetails(requestParameters: TokenizationApiFetchCollectionTokenDetailsRequest) {
         return TokenizationApiFp(this.configuration).fetchCollectionTokenDetails(requestParameters.id, requestParameters.tokenId).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -3742,7 +3392,6 @@ export class TokenizationApi extends BaseAPI {
      * @param {TokenizationApiGetCollectionByIdRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof TokenizationApi
      */
     public getCollectionById(requestParameters: TokenizationApiGetCollectionByIdRequest) {
         return TokenizationApiFp(this.configuration).getCollectionById(requestParameters.id).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -3754,7 +3403,6 @@ export class TokenizationApi extends BaseAPI {
      * @param {TokenizationApiGetDeployableAddressRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof TokenizationApi
      */
     public getDeployableAddress(requestParameters: TokenizationApiGetDeployableAddressRequest) {
         return TokenizationApiFp(this.configuration).getDeployableAddress(requestParameters.getDeployableAddressRequest, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -3766,7 +3414,6 @@ export class TokenizationApi extends BaseAPI {
      * @param {TokenizationApiGetLayerZeroDvnConfigRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof TokenizationApi
      */
     public getLayerZeroDvnConfig(requestParameters: TokenizationApiGetLayerZeroDvnConfigRequest) {
         return TokenizationApiFp(this.configuration).getLayerZeroDvnConfig(requestParameters.adapterTokenLinkId, requestParameters.peerAdapterTokenLinkId).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -3778,7 +3425,6 @@ export class TokenizationApi extends BaseAPI {
      * @param {TokenizationApiGetLayerZeroPeersRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof TokenizationApi
      */
     public getLayerZeroPeers(requestParameters: TokenizationApiGetLayerZeroPeersRequest) {
         return TokenizationApiFp(this.configuration).getLayerZeroPeers(requestParameters.adapterTokenLinkId).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -3790,7 +3436,6 @@ export class TokenizationApi extends BaseAPI {
      * @param {TokenizationApiGetLinkedCollectionsRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof TokenizationApi
      */
     public getLinkedCollections(requestParameters: TokenizationApiGetLinkedCollectionsRequest = {}) {
         return TokenizationApiFp(this.configuration).getLinkedCollections(requestParameters.pageCursor, requestParameters.pageSize, requestParameters.status).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -3802,7 +3447,6 @@ export class TokenizationApi extends BaseAPI {
      * @param {TokenizationApiGetLinkedTokenRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof TokenizationApi
      */
     public getLinkedToken(requestParameters: TokenizationApiGetLinkedTokenRequest) {
         return TokenizationApiFp(this.configuration).getLinkedToken(requestParameters.id).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -3814,7 +3458,6 @@ export class TokenizationApi extends BaseAPI {
      * @param {TokenizationApiGetLinkedTokensRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof TokenizationApi
      */
     public getLinkedTokens(requestParameters: TokenizationApiGetLinkedTokensRequest = {}) {
         return TokenizationApiFp(this.configuration).getLinkedTokens(requestParameters.pageCursor, requestParameters.pageSize, requestParameters.status, requestParameters.baseAssetId, requestParameters.search).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -3825,7 +3468,6 @@ export class TokenizationApi extends BaseAPI {
      * @summary Get the total count of linked tokens
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof TokenizationApi
      */
     public getLinkedTokensCount() {
         return TokenizationApiFp(this.configuration).getLinkedTokensCount().then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -3837,7 +3479,6 @@ export class TokenizationApi extends BaseAPI {
      * @param {TokenizationApiGetTokenAccessRegistryAddressesRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof TokenizationApi
      */
     public getTokenAccessRegistryAddresses(requestParameters: TokenizationApiGetTokenAccessRegistryAddressesRequest) {
         return TokenizationApiFp(this.configuration).getTokenAccessRegistryAddresses(requestParameters.id, requestParameters.pageCursor, requestParameters.pageSize, requestParameters.sortBy, requestParameters.order).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -3849,7 +3490,6 @@ export class TokenizationApi extends BaseAPI {
      * @param {TokenizationApiGetTokenAccessRegistrySummaryRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof TokenizationApi
      */
     public getTokenAccessRegistrySummary(requestParameters: TokenizationApiGetTokenAccessRegistrySummaryRequest) {
         return TokenizationApiFp(this.configuration).getTokenAccessRegistrySummary(requestParameters.id).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -3861,7 +3501,6 @@ export class TokenizationApi extends BaseAPI {
      * @param {TokenizationApiGetTokenBalanceForAccountRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof TokenizationApi
      */
     public getTokenBalanceForAccount(requestParameters: TokenizationApiGetTokenBalanceForAccountRequest) {
         return TokenizationApiFp(this.configuration).getTokenBalanceForAccount(requestParameters.id, requestParameters.accountAddress).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -3873,7 +3512,6 @@ export class TokenizationApi extends BaseAPI {
      * @param {TokenizationApiGetTokenBalanceHistoryRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof TokenizationApi
      */
     public getTokenBalanceHistory(requestParameters: TokenizationApiGetTokenBalanceHistoryRequest) {
         return TokenizationApiFp(this.configuration).getTokenBalanceHistory(requestParameters.id, requestParameters.accountAddress, requestParameters.startDate, requestParameters.endDate, requestParameters.interval, requestParameters.pageCursor, requestParameters.pageSize, requestParameters.sortBy, requestParameters.order).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -3885,7 +3523,6 @@ export class TokenizationApi extends BaseAPI {
      * @param {TokenizationApiGetTokenBalancesRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof TokenizationApi
      */
     public getTokenBalances(requestParameters: TokenizationApiGetTokenBalancesRequest) {
         return TokenizationApiFp(this.configuration).getTokenBalances(requestParameters.id, requestParameters.pageCursor, requestParameters.pageSize, requestParameters.sortBy, requestParameters.order).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -3897,7 +3534,6 @@ export class TokenizationApi extends BaseAPI {
      * @param {TokenizationApiGetTokenContractSummaryRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof TokenizationApi
      */
     public getTokenContractSummary(requestParameters: TokenizationApiGetTokenContractSummaryRequest) {
         return TokenizationApiFp(this.configuration).getTokenContractSummary(requestParameters.id).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -3909,7 +3545,6 @@ export class TokenizationApi extends BaseAPI {
      * @param {TokenizationApiGetTokenEventsRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof TokenizationApi
      */
     public getTokenEvents(requestParameters: TokenizationApiGetTokenEventsRequest) {
         return TokenizationApiFp(this.configuration).getTokenEvents(requestParameters.id, requestParameters.startDate, requestParameters.endDate, requestParameters.pageCursor, requestParameters.pageSize, requestParameters.sortBy, requestParameters.order).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -3921,7 +3556,6 @@ export class TokenizationApi extends BaseAPI {
      * @param {TokenizationApiGetTokenRbacRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof TokenizationApi
      */
     public getTokenRbac(requestParameters: TokenizationApiGetTokenRbacRequest) {
         return TokenizationApiFp(this.configuration).getTokenRbac(requestParameters.id).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -3933,7 +3567,6 @@ export class TokenizationApi extends BaseAPI {
      * @param {TokenizationApiGetTokenTotalSupplyRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof TokenizationApi
      */
     public getTokenTotalSupply(requestParameters: TokenizationApiGetTokenTotalSupplyRequest) {
         return TokenizationApiFp(this.configuration).getTokenTotalSupply(requestParameters.id, requestParameters.startDate, requestParameters.endDate, requestParameters.interval, requestParameters.pageCursor, requestParameters.pageSize, requestParameters.sortBy, requestParameters.order).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -3945,7 +3578,6 @@ export class TokenizationApi extends BaseAPI {
      * @param {TokenizationApiGetTokenTransactionsRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof TokenizationApi
      */
     public getTokenTransactions(requestParameters: TokenizationApiGetTokenTransactionsRequest) {
         return TokenizationApiFp(this.configuration).getTokenTransactions(requestParameters.id, requestParameters.startDate, requestParameters.endDate, requestParameters.pageCursor, requestParameters.pageSize, requestParameters.sortBy, requestParameters.order).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -3957,7 +3589,6 @@ export class TokenizationApi extends BaseAPI {
      * @param {TokenizationApiGetTokenTransfersRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof TokenizationApi
      */
     public getTokenTransfers(requestParameters: TokenizationApiGetTokenTransfersRequest) {
         return TokenizationApiFp(this.configuration).getTokenTransfers(requestParameters.id, requestParameters.startDate, requestParameters.endDate, requestParameters.pageCursor, requestParameters.pageSize, requestParameters.sortBy, requestParameters.order, requestParameters.sender, requestParameters.receiver).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -3969,7 +3600,6 @@ export class TokenizationApi extends BaseAPI {
      * @param {TokenizationApiIssueNewTokenRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof TokenizationApi
      */
     public issueNewToken(requestParameters: TokenizationApiIssueNewTokenRequest) {
         return TokenizationApiFp(this.configuration).issueNewToken(requestParameters.createTokenRequestDto, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -3981,7 +3611,6 @@ export class TokenizationApi extends BaseAPI {
      * @param {TokenizationApiIssueTokenMultiChainRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof TokenizationApi
      */
     public issueTokenMultiChain(requestParameters: TokenizationApiIssueTokenMultiChainRequest) {
         return TokenizationApiFp(this.configuration).issueTokenMultiChain(requestParameters.createMultichainTokenRequest, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -3993,7 +3622,6 @@ export class TokenizationApi extends BaseAPI {
      * @param {TokenizationApiLinkRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof TokenizationApi
      */
     public link(requestParameters: TokenizationApiLinkRequest) {
         return TokenizationApiFp(this.configuration).link(requestParameters.tokenLinkRequestDto, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -4005,7 +3633,6 @@ export class TokenizationApi extends BaseAPI {
      * @param {TokenizationApiMintCollectionTokenRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof TokenizationApi
      */
     public mintCollectionToken(requestParameters: TokenizationApiMintCollectionTokenRequest) {
         return TokenizationApiFp(this.configuration).mintCollectionToken(requestParameters.collectionMintRequestDto, requestParameters.id, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -4017,7 +3644,6 @@ export class TokenizationApi extends BaseAPI {
      * @param {TokenizationApiReIssueTokenMultiChainRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof TokenizationApi
      */
     public reIssueTokenMultiChain(requestParameters: TokenizationApiReIssueTokenMultiChainRequest) {
         return TokenizationApiFp(this.configuration).reIssueTokenMultiChain(requestParameters.reissueMultichainTokenRequest, requestParameters.tokenLinkId, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -4029,7 +3655,6 @@ export class TokenizationApi extends BaseAPI {
      * @param {TokenizationApiRemoveLayerZeroPeersRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof TokenizationApi
      */
     public removeLayerZeroPeers(requestParameters: TokenizationApiRemoveLayerZeroPeersRequest) {
         return TokenizationApiFp(this.configuration).removeLayerZeroPeers(requestParameters.removeLayerZeroPeersRequest, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -4041,7 +3666,6 @@ export class TokenizationApi extends BaseAPI {
      * @param {TokenizationApiSetLayerZeroDvnConfigRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof TokenizationApi
      */
     public setLayerZeroDvnConfig(requestParameters: TokenizationApiSetLayerZeroDvnConfigRequest) {
         return TokenizationApiFp(this.configuration).setLayerZeroDvnConfig(requestParameters.setLayerZeroDvnConfigRequest, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -4053,7 +3677,6 @@ export class TokenizationApi extends BaseAPI {
      * @param {TokenizationApiSetLayerZeroPeersRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof TokenizationApi
      */
     public setLayerZeroPeers(requestParameters: TokenizationApiSetLayerZeroPeersRequest) {
         return TokenizationApiFp(this.configuration).setLayerZeroPeers(requestParameters.setLayerZeroPeersRequest, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -4065,7 +3688,6 @@ export class TokenizationApi extends BaseAPI {
      * @param {TokenizationApiUnlinkRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof TokenizationApi
      */
     public unlink(requestParameters: TokenizationApiUnlinkRequest) {
         return TokenizationApiFp(this.configuration).unlink(requestParameters.id).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -4077,7 +3699,6 @@ export class TokenizationApi extends BaseAPI {
      * @param {TokenizationApiUnlinkCollectionRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof TokenizationApi
      */
     public unlinkCollection(requestParameters: TokenizationApiUnlinkCollectionRequest) {
         return TokenizationApiFp(this.configuration).unlinkCollection(requestParameters.id).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -4089,139 +3710,90 @@ export class TokenizationApi extends BaseAPI {
      * @param {TokenizationApiValidateLayerZeroChannelConfigRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof TokenizationApi
      */
     public validateLayerZeroChannelConfig(requestParameters: TokenizationApiValidateLayerZeroChannelConfigRequest) {
         return TokenizationApiFp(this.configuration).validateLayerZeroChannelConfig(requestParameters.adapterTokenLinkId, requestParameters.peerAdapterTokenLinkId).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
     }
 }
 
-/**
- * @export
- */
 export const GetTokenAccessRegistryAddressesSortByEnum = {
     DateAdded: 'dateAdded',
-    Address: 'address'
+    Address: 'address',
 } as const;
 export type GetTokenAccessRegistryAddressesSortByEnum = typeof GetTokenAccessRegistryAddressesSortByEnum[keyof typeof GetTokenAccessRegistryAddressesSortByEnum];
-/**
- * @export
- */
 export const GetTokenAccessRegistryAddressesOrderEnum = {
     Asc: 'ASC',
-    Desc: 'DESC'
+    Desc: 'DESC',
 } as const;
 export type GetTokenAccessRegistryAddressesOrderEnum = typeof GetTokenAccessRegistryAddressesOrderEnum[keyof typeof GetTokenAccessRegistryAddressesOrderEnum];
-/**
- * @export
- */
 export const GetTokenBalanceHistoryIntervalEnum = {
     Hour: 'HOUR',
     Day: 'DAY',
     Week: 'WEEK',
-    Month: 'MONTH'
+    Month: 'MONTH',
 } as const;
 export type GetTokenBalanceHistoryIntervalEnum = typeof GetTokenBalanceHistoryIntervalEnum[keyof typeof GetTokenBalanceHistoryIntervalEnum];
-/**
- * @export
- */
 export const GetTokenBalanceHistorySortByEnum = {
-    BlockTimestamp: 'blockTimestamp'
+    BlockTimestamp: 'blockTimestamp',
 } as const;
 export type GetTokenBalanceHistorySortByEnum = typeof GetTokenBalanceHistorySortByEnum[keyof typeof GetTokenBalanceHistorySortByEnum];
-/**
- * @export
- */
 export const GetTokenBalanceHistoryOrderEnum = {
     Asc: 'ASC',
-    Desc: 'DESC'
+    Desc: 'DESC',
 } as const;
 export type GetTokenBalanceHistoryOrderEnum = typeof GetTokenBalanceHistoryOrderEnum[keyof typeof GetTokenBalanceHistoryOrderEnum];
-/**
- * @export
- */
 export const GetTokenBalancesSortByEnum = {
     AccountAddress: 'accountAddress',
-    BlockTimestamp: 'blockTimestamp'
+    BlockTimestamp: 'blockTimestamp',
 } as const;
 export type GetTokenBalancesSortByEnum = typeof GetTokenBalancesSortByEnum[keyof typeof GetTokenBalancesSortByEnum];
-/**
- * @export
- */
 export const GetTokenBalancesOrderEnum = {
     Asc: 'ASC',
-    Desc: 'DESC'
+    Desc: 'DESC',
 } as const;
 export type GetTokenBalancesOrderEnum = typeof GetTokenBalancesOrderEnum[keyof typeof GetTokenBalancesOrderEnum];
-/**
- * @export
- */
 export const GetTokenEventsSortByEnum = {
-    BlockTimestamp: 'blockTimestamp'
+    BlockTimestamp: 'blockTimestamp',
 } as const;
 export type GetTokenEventsSortByEnum = typeof GetTokenEventsSortByEnum[keyof typeof GetTokenEventsSortByEnum];
-/**
- * @export
- */
 export const GetTokenEventsOrderEnum = {
     Asc: 'ASC',
-    Desc: 'DESC'
+    Desc: 'DESC',
 } as const;
 export type GetTokenEventsOrderEnum = typeof GetTokenEventsOrderEnum[keyof typeof GetTokenEventsOrderEnum];
-/**
- * @export
- */
 export const GetTokenTotalSupplyIntervalEnum = {
     Hour: 'HOUR',
     Day: 'DAY',
     Week: 'WEEK',
-    Month: 'MONTH'
+    Month: 'MONTH',
 } as const;
 export type GetTokenTotalSupplyIntervalEnum = typeof GetTokenTotalSupplyIntervalEnum[keyof typeof GetTokenTotalSupplyIntervalEnum];
-/**
- * @export
- */
 export const GetTokenTotalSupplySortByEnum = {
-    BlockTimestamp: 'blockTimestamp'
+    BlockTimestamp: 'blockTimestamp',
 } as const;
 export type GetTokenTotalSupplySortByEnum = typeof GetTokenTotalSupplySortByEnum[keyof typeof GetTokenTotalSupplySortByEnum];
-/**
- * @export
- */
 export const GetTokenTotalSupplyOrderEnum = {
     Asc: 'ASC',
-    Desc: 'DESC'
+    Desc: 'DESC',
 } as const;
 export type GetTokenTotalSupplyOrderEnum = typeof GetTokenTotalSupplyOrderEnum[keyof typeof GetTokenTotalSupplyOrderEnum];
-/**
- * @export
- */
 export const GetTokenTransactionsSortByEnum = {
     BlockTimestamp: 'blockTimestamp',
     BlockNumber: 'blockNumber',
-    TransactionHash: 'transactionHash'
+    TransactionHash: 'transactionHash',
 } as const;
 export type GetTokenTransactionsSortByEnum = typeof GetTokenTransactionsSortByEnum[keyof typeof GetTokenTransactionsSortByEnum];
-/**
- * @export
- */
 export const GetTokenTransactionsOrderEnum = {
     Asc: 'ASC',
-    Desc: 'DESC'
+    Desc: 'DESC',
 } as const;
 export type GetTokenTransactionsOrderEnum = typeof GetTokenTransactionsOrderEnum[keyof typeof GetTokenTransactionsOrderEnum];
-/**
- * @export
- */
 export const GetTokenTransfersSortByEnum = {
-    BlockTimeStamp: 'blockTimeStamp'
+    BlockTimeStamp: 'blockTimeStamp',
 } as const;
 export type GetTokenTransfersSortByEnum = typeof GetTokenTransfersSortByEnum[keyof typeof GetTokenTransfersSortByEnum];
-/**
- * @export
- */
 export const GetTokenTransfersOrderEnum = {
     Asc: 'ASC',
-    Desc: 'DESC'
+    Desc: 'DESC',
 } as const;
 export type GetTokenTransfersOrderEnum = typeof GetTokenTransfersOrderEnum[keyof typeof GetTokenTransfersOrderEnum];

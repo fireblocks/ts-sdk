@@ -15,54 +15,20 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { AccountHolderDetails } from './account-holder-details';
+import type { AccountHolderDetails } from './account-holder-details';
 
-/**
- * 
- * @export
- * @interface PixAddress
- */
 export interface PixAddress {
-    /**
-     * 
-     * @type {AccountHolderDetails}
-     * @memberof PixAddress
-     */
     'accountHolder': AccountHolderDetails;
-    /**
-     * 
-     * @type {string}
-     * @memberof PixAddress
-     */
     'pixKey': string;
-    /**
-     * 
-     * @type {string}
-     * @memberof PixAddress
-     */
     'keyType': PixAddressKeyTypeEnum;
-    /**
-     * 
-     * @type {string}
-     * @memberof PixAddress
-     */
     'bankName'?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof PixAddress
-     */
     'bankCode'?: string;
     /**
      * The QR code to be used for the transfer
-     * @type {string}
-     * @memberof PixAddress
      */
     'qrCode'?: string;
     /**
      * The expiration date of the QR code
-     * @type {string}
-     * @memberof PixAddress
      */
     'expirationDate'?: string;
 }
@@ -72,7 +38,7 @@ export const PixAddressKeyTypeEnum = {
     Cnpj: 'CNPJ',
     Email: 'EMAIL',
     Phone: 'PHONE',
-    Random: 'RANDOM'
+    Random: 'RANDOM',
 } as const;
 
 export type PixAddressKeyTypeEnum = typeof PixAddressKeyTypeEnum[keyof typeof PixAddressKeyTypeEnum];

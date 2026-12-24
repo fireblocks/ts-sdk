@@ -14,41 +14,11 @@
 
 
 
-/**
- * 
- * @export
- * @interface CreateAddressResponse
- */
 export interface CreateAddressResponse {
-    /**
-     * 
-     * @type {string}
-     * @memberof CreateAddressResponse
-     */
     'address'?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof CreateAddressResponse
-     */
     'legacyAddress'?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof CreateAddressResponse
-     */
     'enterpriseAddress'?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof CreateAddressResponse
-     */
     'tag'?: string;
-    /**
-     * 
-     * @type {number}
-     * @memberof CreateAddressResponse
-     */
     'bip44AddressIndex'?: number;
 }
 

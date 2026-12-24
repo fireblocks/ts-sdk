@@ -16,15 +16,13 @@
 
 /**
  * Current status of the Travel Rule Message
- * @export
- * @enum {string}
  */
 
 export const TRLinkTrmStatus = {
     Pending: 'PENDING',
     Accepted: 'ACCEPTED',
     Rejected: 'REJECTED',
-    Failed: 'FAILED'
+    Failed: 'FAILED',
 } as const;
 
 export type TRLinkTrmStatus = typeof TRLinkTrmStatus[keyof typeof TRLinkTrmStatus];

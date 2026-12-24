@@ -22,35 +22,34 @@ import { convertToFireblocksResponse } from "../response/fireblocksResponse";
 import { URL, URLSearchParams } from 'url';
 // Some imports not used depending on template conditions
 // @ts-ignore
-import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction } from '../common';
+import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction, replaceWithSerializableTypeIfNeeded } from '../common';
 import { assertParamExistsAndNotEmpty } from '../utils/validation_utils';
 // @ts-ignore
-import { BASE_PATH, COLLECTION_FORMATS, RequestArgs, BaseAPI, RequiredError, operationServerMap } from '../base';
+import { BASE_PATH, COLLECTION_FORMATS, type RequestArgs, BaseAPI, RequiredError, operationServerMap } from '../base';
 // @ts-ignore
-import { AddExchangeAccountRequest } from '../models';
+import type { AddExchangeAccountRequest } from '../models';
 // @ts-ignore
-import { AddExchangeAccountResponse } from '../models';
+import type { AddExchangeAccountResponse } from '../models';
 // @ts-ignore
-import { ConvertAssetsRequest } from '../models';
+import type { ConvertAssetsRequest } from '../models';
 // @ts-ignore
-import { ConvertAssetsResponse } from '../models';
+import type { ConvertAssetsResponse } from '../models';
 // @ts-ignore
-import { CreateInternalTransferRequest } from '../models';
+import type { CreateInternalTransferRequest } from '../models';
 // @ts-ignore
-import { ErrorSchema } from '../models';
+import type { ErrorSchema } from '../models';
 // @ts-ignore
-import { ExchangeAccount } from '../models';
+import type { ExchangeAccount } from '../models';
 // @ts-ignore
-import { ExchangeAsset } from '../models';
+import type { ExchangeAsset } from '../models';
 // @ts-ignore
-import { GetExchangeAccountsCredentialsPublicKeyResponse } from '../models';
+import type { GetExchangeAccountsCredentialsPublicKeyResponse } from '../models';
 // @ts-ignore
-import { GetPagedExchangeAccountsResponse } from '../models';
+import type { GetPagedExchangeAccountsResponse } from '../models';
 // @ts-ignore
-import { InternalTransferResponse } from '../models';
+import type { InternalTransferResponse } from '../models';
 /**
  * ExchangeAccountsApi - axios parameter creator
- * @export
  */
 export const ExchangeAccountsApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
@@ -80,14 +79,12 @@ export const ExchangeAccountsApiAxiosParamCreator = function (configuration?: Co
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -110,7 +107,7 @@ export const ExchangeAccountsApiAxiosParamCreator = function (configuration?: Co
         convertAssets: async (exchangeAccountId: string, convertAssetsRequest?: ConvertAssetsRequest, idempotencyKey?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             assertParamExistsAndNotEmpty('convertAssets', 'exchangeAccountId', exchangeAccountId)
             const localVarPath = `/exchange_accounts/{exchangeAccountId}/convert`
-                .replace(`{${"exchangeAccountId"}}`, encodeURIComponent(String(exchangeAccountId)));
+                .replace('{exchangeAccountId}', encodeURIComponent(String(exchangeAccountId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -126,14 +123,12 @@ export const ExchangeAccountsApiAxiosParamCreator = function (configuration?: Co
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -154,7 +149,7 @@ export const ExchangeAccountsApiAxiosParamCreator = function (configuration?: Co
         getExchangeAccount: async (exchangeAccountId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             assertParamExistsAndNotEmpty('getExchangeAccount', 'exchangeAccountId', exchangeAccountId)
             const localVarPath = `/exchange_accounts/{exchangeAccountId}`
-                .replace(`{${"exchangeAccountId"}}`, encodeURIComponent(String(exchangeAccountId)));
+                .replace('{exchangeAccountId}', encodeURIComponent(String(exchangeAccountId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -170,8 +165,8 @@ export const ExchangeAccountsApiAxiosParamCreator = function (configuration?: Co
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -193,8 +188,8 @@ export const ExchangeAccountsApiAxiosParamCreator = function (configuration?: Co
             assertParamExistsAndNotEmpty('getExchangeAccountAsset', 'exchangeAccountId', exchangeAccountId)
             assertParamExistsAndNotEmpty('getExchangeAccountAsset', 'assetId', assetId)
             const localVarPath = `/exchange_accounts/{exchangeAccountId}/{assetId}`
-                .replace(`{${"exchangeAccountId"}}`, encodeURIComponent(String(exchangeAccountId)))
-                .replace(`{${"assetId"}}`, encodeURIComponent(String(assetId)));
+                .replace('{exchangeAccountId}', encodeURIComponent(String(exchangeAccountId)))
+                .replace('{assetId}', encodeURIComponent(String(assetId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -210,8 +205,8 @@ export const ExchangeAccountsApiAxiosParamCreator = function (configuration?: Co
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -244,8 +239,8 @@ export const ExchangeAccountsApiAxiosParamCreator = function (configuration?: Co
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -294,8 +289,8 @@ export const ExchangeAccountsApiAxiosParamCreator = function (configuration?: Co
                 localVarQueryParameter['limit'] = limit;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -317,7 +312,7 @@ export const ExchangeAccountsApiAxiosParamCreator = function (configuration?: Co
         internalTransfer: async (exchangeAccountId: string, createInternalTransferRequest?: CreateInternalTransferRequest, idempotencyKey?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             assertParamExistsAndNotEmpty('internalTransfer', 'exchangeAccountId', exchangeAccountId)
             const localVarPath = `/exchange_accounts/{exchangeAccountId}/internal_transfer`
-                .replace(`{${"exchangeAccountId"}}`, encodeURIComponent(String(exchangeAccountId)));
+                .replace('{exchangeAccountId}', encodeURIComponent(String(exchangeAccountId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -333,14 +328,12 @@ export const ExchangeAccountsApiAxiosParamCreator = function (configuration?: Co
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -356,7 +349,6 @@ export const ExchangeAccountsApiAxiosParamCreator = function (configuration?: Co
 
 /**
  * ExchangeAccountsApi - functional programming interface
- * @export
  */
 export const ExchangeAccountsApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = ExchangeAccountsApiAxiosParamCreator(configuration)
@@ -464,7 +456,6 @@ export const ExchangeAccountsApiFp = function(configuration?: Configuration) {
 
 /**
  * ExchangeAccountsApi - factory interface
- * @export
  */
 export const ExchangeAccountsApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = ExchangeAccountsApiFp(configuration)
@@ -543,149 +534,91 @@ export const ExchangeAccountsApiFactory = function (configuration?: Configuratio
 
 /**
  * Request parameters for addExchangeAccount operation in ExchangeAccountsApi.
- * @export
- * @interface ExchangeAccountsApiAddExchangeAccountRequest
  */
 export interface ExchangeAccountsApiAddExchangeAccountRequest {
-    /**
-     * 
-     * @type {AddExchangeAccountRequest}
-     * @memberof ExchangeAccountsApiAddExchangeAccount
-     */
     readonly addExchangeAccountRequest: AddExchangeAccountRequest
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof ExchangeAccountsApiAddExchangeAccount
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for convertAssets operation in ExchangeAccountsApi.
- * @export
- * @interface ExchangeAccountsApiConvertAssetsRequest
  */
 export interface ExchangeAccountsApiConvertAssetsRequest {
     /**
      * The ID of the exchange account. Please make sure the exchange supports conversions. To find the ID of your exchange account, use GET/exchange_accounts.
-     * @type {string}
-     * @memberof ExchangeAccountsApiConvertAssets
      */
     readonly exchangeAccountId: string
 
-    /**
-     * 
-     * @type {ConvertAssetsRequest}
-     * @memberof ExchangeAccountsApiConvertAssets
-     */
     readonly convertAssetsRequest?: ConvertAssetsRequest
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof ExchangeAccountsApiConvertAssets
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for getExchangeAccount operation in ExchangeAccountsApi.
- * @export
- * @interface ExchangeAccountsApiGetExchangeAccountRequest
  */
 export interface ExchangeAccountsApiGetExchangeAccountRequest {
     /**
      * The ID of the exchange account to return
-     * @type {string}
-     * @memberof ExchangeAccountsApiGetExchangeAccount
      */
     readonly exchangeAccountId: string
 }
 
 /**
  * Request parameters for getExchangeAccountAsset operation in ExchangeAccountsApi.
- * @export
- * @interface ExchangeAccountsApiGetExchangeAccountAssetRequest
  */
 export interface ExchangeAccountsApiGetExchangeAccountAssetRequest {
     /**
      * The ID of the exchange account to return
-     * @type {string}
-     * @memberof ExchangeAccountsApiGetExchangeAccountAsset
      */
     readonly exchangeAccountId: string
 
     /**
      * The ID of the asset to return
-     * @type {string}
-     * @memberof ExchangeAccountsApiGetExchangeAccountAsset
      */
     readonly assetId: string
 }
 
 /**
  * Request parameters for getPagedExchangeAccounts operation in ExchangeAccountsApi.
- * @export
- * @interface ExchangeAccountsApiGetPagedExchangeAccountsRequest
  */
 export interface ExchangeAccountsApiGetPagedExchangeAccountsRequest {
     /**
      * number of exchanges per page
-     * @type {number}
-     * @memberof ExchangeAccountsApiGetPagedExchangeAccounts
      */
     readonly limit: number
 
-    /**
-     * 
-     * @type {string}
-     * @memberof ExchangeAccountsApiGetPagedExchangeAccounts
-     */
     readonly before?: string
 
-    /**
-     * 
-     * @type {string}
-     * @memberof ExchangeAccountsApiGetPagedExchangeAccounts
-     */
     readonly after?: string
 }
 
 /**
  * Request parameters for internalTransfer operation in ExchangeAccountsApi.
- * @export
- * @interface ExchangeAccountsApiInternalTransferRequest
  */
 export interface ExchangeAccountsApiInternalTransferRequest {
     /**
      * The ID of the exchange account to return
-     * @type {string}
-     * @memberof ExchangeAccountsApiInternalTransfer
      */
     readonly exchangeAccountId: string
 
-    /**
-     * 
-     * @type {CreateInternalTransferRequest}
-     * @memberof ExchangeAccountsApiInternalTransfer
-     */
     readonly createInternalTransferRequest?: CreateInternalTransferRequest
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof ExchangeAccountsApiInternalTransfer
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * ExchangeAccountsApi - object-oriented interface
- * @export
- * @class ExchangeAccountsApi
- * @extends {BaseAPI}
  */
 export class ExchangeAccountsApi extends BaseAPI {
     /**
@@ -694,7 +627,6 @@ export class ExchangeAccountsApi extends BaseAPI {
      * @param {ExchangeAccountsApiAddExchangeAccountRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof ExchangeAccountsApi
      */
     public addExchangeAccount(requestParameters: ExchangeAccountsApiAddExchangeAccountRequest) {
         return ExchangeAccountsApiFp(this.configuration).addExchangeAccount(requestParameters.addExchangeAccountRequest, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -706,7 +638,6 @@ export class ExchangeAccountsApi extends BaseAPI {
      * @param {ExchangeAccountsApiConvertAssetsRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof ExchangeAccountsApi
      */
     public convertAssets(requestParameters: ExchangeAccountsApiConvertAssetsRequest) {
         return ExchangeAccountsApiFp(this.configuration).convertAssets(requestParameters.exchangeAccountId, requestParameters.convertAssetsRequest, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -718,7 +649,6 @@ export class ExchangeAccountsApi extends BaseAPI {
      * @param {ExchangeAccountsApiGetExchangeAccountRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof ExchangeAccountsApi
      */
     public getExchangeAccount(requestParameters: ExchangeAccountsApiGetExchangeAccountRequest) {
         return ExchangeAccountsApiFp(this.configuration).getExchangeAccount(requestParameters.exchangeAccountId).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -730,7 +660,6 @@ export class ExchangeAccountsApi extends BaseAPI {
      * @param {ExchangeAccountsApiGetExchangeAccountAssetRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof ExchangeAccountsApi
      */
     public getExchangeAccountAsset(requestParameters: ExchangeAccountsApiGetExchangeAccountAssetRequest) {
         return ExchangeAccountsApiFp(this.configuration).getExchangeAccountAsset(requestParameters.exchangeAccountId, requestParameters.assetId).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -741,7 +670,6 @@ export class ExchangeAccountsApi extends BaseAPI {
      * @summary Get public key to encrypt exchange credentials
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof ExchangeAccountsApi
      */
     public getExchangeAccountsCredentialsPublicKey() {
         return ExchangeAccountsApiFp(this.configuration).getExchangeAccountsCredentialsPublicKey().then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -753,7 +681,6 @@ export class ExchangeAccountsApi extends BaseAPI {
      * @param {ExchangeAccountsApiGetPagedExchangeAccountsRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof ExchangeAccountsApi
      */
     public getPagedExchangeAccounts(requestParameters: ExchangeAccountsApiGetPagedExchangeAccountsRequest) {
         return ExchangeAccountsApiFp(this.configuration).getPagedExchangeAccounts(requestParameters.limit, requestParameters.before, requestParameters.after).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -765,7 +692,6 @@ export class ExchangeAccountsApi extends BaseAPI {
      * @param {ExchangeAccountsApiInternalTransferRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof ExchangeAccountsApi
      */
     public internalTransfer(requestParameters: ExchangeAccountsApiInternalTransferRequest) {
         return ExchangeAccountsApiFp(this.configuration).internalTransfer(requestParameters.exchangeAccountId, requestParameters.createInternalTransferRequest, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);

@@ -14,23 +14,13 @@
 
 
 
-/**
- * 
- * @export
- * @interface UpdateTokenOwnershipStatusDto
- */
 export interface UpdateTokenOwnershipStatusDto {
-    /**
-     * 
-     * @type {string}
-     * @memberof UpdateTokenOwnershipStatusDto
-     */
     'status': UpdateTokenOwnershipStatusDtoStatusEnum;
 }
 
 export const UpdateTokenOwnershipStatusDtoStatusEnum = {
     Listed: 'LISTED',
-    Archived: 'ARCHIVED'
+    Archived: 'ARCHIVED',
 } as const;
 
 export type UpdateTokenOwnershipStatusDtoStatusEnum = typeof UpdateTokenOwnershipStatusDtoStatusEnum[keyof typeof UpdateTokenOwnershipStatusDtoStatusEnum];

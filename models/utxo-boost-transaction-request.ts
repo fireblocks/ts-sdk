@@ -16,26 +16,18 @@
 
 /**
  * Exactly one of feeLevel or feePerByte is required.
- * @export
- * @interface UtxoBoostTransactionRequest
  */
 export interface UtxoBoostTransactionRequest {
     /**
      * The fee level to target for the accelerated chain.
-     * @type {string}
-     * @memberof UtxoBoostTransactionRequest
      */
     'feeLevel'?: UtxoBoostTransactionRequestFeeLevelEnum;
     /**
      * The target fee rate in satoshi per vbyte, for the whole unconfirmed chain rather than for the child alone. The child\'s own rate is derived from this and will be considerably higher.
-     * @type {string}
-     * @memberof UtxoBoostTransactionRequest
      */
     'feePerByte'?: string;
     /**
      * Ceiling on the total boost fee, in satoshi (a positive whole number). A boost pays for the target transaction and every unconfirmed transaction it depends on, which is not visible to the caller, so this bounds the cost. Recommended. A refused boost returns the fee it would have needed in `requiredFee`, also in satoshi, so the request can be repeated with that value.
-     * @type {string}
-     * @memberof UtxoBoostTransactionRequest
      */
     'maxFee'?: string;
 }
@@ -43,7 +35,7 @@ export interface UtxoBoostTransactionRequest {
 export const UtxoBoostTransactionRequestFeeLevelEnum = {
     Low: 'LOW',
     Medium: 'MEDIUM',
-    High: 'HIGH'
+    High: 'HIGH',
 } as const;
 
 export type UtxoBoostTransactionRequestFeeLevelEnum = typeof UtxoBoostTransactionRequestFeeLevelEnum[keyof typeof UtxoBoostTransactionRequestFeeLevelEnum];

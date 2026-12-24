@@ -15,18 +15,11 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { AddedConnectedAccountItem } from './added-connected-account-item';
+import type { AddedConnectedAccountItem } from './added-connected-account-item';
 
-/**
- * 
- * @export
- * @interface UpdateConnectedAccountCredentialsResponse
- */
 export interface UpdateConnectedAccountCredentialsResponse {
     /**
      * The account whose credentials are pending update (status WAITING_FOR_APPROVAL). Old credentials stay live until the change is approved.
-     * @type {Array<AddedConnectedAccountItem>}
-     * @memberof UpdateConnectedAccountCredentialsResponse
      */
     'accounts': Array<AddedConnectedAccountItem>;
 }

@@ -15,45 +15,30 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { RuleActionEnum } from './rule-action-enum';
+import type { RuleActionEnum } from './rule-action-enum';
 // May contain unused imports in some cases
 // @ts-ignore
-import { RuleCondition } from './rule-condition';
+import type { RuleCondition } from './rule-condition';
 
 /**
  * A single rule within a rule set. The first rule whose conditions match wins, and its `ruleAction` is applied.
- * @export
- * @interface Rule
  */
 export interface Rule {
     /**
      * UUID, unique within the rule set.
-     * @type {string}
-     * @memberof Rule
      */
     'ruleId'?: string;
     /**
      * Conditions AND-ed together within this rule.
-     * @type {Array<RuleCondition>}
-     * @memberof Rule
      */
     'conditions'?: Array<RuleCondition>;
-    /**
-     * 
-     * @type {RuleActionEnum}
-     * @memberof Rule
-     */
     'ruleAction'?: RuleActionEnum;
     /**
      * Zero-based evaluation order among the rule set\'s rules, lowest first.
-     * @type {number}
-     * @memberof Rule
      */
     'order'?: number;
     /**
      * User-facing label for the rule. Cosmetic only — not read by rule evaluation.
-     * @type {string}
-     * @memberof Rule
      */
     'title'?: string | null;
 }

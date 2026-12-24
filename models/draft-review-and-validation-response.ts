@@ -15,28 +15,16 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { DraftResponse } from './draft-response';
+import type { DraftResponse } from './draft-response';
 // May contain unused imports in some cases
 // @ts-ignore
-import { PolicyValidation } from './policy-validation';
+import type { PolicyValidation } from './policy-validation';
 
 /**
  * Draft validation
- * @export
- * @interface DraftReviewAndValidationResponse
  */
 export interface DraftReviewAndValidationResponse {
-    /**
-     * 
-     * @type {DraftResponse}
-     * @memberof DraftReviewAndValidationResponse
-     */
     'draftResponse': DraftResponse;
-    /**
-     * 
-     * @type {PolicyValidation}
-     * @memberof DraftReviewAndValidationResponse
-     */
     'validation': PolicyValidation;
 }
 

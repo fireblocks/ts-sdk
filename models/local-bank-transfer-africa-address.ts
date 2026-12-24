@@ -15,52 +15,26 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { AccountHolderDetails } from './account-holder-details';
+import type { AccountHolderDetails } from './account-holder-details';
 // May contain unused imports in some cases
 // @ts-ignore
-import { PaymentRedirect } from './payment-redirect';
+import type { PaymentRedirect } from './payment-redirect';
 
-/**
- * 
- * @export
- * @interface LocalBankTransferAfricaAddress
- */
 export interface LocalBankTransferAfricaAddress {
-    /**
-     * 
-     * @type {AccountHolderDetails}
-     * @memberof LocalBankTransferAfricaAddress
-     */
     'accountHolder': AccountHolderDetails;
-    /**
-     * 
-     * @type {string}
-     * @memberof LocalBankTransferAfricaAddress
-     */
     'accountNumber': string;
     /**
      * Name of the bank
-     * @type {string}
-     * @memberof LocalBankTransferAfricaAddress
      */
     'bankName': string;
     /**
      * Internal bank identifier
-     * @type {string}
-     * @memberof LocalBankTransferAfricaAddress
      */
     'bankCode': string;
     /**
      * The URL to redirect to after the payment instruction is successful
-     * @type {string}
-     * @memberof LocalBankTransferAfricaAddress
      */
     'successPaymentInstructionRedirectUrl'?: string;
-    /**
-     * 
-     * @type {PaymentRedirect}
-     * @memberof LocalBankTransferAfricaAddress
-     */
     'paymentRedirect'?: PaymentRedirect;
 }
 

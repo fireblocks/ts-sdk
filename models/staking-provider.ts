@@ -16,8 +16,6 @@
 
 /**
  * The unique identifier of the staking provider
- * @export
- * @enum {string}
  */
 
 export const StakingProvider = {
@@ -28,7 +26,7 @@ export const StakingProvider = {
     Blockdaemon: 'blockdaemon',
     Galaxy: 'galaxy',
     PierTwo: 'pierTwo',
-    Kraken: 'kraken'
+    Kraken: 'kraken',
 } as const;
 
 export type StakingProvider = typeof StakingProvider[keyof typeof StakingProvider];

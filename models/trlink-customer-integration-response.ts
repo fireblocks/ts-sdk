@@ -15,57 +15,32 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { TRLinkCustomerResponse } from './trlink-customer-response';
+import type { TRLinkCustomerResponse } from './trlink-customer-response';
 // May contain unused imports in some cases
 // @ts-ignore
-import { TRLinkPartnerResponse } from './trlink-partner-response';
+import type { TRLinkPartnerResponse } from './trlink-partner-response';
 
-/**
- * 
- * @export
- * @interface TRLinkCustomerIntegrationResponse
- */
 export interface TRLinkCustomerIntegrationResponse {
     /**
      * Customer integration unique identifier
-     * @type {string}
-     * @memberof TRLinkCustomerIntegrationResponse
      */
     'customerIntegrationId': string;
     /**
      * Timestamp when the integration was created (ISO 8601 format)
-     * @type {string}
-     * @memberof TRLinkCustomerIntegrationResponse
      */
     'createDate': string;
     /**
      * Timestamp when the integration was last updated (ISO 8601 format)
-     * @type {string}
-     * @memberof TRLinkCustomerIntegrationResponse
      */
     'lastUpdate': string;
-    /**
-     * 
-     * @type {TRLinkPartnerResponse}
-     * @memberof TRLinkCustomerIntegrationResponse
-     */
     'partner': TRLinkPartnerResponse;
-    /**
-     * 
-     * @type {TRLinkCustomerResponse}
-     * @memberof TRLinkCustomerIntegrationResponse
-     */
     'customer': TRLinkCustomerResponse;
     /**
      * API key for partner integration (censored for security)
-     * @type {string}
-     * @memberof TRLinkCustomerIntegrationResponse
      */
     'apiKey'?: string | null;
     /**
      * Secret for partner integration (censored for security)
-     * @type {string}
-     * @memberof TRLinkCustomerIntegrationResponse
      */
     'secret'?: string | null;
 }

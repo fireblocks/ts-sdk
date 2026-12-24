@@ -16,97 +16,69 @@
 
 /**
  * CHAPS payment information for UK pound sterling same-day transfers
- * @export
- * @interface ChapsPaymentInfo
  */
 export interface ChapsPaymentInfo {
     /**
      * The payment rail type for CHAPS transfers
-     * @type {string}
-     * @memberof ChapsPaymentInfo
      */
     'rail': ChapsPaymentInfoRailEnum;
     /**
      * The addressing system used for CHAPS transfers
-     * @type {string}
-     * @memberof ChapsPaymentInfo
      */
     'addressingSystem': ChapsPaymentInfoAddressingSystemEnum;
     /**
      * The given name (first name) of the account holder
-     * @type {string}
-     * @memberof ChapsPaymentInfo
      */
     'accountHolderGivenName': string;
     /**
      * The surname (last name) of the account holder
-     * @type {string}
-     * @memberof ChapsPaymentInfo
      */
     'accountHolderSurname': string;
     /**
      * The country for the transfer (ISO 3166-1 alpha-2 code)
-     * @type {string}
-     * @memberof ChapsPaymentInfo
      */
     'country': string;
     /**
      * UK bank sort code (format XX-XX-XX)
-     * @type {string}
-     * @memberof ChapsPaymentInfo
      */
     'sortCode': string;
     /**
      * UK bank account number
-     * @type {string}
-     * @memberof ChapsPaymentInfo
      */
     'accountNumber': string;
     /**
      * CHAPS bank account holder name
-     * @type {string}
-     * @memberof ChapsPaymentInfo
      */
     'bankAccountCountry': string;
     /**
      * CHAPS bank account holder name
-     * @type {string}
-     * @memberof ChapsPaymentInfo
      */
     'bankAccountHolderName': string;
     /**
      * The city where the account holder resides
-     * @type {string}
-     * @memberof ChapsPaymentInfo
      */
     'accountHolderCity'?: string;
     /**
      * The country where the account holder resides (ISO 3166-1 alpha-2 code)
-     * @type {string}
-     * @memberof ChapsPaymentInfo
      */
     'accountHolderCountry'?: string;
     /**
      * The postal code of the account holder\'s address
-     * @type {string}
-     * @memberof ChapsPaymentInfo
      */
     'accountHolderPostalCode'?: string;
     /**
      * The name of the bank
-     * @type {string}
-     * @memberof ChapsPaymentInfo
      */
     'bankName'?: string;
 }
 
 export const ChapsPaymentInfoRailEnum = {
-    Chaps: 'CHAPS'
+    Chaps: 'CHAPS',
 } as const;
 
 export type ChapsPaymentInfoRailEnum = typeof ChapsPaymentInfoRailEnum[keyof typeof ChapsPaymentInfoRailEnum];
 export const ChapsPaymentInfoAddressingSystemEnum = {
-    Chaps: 'CHAPS'
+    Chaps: 'CHAPS',
 } as const;
 
 export type ChapsPaymentInfoAddressingSystemEnum = typeof ChapsPaymentInfoAddressingSystemEnum[keyof typeof ChapsPaymentInfoAddressingSystemEnum];

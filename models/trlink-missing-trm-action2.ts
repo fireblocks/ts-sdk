@@ -16,14 +16,12 @@
 
 /**
  * TRLink missing TRM action
- * @export
- * @enum {string}
  */
 
 export const TRLinkMissingTrmAction2 = {
     Wait: 'WAIT',
     Reject: 'REJECT',
-    Accept: 'ACCEPT'
+    Accept: 'ACCEPT',
 } as const;
 
 export type TRLinkMissingTrmAction2 = typeof TRLinkMissingTrmAction2[keyof typeof TRLinkMissingTrmAction2];

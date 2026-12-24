@@ -15,25 +15,16 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { TypedMessageTransactionStatusEnum } from './typed-message-transaction-status-enum';
+import type { TypedMessageTransactionStatusEnum } from './typed-message-transaction-status-enum';
 
 /**
  * Response from creating a proof of address transaction
- * @export
- * @interface TrustProofOfAddressCreateResponse
  */
 export interface TrustProofOfAddressCreateResponse {
     /**
      * Transaction ID from Fireblocks (UUID format)
-     * @type {string}
-     * @memberof TrustProofOfAddressCreateResponse
      */
     'transactionId': string;
-    /**
-     * 
-     * @type {TypedMessageTransactionStatusEnum}
-     * @memberof TrustProofOfAddressCreateResponse
-     */
     'status': TypedMessageTransactionStatusEnum;
 }
 

@@ -15,30 +15,18 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { BlockchainAddress } from './blockchain-address';
+import type { BlockchainAddress } from './blockchain-address';
 
-/**
- * 
- * @export
- * @interface BlockchainDestination
- */
 export interface BlockchainDestination {
     /**
      * The type of destination. Use \"BLOCKCHAIN\" for blockchain address destinations.
-     * @type {string}
-     * @memberof BlockchainDestination
      */
     'type': BlockchainDestinationTypeEnum;
-    /**
-     * 
-     * @type {BlockchainAddress}
-     * @memberof BlockchainDestination
-     */
     'address': BlockchainAddress;
 }
 
 export const BlockchainDestinationTypeEnum = {
-    Blockchain: 'BLOCKCHAIN'
+    Blockchain: 'BLOCKCHAIN',
 } as const;
 
 export type BlockchainDestinationTypeEnum = typeof BlockchainDestinationTypeEnum[keyof typeof BlockchainDestinationTypeEnum];

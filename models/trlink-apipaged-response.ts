@@ -15,28 +15,19 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { TRLinkPaging } from './trlink-paging';
+import type { TRLinkPaging } from './trlink-paging';
 // May contain unused imports in some cases
 // @ts-ignore
-import { TRLinkVaspListDto } from './trlink-vasp-list-dto';
+import type { TRLinkVaspListDto } from './trlink-vasp-list-dto';
 
 /**
  * Generic paginated response wrapper with cursor-based pagination
- * @export
- * @interface TRLinkAPIPagedResponse
  */
 export interface TRLinkAPIPagedResponse {
     /**
      * Array of result items
-     * @type {Array<TRLinkVaspListDto>}
-     * @memberof TRLinkAPIPagedResponse
      */
     'data': Array<TRLinkVaspListDto>;
-    /**
-     * 
-     * @type {TRLinkPaging}
-     * @memberof TRLinkAPIPagedResponse
-     */
     'paging'?: TRLinkPaging;
 }
 

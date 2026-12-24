@@ -14,22 +14,13 @@
 
 
 
-/**
- * 
- * @export
- * @interface SmartTransferForbiddenResponse
- */
 export interface SmartTransferForbiddenResponse {
     /**
      * Forbidden error code
-     * @type {string}
-     * @memberof SmartTransferForbiddenResponse
      */
     'message': string;
     /**
      * Error code
-     * @type {string}
-     * @memberof SmartTransferForbiddenResponse
      */
     'code': string;
 }

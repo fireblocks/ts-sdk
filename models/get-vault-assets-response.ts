@@ -15,13 +15,8 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { VaultAsset } from './vault-asset';
+import type { VaultAsset } from './vault-asset';
 
-/**
- * 
- * @export
- * @interface GetVaultAssetsResponse
- */
 export interface GetVaultAssetsResponse extends Array<VaultAsset> {
 }
 

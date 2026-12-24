@@ -15,19 +15,12 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { PostTradeSettlementType } from './post-trade-settlement-type';
+import type { PostTradeSettlementType } from './post-trade-settlement-type';
 
 /**
  * Nothing moves on-platform; settlement happens bilaterally, provider-side, after execution. 
- * @export
- * @interface PostTradeSettlement
  */
 export interface PostTradeSettlement {
-    /**
-     * 
-     * @type {PostTradeSettlementType}
-     * @memberof PostTradeSettlement
-     */
     'type': PostTradeSettlementType;
 }
 

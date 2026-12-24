@@ -14,16 +14,9 @@
 
 
 
-/**
- * 
- * @export
- * @interface GetMaxSpendableAmountResponse
- */
 export interface GetMaxSpendableAmountResponse {
     /**
      * The maximum amount that can be spent from the vault account
-     * @type {string}
-     * @memberof GetMaxSpendableAmountResponse
      */
     'maxSpendableAmount'?: string;
 }

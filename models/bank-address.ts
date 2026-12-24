@@ -16,51 +16,14 @@
 
 /**
  * Address of the bank.
- * @export
- * @interface BankAddress
  */
 export interface BankAddress {
-    /**
-     * 
-     * @type {string}
-     * @memberof BankAddress
-     */
     'streetName'?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof BankAddress
-     */
     'buildingNumber'?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof BankAddress
-     */
     'postalCode'?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof BankAddress
-     */
     'city'?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof BankAddress
-     */
     'subdivision'?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof BankAddress
-     */
     'district'?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof BankAddress
-     */
     'country'?: string;
 }
 

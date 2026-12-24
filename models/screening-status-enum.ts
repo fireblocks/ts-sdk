@@ -16,8 +16,6 @@
 
 /**
  * Current status of the screening process. Applies to AML, Travel Rule, and TRLink screening flows. 
- * @export
- * @enum {string}
  */
 
 export const ScreeningStatusEnum = {
@@ -25,7 +23,7 @@ export const ScreeningStatusEnum = {
     Pending: 'PENDING',
     Bypassed: 'BYPASSED',
     Failed: 'FAILED',
-    Frozen: 'FROZEN'
+    Frozen: 'FROZEN',
 } as const;
 
 export type ScreeningStatusEnum = typeof ScreeningStatusEnum[keyof typeof ScreeningStatusEnum];

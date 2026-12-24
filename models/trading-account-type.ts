@@ -14,11 +14,6 @@
 
 
 
-/**
- * 
- * @export
- * @enum {string}
- */
 
 export const TradingAccountType = {
     CoinFutures: 'COIN_FUTURES',
@@ -45,7 +40,7 @@ export const TradingAccountType = {
     InternalBalance8: 'INTERNAL_BALANCE_8',
     InternalBalance9: 'INTERNAL_BALANCE_9',
     InternalBalance10: 'INTERNAL_BALANCE_10',
-    InternalBalance11: 'INTERNAL_BALANCE_11'
+    InternalBalance11: 'INTERNAL_BALANCE_11',
 } as const;
 
 export type TradingAccountType = typeof TradingAccountType[keyof typeof TradingAccountType];

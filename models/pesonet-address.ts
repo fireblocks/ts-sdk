@@ -15,30 +15,16 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { AccountHolderDetails } from './account-holder-details';
+import type { AccountHolderDetails } from './account-holder-details';
 
-/**
- * 
- * @export
- * @interface PesonetAddress
- */
 export interface PesonetAddress {
-    /**
-     * 
-     * @type {AccountHolderDetails}
-     * @memberof PesonetAddress
-     */
     'accountHolder': AccountHolderDetails;
     /**
      * Name of the recipient\'s bank
-     * @type {string}
-     * @memberof PesonetAddress
      */
     'bankName': string;
     /**
      * Recipient bank account number
-     * @type {string}
-     * @memberof PesonetAddress
      */
     'accountNumber': string;
 }

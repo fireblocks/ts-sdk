@@ -14,11 +14,6 @@
 
 
 
-/**
- * 
- * @export
- * @enum {string}
- */
 
 export const AssetClass = {
     Native: 'NATIVE',
@@ -26,7 +21,7 @@ export const AssetClass = {
     Fiat: 'FIAT',
     Nft: 'NFT',
     Sft: 'SFT',
-    Virtual: 'VIRTUAL'
+    Virtual: 'VIRTUAL',
 } as const;
 
 export type AssetClass = typeof AssetClass[keyof typeof AssetClass];

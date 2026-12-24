@@ -15,84 +15,51 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { ReportOutputFormat } from './report-output-format';
+import type { ReportOutputFormat } from './report-output-format';
 // May contain unused imports in some cases
 // @ts-ignore
-import { ReportStatus } from './report-status';
+import type { ReportStatus } from './report-status';
 // May contain unused imports in some cases
 // @ts-ignore
-import { ReportType } from './report-type';
+import type { ReportType } from './report-type';
 
 /**
  * A report job. Optional fields are status-dependent: `completedAt`, `rowCount`, and `fileSizeBytes` are present only when `status` is `COMPLETED`; `failedAt` is present only when `status` is `FAILED`.
- * @export
- * @interface ReportJob
  */
 export interface ReportJob {
     /**
      * Unique identifier of the report job
-     * @type {string}
-     * @memberof ReportJob
      */
     'id': string;
-    /**
-     * 
-     * @type {ReportStatus}
-     * @memberof ReportJob
-     */
     'status': ReportStatus;
-    /**
-     * 
-     * @type {ReportType}
-     * @memberof ReportJob
-     */
     'reportType': ReportType;
-    /**
-     * 
-     * @type {ReportOutputFormat}
-     * @memberof ReportJob
-     */
     'outputFormat': ReportOutputFormat;
     /**
      * Whether the output file is gzip-compressed
-     * @type {boolean}
-     * @memberof ReportJob
      */
     'compress': boolean;
     /**
      * ID of the user who requested the report
-     * @type {string}
-     * @memberof ReportJob
      */
     'requestedByUserId': string;
     /**
      * Epoch milliseconds (UTC) when the job was created
-     * @type {number}
-     * @memberof ReportJob
      */
     'createdAt': number;
     /**
      * Epoch milliseconds (UTC) when the report completed. Only present when `status` is `COMPLETED`.
-     * @type {number}
-     * @memberof ReportJob
      */
     'completedAt'?: number;
     /**
      * Epoch milliseconds (UTC) when the report failed. Only present when `status` is `FAILED`.
-     * @type {number}
-     * @memberof ReportJob
      */
     'failedAt'?: number;
     /**
      * Number of rows in the report file. Only present when `status` is `COMPLETED`.
-     * @type {number}
-     * @memberof ReportJob
      */
     'rowCount'?: number;
     /**
      * Size of the report file in bytes (includes compression when `compress` is `true`). Only present when `status` is `COMPLETED`.
-     * @type {number}
-     * @memberof ReportJob
      */
     'fileSizeBytes'?: number;
 }

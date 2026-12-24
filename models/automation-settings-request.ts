@@ -15,36 +15,25 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { TimeBasedTrigger } from './time-based-trigger';
+import type { TimeBasedTrigger } from './time-based-trigger';
 
 /**
  * Request body for setting up a USDC Gateway deposit automation for a vault account.
- * @export
- * @interface AutomationSettingsRequest
  */
 export interface AutomationSettingsRequest {
     /**
      * The type of automation to configure.
-     * @type {string}
-     * @memberof AutomationSettingsRequest
      */
     'automationType': AutomationSettingsRequestAutomationTypeEnum;
-    /**
-     * 
-     * @type {TimeBasedTrigger}
-     * @memberof AutomationSettingsRequest
-     */
     'timeBased': TimeBasedTrigger;
     /**
      * The Fireblocks asset ID this automation applies to. Omit to cover all supported USDC Gateway assets.
-     * @type {string}
-     * @memberof AutomationSettingsRequest
      */
     'assetId'?: string;
 }
 
 export const AutomationSettingsRequestAutomationTypeEnum = {
-    UsdcGatewayDeposit: 'USDC_GATEWAY_DEPOSIT'
+    UsdcGatewayDeposit: 'USDC_GATEWAY_DEPOSIT',
 } as const;
 
 export type AutomationSettingsRequestAutomationTypeEnum = typeof AutomationSettingsRequestAutomationTypeEnum[keyof typeof AutomationSettingsRequestAutomationTypeEnum];

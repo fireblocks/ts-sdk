@@ -16,8 +16,6 @@
 
 /**
  * TRLink registration status
- * @export
- * @enum {string}
  */
 
 export const TRLinkRegistrationStatusEnum = {
@@ -25,7 +23,7 @@ export const TRLinkRegistrationStatusEnum = {
     Prescreened: 'PRESCREENED',
     Completed: 'COMPLETED',
     Failed: 'FAILED',
-    Void: 'VOID'
+    Void: 'VOID',
 } as const;
 
 export type TRLinkRegistrationStatusEnum = typeof TRLinkRegistrationStatusEnum[keyof typeof TRLinkRegistrationStatusEnum];

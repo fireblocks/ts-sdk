@@ -14,11 +14,6 @@
 
 
 
-/**
- * 
- * @export
- * @enum {string}
- */
 
 export const TransferPeerPathType = {
     VaultAccount: 'VAULT_ACCOUNT',
@@ -38,7 +33,7 @@ export const TransferPeerPathType = {
     MultiDestination: 'MULTI_DESTINATION',
     OecPartner: 'OEC_PARTNER',
     WalletPool: 'WALLET_POOL',
-    SorobanContract: 'SOROBAN_CONTRACT'
+    SorobanContract: 'SOROBAN_CONTRACT',
 } as const;
 
 export type TransferPeerPathType = typeof TransferPeerPathType[keyof typeof TransferPeerPathType];

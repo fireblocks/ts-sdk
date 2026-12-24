@@ -14,34 +14,21 @@
 
 
 
-/**
- * 
- * @export
- * @interface EmbeddedWalletLatestBackupKey
- */
 export interface EmbeddedWalletLatestBackupKey {
     /**
      * deviceId
-     * @type {string}
-     * @memberof EmbeddedWalletLatestBackupKey
      */
     'deviceId': string;
     /**
      * publicKey
-     * @type {string}
-     * @memberof EmbeddedWalletLatestBackupKey
      */
     'publicKey': string;
     /**
      * keyId
-     * @type {string}
-     * @memberof EmbeddedWalletLatestBackupKey
      */
     'keyId': string;
     /**
      * algorithm
-     * @type {string}
-     * @memberof EmbeddedWalletLatestBackupKey
      */
     'algorithm': EmbeddedWalletLatestBackupKeyAlgorithmEnum;
 }
@@ -49,7 +36,7 @@ export interface EmbeddedWalletLatestBackupKey {
 export const EmbeddedWalletLatestBackupKeyAlgorithmEnum = {
     CmpEcdsaSecp256K1: 'MPC_CMP_ECDSA_SECP256K1',
     CmpEddsaEd25519: 'MPC_CMP_EDDSA_ED25519',
-    EcdsaSecp256K1: 'MPC_ECDSA_SECP256K1'
+    EcdsaSecp256K1: 'MPC_ECDSA_SECP256K1',
 } as const;
 
 export type EmbeddedWalletLatestBackupKeyAlgorithmEnum = typeof EmbeddedWalletLatestBackupKeyAlgorithmEnum[keyof typeof EmbeddedWalletLatestBackupKeyAlgorithmEnum];

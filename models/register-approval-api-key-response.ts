@@ -16,20 +16,14 @@
 
 /**
  * The result of registering an approval API key.
- * @export
- * @interface RegisterApprovalApiKeyResponse
  */
 export interface RegisterApprovalApiKeyResponse {
     /**
      * The server-generated ID of the registered key, used for deletion.
-     * @type {string}
-     * @memberof RegisterApprovalApiKeyResponse
      */
     'keyId': string;
     /**
      * Always returned. An empty string when the key is active immediately. Otherwise, the ID of the approval request that must be approved before the key becomes active. The request appears in `GET /v1/approvals`.
-     * @type {string}
-     * @memberof RegisterApprovalApiKeyResponse
      */
     'ccrIdPendingRegistration': string;
 }

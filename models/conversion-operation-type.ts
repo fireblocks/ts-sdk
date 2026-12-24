@@ -14,14 +14,9 @@
 
 
 
-/**
- * 
- * @export
- * @enum {string}
- */
 
 export const ConversionOperationType = {
-    Conversion: 'CONVERSION'
+    Conversion: 'CONVERSION',
 } as const;
 
 export type ConversionOperationType = typeof ConversionOperationType[keyof typeof ConversionOperationType];

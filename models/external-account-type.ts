@@ -14,14 +14,9 @@
 
 
 
-/**
- * 
- * @export
- * @enum {string}
- */
 
 export const ExternalAccountType = {
-    External: 'EXTERNAL'
+    External: 'EXTERNAL',
 } as const;
 
 export type ExternalAccountType = typeof ExternalAccountType[keyof typeof ExternalAccountType];

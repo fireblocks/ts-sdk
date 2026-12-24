@@ -16,8 +16,6 @@
 
 /**
  * Free-form contract create arguments. The shape depends on the template.
- * @export
- * @interface ActiveContractCreateArgument
  */
 export interface ActiveContractCreateArgument {
     [key: string]: any;

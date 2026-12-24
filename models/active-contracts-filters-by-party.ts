@@ -15,12 +15,10 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { ActiveContractsPartyFilter } from './active-contracts-party-filter';
+import type { ActiveContractsPartyFilter } from './active-contracts-party-filter';
 
 /**
  * Filters keyed by Canton party id. Exactly one key, and it must be the vault account\'s own Canton party, which is the party of the vault\'s Canton deposit address.
- * @export
- * @interface ActiveContractsFiltersByParty
  */
 export interface ActiveContractsFiltersByParty {
     [key: string]: ActiveContractsPartyFilter;

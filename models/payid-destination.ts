@@ -15,30 +15,15 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { PayidAddress } from './payid-address';
+import type { PayidAddress } from './payid-address';
 
-/**
- * 
- * @export
- * @interface PayidDestination
- */
 export interface PayidDestination {
-    /**
-     * 
-     * @type {string}
-     * @memberof PayidDestination
-     */
     'type': PayidDestinationTypeEnum;
-    /**
-     * 
-     * @type {PayidAddress}
-     * @memberof PayidDestination
-     */
     'address': PayidAddress;
 }
 
 export const PayidDestinationTypeEnum = {
-    Payid: 'PAYID'
+    Payid: 'PAYID',
 } as const;
 
 export type PayidDestinationTypeEnum = typeof PayidDestinationTypeEnum[keyof typeof PayidDestinationTypeEnum];

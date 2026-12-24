@@ -16,15 +16,13 @@
 
 /**
  * TRLink verdict after screening
- * @export
- * @enum {string}
  */
 
 export const TRLinkVerdictEnum = {
     Accept: 'ACCEPT',
     Alert: 'ALERT',
     Reject: 'REJECT',
-    Wait: 'WAIT'
+    Wait: 'WAIT',
 } as const;
 
 export type TRLinkVerdictEnum = typeof TRLinkVerdictEnum[keyof typeof TRLinkVerdictEnum];

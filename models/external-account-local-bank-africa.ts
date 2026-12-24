@@ -14,16 +14,9 @@
 
 
 
-/**
- * 
- * @export
- * @interface ExternalAccountLocalBankAfrica
- */
 export interface ExternalAccountLocalBankAfrica {
     /**
      * URL to redirect the end user back to after they complete the payment on the bank/mobile provider page (e.g., the merchant checkout page)
-     * @type {string}
-     * @memberof ExternalAccountLocalBankAfrica
      */
     'successRedirectUrl'?: string;
 }

@@ -15,60 +15,33 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { CreateMultichainTokenRequestCreateParams } from './create-multichain-token-request-create-params';
+import type { EVMTokenCreateParamsDto } from './evmtoken-create-params-dto';
 
-/**
- * 
- * @export
- * @interface CreateMultichainTokenRequest
- */
 export interface CreateMultichainTokenRequest {
     /**
      * The id of the vault account that initiated the request to issue the token
-     * @type {string}
-     * @memberof CreateMultichainTokenRequest
      */
     'vaultAccountId': string;
-    /**
-     * 
-     * @type {CreateMultichainTokenRequestCreateParams}
-     * @memberof CreateMultichainTokenRequest
-     */
-    'createParams': CreateMultichainTokenRequestCreateParams;
+    'createParams': EVMTokenCreateParamsDto;
     /**
      * The base asset identifiers of the blockchains (legacyId) to calculate deterministic addresses
-     * @type {Array<string>}
-     * @memberof CreateMultichainTokenRequest
      */
     'chains': Array<string>;
     /**
      * The salt to calculate the deterministic address. Must be a number between 0 and 2^256 -1, for it to fit in the bytes32 parameter.
-     * @type {string}
-     * @memberof CreateMultichainTokenRequest
      */
     'salt'?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof CreateMultichainTokenRequest
-     */
     'displayName'?: string;
     /**
      * Indicates whether the token should be created in a gasless manner, utilizing the ERC-2771 standard. When set to true, the transaction will be relayed by a designated relayer. The workspace must be configured to use Fireblocks gasless relay.
-     * @type {boolean}
-     * @memberof CreateMultichainTokenRequest
      */
     'useGasless'?: boolean;
     /**
      * Max fee amount for the write function transaction. interchangeable with the \'feeLevel\' field
-     * @type {string}
-     * @memberof CreateMultichainTokenRequest
      */
     'fee'?: string;
     /**
      * Fee level for the write function transaction. interchangeable with the \'fee\' field
-     * @type {string}
-     * @memberof CreateMultichainTokenRequest
      */
     'feeLevel'?: CreateMultichainTokenRequestFeeLevelEnum;
 }
@@ -76,7 +49,7 @@ export interface CreateMultichainTokenRequest {
 export const CreateMultichainTokenRequestFeeLevelEnum = {
     Low: 'LOW',
     Medium: 'MEDIUM',
-    High: 'HIGH'
+    High: 'HIGH',
 } as const;
 
 export type CreateMultichainTokenRequestFeeLevelEnum = typeof CreateMultichainTokenRequestFeeLevelEnum[keyof typeof CreateMultichainTokenRequestFeeLevelEnum];

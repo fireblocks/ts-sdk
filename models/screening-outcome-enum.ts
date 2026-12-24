@@ -16,13 +16,11 @@
 
 /**
  * An `ACCEPT`/`REJECT` decision — the workflow\'s own outcome, a step\'s outcome, or the result of evaluating a step\'s outcome rules. `null` on a workflow outcome that is not decided yet.
- * @export
- * @enum {string}
  */
 
 export const ScreeningOutcomeEnum = {
     Accept: 'ACCEPT',
-    Reject: 'REJECT'
+    Reject: 'REJECT',
 } as const;
 
 export type ScreeningOutcomeEnum = typeof ScreeningOutcomeEnum[keyof typeof ScreeningOutcomeEnum];

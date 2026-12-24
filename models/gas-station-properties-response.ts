@@ -15,25 +15,10 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { GasStationConfigurationResponse } from './gas-station-configuration-response';
+import type { GasStationConfigurationResponse } from './gas-station-configuration-response';
 
-/**
- * 
- * @export
- * @interface GasStationPropertiesResponse
- */
 export interface GasStationPropertiesResponse {
-    /**
-     * 
-     * @type {object}
-     * @memberof GasStationPropertiesResponse
-     */
     'balance'?: object;
-    /**
-     * 
-     * @type {GasStationConfigurationResponse}
-     * @memberof GasStationPropertiesResponse
-     */
     'configuration'?: GasStationConfigurationResponse;
 }
 

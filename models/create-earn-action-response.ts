@@ -14,22 +14,13 @@
 
 
 
-/**
- * 
- * @export
- * @interface CreateEarnActionResponse
- */
 export interface CreateEarnActionResponse {
     /**
      * ActionIntent UUID for tracking the lending action workflow.
-     * @type {string}
-     * @memberof CreateEarnActionResponse
      */
     'id': string;
     /**
      * Lifecycle status (e.g. CREATED, IN_PROGRESS, COMPLETED).
-     * @type {string}
-     * @memberof CreateEarnActionResponse
      */
     'status': CreateEarnActionResponseStatusEnum;
 }
@@ -39,7 +30,7 @@ export const CreateEarnActionResponseStatusEnum = {
     InProgress: 'IN_PROGRESS',
     Completed: 'COMPLETED',
     Canceled: 'CANCELED',
-    Failed: 'FAILED'
+    Failed: 'FAILED',
 } as const;
 
 export type CreateEarnActionResponseStatusEnum = typeof CreateEarnActionResponseStatusEnum[keyof typeof CreateEarnActionResponseStatusEnum];

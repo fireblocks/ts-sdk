@@ -15,28 +15,13 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { AccountReference } from './account-reference';
+import type { AccountReference } from './account-reference';
 // May contain unused imports in some cases
 // @ts-ignore
-import { PrefundedSettlementType } from './prefunded-settlement-type';
+import type { PrefundedSettlementType } from './prefunded-settlement-type';
 
-/**
- * 
- * @export
- * @interface PrefundedSettlement
- */
 export interface PrefundedSettlement {
-    /**
-     * 
-     * @type {PrefundedSettlementType}
-     * @memberof PrefundedSettlement
-     */
     'type': PrefundedSettlementType;
-    /**
-     * 
-     * @type {AccountReference}
-     * @memberof PrefundedSettlement
-     */
     'destinationAccount': AccountReference;
 }
 

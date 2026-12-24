@@ -15,28 +15,16 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { PolicyValidation } from './policy-validation';
+import type { PolicyValidation } from './policy-validation';
 // May contain unused imports in some cases
 // @ts-ignore
-import { ReadOnlyDraftResponse } from './read-only-draft-response';
+import type { ReadOnlyDraftResponse } from './read-only-draft-response';
 
 /**
  * Read-only draft validation
- * @export
- * @interface ReadOnlyDraftReviewAndValidationResponse
  */
 export interface ReadOnlyDraftReviewAndValidationResponse {
-    /**
-     * 
-     * @type {ReadOnlyDraftResponse}
-     * @memberof ReadOnlyDraftReviewAndValidationResponse
-     */
     'draftResponse': ReadOnlyDraftResponse;
-    /**
-     * 
-     * @type {PolicyValidation}
-     * @memberof ReadOnlyDraftReviewAndValidationResponse
-     */
     'validation': PolicyValidation;
 }
 

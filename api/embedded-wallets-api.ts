@@ -22,47 +22,46 @@ import { convertToFireblocksResponse } from "../response/fireblocksResponse";
 import { URL, URLSearchParams } from 'url';
 // Some imports not used depending on template conditions
 // @ts-ignore
-import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction } from '../common';
+import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction, replaceWithSerializableTypeIfNeeded } from '../common';
 import { assertParamExistsAndNotEmpty } from '../utils/validation_utils';
 // @ts-ignore
-import { BASE_PATH, COLLECTION_FORMATS, RequestArgs, BaseAPI, RequiredError, operationServerMap } from '../base';
+import { BASE_PATH, COLLECTION_FORMATS, type RequestArgs, BaseAPI, RequiredError, operationServerMap } from '../base';
 // @ts-ignore
-import { EmbeddedWallet } from '../models';
+import type { EmbeddedWallet } from '../models';
 // @ts-ignore
-import { EmbeddedWalletAccount } from '../models';
+import type { EmbeddedWalletAccount } from '../models';
 // @ts-ignore
-import { EmbeddedWalletAddressDetails } from '../models';
+import type { EmbeddedWalletAddressDetails } from '../models';
 // @ts-ignore
-import { EmbeddedWalletAssetBalance } from '../models';
+import type { EmbeddedWalletAssetBalance } from '../models';
 // @ts-ignore
-import { EmbeddedWalletAssetResponse } from '../models';
+import type { EmbeddedWalletAssetResponse } from '../models';
 // @ts-ignore
-import { EmbeddedWalletDevice } from '../models';
+import type { EmbeddedWalletDevice } from '../models';
 // @ts-ignore
-import { EmbeddedWalletDeviceKeySetupResponse } from '../models';
+import type { EmbeddedWalletDeviceKeySetupResponse } from '../models';
 // @ts-ignore
-import { EmbeddedWalletLatestBackupResponse } from '../models';
+import type { EmbeddedWalletLatestBackupResponse } from '../models';
 // @ts-ignore
-import { EmbeddedWalletPaginatedAddressesResponse } from '../models';
+import type { EmbeddedWalletPaginatedAddressesResponse } from '../models';
 // @ts-ignore
-import { EmbeddedWalletPaginatedAssetsResponse } from '../models';
+import type { EmbeddedWalletPaginatedAssetsResponse } from '../models';
 // @ts-ignore
-import { EmbeddedWalletPaginatedDevicesResponse } from '../models';
+import type { EmbeddedWalletPaginatedDevicesResponse } from '../models';
 // @ts-ignore
-import { EmbeddedWalletPaginatedWalletsResponse } from '../models';
+import type { EmbeddedWalletPaginatedWalletsResponse } from '../models';
 // @ts-ignore
-import { EmbeddedWalletSetupStatusResponse } from '../models';
+import type { EmbeddedWalletSetupStatusResponse } from '../models';
 // @ts-ignore
-import { EnableDevice } from '../models';
+import type { EnableDevice } from '../models';
 // @ts-ignore
-import { EnableWallet } from '../models';
+import type { EnableWallet } from '../models';
 // @ts-ignore
-import { ErrorSchema } from '../models';
+import type { ErrorSchema } from '../models';
 // @ts-ignore
-import { PublicKeyInformation } from '../models';
+import type { PublicKeyInformation } from '../models';
 /**
  * EmbeddedWalletsApi - axios parameter creator
- * @export
  */
 export const EmbeddedWalletsApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
@@ -81,9 +80,9 @@ export const EmbeddedWalletsApiAxiosParamCreator = function (configuration?: Con
             assertParamExistsAndNotEmpty('addEmbeddedWalletAsset', 'accountId', accountId)
             assertParamExistsAndNotEmpty('addEmbeddedWalletAsset', 'assetId', assetId)
             const localVarPath = `/ncw/wallets/{walletId}/accounts/{accountId}/assets/{assetId}`
-                .replace(`{${"walletId"}}`, encodeURIComponent(String(walletId)))
-                .replace(`{${"accountId"}}`, encodeURIComponent(String(accountId)))
-                .replace(`{${"assetId"}}`, encodeURIComponent(String(assetId)));
+                .replace('{walletId}', encodeURIComponent(String(walletId)))
+                .replace('{accountId}', encodeURIComponent(String(accountId)))
+                .replace('{assetId}', encodeURIComponent(String(assetId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -99,12 +98,11 @@ export const EmbeddedWalletsApiAxiosParamCreator = function (configuration?: Con
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -125,7 +123,7 @@ export const EmbeddedWalletsApiAxiosParamCreator = function (configuration?: Con
         assignEmbeddedWallet: async (walletId: string, idempotencyKey?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             assertParamExistsAndNotEmpty('assignEmbeddedWallet', 'walletId', walletId)
             const localVarPath = `/ncw/wallets/{walletId}/assign`
-                .replace(`{${"walletId"}}`, encodeURIComponent(String(walletId)));
+                .replace('{walletId}', encodeURIComponent(String(walletId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -141,12 +139,11 @@ export const EmbeddedWalletsApiAxiosParamCreator = function (configuration?: Con
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -180,12 +177,11 @@ export const EmbeddedWalletsApiAxiosParamCreator = function (configuration?: Con
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -206,7 +202,7 @@ export const EmbeddedWalletsApiAxiosParamCreator = function (configuration?: Con
         createEmbeddedWalletAccount: async (walletId: string, idempotencyKey?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             assertParamExistsAndNotEmpty('createEmbeddedWalletAccount', 'walletId', walletId)
             const localVarPath = `/ncw/wallets/{walletId}/accounts`
-                .replace(`{${"walletId"}}`, encodeURIComponent(String(walletId)));
+                .replace('{walletId}', encodeURIComponent(String(walletId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -222,12 +218,11 @@ export const EmbeddedWalletsApiAxiosParamCreator = function (configuration?: Con
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -247,7 +242,7 @@ export const EmbeddedWalletsApiAxiosParamCreator = function (configuration?: Con
         getEmbeddedWallet: async (walletId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             assertParamExistsAndNotEmpty('getEmbeddedWallet', 'walletId', walletId)
             const localVarPath = `/ncw/wallets/{walletId}`
-                .replace(`{${"walletId"}}`, encodeURIComponent(String(walletId)));
+                .replace('{walletId}', encodeURIComponent(String(walletId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -263,8 +258,8 @@ export const EmbeddedWalletsApiAxiosParamCreator = function (configuration?: Con
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -286,8 +281,8 @@ export const EmbeddedWalletsApiAxiosParamCreator = function (configuration?: Con
             assertParamExistsAndNotEmpty('getEmbeddedWalletAccount', 'walletId', walletId)
             assertParamExistsAndNotEmpty('getEmbeddedWalletAccount', 'accountId', accountId)
             const localVarPath = `/ncw/wallets/{walletId}/accounts/{accountId}`
-                .replace(`{${"walletId"}}`, encodeURIComponent(String(walletId)))
-                .replace(`{${"accountId"}}`, encodeURIComponent(String(accountId)));
+                .replace('{walletId}', encodeURIComponent(String(walletId)))
+                .replace('{accountId}', encodeURIComponent(String(accountId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -303,8 +298,8 @@ export const EmbeddedWalletsApiAxiosParamCreator = function (configuration?: Con
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -333,9 +328,9 @@ export const EmbeddedWalletsApiAxiosParamCreator = function (configuration?: Con
             assertParamExistsAndNotEmpty('getEmbeddedWalletAddresses', 'accountId', accountId)
             assertParamExistsAndNotEmpty('getEmbeddedWalletAddresses', 'assetId', assetId)
             const localVarPath = `/ncw/wallets/{walletId}/accounts/{accountId}/assets/{assetId}/addresses`
-                .replace(`{${"walletId"}}`, encodeURIComponent(String(walletId)))
-                .replace(`{${"accountId"}}`, encodeURIComponent(String(accountId)))
-                .replace(`{${"assetId"}}`, encodeURIComponent(String(assetId)));
+                .replace('{walletId}', encodeURIComponent(String(walletId)))
+                .replace('{accountId}', encodeURIComponent(String(accountId)))
+                .replace('{assetId}', encodeURIComponent(String(assetId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -371,8 +366,8 @@ export const EmbeddedWalletsApiAxiosParamCreator = function (configuration?: Con
                 localVarQueryParameter['enabled'] = enabled;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -396,9 +391,9 @@ export const EmbeddedWalletsApiAxiosParamCreator = function (configuration?: Con
             assertParamExistsAndNotEmpty('getEmbeddedWalletAsset', 'accountId', accountId)
             assertParamExistsAndNotEmpty('getEmbeddedWalletAsset', 'assetId', assetId)
             const localVarPath = `/ncw/wallets/{walletId}/accounts/{accountId}/assets/{assetId}`
-                .replace(`{${"walletId"}}`, encodeURIComponent(String(walletId)))
-                .replace(`{${"accountId"}}`, encodeURIComponent(String(accountId)))
-                .replace(`{${"assetId"}}`, encodeURIComponent(String(assetId)));
+                .replace('{walletId}', encodeURIComponent(String(walletId)))
+                .replace('{accountId}', encodeURIComponent(String(accountId)))
+                .replace('{assetId}', encodeURIComponent(String(assetId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -414,8 +409,8 @@ export const EmbeddedWalletsApiAxiosParamCreator = function (configuration?: Con
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -439,9 +434,9 @@ export const EmbeddedWalletsApiAxiosParamCreator = function (configuration?: Con
             assertParamExistsAndNotEmpty('getEmbeddedWalletAssetBalance', 'accountId', accountId)
             assertParamExistsAndNotEmpty('getEmbeddedWalletAssetBalance', 'assetId', assetId)
             const localVarPath = `/ncw/wallets/{walletId}/accounts/{accountId}/assets/{assetId}/balance`
-                .replace(`{${"walletId"}}`, encodeURIComponent(String(walletId)))
-                .replace(`{${"accountId"}}`, encodeURIComponent(String(accountId)))
-                .replace(`{${"assetId"}}`, encodeURIComponent(String(assetId)));
+                .replace('{walletId}', encodeURIComponent(String(walletId)))
+                .replace('{accountId}', encodeURIComponent(String(accountId)))
+                .replace('{assetId}', encodeURIComponent(String(assetId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -457,8 +452,8 @@ export const EmbeddedWalletsApiAxiosParamCreator = function (configuration?: Con
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -484,8 +479,8 @@ export const EmbeddedWalletsApiAxiosParamCreator = function (configuration?: Con
             assertParamExistsAndNotEmpty('getEmbeddedWalletAssets', 'walletId', walletId)
             assertParamExistsAndNotEmpty('getEmbeddedWalletAssets', 'accountId', accountId)
             const localVarPath = `/ncw/wallets/{walletId}/accounts/{accountId}/assets`
-                .replace(`{${"walletId"}}`, encodeURIComponent(String(walletId)))
-                .replace(`{${"accountId"}}`, encodeURIComponent(String(accountId)));
+                .replace('{walletId}', encodeURIComponent(String(walletId)))
+                .replace('{accountId}', encodeURIComponent(String(accountId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -517,8 +512,8 @@ export const EmbeddedWalletsApiAxiosParamCreator = function (configuration?: Con
                 localVarQueryParameter['order'] = order;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -540,8 +535,8 @@ export const EmbeddedWalletsApiAxiosParamCreator = function (configuration?: Con
             assertParamExistsAndNotEmpty('getEmbeddedWalletDevice', 'walletId', walletId)
             assertParamExistsAndNotEmpty('getEmbeddedWalletDevice', 'deviceId', deviceId)
             const localVarPath = `/ncw/wallets/{walletId}/devices/{deviceId}`
-                .replace(`{${"walletId"}}`, encodeURIComponent(String(walletId)))
-                .replace(`{${"deviceId"}}`, encodeURIComponent(String(deviceId)));
+                .replace('{walletId}', encodeURIComponent(String(walletId)))
+                .replace('{deviceId}', encodeURIComponent(String(deviceId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -557,8 +552,8 @@ export const EmbeddedWalletsApiAxiosParamCreator = function (configuration?: Con
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -580,8 +575,8 @@ export const EmbeddedWalletsApiAxiosParamCreator = function (configuration?: Con
             assertParamExistsAndNotEmpty('getEmbeddedWalletDeviceSetupState', 'walletId', walletId)
             assertParamExistsAndNotEmpty('getEmbeddedWalletDeviceSetupState', 'deviceId', deviceId)
             const localVarPath = `/ncw/wallets/{walletId}/devices/{deviceId}/setup_status`
-                .replace(`{${"walletId"}}`, encodeURIComponent(String(walletId)))
-                .replace(`{${"deviceId"}}`, encodeURIComponent(String(deviceId)));
+                .replace('{walletId}', encodeURIComponent(String(walletId)))
+                .replace('{deviceId}', encodeURIComponent(String(deviceId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -597,8 +592,8 @@ export const EmbeddedWalletsApiAxiosParamCreator = function (configuration?: Con
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -622,7 +617,7 @@ export const EmbeddedWalletsApiAxiosParamCreator = function (configuration?: Con
         getEmbeddedWalletDevicesPaginated: async (walletId: string, sort?: Array<GetEmbeddedWalletDevicesPaginatedSortEnum>, pageCursor?: string, pageSize?: number, order?: GetEmbeddedWalletDevicesPaginatedOrderEnum, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             assertParamExistsAndNotEmpty('getEmbeddedWalletDevicesPaginated', 'walletId', walletId)
             const localVarPath = `/ncw/wallets/{walletId}/devices_paginated`
-                .replace(`{${"walletId"}}`, encodeURIComponent(String(walletId)));
+                .replace('{walletId}', encodeURIComponent(String(walletId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -654,8 +649,8 @@ export const EmbeddedWalletsApiAxiosParamCreator = function (configuration?: Con
                 localVarQueryParameter['order'] = order;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -675,7 +670,7 @@ export const EmbeddedWalletsApiAxiosParamCreator = function (configuration?: Con
         getEmbeddedWalletLatestBackup: async (walletId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             assertParamExistsAndNotEmpty('getEmbeddedWalletLatestBackup', 'walletId', walletId)
             const localVarPath = `/ncw/wallets/{walletId}/backup/latest`
-                .replace(`{${"walletId"}}`, encodeURIComponent(String(walletId)));
+                .replace('{walletId}', encodeURIComponent(String(walletId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -691,8 +686,8 @@ export const EmbeddedWalletsApiAxiosParamCreator = function (configuration?: Con
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -723,11 +718,11 @@ export const EmbeddedWalletsApiAxiosParamCreator = function (configuration?: Con
             assertParamExists('getEmbeddedWalletPublicKeyInfoForAddress', 'change', change)
             assertParamExists('getEmbeddedWalletPublicKeyInfoForAddress', 'addressIndex', addressIndex)
             const localVarPath = `/ncw/wallets/{walletId}/accounts/{accountId}/assets/{assetId}/{change}/{addressIndex}/public_key_info`
-                .replace(`{${"walletId"}}`, encodeURIComponent(String(walletId)))
-                .replace(`{${"accountId"}}`, encodeURIComponent(String(accountId)))
-                .replace(`{${"assetId"}}`, encodeURIComponent(String(assetId)))
-                .replace(`{${"change"}}`, encodeURIComponent(String(change)))
-                .replace(`{${"addressIndex"}}`, encodeURIComponent(String(addressIndex)));
+                .replace('{walletId}', encodeURIComponent(String(walletId)))
+                .replace('{accountId}', encodeURIComponent(String(accountId)))
+                .replace('{assetId}', encodeURIComponent(String(assetId)))
+                .replace('{change}', encodeURIComponent(String(change)))
+                .replace('{addressIndex}', encodeURIComponent(String(addressIndex)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -747,12 +742,11 @@ export const EmbeddedWalletsApiAxiosParamCreator = function (configuration?: Con
                 localVarQueryParameter['compressed'] = compressed;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (xEndUserWalletId != null) {
                 localVarHeaderParameter['X-End-User-Wallet-Id'] = String(xEndUserWalletId);
             }
-
-
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -772,7 +766,7 @@ export const EmbeddedWalletsApiAxiosParamCreator = function (configuration?: Con
         getEmbeddedWalletSetupStatus: async (walletId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             assertParamExistsAndNotEmpty('getEmbeddedWalletSetupStatus', 'walletId', walletId)
             const localVarPath = `/ncw/wallets/{walletId}/setup_status`
-                .replace(`{${"walletId"}}`, encodeURIComponent(String(walletId)));
+                .replace('{walletId}', encodeURIComponent(String(walletId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -788,8 +782,8 @@ export const EmbeddedWalletsApiAxiosParamCreator = function (configuration?: Con
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -837,8 +831,8 @@ export const EmbeddedWalletsApiAxiosParamCreator = function (configuration?: Con
                 localVarQueryParameter['onlyBaseAssets'] = onlyBaseAssets;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -896,8 +890,8 @@ export const EmbeddedWalletsApiAxiosParamCreator = function (configuration?: Con
                 localVarQueryParameter['enabled'] = enabled;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -929,11 +923,11 @@ export const EmbeddedWalletsApiAxiosParamCreator = function (configuration?: Con
             assertParamExists('getPublicKeyInfoForAddressNcw', 'change', change)
             assertParamExists('getPublicKeyInfoForAddressNcw', 'addressIndex', addressIndex)
             const localVarPath = `/ncw/{walletId}/accounts/{accountId}/{assetId}/{change}/{addressIndex}/public_key_info`
-                .replace(`{${"walletId"}}`, encodeURIComponent(String(walletId)))
-                .replace(`{${"accountId"}}`, encodeURIComponent(String(accountId)))
-                .replace(`{${"assetId"}}`, encodeURIComponent(String(assetId)))
-                .replace(`{${"change"}}`, encodeURIComponent(String(change)))
-                .replace(`{${"addressIndex"}}`, encodeURIComponent(String(addressIndex)));
+                .replace('{walletId}', encodeURIComponent(String(walletId)))
+                .replace('{accountId}', encodeURIComponent(String(accountId)))
+                .replace('{assetId}', encodeURIComponent(String(assetId)))
+                .replace('{change}', encodeURIComponent(String(change)))
+                .replace('{addressIndex}', encodeURIComponent(String(addressIndex)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -953,12 +947,11 @@ export const EmbeddedWalletsApiAxiosParamCreator = function (configuration?: Con
                 localVarQueryParameter['compressed'] = compressed;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (xEndUserWalletId != null) {
                 localVarHeaderParameter['X-End-User-Wallet-Id'] = String(xEndUserWalletId);
             }
-
-
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -985,7 +978,7 @@ export const EmbeddedWalletsApiAxiosParamCreator = function (configuration?: Con
             assertParamExistsAndNotEmpty('getPublicKeyInfoNcw', 'derivationPath', derivationPath)
             assertParamExistsAndNotEmpty('getPublicKeyInfoNcw', 'algorithm', algorithm)
             const localVarPath = `/ncw/wallets/{walletId}/public_key_info`
-                .replace(`{${"walletId"}}`, encodeURIComponent(String(walletId)));
+                .replace('{walletId}', encodeURIComponent(String(walletId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -1013,12 +1006,11 @@ export const EmbeddedWalletsApiAxiosParamCreator = function (configuration?: Con
                 localVarQueryParameter['compressed'] = compressed;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (xEndUserWalletId != null) {
                 localVarHeaderParameter['X-End-User-Wallet-Id'] = String(xEndUserWalletId);
             }
-
-
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -1043,9 +1035,9 @@ export const EmbeddedWalletsApiAxiosParamCreator = function (configuration?: Con
             assertParamExistsAndNotEmpty('refreshEmbeddedWalletAssetBalance', 'accountId', accountId)
             assertParamExistsAndNotEmpty('refreshEmbeddedWalletAssetBalance', 'assetId', assetId)
             const localVarPath = `/ncw/wallets/{walletId}/accounts/{accountId}/assets/{assetId}/balance`
-                .replace(`{${"walletId"}}`, encodeURIComponent(String(walletId)))
-                .replace(`{${"accountId"}}`, encodeURIComponent(String(accountId)))
-                .replace(`{${"assetId"}}`, encodeURIComponent(String(assetId)));
+                .replace('{walletId}', encodeURIComponent(String(walletId)))
+                .replace('{accountId}', encodeURIComponent(String(accountId)))
+                .replace('{assetId}', encodeURIComponent(String(assetId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -1061,12 +1053,11 @@ export const EmbeddedWalletsApiAxiosParamCreator = function (configuration?: Con
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -1091,8 +1082,8 @@ export const EmbeddedWalletsApiAxiosParamCreator = function (configuration?: Con
             assertParamExistsAndNotEmpty('updateEmbeddedWalletDeviceStatus', 'walletId', walletId)
             assertParamExistsAndNotEmpty('updateEmbeddedWalletDeviceStatus', 'deviceId', deviceId)
             const localVarPath = `/ncw/wallets/{walletId}/devices/{deviceId}/status`
-                .replace(`{${"walletId"}}`, encodeURIComponent(String(walletId)))
-                .replace(`{${"deviceId"}}`, encodeURIComponent(String(deviceId)));
+                .replace('{walletId}', encodeURIComponent(String(walletId)))
+                .replace('{deviceId}', encodeURIComponent(String(deviceId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -1108,14 +1099,12 @@ export const EmbeddedWalletsApiAxiosParamCreator = function (configuration?: Con
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -1139,7 +1128,7 @@ export const EmbeddedWalletsApiAxiosParamCreator = function (configuration?: Con
             assertParamExists('updateEmbeddedWalletStatus', 'enableWallet', enableWallet)
             assertParamExistsAndNotEmpty('updateEmbeddedWalletStatus', 'walletId', walletId)
             const localVarPath = `/ncw/wallets/{walletId}/status`
-                .replace(`{${"walletId"}}`, encodeURIComponent(String(walletId)));
+                .replace('{walletId}', encodeURIComponent(String(walletId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -1155,14 +1144,12 @@ export const EmbeddedWalletsApiAxiosParamCreator = function (configuration?: Con
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -1178,7 +1165,6 @@ export const EmbeddedWalletsApiAxiosParamCreator = function (configuration?: Con
 
 /**
  * EmbeddedWalletsApi - functional programming interface
- * @export
  */
 export const EmbeddedWalletsApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = EmbeddedWalletsApiAxiosParamCreator(configuration)
@@ -1546,7 +1532,6 @@ export const EmbeddedWalletsApiFp = function(configuration?: Configuration) {
 
 /**
  * EmbeddedWalletsApi - factory interface
- * @export
  */
 export const EmbeddedWalletsApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = EmbeddedWalletsApiFp(configuration)
@@ -1787,737 +1772,520 @@ export const EmbeddedWalletsApiFactory = function (configuration?: Configuration
 
 /**
  * Request parameters for addEmbeddedWalletAsset operation in EmbeddedWalletsApi.
- * @export
- * @interface EmbeddedWalletsApiAddEmbeddedWalletAssetRequest
  */
 export interface EmbeddedWalletsApiAddEmbeddedWalletAssetRequest {
     /**
      * Wallet Id
-     * @type {string}
-     * @memberof EmbeddedWalletsApiAddEmbeddedWalletAsset
      */
     readonly walletId: string
 
     /**
      * The ID of the account
-     * @type {string}
-     * @memberof EmbeddedWalletsApiAddEmbeddedWalletAsset
      */
     readonly accountId: string
 
     /**
      * The ID of the asset
-     * @type {string}
-     * @memberof EmbeddedWalletsApiAddEmbeddedWalletAsset
      */
     readonly assetId: string
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof EmbeddedWalletsApiAddEmbeddedWalletAsset
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for assignEmbeddedWallet operation in EmbeddedWalletsApi.
- * @export
- * @interface EmbeddedWalletsApiAssignEmbeddedWalletRequest
  */
 export interface EmbeddedWalletsApiAssignEmbeddedWalletRequest {
     /**
      * Wallet Id
-     * @type {string}
-     * @memberof EmbeddedWalletsApiAssignEmbeddedWallet
      */
     readonly walletId: string
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof EmbeddedWalletsApiAssignEmbeddedWallet
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for createEmbeddedWallet operation in EmbeddedWalletsApi.
- * @export
- * @interface EmbeddedWalletsApiCreateEmbeddedWalletRequest
  */
 export interface EmbeddedWalletsApiCreateEmbeddedWalletRequest {
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof EmbeddedWalletsApiCreateEmbeddedWallet
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for createEmbeddedWalletAccount operation in EmbeddedWalletsApi.
- * @export
- * @interface EmbeddedWalletsApiCreateEmbeddedWalletAccountRequest
  */
 export interface EmbeddedWalletsApiCreateEmbeddedWalletAccountRequest {
     /**
      * Wallet Id
-     * @type {string}
-     * @memberof EmbeddedWalletsApiCreateEmbeddedWalletAccount
      */
     readonly walletId: string
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof EmbeddedWalletsApiCreateEmbeddedWalletAccount
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for getEmbeddedWallet operation in EmbeddedWalletsApi.
- * @export
- * @interface EmbeddedWalletsApiGetEmbeddedWalletRequest
  */
 export interface EmbeddedWalletsApiGetEmbeddedWalletRequest {
     /**
      * Wallet Id
-     * @type {string}
-     * @memberof EmbeddedWalletsApiGetEmbeddedWallet
      */
     readonly walletId: string
 }
 
 /**
  * Request parameters for getEmbeddedWalletAccount operation in EmbeddedWalletsApi.
- * @export
- * @interface EmbeddedWalletsApiGetEmbeddedWalletAccountRequest
  */
 export interface EmbeddedWalletsApiGetEmbeddedWalletAccountRequest {
     /**
      * WalletId
-     * @type {string}
-     * @memberof EmbeddedWalletsApiGetEmbeddedWalletAccount
      */
     readonly walletId: string
 
     /**
      * The ID of the account
-     * @type {string}
-     * @memberof EmbeddedWalletsApiGetEmbeddedWalletAccount
      */
     readonly accountId: string
 }
 
 /**
  * Request parameters for getEmbeddedWalletAddresses operation in EmbeddedWalletsApi.
- * @export
- * @interface EmbeddedWalletsApiGetEmbeddedWalletAddressesRequest
  */
 export interface EmbeddedWalletsApiGetEmbeddedWalletAddressesRequest {
     /**
      * Wallet Id
-     * @type {string}
-     * @memberof EmbeddedWalletsApiGetEmbeddedWalletAddresses
      */
     readonly walletId: string
 
     /**
      * The ID of the account
-     * @type {string}
-     * @memberof EmbeddedWalletsApiGetEmbeddedWalletAddresses
      */
     readonly accountId: string
 
     /**
      * The ID of the asset
-     * @type {string}
-     * @memberof EmbeddedWalletsApiGetEmbeddedWalletAddresses
      */
     readonly assetId: string
 
     /**
      * Cursor to the next page
-     * @type {string}
-     * @memberof EmbeddedWalletsApiGetEmbeddedWalletAddresses
      */
     readonly pageCursor?: string
 
     /**
      * Items per page
-     * @type {number}
-     * @memberof EmbeddedWalletsApiGetEmbeddedWalletAddresses
      */
     readonly pageSize?: number
 
     /**
      * Sort by address
-     * @type {'address' | 'createdAt'}
-     * @memberof EmbeddedWalletsApiGetEmbeddedWalletAddresses
      */
     readonly sort?: GetEmbeddedWalletAddressesSortEnum
 
     /**
      * Is the order ascending or descending
-     * @type {'DESC' | 'ASC'}
-     * @memberof EmbeddedWalletsApiGetEmbeddedWalletAddresses
      */
     readonly order?: GetEmbeddedWalletAddressesOrderEnum
 
     /**
      * Enabled
-     * @type {boolean}
-     * @memberof EmbeddedWalletsApiGetEmbeddedWalletAddresses
      */
     readonly enabled?: boolean
 }
 
 /**
  * Request parameters for getEmbeddedWalletAsset operation in EmbeddedWalletsApi.
- * @export
- * @interface EmbeddedWalletsApiGetEmbeddedWalletAssetRequest
  */
 export interface EmbeddedWalletsApiGetEmbeddedWalletAssetRequest {
     /**
      * Wallet Id
-     * @type {string}
-     * @memberof EmbeddedWalletsApiGetEmbeddedWalletAsset
      */
     readonly walletId: string
 
     /**
      * The ID of the account
-     * @type {string}
-     * @memberof EmbeddedWalletsApiGetEmbeddedWalletAsset
      */
     readonly accountId: string
 
     /**
      * The ID of the asset
-     * @type {string}
-     * @memberof EmbeddedWalletsApiGetEmbeddedWalletAsset
      */
     readonly assetId: string
 }
 
 /**
  * Request parameters for getEmbeddedWalletAssetBalance operation in EmbeddedWalletsApi.
- * @export
- * @interface EmbeddedWalletsApiGetEmbeddedWalletAssetBalanceRequest
  */
 export interface EmbeddedWalletsApiGetEmbeddedWalletAssetBalanceRequest {
     /**
      * Wallet Id
-     * @type {string}
-     * @memberof EmbeddedWalletsApiGetEmbeddedWalletAssetBalance
      */
     readonly walletId: string
 
     /**
      * The ID of the account
-     * @type {string}
-     * @memberof EmbeddedWalletsApiGetEmbeddedWalletAssetBalance
      */
     readonly accountId: string
 
     /**
      * The ID of the asset
-     * @type {string}
-     * @memberof EmbeddedWalletsApiGetEmbeddedWalletAssetBalance
      */
     readonly assetId: string
 }
 
 /**
  * Request parameters for getEmbeddedWalletAssets operation in EmbeddedWalletsApi.
- * @export
- * @interface EmbeddedWalletsApiGetEmbeddedWalletAssetsRequest
  */
 export interface EmbeddedWalletsApiGetEmbeddedWalletAssetsRequest {
     /**
      * Wallet Id
-     * @type {string}
-     * @memberof EmbeddedWalletsApiGetEmbeddedWalletAssets
      */
     readonly walletId: string
 
     /**
      * The ID of the account
-     * @type {string}
-     * @memberof EmbeddedWalletsApiGetEmbeddedWalletAssets
      */
     readonly accountId: string
 
     /**
      * Sort by fields
-     * @type {Array<'assetId' | 'createdAt'>}
-     * @memberof EmbeddedWalletsApiGetEmbeddedWalletAssets
      */
     readonly sort?: Array<GetEmbeddedWalletAssetsSortEnum>
 
     /**
      * Cursor to the next page
-     * @type {string}
-     * @memberof EmbeddedWalletsApiGetEmbeddedWalletAssets
      */
     readonly pageCursor?: string
 
     /**
      * Amount of results to return in the next page
-     * @type {number}
-     * @memberof EmbeddedWalletsApiGetEmbeddedWalletAssets
      */
     readonly pageSize?: number
 
     /**
      * Is the order ascending or descending
-     * @type {'ASC' | 'DESC'}
-     * @memberof EmbeddedWalletsApiGetEmbeddedWalletAssets
      */
     readonly order?: GetEmbeddedWalletAssetsOrderEnum
 }
 
 /**
  * Request parameters for getEmbeddedWalletDevice operation in EmbeddedWalletsApi.
- * @export
- * @interface EmbeddedWalletsApiGetEmbeddedWalletDeviceRequest
  */
 export interface EmbeddedWalletsApiGetEmbeddedWalletDeviceRequest {
     /**
      * Wallet Id
-     * @type {string}
-     * @memberof EmbeddedWalletsApiGetEmbeddedWalletDevice
      */
     readonly walletId: string
 
     /**
      * Device Id
-     * @type {string}
-     * @memberof EmbeddedWalletsApiGetEmbeddedWalletDevice
      */
     readonly deviceId: string
 }
 
 /**
  * Request parameters for getEmbeddedWalletDeviceSetupState operation in EmbeddedWalletsApi.
- * @export
- * @interface EmbeddedWalletsApiGetEmbeddedWalletDeviceSetupStateRequest
  */
 export interface EmbeddedWalletsApiGetEmbeddedWalletDeviceSetupStateRequest {
     /**
      * Wallet Id
-     * @type {string}
-     * @memberof EmbeddedWalletsApiGetEmbeddedWalletDeviceSetupState
      */
     readonly walletId: string
 
     /**
      * Device Id
-     * @type {string}
-     * @memberof EmbeddedWalletsApiGetEmbeddedWalletDeviceSetupState
      */
     readonly deviceId: string
 }
 
 /**
  * Request parameters for getEmbeddedWalletDevicesPaginated operation in EmbeddedWalletsApi.
- * @export
- * @interface EmbeddedWalletsApiGetEmbeddedWalletDevicesPaginatedRequest
  */
 export interface EmbeddedWalletsApiGetEmbeddedWalletDevicesPaginatedRequest {
     /**
      * Wallet Id
-     * @type {string}
-     * @memberof EmbeddedWalletsApiGetEmbeddedWalletDevicesPaginated
      */
     readonly walletId: string
 
     /**
      * Sort by fields
-     * @type {Array<'createdAt'>}
-     * @memberof EmbeddedWalletsApiGetEmbeddedWalletDevicesPaginated
      */
     readonly sort?: Array<GetEmbeddedWalletDevicesPaginatedSortEnum>
 
     /**
      * Cursor to the next page
-     * @type {string}
-     * @memberof EmbeddedWalletsApiGetEmbeddedWalletDevicesPaginated
      */
     readonly pageCursor?: string
 
     /**
      * Amount of results to return in the next page
-     * @type {number}
-     * @memberof EmbeddedWalletsApiGetEmbeddedWalletDevicesPaginated
      */
     readonly pageSize?: number
 
     /**
      * Is the order ascending or descending
-     * @type {'ASC' | 'DESC'}
-     * @memberof EmbeddedWalletsApiGetEmbeddedWalletDevicesPaginated
      */
     readonly order?: GetEmbeddedWalletDevicesPaginatedOrderEnum
 }
 
 /**
  * Request parameters for getEmbeddedWalletLatestBackup operation in EmbeddedWalletsApi.
- * @export
- * @interface EmbeddedWalletsApiGetEmbeddedWalletLatestBackupRequest
  */
 export interface EmbeddedWalletsApiGetEmbeddedWalletLatestBackupRequest {
     /**
      * Wallet Id
-     * @type {string}
-     * @memberof EmbeddedWalletsApiGetEmbeddedWalletLatestBackup
      */
     readonly walletId: string
 }
 
 /**
  * Request parameters for getEmbeddedWalletPublicKeyInfoForAddress operation in EmbeddedWalletsApi.
- * @export
- * @interface EmbeddedWalletsApiGetEmbeddedWalletPublicKeyInfoForAddressRequest
  */
 export interface EmbeddedWalletsApiGetEmbeddedWalletPublicKeyInfoForAddressRequest {
     /**
      * Unique ID of the End-User wallet to the API request. Required for end-user wallet operations.
-     * @type {string}
-     * @memberof EmbeddedWalletsApiGetEmbeddedWalletPublicKeyInfoForAddress
      */
     readonly xEndUserWalletId: string
 
     /**
      * The ID of the Non-Custodial wallet
-     * @type {string}
-     * @memberof EmbeddedWalletsApiGetEmbeddedWalletPublicKeyInfoForAddress
      */
     readonly walletId: string
 
     /**
      * The ID of the account
-     * @type {string}
-     * @memberof EmbeddedWalletsApiGetEmbeddedWalletPublicKeyInfoForAddress
      */
     readonly accountId: string
 
     /**
      * The ID of the asset
-     * @type {string}
-     * @memberof EmbeddedWalletsApiGetEmbeddedWalletPublicKeyInfoForAddress
      */
     readonly assetId: string
 
     /**
      * BIP44 derivation path - change value
-     * @type {number}
-     * @memberof EmbeddedWalletsApiGetEmbeddedWalletPublicKeyInfoForAddress
      */
     readonly change: number
 
     /**
      * BIP44 derivation path - index value
-     * @type {number}
-     * @memberof EmbeddedWalletsApiGetEmbeddedWalletPublicKeyInfoForAddress
      */
     readonly addressIndex: number
 
     /**
      * Compressed/Uncompressed public key format
-     * @type {boolean}
-     * @memberof EmbeddedWalletsApiGetEmbeddedWalletPublicKeyInfoForAddress
      */
     readonly compressed?: boolean
 }
 
 /**
  * Request parameters for getEmbeddedWalletSetupStatus operation in EmbeddedWalletsApi.
- * @export
- * @interface EmbeddedWalletsApiGetEmbeddedWalletSetupStatusRequest
  */
 export interface EmbeddedWalletsApiGetEmbeddedWalletSetupStatusRequest {
     /**
      * Wallet Id
-     * @type {string}
-     * @memberof EmbeddedWalletsApiGetEmbeddedWalletSetupStatus
      */
     readonly walletId: string
 }
 
 /**
  * Request parameters for getEmbeddedWalletSupportedAssets operation in EmbeddedWalletsApi.
- * @export
- * @interface EmbeddedWalletsApiGetEmbeddedWalletSupportedAssetsRequest
  */
 export interface EmbeddedWalletsApiGetEmbeddedWalletSupportedAssetsRequest {
     /**
      * Next page cursor to fetch
-     * @type {string}
-     * @memberof EmbeddedWalletsApiGetEmbeddedWalletSupportedAssets
      */
     readonly pageCursor?: string
 
     /**
      * Items per page
-     * @type {number}
-     * @memberof EmbeddedWalletsApiGetEmbeddedWalletSupportedAssets
      */
     readonly pageSize?: number
 
     /**
      * Only base assets
-     * @type {boolean}
-     * @memberof EmbeddedWalletsApiGetEmbeddedWalletSupportedAssets
      */
     readonly onlyBaseAssets?: boolean
 }
 
 /**
  * Request parameters for getEmbeddedWallets operation in EmbeddedWalletsApi.
- * @export
- * @interface EmbeddedWalletsApiGetEmbeddedWalletsRequest
  */
 export interface EmbeddedWalletsApiGetEmbeddedWalletsRequest {
     /**
      * Next page cursor to fetch
-     * @type {string}
-     * @memberof EmbeddedWalletsApiGetEmbeddedWallets
      */
     readonly pageCursor?: string
 
     /**
      * Items per page
-     * @type {number}
-     * @memberof EmbeddedWalletsApiGetEmbeddedWallets
      */
     readonly pageSize?: number
 
     /**
      * Field(s) to use for sorting
-     * @type {'createdAt'}
-     * @memberof EmbeddedWalletsApiGetEmbeddedWallets
      */
     readonly sort?: GetEmbeddedWalletsSortEnum
 
     /**
      * Is the order ascending or descending
-     * @type {'ASC' | 'DESC'}
-     * @memberof EmbeddedWalletsApiGetEmbeddedWallets
      */
     readonly order?: GetEmbeddedWalletsOrderEnum
 
     /**
      * Enabled Wallets
-     * @type {boolean}
-     * @memberof EmbeddedWalletsApiGetEmbeddedWallets
      */
     readonly enabled?: boolean
 }
 
 /**
  * Request parameters for getPublicKeyInfoForAddressNcw operation in EmbeddedWalletsApi.
- * @export
- * @interface EmbeddedWalletsApiGetPublicKeyInfoForAddressNcwRequest
  */
 export interface EmbeddedWalletsApiGetPublicKeyInfoForAddressNcwRequest {
     /**
      * Unique ID of the End-User wallet to the API request. Required for end-user wallet operations.
-     * @type {string}
-     * @memberof EmbeddedWalletsApiGetPublicKeyInfoForAddressNcw
      */
     readonly xEndUserWalletId: string
 
     /**
      * The ID of the Non-Custodial wallet
-     * @type {string}
-     * @memberof EmbeddedWalletsApiGetPublicKeyInfoForAddressNcw
      */
     readonly walletId: string
 
     /**
      * The ID of the account
-     * @type {string}
-     * @memberof EmbeddedWalletsApiGetPublicKeyInfoForAddressNcw
      */
     readonly accountId: string
 
     /**
      * The ID of the asset
-     * @type {string}
-     * @memberof EmbeddedWalletsApiGetPublicKeyInfoForAddressNcw
      */
     readonly assetId: string
 
     /**
      * BIP44 derivation path - change value
-     * @type {number}
-     * @memberof EmbeddedWalletsApiGetPublicKeyInfoForAddressNcw
      */
     readonly change: number
 
     /**
      * BIP44 derivation path - index value
-     * @type {number}
-     * @memberof EmbeddedWalletsApiGetPublicKeyInfoForAddressNcw
      */
     readonly addressIndex: number
 
     /**
      * Compressed/Uncompressed public key format
-     * @type {boolean}
-     * @memberof EmbeddedWalletsApiGetPublicKeyInfoForAddressNcw
      */
     readonly compressed?: boolean
 }
 
 /**
  * Request parameters for getPublicKeyInfoNcw operation in EmbeddedWalletsApi.
- * @export
- * @interface EmbeddedWalletsApiGetPublicKeyInfoNcwRequest
  */
 export interface EmbeddedWalletsApiGetPublicKeyInfoNcwRequest {
     /**
      * Unique ID of the End-User wallet to the API request. Required for end-user wallet operations.
-     * @type {string}
-     * @memberof EmbeddedWalletsApiGetPublicKeyInfoNcw
      */
     readonly xEndUserWalletId: string
 
     /**
      * The ID of the Non-Custodial wallet
-     * @type {string}
-     * @memberof EmbeddedWalletsApiGetPublicKeyInfoNcw
      */
     readonly walletId: string
 
     /**
      * An array of integers (passed as JSON stringified array) representing the full BIP44 derivation path of the requested public key.  The first element must always be 44. 
-     * @type {string}
-     * @memberof EmbeddedWalletsApiGetPublicKeyInfoNcw
      */
     readonly derivationPath: string
 
     /**
      * Elliptic Curve
-     * @type {'MPC_ECDSA_SECP256K1' | 'MPC_EDDSA_ED25519'}
-     * @memberof EmbeddedWalletsApiGetPublicKeyInfoNcw
      */
     readonly algorithm: GetPublicKeyInfoNcwAlgorithmEnum
 
     /**
      * Compressed/Uncompressed public key format
-     * @type {boolean}
-     * @memberof EmbeddedWalletsApiGetPublicKeyInfoNcw
      */
     readonly compressed?: boolean
 }
 
 /**
  * Request parameters for refreshEmbeddedWalletAssetBalance operation in EmbeddedWalletsApi.
- * @export
- * @interface EmbeddedWalletsApiRefreshEmbeddedWalletAssetBalanceRequest
  */
 export interface EmbeddedWalletsApiRefreshEmbeddedWalletAssetBalanceRequest {
     /**
      * Wallet Id
-     * @type {string}
-     * @memberof EmbeddedWalletsApiRefreshEmbeddedWalletAssetBalance
      */
     readonly walletId: string
 
     /**
      * The ID of the account
-     * @type {string}
-     * @memberof EmbeddedWalletsApiRefreshEmbeddedWalletAssetBalance
      */
     readonly accountId: string
 
     /**
      * The ID of the asset
-     * @type {string}
-     * @memberof EmbeddedWalletsApiRefreshEmbeddedWalletAssetBalance
      */
     readonly assetId: string
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof EmbeddedWalletsApiRefreshEmbeddedWalletAssetBalance
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for updateEmbeddedWalletDeviceStatus operation in EmbeddedWalletsApi.
- * @export
- * @interface EmbeddedWalletsApiUpdateEmbeddedWalletDeviceStatusRequest
  */
 export interface EmbeddedWalletsApiUpdateEmbeddedWalletDeviceStatusRequest {
-    /**
-     * 
-     * @type {EnableDevice}
-     * @memberof EmbeddedWalletsApiUpdateEmbeddedWalletDeviceStatus
-     */
     readonly enableDevice: EnableDevice
 
     /**
      * Wallet Id
-     * @type {string}
-     * @memberof EmbeddedWalletsApiUpdateEmbeddedWalletDeviceStatus
      */
     readonly walletId: string
 
     /**
      * Device Id
-     * @type {string}
-     * @memberof EmbeddedWalletsApiUpdateEmbeddedWalletDeviceStatus
      */
     readonly deviceId: string
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof EmbeddedWalletsApiUpdateEmbeddedWalletDeviceStatus
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for updateEmbeddedWalletStatus operation in EmbeddedWalletsApi.
- * @export
- * @interface EmbeddedWalletsApiUpdateEmbeddedWalletStatusRequest
  */
 export interface EmbeddedWalletsApiUpdateEmbeddedWalletStatusRequest {
-    /**
-     * 
-     * @type {EnableWallet}
-     * @memberof EmbeddedWalletsApiUpdateEmbeddedWalletStatus
-     */
     readonly enableWallet: EnableWallet
 
     /**
      * Wallet Id
-     * @type {string}
-     * @memberof EmbeddedWalletsApiUpdateEmbeddedWalletStatus
      */
     readonly walletId: string
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof EmbeddedWalletsApiUpdateEmbeddedWalletStatus
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * EmbeddedWalletsApi - object-oriented interface
- * @export
- * @class EmbeddedWalletsApi
- * @extends {BaseAPI}
  */
 export class EmbeddedWalletsApi extends BaseAPI {
     /**
@@ -2526,7 +2294,6 @@ export class EmbeddedWalletsApi extends BaseAPI {
      * @param {EmbeddedWalletsApiAddEmbeddedWalletAssetRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof EmbeddedWalletsApi
      */
     public addEmbeddedWalletAsset(requestParameters: EmbeddedWalletsApiAddEmbeddedWalletAssetRequest) {
         return EmbeddedWalletsApiFp(this.configuration).addEmbeddedWalletAsset(requestParameters.walletId, requestParameters.accountId, requestParameters.assetId, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -2538,7 +2305,6 @@ export class EmbeddedWalletsApi extends BaseAPI {
      * @param {EmbeddedWalletsApiAssignEmbeddedWalletRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof EmbeddedWalletsApi
      */
     public assignEmbeddedWallet(requestParameters: EmbeddedWalletsApiAssignEmbeddedWalletRequest) {
         return EmbeddedWalletsApiFp(this.configuration).assignEmbeddedWallet(requestParameters.walletId, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -2550,7 +2316,6 @@ export class EmbeddedWalletsApi extends BaseAPI {
      * @param {EmbeddedWalletsApiCreateEmbeddedWalletRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof EmbeddedWalletsApi
      */
     public createEmbeddedWallet(requestParameters: EmbeddedWalletsApiCreateEmbeddedWalletRequest = {}) {
         return EmbeddedWalletsApiFp(this.configuration).createEmbeddedWallet(requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -2562,7 +2327,6 @@ export class EmbeddedWalletsApi extends BaseAPI {
      * @param {EmbeddedWalletsApiCreateEmbeddedWalletAccountRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof EmbeddedWalletsApi
      */
     public createEmbeddedWalletAccount(requestParameters: EmbeddedWalletsApiCreateEmbeddedWalletAccountRequest) {
         return EmbeddedWalletsApiFp(this.configuration).createEmbeddedWalletAccount(requestParameters.walletId, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -2574,7 +2338,6 @@ export class EmbeddedWalletsApi extends BaseAPI {
      * @param {EmbeddedWalletsApiGetEmbeddedWalletRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof EmbeddedWalletsApi
      */
     public getEmbeddedWallet(requestParameters: EmbeddedWalletsApiGetEmbeddedWalletRequest) {
         return EmbeddedWalletsApiFp(this.configuration).getEmbeddedWallet(requestParameters.walletId).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -2586,7 +2349,6 @@ export class EmbeddedWalletsApi extends BaseAPI {
      * @param {EmbeddedWalletsApiGetEmbeddedWalletAccountRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof EmbeddedWalletsApi
      */
     public getEmbeddedWalletAccount(requestParameters: EmbeddedWalletsApiGetEmbeddedWalletAccountRequest) {
         return EmbeddedWalletsApiFp(this.configuration).getEmbeddedWalletAccount(requestParameters.walletId, requestParameters.accountId).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -2598,7 +2360,6 @@ export class EmbeddedWalletsApi extends BaseAPI {
      * @param {EmbeddedWalletsApiGetEmbeddedWalletAddressesRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof EmbeddedWalletsApi
      */
     public getEmbeddedWalletAddresses(requestParameters: EmbeddedWalletsApiGetEmbeddedWalletAddressesRequest) {
         return EmbeddedWalletsApiFp(this.configuration).getEmbeddedWalletAddresses(requestParameters.walletId, requestParameters.accountId, requestParameters.assetId, requestParameters.pageCursor, requestParameters.pageSize, requestParameters.sort, requestParameters.order, requestParameters.enabled).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -2610,7 +2371,6 @@ export class EmbeddedWalletsApi extends BaseAPI {
      * @param {EmbeddedWalletsApiGetEmbeddedWalletAssetRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof EmbeddedWalletsApi
      */
     public getEmbeddedWalletAsset(requestParameters: EmbeddedWalletsApiGetEmbeddedWalletAssetRequest) {
         return EmbeddedWalletsApiFp(this.configuration).getEmbeddedWalletAsset(requestParameters.walletId, requestParameters.accountId, requestParameters.assetId).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -2622,7 +2382,6 @@ export class EmbeddedWalletsApi extends BaseAPI {
      * @param {EmbeddedWalletsApiGetEmbeddedWalletAssetBalanceRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof EmbeddedWalletsApi
      */
     public getEmbeddedWalletAssetBalance(requestParameters: EmbeddedWalletsApiGetEmbeddedWalletAssetBalanceRequest) {
         return EmbeddedWalletsApiFp(this.configuration).getEmbeddedWalletAssetBalance(requestParameters.walletId, requestParameters.accountId, requestParameters.assetId).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -2634,7 +2393,6 @@ export class EmbeddedWalletsApi extends BaseAPI {
      * @param {EmbeddedWalletsApiGetEmbeddedWalletAssetsRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof EmbeddedWalletsApi
      */
     public getEmbeddedWalletAssets(requestParameters: EmbeddedWalletsApiGetEmbeddedWalletAssetsRequest) {
         return EmbeddedWalletsApiFp(this.configuration).getEmbeddedWalletAssets(requestParameters.walletId, requestParameters.accountId, requestParameters.sort, requestParameters.pageCursor, requestParameters.pageSize, requestParameters.order).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -2646,7 +2404,6 @@ export class EmbeddedWalletsApi extends BaseAPI {
      * @param {EmbeddedWalletsApiGetEmbeddedWalletDeviceRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof EmbeddedWalletsApi
      */
     public getEmbeddedWalletDevice(requestParameters: EmbeddedWalletsApiGetEmbeddedWalletDeviceRequest) {
         return EmbeddedWalletsApiFp(this.configuration).getEmbeddedWalletDevice(requestParameters.walletId, requestParameters.deviceId).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -2658,7 +2415,6 @@ export class EmbeddedWalletsApi extends BaseAPI {
      * @param {EmbeddedWalletsApiGetEmbeddedWalletDeviceSetupStateRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof EmbeddedWalletsApi
      */
     public getEmbeddedWalletDeviceSetupState(requestParameters: EmbeddedWalletsApiGetEmbeddedWalletDeviceSetupStateRequest) {
         return EmbeddedWalletsApiFp(this.configuration).getEmbeddedWalletDeviceSetupState(requestParameters.walletId, requestParameters.deviceId).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -2670,7 +2426,6 @@ export class EmbeddedWalletsApi extends BaseAPI {
      * @param {EmbeddedWalletsApiGetEmbeddedWalletDevicesPaginatedRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof EmbeddedWalletsApi
      */
     public getEmbeddedWalletDevicesPaginated(requestParameters: EmbeddedWalletsApiGetEmbeddedWalletDevicesPaginatedRequest) {
         return EmbeddedWalletsApiFp(this.configuration).getEmbeddedWalletDevicesPaginated(requestParameters.walletId, requestParameters.sort, requestParameters.pageCursor, requestParameters.pageSize, requestParameters.order).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -2682,7 +2437,6 @@ export class EmbeddedWalletsApi extends BaseAPI {
      * @param {EmbeddedWalletsApiGetEmbeddedWalletLatestBackupRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof EmbeddedWalletsApi
      */
     public getEmbeddedWalletLatestBackup(requestParameters: EmbeddedWalletsApiGetEmbeddedWalletLatestBackupRequest) {
         return EmbeddedWalletsApiFp(this.configuration).getEmbeddedWalletLatestBackup(requestParameters.walletId).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -2694,7 +2448,6 @@ export class EmbeddedWalletsApi extends BaseAPI {
      * @param {EmbeddedWalletsApiGetEmbeddedWalletPublicKeyInfoForAddressRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof EmbeddedWalletsApi
      */
     public getEmbeddedWalletPublicKeyInfoForAddress(requestParameters: EmbeddedWalletsApiGetEmbeddedWalletPublicKeyInfoForAddressRequest) {
         return EmbeddedWalletsApiFp(this.configuration).getEmbeddedWalletPublicKeyInfoForAddress(requestParameters.xEndUserWalletId, requestParameters.walletId, requestParameters.accountId, requestParameters.assetId, requestParameters.change, requestParameters.addressIndex, requestParameters.compressed).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -2706,7 +2459,6 @@ export class EmbeddedWalletsApi extends BaseAPI {
      * @param {EmbeddedWalletsApiGetEmbeddedWalletSetupStatusRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof EmbeddedWalletsApi
      */
     public getEmbeddedWalletSetupStatus(requestParameters: EmbeddedWalletsApiGetEmbeddedWalletSetupStatusRequest) {
         return EmbeddedWalletsApiFp(this.configuration).getEmbeddedWalletSetupStatus(requestParameters.walletId).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -2718,7 +2470,6 @@ export class EmbeddedWalletsApi extends BaseAPI {
      * @param {EmbeddedWalletsApiGetEmbeddedWalletSupportedAssetsRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof EmbeddedWalletsApi
      */
     public getEmbeddedWalletSupportedAssets(requestParameters: EmbeddedWalletsApiGetEmbeddedWalletSupportedAssetsRequest = {}) {
         return EmbeddedWalletsApiFp(this.configuration).getEmbeddedWalletSupportedAssets(requestParameters.pageCursor, requestParameters.pageSize, requestParameters.onlyBaseAssets).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -2730,7 +2481,6 @@ export class EmbeddedWalletsApi extends BaseAPI {
      * @param {EmbeddedWalletsApiGetEmbeddedWalletsRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof EmbeddedWalletsApi
      */
     public getEmbeddedWallets(requestParameters: EmbeddedWalletsApiGetEmbeddedWalletsRequest = {}) {
         return EmbeddedWalletsApiFp(this.configuration).getEmbeddedWallets(requestParameters.pageCursor, requestParameters.pageSize, requestParameters.sort, requestParameters.order, requestParameters.enabled).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -2743,7 +2493,6 @@ export class EmbeddedWalletsApi extends BaseAPI {
      * @param {*} [options] Override http request option.
      * @deprecated
      * @throws {RequiredError}
-     * @memberof EmbeddedWalletsApi
      */
     public getPublicKeyInfoForAddressNcw(requestParameters: EmbeddedWalletsApiGetPublicKeyInfoForAddressNcwRequest) {
         return EmbeddedWalletsApiFp(this.configuration).getPublicKeyInfoForAddressNcw(requestParameters.xEndUserWalletId, requestParameters.walletId, requestParameters.accountId, requestParameters.assetId, requestParameters.change, requestParameters.addressIndex, requestParameters.compressed).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -2755,7 +2504,6 @@ export class EmbeddedWalletsApi extends BaseAPI {
      * @param {EmbeddedWalletsApiGetPublicKeyInfoNcwRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof EmbeddedWalletsApi
      */
     public getPublicKeyInfoNcw(requestParameters: EmbeddedWalletsApiGetPublicKeyInfoNcwRequest) {
         return EmbeddedWalletsApiFp(this.configuration).getPublicKeyInfoNcw(requestParameters.xEndUserWalletId, requestParameters.walletId, requestParameters.derivationPath, requestParameters.algorithm, requestParameters.compressed).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -2767,7 +2515,6 @@ export class EmbeddedWalletsApi extends BaseAPI {
      * @param {EmbeddedWalletsApiRefreshEmbeddedWalletAssetBalanceRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof EmbeddedWalletsApi
      */
     public refreshEmbeddedWalletAssetBalance(requestParameters: EmbeddedWalletsApiRefreshEmbeddedWalletAssetBalanceRequest) {
         return EmbeddedWalletsApiFp(this.configuration).refreshEmbeddedWalletAssetBalance(requestParameters.walletId, requestParameters.accountId, requestParameters.assetId, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -2779,7 +2526,6 @@ export class EmbeddedWalletsApi extends BaseAPI {
      * @param {EmbeddedWalletsApiUpdateEmbeddedWalletDeviceStatusRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof EmbeddedWalletsApi
      */
     public updateEmbeddedWalletDeviceStatus(requestParameters: EmbeddedWalletsApiUpdateEmbeddedWalletDeviceStatusRequest) {
         return EmbeddedWalletsApiFp(this.configuration).updateEmbeddedWalletDeviceStatus(requestParameters.enableDevice, requestParameters.walletId, requestParameters.deviceId, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -2791,80 +2537,52 @@ export class EmbeddedWalletsApi extends BaseAPI {
      * @param {EmbeddedWalletsApiUpdateEmbeddedWalletStatusRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof EmbeddedWalletsApi
      */
     public updateEmbeddedWalletStatus(requestParameters: EmbeddedWalletsApiUpdateEmbeddedWalletStatusRequest) {
         return EmbeddedWalletsApiFp(this.configuration).updateEmbeddedWalletStatus(requestParameters.enableWallet, requestParameters.walletId, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
     }
 }
 
-/**
- * @export
- */
 export const GetEmbeddedWalletAddressesSortEnum = {
     Address: 'address',
-    CreatedAt: 'createdAt'
+    CreatedAt: 'createdAt',
 } as const;
 export type GetEmbeddedWalletAddressesSortEnum = typeof GetEmbeddedWalletAddressesSortEnum[keyof typeof GetEmbeddedWalletAddressesSortEnum];
-/**
- * @export
- */
 export const GetEmbeddedWalletAddressesOrderEnum = {
     Desc: 'DESC',
-    Asc: 'ASC'
+    Asc: 'ASC',
 } as const;
 export type GetEmbeddedWalletAddressesOrderEnum = typeof GetEmbeddedWalletAddressesOrderEnum[keyof typeof GetEmbeddedWalletAddressesOrderEnum];
-/**
- * @export
- */
 export const GetEmbeddedWalletAssetsSortEnum = {
     AssetId: 'assetId',
-    CreatedAt: 'createdAt'
+    CreatedAt: 'createdAt',
 } as const;
 export type GetEmbeddedWalletAssetsSortEnum = typeof GetEmbeddedWalletAssetsSortEnum[keyof typeof GetEmbeddedWalletAssetsSortEnum];
-/**
- * @export
- */
 export const GetEmbeddedWalletAssetsOrderEnum = {
     Asc: 'ASC',
-    Desc: 'DESC'
+    Desc: 'DESC',
 } as const;
 export type GetEmbeddedWalletAssetsOrderEnum = typeof GetEmbeddedWalletAssetsOrderEnum[keyof typeof GetEmbeddedWalletAssetsOrderEnum];
-/**
- * @export
- */
 export const GetEmbeddedWalletDevicesPaginatedSortEnum = {
-    CreatedAt: 'createdAt'
+    CreatedAt: 'createdAt',
 } as const;
 export type GetEmbeddedWalletDevicesPaginatedSortEnum = typeof GetEmbeddedWalletDevicesPaginatedSortEnum[keyof typeof GetEmbeddedWalletDevicesPaginatedSortEnum];
-/**
- * @export
- */
 export const GetEmbeddedWalletDevicesPaginatedOrderEnum = {
     Asc: 'ASC',
-    Desc: 'DESC'
+    Desc: 'DESC',
 } as const;
 export type GetEmbeddedWalletDevicesPaginatedOrderEnum = typeof GetEmbeddedWalletDevicesPaginatedOrderEnum[keyof typeof GetEmbeddedWalletDevicesPaginatedOrderEnum];
-/**
- * @export
- */
 export const GetEmbeddedWalletsSortEnum = {
-    CreatedAt: 'createdAt'
+    CreatedAt: 'createdAt',
 } as const;
 export type GetEmbeddedWalletsSortEnum = typeof GetEmbeddedWalletsSortEnum[keyof typeof GetEmbeddedWalletsSortEnum];
-/**
- * @export
- */
 export const GetEmbeddedWalletsOrderEnum = {
     Asc: 'ASC',
-    Desc: 'DESC'
+    Desc: 'DESC',
 } as const;
 export type GetEmbeddedWalletsOrderEnum = typeof GetEmbeddedWalletsOrderEnum[keyof typeof GetEmbeddedWalletsOrderEnum];
-/**
- * @export
- */
 export const GetPublicKeyInfoNcwAlgorithmEnum = {
     EcdsaSecp256K1: 'MPC_ECDSA_SECP256K1',
-    EddsaEd25519: 'MPC_EDDSA_ED25519'
+    EddsaEd25519: 'MPC_EDDSA_ED25519',
 } as const;
 export type GetPublicKeyInfoNcwAlgorithmEnum = typeof GetPublicKeyInfoNcwAlgorithmEnum[keyof typeof GetPublicKeyInfoNcwAlgorithmEnum];

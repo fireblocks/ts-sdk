@@ -15,31 +15,20 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { PolicyVerdictActionEnum } from './policy-verdict-action-enum';
+import type { PolicyVerdictActionEnum } from './policy-verdict-action-enum';
 
 /**
  * AML matched rule information
- * @export
- * @interface AmlMatchedRule
  */
 export interface AmlMatchedRule {
     /**
      * Identifier of the matched rule
-     * @type {string}
-     * @memberof AmlMatchedRule
      */
     'ruleId'?: string;
     /**
      * Name of the matched rule
-     * @type {string}
-     * @memberof AmlMatchedRule
      */
     'ruleName'?: string;
-    /**
-     * 
-     * @type {PolicyVerdictActionEnum}
-     * @memberof AmlMatchedRule
-     */
     'action'?: PolicyVerdictActionEnum;
 }
 

@@ -14,16 +14,9 @@
 
 
 
-/**
- * 
- * @export
- * @interface ActivateBlockchainResponse
- */
 export interface ActivateBlockchainResponse {
     /**
      * Human-readable result message.
-     * @type {string}
-     * @memberof ActivateBlockchainResponse
      */
     'message': string;
 }

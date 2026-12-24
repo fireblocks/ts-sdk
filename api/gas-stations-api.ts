@@ -22,21 +22,20 @@ import { convertToFireblocksResponse } from "../response/fireblocksResponse";
 import { URL, URLSearchParams } from 'url';
 // Some imports not used depending on template conditions
 // @ts-ignore
-import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction } from '../common';
+import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction, replaceWithSerializableTypeIfNeeded } from '../common';
 import { assertParamExistsAndNotEmpty } from '../utils/validation_utils';
 // @ts-ignore
-import { BASE_PATH, COLLECTION_FORMATS, RequestArgs, BaseAPI, RequiredError, operationServerMap } from '../base';
+import { BASE_PATH, COLLECTION_FORMATS, type RequestArgs, BaseAPI, RequiredError, operationServerMap } from '../base';
 // @ts-ignore
-import { EditGasStationConfigurationResponse } from '../models';
+import type { EditGasStationConfigurationResponse } from '../models';
 // @ts-ignore
-import { ErrorSchema } from '../models';
+import type { ErrorSchema } from '../models';
 // @ts-ignore
-import { GasStationConfiguration } from '../models';
+import type { GasStationConfiguration } from '../models';
 // @ts-ignore
-import { GasStationPropertiesResponse } from '../models';
+import type { GasStationPropertiesResponse } from '../models';
 /**
  * GasStationsApi - axios parameter creator
- * @export
  */
 export const GasStationsApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
@@ -50,7 +49,7 @@ export const GasStationsApiAxiosParamCreator = function (configuration?: Configu
         getGasStationByAssetId: async (assetId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             assertParamExistsAndNotEmpty('getGasStationByAssetId', 'assetId', assetId)
             const localVarPath = `/gas_station/{assetId}`
-                .replace(`{${"assetId"}}`, encodeURIComponent(String(assetId)));
+                .replace('{assetId}', encodeURIComponent(String(assetId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -66,8 +65,8 @@ export const GasStationsApiAxiosParamCreator = function (configuration?: Configu
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -100,8 +99,8 @@ export const GasStationsApiAxiosParamCreator = function (configuration?: Configu
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -137,14 +136,12 @@ export const GasStationsApiAxiosParamCreator = function (configuration?: Configu
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -168,7 +165,7 @@ export const GasStationsApiAxiosParamCreator = function (configuration?: Configu
             assertParamExists('updateGasStationConfigurationByAssetId', 'gasStationConfiguration', gasStationConfiguration)
             assertParamExistsAndNotEmpty('updateGasStationConfigurationByAssetId', 'assetId', assetId)
             const localVarPath = `/gas_station/configuration/{assetId}`
-                .replace(`{${"assetId"}}`, encodeURIComponent(String(assetId)));
+                .replace('{assetId}', encodeURIComponent(String(assetId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -184,14 +181,12 @@ export const GasStationsApiAxiosParamCreator = function (configuration?: Configu
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -207,7 +202,6 @@ export const GasStationsApiAxiosParamCreator = function (configuration?: Configu
 
 /**
  * GasStationsApi - functional programming interface
- * @export
  */
 export const GasStationsApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = GasStationsApiAxiosParamCreator(configuration)
@@ -271,7 +265,6 @@ export const GasStationsApiFp = function(configuration?: Configuration) {
 
 /**
  * GasStationsApi - factory interface
- * @export
  */
 export const GasStationsApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = GasStationsApiFp(configuration)
@@ -320,72 +313,45 @@ export const GasStationsApiFactory = function (configuration?: Configuration, ba
 
 /**
  * Request parameters for getGasStationByAssetId operation in GasStationsApi.
- * @export
- * @interface GasStationsApiGetGasStationByAssetIdRequest
  */
 export interface GasStationsApiGetGasStationByAssetIdRequest {
     /**
      * The ID of the asset
-     * @type {string}
-     * @memberof GasStationsApiGetGasStationByAssetId
      */
     readonly assetId: string
 }
 
 /**
  * Request parameters for updateGasStationConfiguration operation in GasStationsApi.
- * @export
- * @interface GasStationsApiUpdateGasStationConfigurationRequest
  */
 export interface GasStationsApiUpdateGasStationConfigurationRequest {
-    /**
-     * 
-     * @type {GasStationConfiguration}
-     * @memberof GasStationsApiUpdateGasStationConfiguration
-     */
     readonly gasStationConfiguration: GasStationConfiguration
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof GasStationsApiUpdateGasStationConfiguration
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for updateGasStationConfigurationByAssetId operation in GasStationsApi.
- * @export
- * @interface GasStationsApiUpdateGasStationConfigurationByAssetIdRequest
  */
 export interface GasStationsApiUpdateGasStationConfigurationByAssetIdRequest {
-    /**
-     * 
-     * @type {GasStationConfiguration}
-     * @memberof GasStationsApiUpdateGasStationConfigurationByAssetId
-     */
     readonly gasStationConfiguration: GasStationConfiguration
 
     /**
      * The ID of the asset
-     * @type {string}
-     * @memberof GasStationsApiUpdateGasStationConfigurationByAssetId
      */
     readonly assetId: string
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof GasStationsApiUpdateGasStationConfigurationByAssetId
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * GasStationsApi - object-oriented interface
- * @export
- * @class GasStationsApi
- * @extends {BaseAPI}
  */
 export class GasStationsApi extends BaseAPI {
     /**
@@ -394,7 +360,6 @@ export class GasStationsApi extends BaseAPI {
      * @param {GasStationsApiGetGasStationByAssetIdRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof GasStationsApi
      */
     public getGasStationByAssetId(requestParameters: GasStationsApiGetGasStationByAssetIdRequest) {
         return GasStationsApiFp(this.configuration).getGasStationByAssetId(requestParameters.assetId).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -405,7 +370,6 @@ export class GasStationsApi extends BaseAPI {
      * @summary Get gas station settings
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof GasStationsApi
      */
     public getGasStationInfo() {
         return GasStationsApiFp(this.configuration).getGasStationInfo().then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -417,7 +381,6 @@ export class GasStationsApi extends BaseAPI {
      * @param {GasStationsApiUpdateGasStationConfigurationRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof GasStationsApi
      */
     public updateGasStationConfiguration(requestParameters: GasStationsApiUpdateGasStationConfigurationRequest) {
         return GasStationsApiFp(this.configuration).updateGasStationConfiguration(requestParameters.gasStationConfiguration, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -429,7 +392,6 @@ export class GasStationsApi extends BaseAPI {
      * @param {GasStationsApiUpdateGasStationConfigurationByAssetIdRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof GasStationsApi
      */
     public updateGasStationConfigurationByAssetId(requestParameters: GasStationsApiUpdateGasStationConfigurationByAssetIdRequest) {
         return GasStationsApiFp(this.configuration).updateGasStationConfigurationByAssetId(requestParameters.gasStationConfiguration, requestParameters.assetId, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);

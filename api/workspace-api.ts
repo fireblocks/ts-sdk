@@ -22,17 +22,16 @@ import { convertToFireblocksResponse } from "../response/fireblocksResponse";
 import { URL, URLSearchParams } from 'url';
 // Some imports not used depending on template conditions
 // @ts-ignore
-import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction } from '../common';
+import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction, replaceWithSerializableTypeIfNeeded } from '../common';
 import { assertParamExistsAndNotEmpty } from '../utils/validation_utils';
 // @ts-ignore
-import { BASE_PATH, COLLECTION_FORMATS, RequestArgs, BaseAPI, RequiredError, operationServerMap } from '../base';
+import { BASE_PATH, COLLECTION_FORMATS, type RequestArgs, BaseAPI, RequiredError, operationServerMap } from '../base';
 // @ts-ignore
-import { ErrorSchema } from '../models';
+import type { ErrorSchema } from '../models';
 // @ts-ignore
-import { Workspace } from '../models';
+import type { Workspace } from '../models';
 /**
  * WorkspaceApi - axios parameter creator
- * @export
  */
 export const WorkspaceApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
@@ -60,12 +59,11 @@ export const WorkspaceApiAxiosParamCreator = function (configuration?: Configura
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -98,8 +96,8 @@ export const WorkspaceApiAxiosParamCreator = function (configuration?: Configura
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -114,7 +112,6 @@ export const WorkspaceApiAxiosParamCreator = function (configuration?: Configura
 
 /**
  * WorkspaceApi - functional programming interface
- * @export
  */
 export const WorkspaceApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = WorkspaceApiAxiosParamCreator(configuration)
@@ -149,7 +146,6 @@ export const WorkspaceApiFp = function(configuration?: Configuration) {
 
 /**
  * WorkspaceApi - factory interface
- * @export
  */
 export const WorkspaceApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = WorkspaceApiFp(configuration)
@@ -178,23 +174,16 @@ export const WorkspaceApiFactory = function (configuration?: Configuration, base
 
 /**
  * Request parameters for freezeWorkspace operation in WorkspaceApi.
- * @export
- * @interface WorkspaceApiFreezeWorkspaceRequest
  */
 export interface WorkspaceApiFreezeWorkspaceRequest {
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof WorkspaceApiFreezeWorkspace
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * WorkspaceApi - object-oriented interface
- * @export
- * @class WorkspaceApi
- * @extends {BaseAPI}
  */
 export class WorkspaceApi extends BaseAPI {
     /**
@@ -203,7 +192,6 @@ export class WorkspaceApi extends BaseAPI {
      * @param {WorkspaceApiFreezeWorkspaceRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof WorkspaceApi
      */
     public freezeWorkspace(requestParameters: WorkspaceApiFreezeWorkspaceRequest = {}) {
         return WorkspaceApiFp(this.configuration).freezeWorkspace(requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -214,7 +202,6 @@ export class WorkspaceApi extends BaseAPI {
      * @summary Get workspace
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof WorkspaceApi
      */
     public getWorkspace() {
         return WorkspaceApiFp(this.configuration).getWorkspace().then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);

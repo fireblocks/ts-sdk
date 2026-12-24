@@ -15,30 +15,19 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { TradingPair } from './trading-pair';
+import type { TradingPair } from './trading-pair';
 
-/**
- * 
- * @export
- * @interface TradingPairsListPage
- */
 export interface TradingPairsListPage {
     /**
      * List of trading pairs.
-     * @type {Array<TradingPair>}
-     * @memberof TradingPairsListPage
      */
     'data': Array<TradingPair>;
     /**
      * Total number of trading pairs matching the query. Best-effort count; may be absent when results are aggregated across multiple providers.
-     * @type {number}
-     * @memberof TradingPairsListPage
      */
     'total'?: number;
     /**
      * A cursor for the next page of results, if available.
-     * @type {string}
-     * @memberof TradingPairsListPage
      */
     'next'?: string | null;
 }

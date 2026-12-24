@@ -15,93 +15,59 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { ComplianceRequirement } from './compliance-requirement';
+import type { ComplianceRequirement } from './compliance-requirement';
 // May contain unused imports in some cases
 // @ts-ignore
-import { FindingInfo } from './finding-info';
+import type { FindingInfo } from './finding-info';
 
-/**
- * 
- * @export
- * @interface SecurityFindingDetailed
- */
 export interface SecurityFindingDetailed {
     /**
      * Unique identifier of the finding
-     * @type {string}
-     * @memberof SecurityFindingDetailed
      */
     'id': string;
     /**
      * Current status of the finding
-     * @type {string}
-     * @memberof SecurityFindingDetailed
      */
     'status': SecurityFindingDetailedStatusEnum;
     /**
      * Severity level of the finding
-     * @type {string}
-     * @memberof SecurityFindingDetailed
      */
     'severity': SecurityFindingDetailedSeverityEnum;
     /**
      * Category of the finding
-     * @type {string}
-     * @memberof SecurityFindingDetailed
      */
     'category': SecurityFindingDetailedCategoryEnum;
     /**
      * When the finding was first detected
-     * @type {string}
-     * @memberof SecurityFindingDetailed
      */
     'createdAt': string;
     /**
      * Human-readable title of the finding
-     * @type {string}
-     * @memberof SecurityFindingDetailed
      */
     'title': string;
-    /**
-     * 
-     * @type {FindingInfo}
-     * @memberof SecurityFindingDetailed
-     */
     'info': FindingInfo;
     /**
      * Compliance requirements this finding relates to
-     * @type {Array<ComplianceRequirement>}
-     * @memberof SecurityFindingDetailed
      */
     'complianceReqs': Array<ComplianceRequirement>;
     /**
      * Explanation of the risk this finding represents
-     * @type {string}
-     * @memberof SecurityFindingDetailed
      */
     'riskExplanation': string;
     /**
      * Guidance on how to mitigate this finding
-     * @type {string}
-     * @memberof SecurityFindingDetailed
      */
     'mitigationGuidance': string;
     /**
      * When the finding status was last updated, omitted if the status was never updated
-     * @type {string}
-     * @memberof SecurityFindingDetailed
      */
     'statusUpdatedAt'?: string;
     /**
      * The user who last updated the finding status, omitted if the status was never updated
-     * @type {string}
-     * @memberof SecurityFindingDetailed
      */
     'statusUpdatedByUserId'?: string;
     /**
      * The reason provided for the last status update, omitted if none was provided
-     * @type {string}
-     * @memberof SecurityFindingDetailed
      */
     'statusUpdatedReason'?: string;
 }
@@ -109,7 +75,7 @@ export interface SecurityFindingDetailed {
 export const SecurityFindingDetailedStatusEnum = {
     Open: 'OPEN',
     Accepted: 'ACCEPTED',
-    Resolved: 'RESOLVED'
+    Resolved: 'RESOLVED',
 } as const;
 
 export type SecurityFindingDetailedStatusEnum = typeof SecurityFindingDetailedStatusEnum[keyof typeof SecurityFindingDetailedStatusEnum];
@@ -117,7 +83,7 @@ export const SecurityFindingDetailedSeverityEnum = {
     Info: 'INFO',
     Low: 'LOW',
     Medium: 'MEDIUM',
-    High: 'HIGH'
+    High: 'HIGH',
 } as const;
 
 export type SecurityFindingDetailedSeverityEnum = typeof SecurityFindingDetailedSeverityEnum[keyof typeof SecurityFindingDetailedSeverityEnum];
@@ -127,7 +93,7 @@ export const SecurityFindingDetailedCategoryEnum = {
     PolicyEngineUtilization: 'POLICY_ENGINE_UTILIZATION',
     WorkspaceConfiguration: 'WORKSPACE_CONFIGURATION',
     DefiAccess: 'DEFI_ACCESS',
-    FleetManagement: 'FLEET_MANAGEMENT'
+    FleetManagement: 'FLEET_MANAGEMENT',
 } as const;
 
 export type SecurityFindingDetailedCategoryEnum = typeof SecurityFindingDetailedCategoryEnum[keyof typeof SecurityFindingDetailedCategoryEnum];

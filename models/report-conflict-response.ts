@@ -16,26 +16,18 @@
 
 /**
  * Returned when a report with the same type and filters is already being processed for your workspace
- * @export
- * @interface ReportConflictResponse
  */
 export interface ReportConflictResponse {
     /**
      * Fireblocks error code for this conflict
-     * @type {number}
-     * @memberof ReportConflictResponse
      */
     'errorCode': number;
     /**
      * Error name
-     * @type {string}
-     * @memberof ReportConflictResponse
      */
     'name': string;
     /**
      * The ID of the report currently being processed. Use this ID to poll for status.
-     * @type {string}
-     * @memberof ReportConflictResponse
      */
     'id': string;
 }

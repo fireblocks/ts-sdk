@@ -14,22 +14,13 @@
 
 
 
-/**
- * 
- * @export
- * @interface EmbeddedWallet
- */
 export interface EmbeddedWallet {
     /**
      * walletId
-     * @type {string}
-     * @memberof EmbeddedWallet
      */
     'walletId': string;
     /**
      * enabled
-     * @type {boolean}
-     * @memberof EmbeddedWallet
      */
     'enabled': boolean;
 }

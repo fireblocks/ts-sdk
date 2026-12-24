@@ -14,34 +14,21 @@
 
 
 
-/**
- * 
- * @export
- * @interface ConnectedAccountRateResponse
- */
 export interface ConnectedAccountRateResponse {
     /**
      * The ID of the account that generated the quote.
-     * @type {string}
-     * @memberof ConnectedAccountRateResponse
      */
     'accountId': string;
     /**
      * The source asset identifier
-     * @type {string}
-     * @memberof ConnectedAccountRateResponse
      */
     'baseAssetId': string;
     /**
      * The target asset identifier
-     * @type {string}
-     * @memberof ConnectedAccountRateResponse
      */
     'quoteAssetId': string;
     /**
      * The exchange rate value
-     * @type {string}
-     * @memberof ConnectedAccountRateResponse
      */
     'rate': string;
 }

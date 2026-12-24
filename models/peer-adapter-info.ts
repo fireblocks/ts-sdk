@@ -14,28 +14,17 @@
 
 
 
-/**
- * 
- * @export
- * @interface PeerAdapterInfo
- */
 export interface PeerAdapterInfo {
     /**
      * The token link id of the adapter
-     * @type {string}
-     * @memberof PeerAdapterInfo
      */
     'adapterTokenLinkId': string;
     /**
      * The adapter address
-     * @type {string}
-     * @memberof PeerAdapterInfo
      */
     'adapterAddress': string;
     /**
      * The base asset id for the base asset that the adapter is deployed on
-     * @type {string}
-     * @memberof PeerAdapterInfo
      */
     'baseAssetId': string;
 }

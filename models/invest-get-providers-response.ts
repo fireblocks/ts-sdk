@@ -15,15 +15,16 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { EVMTokenCreateParamsDto } from './evmtoken-create-params-dto';
-// May contain unused imports in some cases
-// @ts-ignore
-import { ParameterWithValue } from './parameter-with-value';
+import type { InvestProvider } from './invest-provider';
 
-/**
- * @type CreateMultichainTokenRequestCreateParams
- * @export
- */
-export type CreateMultichainTokenRequestCreateParams = EVMTokenCreateParamsDto;
-
+export interface InvestGetProvidersResponse {
+    /**
+     * Page of providers.
+     */
+    'data': Array<InvestProvider>;
+    /**
+     * Opaque cursor for the next page. Null on the last page.
+     */
+    'next': string | null;
+}
 

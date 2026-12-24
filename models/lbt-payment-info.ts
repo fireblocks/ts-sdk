@@ -16,67 +16,49 @@
 
 /**
  * LBT (Lebanese Bank Transfer) payment information for Lebanese bank transfers
- * @export
- * @interface LbtPaymentInfo
  */
 export interface LbtPaymentInfo {
     /**
      * The payment rail type for Lebanese bank transfers
-     * @type {string}
-     * @memberof LbtPaymentInfo
      */
     'rail': LbtPaymentInfoRailEnum;
     /**
      * The addressing system used for Lebanese bank transfers (Bank Account Number)
-     * @type {string}
-     * @memberof LbtPaymentInfo
      */
     'addressingSystem': LbtPaymentInfoAddressingSystemEnum;
     /**
      * The given name (first name) of the account holder
-     * @type {string}
-     * @memberof LbtPaymentInfo
      */
     'accountHolderGivenName': string;
     /**
      * The surname (last name) of the account holder
-     * @type {string}
-     * @memberof LbtPaymentInfo
      */
     'accountHolderSurname': string;
     /**
      * The country for the transfer (ISO 3166-1 alpha-2 code)
-     * @type {string}
-     * @memberof LbtPaymentInfo
      */
     'country': string;
     /**
      * The bank account number
-     * @type {string}
-     * @memberof LbtPaymentInfo
      */
     'accountNumber': string;
     /**
      * The name of the bank
-     * @type {string}
-     * @memberof LbtPaymentInfo
      */
     'bankName': string;
     /**
      * The bank code or identifier
-     * @type {string}
-     * @memberof LbtPaymentInfo
      */
     'bankCode': string;
 }
 
 export const LbtPaymentInfoRailEnum = {
-    Lbt: 'LBT'
+    Lbt: 'LBT',
 } as const;
 
 export type LbtPaymentInfoRailEnum = typeof LbtPaymentInfoRailEnum[keyof typeof LbtPaymentInfoRailEnum];
 export const LbtPaymentInfoAddressingSystemEnum = {
-    Ban: 'BAN'
+    Ban: 'BAN',
 } as const;
 
 export type LbtPaymentInfoAddressingSystemEnum = typeof LbtPaymentInfoAddressingSystemEnum[keyof typeof LbtPaymentInfoAddressingSystemEnum];

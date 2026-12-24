@@ -15,11 +15,10 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { ScopeItem } from './scope-item';
+import type { ScopeItem } from './scope-item';
 
 /**
  * @type CreateQuoteScopeInner
- * @export
  */
 export type CreateQuoteScopeInner = ScopeItem;
 

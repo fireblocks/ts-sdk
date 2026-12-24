@@ -14,29 +14,20 @@
 
 
 
-/**
- * 
- * @export
- * @interface AssetMetadata
- */
 export interface AssetMetadata {
     /**
      * The scope of the asset
-     * @type {string}
-     * @memberof AssetMetadata
      */
     'scope': AssetMetadataScopeEnum;
     /**
      * Is asset deprecated
-     * @type {boolean}
-     * @memberof AssetMetadata
      */
     'deprecated': boolean;
 }
 
 export const AssetMetadataScopeEnum = {
     Global: 'Global',
-    Local: 'Local'
+    Local: 'Local',
 } as const;
 
 export type AssetMetadataScopeEnum = typeof AssetMetadataScopeEnum[keyof typeof AssetMetadataScopeEnum];

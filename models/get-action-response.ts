@@ -15,97 +15,71 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { ActionRecord } from './action-record';
+import type { ActionRecord } from './action-record';
 
 /**
  * Single lending action (intent plus per-step execution rows).
- * @export
- * @interface GetActionResponse
  */
 export interface GetActionResponse {
     /**
      * Action sequence id (UUID).
-     * @type {string}
-     * @memberof GetActionResponse
      */
     'id': string;
     /**
      * Fireblocks vault account that executed the action.
-     * @type {string}
-     * @memberof GetActionResponse
      */
     'vaultAccountId': string;
     /**
      * User who initiated the action.
-     * @type {string}
-     * @memberof GetActionResponse
      */
     'userId': string;
     /**
      * Intent status (e.g. CREATED, IN_PROGRESS, COMPLETED).
-     * @type {string}
-     * @memberof GetActionResponse
      */
     'status': string;
     /**
      * Lending protocol identifier.
-     * @type {string}
-     * @memberof GetActionResponse
      */
     'providerId': GetActionResponseProviderIdEnum;
     /**
      * Whether this action is a deposit or withdraw flow.
-     * @type {string}
-     * @memberof GetActionResponse
      */
     'actionType': GetActionResponseActionTypeEnum;
     /**
      * Target lending opportunity identifier.
-     * @type {string}
-     * @memberof GetActionResponse
      */
     'opportunityId': string;
     /**
      * Human-readable amount for the action.
-     * @type {string}
-     * @memberof GetActionResponse
      */
     'amount': string;
     /**
      * Creation time (ISO-8601).
-     * @type {string}
-     * @memberof GetActionResponse
      */
     'createdAt': string;
     /**
      * Last update time (ISO-8601).
-     * @type {string}
-     * @memberof GetActionResponse
      */
     'updatedAt': string;
     /**
      * Ordered execution steps for this action.
-     * @type {Array<ActionRecord>}
-     * @memberof GetActionResponse
      */
     'records': Array<ActionRecord>;
     /**
      * Position id in the system when applicable.
-     * @type {string}
-     * @memberof GetActionResponse
      */
     'positionId'?: string;
 }
 
 export const GetActionResponseProviderIdEnum = {
     Morpho: 'MORPHO',
-    Aave: 'AAVE'
+    Aave: 'AAVE',
 } as const;
 
 export type GetActionResponseProviderIdEnum = typeof GetActionResponseProviderIdEnum[keyof typeof GetActionResponseProviderIdEnum];
 export const GetActionResponseActionTypeEnum = {
     Deposit: 'DEPOSIT',
-    Withdraw: 'WITHDRAW'
+    Withdraw: 'WITHDRAW',
 } as const;
 
 export type GetActionResponseActionTypeEnum = typeof GetActionResponseActionTypeEnum[keyof typeof GetActionResponseActionTypeEnum];

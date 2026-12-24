@@ -15,29 +15,28 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { ConnectedAccount } from './connected-account';
+import type { ConnectedAccount } from './connected-account';
 // May contain unused imports in some cases
 // @ts-ignore
-import { ConnectedAccountApprovalStatus } from './connected-account-approval-status';
+import type { ConnectedAccountApprovalStatus } from './connected-account-approval-status';
 // May contain unused imports in some cases
 // @ts-ignore
-import { ConnectedAccountCredit } from './connected-account-credit';
+import type { ConnectedAccountCredit } from './connected-account-credit';
 // May contain unused imports in some cases
 // @ts-ignore
-import { ConnectedAccountManifest } from './connected-account-manifest';
+import type { ConnectedAccountManifest } from './connected-account-manifest';
 // May contain unused imports in some cases
 // @ts-ignore
-import { ConnectedAccountTotalBalance } from './connected-account-total-balance';
+import type { ConnectedAccountTotalBalance } from './connected-account-total-balance';
 // May contain unused imports in some cases
 // @ts-ignore
-import { ConnectedAccountType } from './connected-account-type';
+import type { ConnectedAccountType } from './connected-account-type';
 // May contain unused imports in some cases
 // @ts-ignore
-import { ConnectedSingleAccount } from './connected-single-account';
+import type { ConnectedSingleAccount } from './connected-single-account';
 
 /**
  * @type ConnectedSingleAccountResponse
- * @export
  */
 export type ConnectedSingleAccountResponse = ConnectedAccount & ConnectedSingleAccount;
 

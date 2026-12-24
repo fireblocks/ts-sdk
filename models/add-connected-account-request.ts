@@ -14,52 +14,33 @@
 
 
 
-/**
- * 
- * @export
- * @interface AddConnectedAccountRequest
- */
 export interface AddConnectedAccountRequest {
     /**
      * Integration key identifying the provider (e.g. BINANCE, KINGDOM_BANK, GEMINI_NLV2).
-     * @type {string}
-     * @memberof AddConnectedAccountRequest
      */
     'providerId': string;
     /**
      * Base64-encoded RSA-encrypted credential blob. Encrypt using the public key from GET /connected_accounts/credentials/public_key.
-     * @type {string}
-     * @memberof AddConnectedAccountRequest
      */
     'creds': string;
     /**
      * Account-level API key.
-     * @type {string}
-     * @memberof AddConnectedAccountRequest
      */
     'apiKey': string;
     /**
      * Human-readable account name. Required for non-NLV2 providers.
-     * @type {string}
-     * @memberof AddConnectedAccountRequest
      */
     'displayName'?: string;
     /**
      * Parent main account ID for sub-account creation. Not allowed for NLV2 providers.
-     * @type {string}
-     * @memberof AddConnectedAccountRequest
      */
     'mainAccountId'?: string;
     /**
      * Optional provider-side account ID to associate with the created account.
-     * @type {string}
-     * @memberof AddConnectedAccountRequest
      */
     'accountId'?: string;
     /**
      * On-premise server ID for self-hosted integrations.
-     * @type {string}
-     * @memberof AddConnectedAccountRequest
      */
     'onPremiseServerId'?: string;
 }

@@ -16,8 +16,6 @@
 
 /**
  * The approval request\'s overall state. Anything other than `PENDING` means the request is no longer awaiting approvals.
- * @export
- * @enum {string}
  */
 
 export const QuorumRequestState = {
@@ -26,7 +24,7 @@ export const QuorumRequestState = {
     Rejected: 'REJECTED',
     Cancelled: 'CANCELLED',
     TimedOut: 'TIMED_OUT',
-    Failed: 'FAILED'
+    Failed: 'FAILED',
 } as const;
 
 export type QuorumRequestState = typeof QuorumRequestState[keyof typeof QuorumRequestState];

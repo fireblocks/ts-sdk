@@ -22,17 +22,16 @@ import { convertToFireblocksResponse } from "../response/fireblocksResponse";
 import { URL, URLSearchParams } from 'url';
 // Some imports not used depending on template conditions
 // @ts-ignore
-import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction } from '../common';
+import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction, replaceWithSerializableTypeIfNeeded } from '../common';
 import { assertParamExistsAndNotEmpty } from '../utils/validation_utils';
 // @ts-ignore
-import { BASE_PATH, COLLECTION_FORMATS, RequestArgs, BaseAPI, RequiredError, operationServerMap } from '../base';
+import { BASE_PATH, COLLECTION_FORMATS, type RequestArgs, BaseAPI, RequiredError, operationServerMap } from '../base';
 // @ts-ignore
-import { ContactsPagedResponse } from '../models';
+import type { ContactsPagedResponse } from '../models';
 // @ts-ignore
-import { ErrorSchema } from '../models';
+import type { ErrorSchema } from '../models';
 /**
  * ContactsApi - axios parameter creator
- * @export
  */
 export const ContactsApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
@@ -119,8 +118,8 @@ export const ContactsApiAxiosParamCreator = function (configuration?: Configurat
                 localVarQueryParameter['order'] = order;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -135,7 +134,6 @@ export const ContactsApiAxiosParamCreator = function (configuration?: Configurat
 
 /**
  * ContactsApi - functional programming interface
- * @export
  */
 export const ContactsApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = ContactsApiAxiosParamCreator(configuration)
@@ -169,7 +167,6 @@ export const ContactsApiFp = function(configuration?: Configuration) {
 
 /**
  * ContactsApi - factory interface
- * @export
  */
 export const ContactsApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = ContactsApiFp(configuration)
@@ -189,100 +186,71 @@ export const ContactsApiFactory = function (configuration?: Configuration, baseP
 
 /**
  * Request parameters for getContacts operation in ContactsApi.
- * @export
- * @interface ContactsApiGetContactsRequest
  */
 export interface ContactsApiGetContactsRequest {
     /**
      * Cursor indicating the page position. Omit to fetch the first page.
-     * @type {string}
-     * @memberof ContactsApiGetContacts
      */
     readonly pageCursor?: string
 
     /**
      * Number of results per page
-     * @type {number}
-     * @memberof ContactsApiGetContacts
      */
     readonly pageSize?: number
 
     /**
      * Return the total count of matching contacts alongside the page. Counting is opt-in because it costs an extra pass over the filtered set; &#x60;total&#x60; is omitted from the response unless this is &#x60;true&#x60;.
-     * @type {boolean}
-     * @memberof ContactsApiGetContacts
      */
     readonly includeTotal?: boolean
 
     /**
      * Filter by a case-insensitive substring of the contact name
-     * @type {string}
-     * @memberof ContactsApiGetContacts
      */
     readonly name?: string
 
     /**
      * Filter by one or more contact types
-     * @type {Array<'COUNTERPARTY' | 'OWN_ACCOUNT'>}
-     * @memberof ContactsApiGetContacts
      */
     readonly types?: Array<GetContactsTypesEnum>
 
     /**
      * Filter by the container holding the contact
-     * @type {string}
-     * @memberof ContactsApiGetContacts
      */
     readonly containerId?: string
 
     /**
      * Return only archived contacts instead of live ones
-     * @type {boolean}
-     * @memberof ContactsApiGetContacts
      */
     readonly archived?: boolean
 
     /**
      * Filter by the access control applied to the contact
-     * @type {'WHITELIST' | 'BLACKLIST'}
-     * @memberof ContactsApiGetContacts
      */
     readonly accessControl?: GetContactsAccessControlEnum
 
     /**
      * List of tag IDs to include. Contacts with any of these tags will be included
-     * @type {Array<string>}
-     * @memberof ContactsApiGetContacts
      */
     readonly includeTagIds?: Array<string>
 
     /**
      * List of tag IDs to exclude. Contacts with any of these tags will be filtered out
-     * @type {Array<string>}
-     * @memberof ContactsApiGetContacts
      */
     readonly excludeTagIds?: Array<string>
 
     /**
      * The field to sort by
-     * @type {'name' | 'updatedAt'}
-     * @memberof ContactsApiGetContacts
      */
     readonly sortBy?: GetContactsSortByEnum
 
     /**
      * The sort direction
-     * @type {'ASC' | 'DESC'}
-     * @memberof ContactsApiGetContacts
      */
     readonly order?: GetContactsOrderEnum
 }
 
 /**
  * ContactsApi - object-oriented interface
- * @export
- * @class ContactsApi
- * @extends {BaseAPI}
  */
 export class ContactsApi extends BaseAPI {
     /**
@@ -291,42 +259,29 @@ export class ContactsApi extends BaseAPI {
      * @param {ContactsApiGetContactsRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof ContactsApi
      */
     public getContacts(requestParameters: ContactsApiGetContactsRequest = {}) {
         return ContactsApiFp(this.configuration).getContacts(requestParameters.pageCursor, requestParameters.pageSize, requestParameters.includeTotal, requestParameters.name, requestParameters.types, requestParameters.containerId, requestParameters.archived, requestParameters.accessControl, requestParameters.includeTagIds, requestParameters.excludeTagIds, requestParameters.sortBy, requestParameters.order).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
     }
 }
 
-/**
- * @export
- */
 export const GetContactsTypesEnum = {
     Counterparty: 'COUNTERPARTY',
-    OwnAccount: 'OWN_ACCOUNT'
+    OwnAccount: 'OWN_ACCOUNT',
 } as const;
 export type GetContactsTypesEnum = typeof GetContactsTypesEnum[keyof typeof GetContactsTypesEnum];
-/**
- * @export
- */
 export const GetContactsAccessControlEnum = {
     Whitelist: 'WHITELIST',
-    Blacklist: 'BLACKLIST'
+    Blacklist: 'BLACKLIST',
 } as const;
 export type GetContactsAccessControlEnum = typeof GetContactsAccessControlEnum[keyof typeof GetContactsAccessControlEnum];
-/**
- * @export
- */
 export const GetContactsSortByEnum = {
     Name: 'name',
-    UpdatedAt: 'updatedAt'
+    UpdatedAt: 'updatedAt',
 } as const;
 export type GetContactsSortByEnum = typeof GetContactsSortByEnum[keyof typeof GetContactsSortByEnum];
-/**
- * @export
- */
 export const GetContactsOrderEnum = {
     Asc: 'ASC',
-    Desc: 'DESC'
+    Desc: 'DESC',
 } as const;
 export type GetContactsOrderEnum = typeof GetContactsOrderEnum[keyof typeof GetContactsOrderEnum];

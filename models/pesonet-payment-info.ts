@@ -16,55 +16,41 @@
 
 /**
  * PesoNet payment information for Philippine batch payment transfers (PHP)
- * @export
- * @interface PesonetPaymentInfo
  */
 export interface PesonetPaymentInfo {
     /**
      * The payment rail type for PesoNet transfers
-     * @type {string}
-     * @memberof PesonetPaymentInfo
      */
     'rail': PesonetPaymentInfoRailEnum;
     /**
      * The addressing system used for PesoNet transfers
-     * @type {string}
-     * @memberof PesonetPaymentInfo
      */
     'addressingSystem': PesonetPaymentInfoAddressingSystemEnum;
     /**
      * The given name (first name) of the account holder
-     * @type {string}
-     * @memberof PesonetPaymentInfo
      */
     'accountHolderGivenName': string;
     /**
      * The surname (last name) of the account holder
-     * @type {string}
-     * @memberof PesonetPaymentInfo
      */
     'accountHolderSurname': string;
     /**
      * Recipient bank account number
-     * @type {string}
-     * @memberof PesonetPaymentInfo
      */
     'accountNumber': string;
     /**
      * Name of the recipient\'s bank
-     * @type {string}
-     * @memberof PesonetPaymentInfo
      */
     'bankName': string;
 }
 
 export const PesonetPaymentInfoRailEnum = {
-    Pesonet: 'PESONET'
+    Pesonet: 'PESONET',
 } as const;
 
 export type PesonetPaymentInfoRailEnum = typeof PesonetPaymentInfoRailEnum[keyof typeof PesonetPaymentInfoRailEnum];
 export const PesonetPaymentInfoAddressingSystemEnum = {
-    Pesonet: 'PESONET'
+    Pesonet: 'PESONET',
 } as const;
 
 export type PesonetPaymentInfoAddressingSystemEnum = typeof PesonetPaymentInfoAddressingSystemEnum[keyof typeof PesonetPaymentInfoAddressingSystemEnum];

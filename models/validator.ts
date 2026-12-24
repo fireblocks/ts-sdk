@@ -14,28 +14,17 @@
 
 
 
-/**
- * 
- * @export
- * @interface Validator
- */
 export interface Validator {
     /**
      * The protocol identifier (e.g. \"ETH\"/\"SOL\") of the validator
-     * @type {string}
-     * @memberof Validator
      */
     'chainDescriptor': string;
     /**
      * The service fee as a percentage out of the earned rewards
-     * @type {number}
-     * @memberof Validator
      */
     'feePercent': number;
     /**
      * Is the validator private, i.e created by the user
-     * @type {boolean}
-     * @memberof Validator
      */
     'isPrivate'?: boolean;
 }

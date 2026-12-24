@@ -14,16 +14,11 @@
 
 
 
-/**
- * 
- * @export
- * @enum {string}
- */
 
 export const PaymentAccountType = {
     VaultAccount: 'VAULT_ACCOUNT',
     ExchangeAccount: 'EXCHANGE_ACCOUNT',
-    FiatAccount: 'FIAT_ACCOUNT'
+    FiatAccount: 'FIAT_ACCOUNT',
 } as const;
 
 export type PaymentAccountType = typeof PaymentAccountType[keyof typeof PaymentAccountType];

@@ -15,19 +15,9 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { DisbursementOperationPreviewOutputInstructionSetInner } from './disbursement-operation-preview-output-instruction-set-inner';
+import type { DisbursementOperationPreviewOutputInstructionSetInner } from './disbursement-operation-preview-output-instruction-set-inner';
 
-/**
- * 
- * @export
- * @interface DisbursementOperationPreviewOutput
- */
 export interface DisbursementOperationPreviewOutput {
-    /**
-     * 
-     * @type {Array<DisbursementOperationPreviewOutputInstructionSetInner>}
-     * @memberof DisbursementOperationPreviewOutput
-     */
     'instructionSet': Array<DisbursementOperationPreviewOutputInstructionSetInner>;
 }
 

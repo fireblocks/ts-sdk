@@ -15,60 +15,39 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { CantonGenericCallData } from './canton-generic-call-data';
+import type { CantonGenericCallData } from './canton-generic-call-data';
 
 /**
  * Written for `GENERIC_CANTON_CALL` transactions. `callData` is the call input as submitted.
- * @export
- * @interface CantonGenericCallDetails
  */
 export interface CantonGenericCallDetails {
     /**
      * The shape of this block, stamped at creation.
-     * @type {number}
-     * @memberof CantonGenericCallDetails
      */
     'version': number;
     /**
      * The kind of the single command in the call, `CreateCommand` or `ExerciseCommand`.
-     * @type {string}
-     * @memberof CantonGenericCallDetails
      */
     'commandType': string;
     /**
      * The template the command targets.
-     * @type {string}
-     * @memberof CantonGenericCallDetails
      */
     'templateId': string;
-    /**
-     * 
-     * @type {CantonGenericCallData}
-     * @memberof CantonGenericCallDetails
-     */
     'callData': CantonGenericCallData;
     /**
      * The contract exercised. Set for `ExerciseCommand`.
-     * @type {string}
-     * @memberof CantonGenericCallDetails
      */
     'contractId'?: string;
     /**
      * The choice exercised. Set for `ExerciseCommand`.
-     * @type {string}
-     * @memberof CantonGenericCallDetails
      */
     'choice'?: string;
     /**
      * The Canton command id of the submission. Present when you sent a `commandId` in `payload.commands`. Optional.
-     * @type {string}
-     * @memberof CantonGenericCallDetails
      */
     'commandId'?: string;
     /**
      * The Canton update id of the ledger transaction that carried the call, for matching the call to ledger events. Optional: present once the call has completed and Fireblocks has recorded it.
-     * @type {string}
-     * @memberof CantonGenericCallDetails
      */
     'updateId'?: string;
 }

@@ -15,37 +15,17 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { ConversionOperationConfigParams } from './conversion-operation-config-params';
+import type { ConversionOperationConfigParams } from './conversion-operation-config-params';
 // May contain unused imports in some cases
 // @ts-ignore
-import { ConversionOperationFailure } from './conversion-operation-failure';
+import type { ConversionOperationFailure } from './conversion-operation-failure';
 // May contain unused imports in some cases
 // @ts-ignore
-import { ConversionOperationPreviewOutput } from './conversion-operation-preview-output';
+import type { ConversionOperationPreviewOutput } from './conversion-operation-preview-output';
 
-/**
- * 
- * @export
- * @interface ConversionOperationPreview
- */
 export interface ConversionOperationPreview {
-    /**
-     * 
-     * @type {ConversionOperationConfigParams}
-     * @memberof ConversionOperationPreview
-     */
     'input': ConversionOperationConfigParams;
-    /**
-     * 
-     * @type {ConversionOperationPreviewOutput}
-     * @memberof ConversionOperationPreview
-     */
     'output'?: ConversionOperationPreviewOutput;
-    /**
-     * 
-     * @type {ConversionOperationFailure}
-     * @memberof ConversionOperationPreview
-     */
     'failure'?: ConversionOperationFailure;
 }
 

@@ -22,23 +22,22 @@ import { convertToFireblocksResponse } from "../response/fireblocksResponse";
 import { URL, URLSearchParams } from 'url';
 // Some imports not used depending on template conditions
 // @ts-ignore
-import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction } from '../common';
+import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction, replaceWithSerializableTypeIfNeeded } from '../common';
 import { assertParamExistsAndNotEmpty } from '../utils/validation_utils';
 // @ts-ignore
-import { BASE_PATH, COLLECTION_FORMATS, RequestArgs, BaseAPI, RequiredError, operationServerMap } from '../base';
+import { BASE_PATH, COLLECTION_FORMATS, type RequestArgs, BaseAPI, RequiredError, operationServerMap } from '../base';
 // @ts-ignore
-import { ConsoleUser } from '../models';
+import type { ConsoleUser } from '../models';
 // @ts-ignore
-import { CreateConsoleUser } from '../models';
+import type { CreateConsoleUser } from '../models';
 // @ts-ignore
-import { ErrorResponse } from '../models';
+import type { ErrorResponse } from '../models';
 // @ts-ignore
-import { ErrorSchema } from '../models';
+import type { ErrorSchema } from '../models';
 // @ts-ignore
-import { GetConsoleUsersResponse } from '../models';
+import type { GetConsoleUsersResponse } from '../models';
 /**
  * ConsoleUserApi - axios parameter creator
- * @export
  */
 export const ConsoleUserApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
@@ -67,14 +66,12 @@ export const ConsoleUserApiAxiosParamCreator = function (configuration?: Configu
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -96,7 +93,7 @@ export const ConsoleUserApiAxiosParamCreator = function (configuration?: Configu
         deleteConsoleUser: async (id: string, force?: boolean, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             assertParamExistsAndNotEmpty('deleteConsoleUser', 'id', id)
             const localVarPath = `/management/users/{id}`
-                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+                .replace('{id}', encodeURIComponent(String(id)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -116,8 +113,8 @@ export const ConsoleUserApiAxiosParamCreator = function (configuration?: Configu
                 localVarQueryParameter['force'] = force;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -150,8 +147,8 @@ export const ConsoleUserApiAxiosParamCreator = function (configuration?: Configu
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -166,7 +163,6 @@ export const ConsoleUserApiAxiosParamCreator = function (configuration?: Configu
 
 /**
  * ConsoleUserApi - functional programming interface
- * @export
  */
 export const ConsoleUserApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = ConsoleUserApiAxiosParamCreator(configuration)
@@ -216,7 +212,6 @@ export const ConsoleUserApiFp = function(configuration?: Configuration) {
 
 /**
  * ConsoleUserApi - factory interface
- * @export
  */
 export const ConsoleUserApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = ConsoleUserApiFp(configuration)
@@ -255,51 +250,33 @@ export const ConsoleUserApiFactory = function (configuration?: Configuration, ba
 
 /**
  * Request parameters for createConsoleUser operation in ConsoleUserApi.
- * @export
- * @interface ConsoleUserApiCreateConsoleUserRequest
  */
 export interface ConsoleUserApiCreateConsoleUserRequest {
-    /**
-     * 
-     * @type {CreateConsoleUser}
-     * @memberof ConsoleUserApiCreateConsoleUser
-     */
     readonly createConsoleUser?: CreateConsoleUser
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof ConsoleUserApiCreateConsoleUser
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for deleteConsoleUser operation in ConsoleUserApi.
- * @export
- * @interface ConsoleUserApiDeleteConsoleUserRequest
  */
 export interface ConsoleUserApiDeleteConsoleUserRequest {
     /**
      * The ID of the console user to delete
-     * @type {string}
-     * @memberof ConsoleUserApiDeleteConsoleUser
      */
     readonly id: string
 
     /**
      * Acknowledges the impact of removing this user and proceeds anyway. Overrides both USER_REFERENCED_IN_TAP and QUORUM_INTEGRITY, the same way the acknowledgement checkbox does in the console.
-     * @type {boolean}
-     * @memberof ConsoleUserApiDeleteConsoleUser
      */
     readonly force?: boolean
 }
 
 /**
  * ConsoleUserApi - object-oriented interface
- * @export
- * @class ConsoleUserApi
- * @extends {BaseAPI}
  */
 export class ConsoleUserApi extends BaseAPI {
     /**
@@ -308,7 +285,6 @@ export class ConsoleUserApi extends BaseAPI {
      * @param {ConsoleUserApiCreateConsoleUserRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof ConsoleUserApi
      */
     public createConsoleUser(requestParameters: ConsoleUserApiCreateConsoleUserRequest = {}) {
         return ConsoleUserApiFp(this.configuration).createConsoleUser(requestParameters.createConsoleUser, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -320,7 +296,6 @@ export class ConsoleUserApi extends BaseAPI {
      * @param {ConsoleUserApiDeleteConsoleUserRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof ConsoleUserApi
      */
     public deleteConsoleUser(requestParameters: ConsoleUserApiDeleteConsoleUserRequest) {
         return ConsoleUserApiFp(this.configuration).deleteConsoleUser(requestParameters.id, requestParameters.force).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -331,7 +306,6 @@ export class ConsoleUserApi extends BaseAPI {
      * @summary Get console users
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof ConsoleUserApi
      */
     public getConsoleUsers() {
         return ConsoleUserApiFp(this.configuration).getConsoleUsers().then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);

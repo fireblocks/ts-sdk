@@ -15,30 +15,15 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { USWireAddress } from './uswire-address';
+import type { USWireAddress } from './uswire-address';
 
-/**
- * 
- * @export
- * @interface USWireDestination
- */
 export interface USWireDestination {
-    /**
-     * 
-     * @type {string}
-     * @memberof USWireDestination
-     */
     'type': USWireDestinationTypeEnum;
-    /**
-     * 
-     * @type {USWireAddress}
-     * @memberof USWireDestination
-     */
     'address': USWireAddress;
 }
 
 export const USWireDestinationTypeEnum = {
-    Wire: 'WIRE'
+    Wire: 'WIRE',
 } as const;
 
 export type USWireDestinationTypeEnum = typeof USWireDestinationTypeEnum[keyof typeof USWireDestinationTypeEnum];

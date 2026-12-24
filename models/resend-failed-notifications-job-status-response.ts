@@ -14,34 +14,21 @@
 
 
 
-/**
- * 
- * @export
- * @interface ResendFailedNotificationsJobStatusResponse
- */
 export interface ResendFailedNotificationsJobStatusResponse {
     /**
      * Bulk resend job ID
-     * @type {string}
-     * @memberof ResendFailedNotificationsJobStatusResponse
      */
     'jobId': string;
     /**
      * Bulk resend job status
-     * @type {string}
-     * @memberof ResendFailedNotificationsJobStatusResponse
      */
     'status': ResendFailedNotificationsJobStatusResponseStatusEnum;
     /**
      * Number of notifications processed
-     * @type {number}
-     * @memberof ResendFailedNotificationsJobStatusResponse
      */
     'processed': number;
     /**
      * Total number of notifications to process
-     * @type {number}
-     * @memberof ResendFailedNotificationsJobStatusResponse
      */
     'total': number;
 }
@@ -50,7 +37,7 @@ export const ResendFailedNotificationsJobStatusResponseStatusEnum = {
     Queued: 'QUEUED',
     InProgress: 'IN_PROGRESS',
     Completed: 'COMPLETED',
-    Failed: 'FAILED'
+    Failed: 'FAILED',
 } as const;
 
 export type ResendFailedNotificationsJobStatusResponseStatusEnum = typeof ResendFailedNotificationsJobStatusResponseStatusEnum[keyof typeof ResendFailedNotificationsJobStatusResponseStatusEnum];

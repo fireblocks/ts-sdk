@@ -14,29 +14,20 @@
 
 
 
-/**
- * 
- * @export
- * @interface BlockchainMedia
- */
 export interface BlockchainMedia {
     /**
      * Media URL
-     * @type {string}
-     * @memberof BlockchainMedia
      */
     'url': string;
     /**
      * Media type
-     * @type {string}
-     * @memberof BlockchainMedia
      */
     'type': BlockchainMediaTypeEnum;
 }
 
 export const BlockchainMediaTypeEnum = {
     Svgxml: 'image/svg+xml',
-    Png: 'image/png'
+    Png: 'image/png',
 } as const;
 
 export type BlockchainMediaTypeEnum = typeof BlockchainMediaTypeEnum[keyof typeof BlockchainMediaTypeEnum];

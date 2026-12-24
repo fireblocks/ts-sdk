@@ -15,13 +15,8 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { SignedMessage } from './signed-message';
+import type { SignedMessage } from './signed-message';
 
-/**
- * 
- * @export
- * @interface SignedMessages
- */
 export interface SignedMessages extends Array<SignedMessage> {
 }
 

@@ -16,20 +16,14 @@
 
 /**
  * The Solana configuration of the contract
- * @export
- * @interface SolanaConfig
  */
 export interface SolanaConfig {
     /**
      * The extensions that the contract implements.
-     * @type {Array<string>}
-     * @memberof SolanaConfig
      */
     'extensions'?: Array<string>;
     /**
      * The type of the contract.
-     * @type {string}
-     * @memberof SolanaConfig
      */
     'type'?: SolanaConfigTypeEnum;
 }
@@ -37,7 +31,7 @@ export interface SolanaConfig {
 export const SolanaConfigTypeEnum = {
     Spl: 'SPL',
     Token2022: 'TOKEN2022',
-    Program: 'PROGRAM'
+    Program: 'PROGRAM',
 } as const;
 
 export type SolanaConfigTypeEnum = typeof SolanaConfigTypeEnum[keyof typeof SolanaConfigTypeEnum];

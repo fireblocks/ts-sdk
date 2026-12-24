@@ -16,14 +16,10 @@
 
 /**
  * Body of POST /trading/orders/{orderId}/requirement/data. Carries the textual response (`data`). Any required files are uploaded separately via POST /trading/orders/{orderId}/requirement/file.
- * @export
- * @interface SubmitOrderRequirementRequest
  */
 export interface SubmitOrderRequirementRequest {
     /**
      * Free-form object that MUST conform to the `requiredData` JSON Schema returned by the GET endpoint. Carries text/select fields.
-     * @type {{ [key: string]: any; }}
-     * @memberof SubmitOrderRequirementRequest
      */
     'data': { [key: string]: any; };
 }

@@ -14,23 +14,8 @@
 
 
 
-/**
- * 
- * @export
- * @interface DisbursementValidationFailure
- */
 export interface DisbursementValidationFailure {
-    /**
-     * 
-     * @type {string}
-     * @memberof DisbursementValidationFailure
-     */
     'reason': DisbursementValidationFailureReasonEnum;
-    /**
-     * 
-     * @type {{ [key: string]: any; }}
-     * @memberof DisbursementValidationFailure
-     */
     'data'?: { [key: string]: any; };
 }
 
@@ -49,7 +34,7 @@ export const DisbursementValidationFailureReasonEnum = {
     UnmanagedWalletAsSourceNotAllowed: 'UNMANAGED_WALLET_AS_SOURCE_NOT_ALLOWED',
     ManagedOperationParamsInvalidSchema: 'MANAGED_OPERATION_PARAMS_INVALID_SCHEMA',
     InstructionsExceedHundredPercent: 'INSTRUCTIONS_EXCEED_HUNDRED_PERCENT',
-    InstructionsArrayEmpty: 'INSTRUCTIONS_ARRAY_EMPTY'
+    InstructionsArrayEmpty: 'INSTRUCTIONS_ARRAY_EMPTY',
 } as const;
 
 export type DisbursementValidationFailureReasonEnum = typeof DisbursementValidationFailureReasonEnum[keyof typeof DisbursementValidationFailureReasonEnum];

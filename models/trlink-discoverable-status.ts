@@ -16,14 +16,12 @@
 
 /**
  * Customer discoverability status in the Travel Rule network
- * @export
- * @enum {string}
  */
 
 export const TRLinkDiscoverableStatus = {
     Anonymous: 'anonymous',
     Hidden: 'hidden',
-    Discoverable: 'discoverable'
+    Discoverable: 'discoverable',
 } as const;
 
 export type TRLinkDiscoverableStatus = typeof TRLinkDiscoverableStatus[keyof typeof TRLinkDiscoverableStatus];

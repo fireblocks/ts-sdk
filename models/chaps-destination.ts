@@ -15,30 +15,15 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { ChapsAddress } from './chaps-address';
+import type { ChapsAddress } from './chaps-address';
 
-/**
- * 
- * @export
- * @interface ChapsDestination
- */
 export interface ChapsDestination {
-    /**
-     * 
-     * @type {string}
-     * @memberof ChapsDestination
-     */
     'type': ChapsDestinationTypeEnum;
-    /**
-     * 
-     * @type {ChapsAddress}
-     * @memberof ChapsDestination
-     */
     'address': ChapsAddress;
 }
 
 export const ChapsDestinationTypeEnum = {
-    Chaps: 'CHAPS'
+    Chaps: 'CHAPS',
 } as const;
 
 export type ChapsDestinationTypeEnum = typeof ChapsDestinationTypeEnum[keyof typeof ChapsDestinationTypeEnum];

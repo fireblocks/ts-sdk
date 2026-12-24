@@ -15,30 +15,16 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { TradingErrorSchema } from './trading-error-schema';
+import type { TradingErrorSchema } from './trading-error-schema';
 
-/**
- * 
- * @export
- * @interface ScopeItemFailure
- */
 export interface ScopeItemFailure {
     /**
      * Identifier of the provider for which the request failed.
-     * @type {string}
-     * @memberof ScopeItemFailure
      */
     'providerId': string;
-    /**
-     * 
-     * @type {TradingErrorSchema}
-     * @memberof ScopeItemFailure
-     */
     'error': TradingErrorSchema;
     /**
      * Identifier of the account for which the request failed (optional).
-     * @type {string}
-     * @memberof ScopeItemFailure
      */
     'accountId'?: string;
 }

@@ -14,53 +14,13 @@
 
 
 
-/**
- * 
- * @export
- * @interface PostalAddress
- */
 export interface PostalAddress {
-    /**
-     * 
-     * @type {string}
-     * @memberof PostalAddress
-     */
     'streetName': string;
-    /**
-     * 
-     * @type {string}
-     * @memberof PostalAddress
-     */
     'buildingNumber': string;
-    /**
-     * 
-     * @type {string}
-     * @memberof PostalAddress
-     */
     'postalCode': string;
-    /**
-     * 
-     * @type {string}
-     * @memberof PostalAddress
-     */
     'city': string;
-    /**
-     * 
-     * @type {string}
-     * @memberof PostalAddress
-     */
     'subdivision': string;
-    /**
-     * 
-     * @type {string}
-     * @memberof PostalAddress
-     */
     'district': string;
-    /**
-     * 
-     * @type {string}
-     * @memberof PostalAddress
-     */
     'country': string;
 }
 

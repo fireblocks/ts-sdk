@@ -16,50 +16,34 @@
 
 /**
  * A counterparty group used to classify counterparties for compliance and routing purposes
- * @export
- * @interface CounterpartyGroup
  */
 export interface CounterpartyGroup {
     /**
      * Unique identifier of the counterparty group
-     * @type {string}
-     * @memberof CounterpartyGroup
      */
     'groupId': string;
     /**
      * Human-readable name of the group
-     * @type {string}
-     * @memberof CounterpartyGroup
      */
     'name': string;
     /**
      * Whether the counterparty group is currently active
-     * @type {boolean}
-     * @memberof CounterpartyGroup
      */
     'isActive': boolean;
     /**
      * ISO 8601 timestamp when the group was created
-     * @type {string}
-     * @memberof CounterpartyGroup
      */
     'createdAt': string;
     /**
      * ISO 8601 timestamp when the group was last updated
-     * @type {string}
-     * @memberof CounterpartyGroup
      */
     'updatedAt': string;
     /**
      * Optional description of the group
-     * @type {string}
-     * @memberof CounterpartyGroup
      */
     'description'?: string;
     /**
      * List of jurisdiction codes associated with the group
-     * @type {Array<string>}
-     * @memberof CounterpartyGroup
      */
     'jurisdictionCodes'?: Array<string>;
 }

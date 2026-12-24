@@ -16,32 +16,22 @@
 
 /**
  * Address Registry Proof of Ownership PDF export, created successfully.
- * @export
- * @interface AddressRegistryCreateProofOfOwnershipResponse
  */
 export interface AddressRegistryCreateProofOfOwnershipResponse {
     /**
      * Base64-encoded Proof of Ownership PDF bytes. Fireblocks does not store the PDF: save it immediately, there is no re-download route.
-     * @type {string}
-     * @memberof AddressRegistryCreateProofOfOwnershipResponse
      */
     'pdf': string;
     /**
      * Stable id of the online-verifiable export record.
-     * @type {string}
-     * @memberof AddressRegistryCreateProofOfOwnershipResponse
      */
     'exportId': string;
     /**
      * Verification hash bound to the export (also printed on the PDF).
-     * @type {string}
-     * @memberof AddressRegistryCreateProofOfOwnershipResponse
      */
     'verificationHash': string;
     /**
      * Inclusive last UTC calendar day online verification is available (`YYYY-MM-DD`).
-     * @type {string}
-     * @memberof AddressRegistryCreateProofOfOwnershipResponse
      */
     'expiresAt': string;
 }

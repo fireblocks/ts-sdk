@@ -16,8 +16,6 @@
 
 /**
  * The call input, the `JsCommands` the customer sent in `payload.commands`, as submitted. Free-form.
- * @export
- * @interface CantonGenericCallData
  */
 export interface CantonGenericCallData {
     [key: string]: any;

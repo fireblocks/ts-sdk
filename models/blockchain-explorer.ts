@@ -14,34 +14,21 @@
 
 
 
-/**
- * 
- * @export
- * @interface BlockchainExplorer
- */
 export interface BlockchainExplorer {
     /**
      * Explorer base url
-     * @type {string}
-     * @memberof BlockchainExplorer
      */
     'base': string;
     /**
      * Explorer address url
-     * @type {string}
-     * @memberof BlockchainExplorer
      */
     'address'?: string;
     /**
      * Explorer transaction url
-     * @type {string}
-     * @memberof BlockchainExplorer
      */
     'tx'?: string;
     /**
      * Explorer token url
-     * @type {string}
-     * @memberof BlockchainExplorer
      */
     'token'?: string;
 }

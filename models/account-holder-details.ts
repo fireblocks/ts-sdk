@@ -14,47 +14,24 @@
 
 
 
-/**
- * 
- * @export
- * @interface AccountHolderDetails
- */
 export interface AccountHolderDetails {
     /**
      * Full name of the account holder.
-     * @type {string}
-     * @memberof AccountHolderDetails
      */
     'name': string;
-    /**
-     * 
-     * @type {string}
-     * @memberof AccountHolderDetails
-     */
     'city'?: string;
     /**
      * Country code, as specified in ISO 3166-1 alpha-2.
-     * @type {string}
-     * @memberof AccountHolderDetails
      */
     'country'?: string;
     /**
      * Country administrative subdivision, as specified in ISO 3166-2.
-     * @type {string}
-     * @memberof AccountHolderDetails
      */
     'subdivision'?: string;
     /**
      * Account holder street address.
-     * @type {string}
-     * @memberof AccountHolderDetails
      */
     'address'?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof AccountHolderDetails
-     */
     'postalCode'?: string;
 }
 

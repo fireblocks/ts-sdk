@@ -14,16 +14,9 @@
 
 
 
-/**
- * 
- * @export
- * @interface SplitResponse
- */
 export interface SplitResponse {
     /**
      * The unique identifier of the new staking position
-     * @type {string}
-     * @memberof SplitResponse
      */
     'id': string;
 }

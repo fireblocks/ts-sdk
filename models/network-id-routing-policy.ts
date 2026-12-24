@@ -15,13 +15,8 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { NetworkIdRoutingPolicyValue } from './network-id-routing-policy-value';
+import type { NetworkIdRoutingPolicyValue } from './network-id-routing-policy-value';
 
-/**
- * 
- * @export
- * @interface NetworkIdRoutingPolicy
- */
 export interface NetworkIdRoutingPolicy {
     [key: string]: NetworkIdRoutingPolicyValue;
 

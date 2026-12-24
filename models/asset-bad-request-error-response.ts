@@ -14,22 +14,13 @@
 
 
 
-/**
- * 
- * @export
- * @interface AssetBadRequestErrorResponse
- */
 export interface AssetBadRequestErrorResponse {
     /**
      * Bad request error code
-     * @type {string}
-     * @memberof AssetBadRequestErrorResponse
      */
     'message': string;
     /**
      * Error code
-     * @type {number}
-     * @memberof AssetBadRequestErrorResponse
      */
     'code': number;
 }

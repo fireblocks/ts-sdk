@@ -15,13 +15,8 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { TransactionResponse } from './transaction-response';
+import type { TransactionResponse } from './transaction-response';
 
-/**
- * 
- * @export
- * @interface GetTransactionsResponse
- */
 export interface GetTransactionsResponse extends Array<TransactionResponse> {
 }
 

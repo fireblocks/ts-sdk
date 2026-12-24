@@ -15,24 +15,15 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { ActiveContractEntryBody } from './active-contract-entry-body';
+import type { ActiveContractEntryBody } from './active-contract-entry-body';
 
 /**
  * One entry of the Canton active contract set.
- * @export
- * @interface ActiveContractEntry
  */
 export interface ActiveContractEntry {
-    /**
-     * 
-     * @type {ActiveContractEntryBody}
-     * @memberof ActiveContractEntry
-     */
     'contractEntry': ActiveContractEntryBody;
     /**
      * The workflow id of the transaction that created the contract, when set.
-     * @type {string}
-     * @memberof ActiveContractEntry
      */
     'workflowId'?: string;
 }

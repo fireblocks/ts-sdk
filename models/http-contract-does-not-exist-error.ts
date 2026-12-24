@@ -14,22 +14,13 @@
 
 
 
-/**
- * 
- * @export
- * @interface HttpContractDoesNotExistError
- */
 export interface HttpContractDoesNotExistError {
     /**
      * Not Found error code
-     * @type {string}
-     * @memberof HttpContractDoesNotExistError
      */
     'message'?: string;
     /**
      * Error code
-     * @type {string}
-     * @memberof HttpContractDoesNotExistError
      */
     'code'?: string;
 }

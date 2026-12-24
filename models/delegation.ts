@@ -15,130 +15,80 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { DelegationBlockchainPositionInfo } from './delegation-blockchain-position-info';
+import type { DelegationBlockchainPositionInfo } from './delegation-blockchain-position-info';
 // May contain unused imports in some cases
 // @ts-ignore
-import { RelatedRequest } from './related-request';
+import type { RelatedRequest } from './related-request';
 // May contain unused imports in some cases
 // @ts-ignore
-import { RelatedTransaction } from './related-transaction';
+import type { RelatedTransaction } from './related-transaction';
 // May contain unused imports in some cases
 // @ts-ignore
-import { StakingProvider } from './staking-provider';
+import type { StakingProvider } from './staking-provider';
 
-/**
- * 
- * @export
- * @interface Delegation
- */
 export interface Delegation {
     /**
      * The unique identifier of the staking position
-     * @type {string}
-     * @memberof Delegation
      */
     'id': string;
     /**
      * The source vault account to stake from
-     * @type {string}
-     * @memberof Delegation
      */
     'vaultAccountId': string;
     /**
      * The destination validator address name
-     * @type {string}
-     * @memberof Delegation
      */
     'validatorName': string;
     /**
      * The destination validator provider name
-     * @type {string}
-     * @memberof Delegation
      */
     'providerName': string;
     /**
      * The protocol identifier (e.g. \"ETH\"/ \"SOL\") to use
-     * @type {string}
-     * @memberof Delegation
      */
     'chainDescriptor': string;
     /**
      * Total value of the staking position. For Solana, Lido and Ethereum (compounding validator): includes the original stake plus accumulated rewards. For MATIC, Cosmos and Ethereum (legacy validator): refers to the amount currently staked.
-     * @type {string}
-     * @memberof Delegation
      */
     'amount': string;
     /**
      * The amount staked in the position, measured in the staked asset unit. Returned as null for chains where reward tracking is not supported (Cosmos-family chains), instead of a numeric value.
-     * @type {string}
-     * @memberof Delegation
      */
     'rewardsAmount': string | null;
     /**
      * When was the request made (ISO Date).
-     * @type {string}
-     * @memberof Delegation
      */
     'dateCreated': string;
     /**
      * When has the position last changed (ISO Date).
-     * @type {string}
-     * @memberof Delegation
      */
     'dateUpdated': string;
     /**
      * The current status.
-     * @type {string}
-     * @memberof Delegation
      */
     'status': string;
     /**
      * An array of transaction objects related to this position. Each object includes a \'txId\' representing the transaction ID and a \'completed\' boolean indicating if the transaction was completed.
-     * @type {Array<RelatedTransaction>}
-     * @memberof Delegation
      */
     'relatedTransactions': Array<RelatedTransaction>;
     /**
      * The destination address of the staking transaction.
-     * @type {string}
-     * @memberof Delegation
      */
     'validatorAddress': string;
-    /**
-     * 
-     * @type {StakingProvider}
-     * @memberof Delegation
-     */
     'providerId': StakingProvider;
     /**
      * An array of available actions that can be performed. for example, actions like \"unstake\" or \"withdraw\".
-     * @type {Array<string>}
-     * @memberof Delegation
      */
     'availableActions': Array<string>;
     /**
      * Indicates whether there is an ongoing action for this position related to this request
-     * @type {boolean}
-     * @memberof Delegation
      */
     'inProgress': boolean;
-    /**
-     * 
-     * @type {DelegationBlockchainPositionInfo}
-     * @memberof Delegation
-     */
     'blockchainPositionInfo': DelegationBlockchainPositionInfo;
     /**
      * The transaction ID of the initial stake position request only. Only present when there is an active initial stake transaction.
-     * @type {string}
-     * @memberof Delegation
      */
     'inProgressTxId'?: string;
-    /**
-     * 
-     * @type {Array<RelatedRequest>}
-     * @memberof Delegation
-     */
     'relatedRequests'?: Array<RelatedRequest>;
 }
 

@@ -15,57 +15,35 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { ContactApprovalRequest } from './contact-approval-request';
+import type { ContactApprovalRequest } from './contact-approval-request';
 // May contain unused imports in some cases
 // @ts-ignore
-import { ContactTagAttachmentPending } from './contact-tag-attachment-pending';
+import type { ContactTagAttachmentPending } from './contact-tag-attachment-pending';
 
 /**
  * A tag attached to the contact, with the display details resolved from the tagging service.
- * @export
- * @interface ContactTag
  */
 export interface ContactTag {
     /**
      * The unique identifier of the tag
-     * @type {string}
-     * @memberof ContactTag
      */
     'id': string;
     /**
      * The tag label
-     * @type {string}
-     * @memberof ContactTag
      */
     'label': string;
     /**
      * Whether the tag is protected, meaning changes to it and to its attachments are approval-gated.
-     * @type {boolean}
-     * @memberof ContactTag
      */
     'isProtected': boolean;
-    /**
-     * 
-     * @type {ContactApprovalRequest}
-     * @memberof ContactTag
-     */
     'pendingApprovalRequest': ContactApprovalRequest | null;
-    /**
-     * 
-     * @type {ContactTagAttachmentPending}
-     * @memberof ContactTag
-     */
     'pendingAttachment': ContactTagAttachmentPending | null;
     /**
      * The tag color in hex format. Absent when the tag has none.
-     * @type {string}
-     * @memberof ContactTag
      */
     'color'?: string;
     /**
      * Description for the tag. Absent when the tag has none.
-     * @type {string}
-     * @memberof ContactTag
      */
     'description'?: string;
 }

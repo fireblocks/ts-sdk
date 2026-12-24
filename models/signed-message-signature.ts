@@ -14,35 +14,10 @@
 
 
 
-/**
- * 
- * @export
- * @interface SignedMessageSignature
- */
 export interface SignedMessageSignature {
-    /**
-     * 
-     * @type {string}
-     * @memberof SignedMessageSignature
-     */
     'fullSig'?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof SignedMessageSignature
-     */
     'r'?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof SignedMessageSignature
-     */
     's'?: string;
-    /**
-     * 
-     * @type {number}
-     * @memberof SignedMessageSignature
-     */
     'v'?: number;
 }
 

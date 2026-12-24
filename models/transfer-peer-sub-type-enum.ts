@@ -16,15 +16,13 @@
 
 /**
  * Transfer peer sub-type for prescreening rules
- * @export
- * @enum {string}
  */
 
 export const TransferPeerSubTypeEnum = {
     External: 'EXTERNAL',
     Internal: 'INTERNAL',
     Contract: 'CONTRACT',
-    Exchangetest: 'EXCHANGETEST'
+    Exchangetest: 'EXCHANGETEST',
 } as const;
 
 export type TransferPeerSubTypeEnum = typeof TransferPeerSubTypeEnum[keyof typeof TransferPeerSubTypeEnum];

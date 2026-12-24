@@ -15,460 +15,273 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { AmlScreeningResult } from './aml-screening-result';
+import type { AmlScreeningResult } from './aml-screening-result';
 // May contain unused imports in some cases
 // @ts-ignore
-import { AmountInfo } from './amount-info';
+import type { AmountInfo } from './amount-info';
 // May contain unused imports in some cases
 // @ts-ignore
-import { AuthorizationInfo } from './authorization-info';
+import type { AuthorizationInfo } from './authorization-info';
 // May contain unused imports in some cases
 // @ts-ignore
-import { BlockInfo } from './block-info';
+import type { BlockInfo } from './block-info';
 // May contain unused imports in some cases
 // @ts-ignore
-import { CantonDetails } from './canton-details';
+import type { CantonDetails } from './canton-details';
 // May contain unused imports in some cases
 // @ts-ignore
-import { ComplianceResults } from './compliance-results';
+import type { ComplianceResults } from './compliance-results';
 // May contain unused imports in some cases
 // @ts-ignore
-import { DestinationTransferPeerPathResponse } from './destination-transfer-peer-path-response';
+import type { DestinationTransferPeerPathResponse } from './destination-transfer-peer-path-response';
 // May contain unused imports in some cases
 // @ts-ignore
-import { ExtraParameters } from './extra-parameters';
+import type { ExtraParameters } from './extra-parameters';
 // May contain unused imports in some cases
 // @ts-ignore
-import { FeeInfo } from './fee-info';
+import type { FeeInfo } from './fee-info';
 // May contain unused imports in some cases
 // @ts-ignore
-import { FeePayerInfo } from './fee-payer-info';
+import type { FeePayerInfo } from './fee-payer-info';
 // May contain unused imports in some cases
 // @ts-ignore
-import { GaslessInfo } from './gasless-info';
+import type { GaslessInfo } from './gasless-info';
 // May contain unused imports in some cases
 // @ts-ignore
-import { GetTransactionOperation } from './get-transaction-operation';
+import type { GetTransactionOperation } from './get-transaction-operation';
 // May contain unused imports in some cases
 // @ts-ignore
-import { NetworkRecord } from './network-record';
+import type { NetworkRecord } from './network-record';
 // May contain unused imports in some cases
 // @ts-ignore
-import { ProgramCallDecodedDataItem } from './program-call-decoded-data-item';
+import type { ProgramCallDecodedDataItem } from './program-call-decoded-data-item';
 // May contain unused imports in some cases
 // @ts-ignore
-import { RewardInfo } from './reward-info';
+import type { RewardInfo } from './reward-info';
 // May contain unused imports in some cases
 // @ts-ignore
-import { SignedMessages } from './signed-messages';
+import type { SignedMessages } from './signed-messages';
 // May contain unused imports in some cases
 // @ts-ignore
-import { SourceTransferPeerPathResponse } from './source-transfer-peer-path-response';
+import type { SourceTransferPeerPathResponse } from './source-transfer-peer-path-response';
 // May contain unused imports in some cases
 // @ts-ignore
-import { SystemMessageInfo } from './system-message-info';
+import type { SystemMessageInfo } from './system-message-info';
 // May contain unused imports in some cases
 // @ts-ignore
-import { TransactionResponseContractCallDecodedData } from './transaction-response-contract-call-decoded-data';
+import type { TransactionResponseContractCallDecodedData } from './transaction-response-contract-call-decoded-data';
 // May contain unused imports in some cases
 // @ts-ignore
-import { TransactionResponseDestination } from './transaction-response-destination';
+import type { TransactionResponseDestination } from './transaction-response-destination';
 
-/**
- * 
- * @export
- * @interface TransactionResponse
- */
 export interface TransactionResponse {
     /**
      * ID of the transaction.
-     * @type {string}
-     * @memberof TransactionResponse
      */
     'id'?: string;
     /**
      * Unique transaction ID provided by the user. Fireblocks highly recommends setting an `externalTxId` for every transaction created, to avoid submitting the same transaction twice.
-     * @type {string}
-     * @memberof TransactionResponse
      */
     'externalTxId'?: string;
     /**
      * The primary status of the transaction. For details, see [Primary transaction statuses](https://developers.fireblocks.com/reference/primary-transaction-statuses).
-     * @type {string}
-     * @memberof TransactionResponse
      */
     'status'?: string;
     /**
      * See [Transaction substatuses](https://developers.fireblocks.com/reference/transaction-substatuses) for the list of transaction sub statuses.
-     * @type {string}
-     * @memberof TransactionResponse
      */
     'subStatus'?: string;
     /**
      * The hash of the transaction on the blockchain.  * This parameter exists if at least one of the following conditions is met:       1. The transaction’s source type is `UNKNOWN`, `WHITELISTED_ADDRESS`, `NETWORK_CONNECTION`, `ONE_TIME_ADDRESS`, `FIAT_ACCOUNT` or `GAS_STATION`.       2. The transaction’s source type is `VAULT` and the status is either: `CONFIRMING`, `COMPLETED`, or was in any of these statuses prior to changing to `FAILED` or `REJECTED`. In some instances, transactions in status `BROADCASTING` will include the txHash as well.       3. The transaction’s source type is `EXCHANGE_ACCOUNT` and the transaction’s destination type is `VAULT`, and the status is either: `CONFIRMING`, `COMPLETED`, or was in any of these status prior to changing to `FAILED`.   * In addition, the following conditions must be met:      1. The asset is a crypto asset (not fiat).      2. The transaction operation is not RAW or `TYPED_MESSAGE`.
-     * @type {string}
-     * @memberof TransactionResponse
      */
     'txHash'?: string;
-    /**
-     * 
-     * @type {GetTransactionOperation}
-     * @memberof TransactionResponse
-     */
     'operation'?: GetTransactionOperation;
     /**
      * Custom note, not sent to the blockchain, that describes the transaction at your Fireblocks workspace.
-     * @type {string}
-     * @memberof TransactionResponse
      */
     'note'?: string;
     /**
      * The ID of the asset to transfer for `TRANSFER`, `MINT`, `BURN`, `ENABLE_ASSET`, or `STAKE` operations. [See the list of supported assets and their IDs on Fireblocks](https://developers.fireblocks.com/reference/get_supported-assets).
-     * @type {string}
-     * @memberof TransactionResponse
      */
     'assetId'?: string;
     /**
      * Type classification of the asset
-     * @type {string}
-     * @memberof TransactionResponse
      */
     'assetType'?: string;
-    /**
-     * 
-     * @type {SourceTransferPeerPathResponse}
-     * @memberof TransactionResponse
-     */
     'source'?: SourceTransferPeerPathResponse;
     /**
      * For account based assets only, the source address of the transaction. **Note:** If the status is `CONFIRMING`, `COMPLETED`, or has been `CONFIRMING`; then moved forward to `FAILED` or `REJECTED`, then this parameter will contain the source address. In any other case, this parameter will be empty.
-     * @type {string}
-     * @memberof TransactionResponse
      */
     'sourceAddress'?: string;
     /**
      * Source address tag for XRP, used as memo for EOS/XLM, or Bank Transfer Description for the fiat provider BLINC (by BCB Group).
-     * @type {string}
-     * @memberof TransactionResponse
      */
     'tag'?: string;
-    /**
-     * 
-     * @type {DestinationTransferPeerPathResponse}
-     * @memberof TransactionResponse
-     */
     'destination'?: DestinationTransferPeerPathResponse;
     /**
      * The transaction’s destinations. **Note:** In case the transaction is sent to a single destination, the `destination` parameter is used instead of this.
-     * @type {Array<TransactionResponseDestination>}
-     * @memberof TransactionResponse
      */
     'destinations'?: Array<TransactionResponseDestination>;
     /**
      * Address where the asset were transferred. Notes:   - For [Multi destination transactions](https://support.fireblocks.io/hc/en-us/articles/360018447980-Multi-destination-transactions), this parameter will be empty. In this case, you should refer to the destinations field.   - If the status is `CONFIRMING`, `COMPLETED`, or has been `CONFIRMING`; then moved forward to `FAILED` or `REJECTED`, then this parameter will contain the destination address. In any other case, this parameter will be empty.
-     * @type {string}
-     * @memberof TransactionResponse
      */
     'destinationAddress'?: string;
     /**
      * Description of the address.
-     * @type {string}
-     * @memberof TransactionResponse
      */
     'destinationAddressDescription'?: string;
     /**
      * Destination address tag for XRP, used as memo for EOS/XLM, or Bank Transfer Description for the fiat provider BLINC (by BCB Group).
-     * @type {string}
-     * @memberof TransactionResponse
      */
     'destinationTag'?: string;
-    /**
-     * 
-     * @type {TransactionResponseContractCallDecodedData}
-     * @memberof TransactionResponse
-     */
     'contractCallDecodedData'?: TransactionResponseContractCallDecodedData;
     /**
      * Decoded instruction list for `PROGRAM_CALL` (Solana) operations. Each entry represents one instruction in the transaction, in execution order. Fireblocks-injected instructions (e.g. `AdvanceNonceAccount`, `ComputeBudget`) appear first, followed by the original dApp instructions.
-     * @type {Array<ProgramCallDecodedDataItem>}
-     * @memberof TransactionResponse
      */
     'programCallDecodedData'?: Array<ProgramCallDecodedDataItem>;
-    /**
-     * 
-     * @type {AmountInfo}
-     * @memberof TransactionResponse
-     */
     'amountInfo'?: AmountInfo;
     /**
      * For transactions initiated via this Fireblocks workspace, when set to `true`, the fee is deducted from the requested amount.  **Note**: This parameter can only be considered if a transaction\'s asset is a base asset, such as ETH or MATIC. If the asset can\'t be used for transaction fees, like USDC, this parameter is ignored and the fee is deducted from the relevant base asset wallet in the source account.
-     * @type {boolean}
-     * @memberof TransactionResponse
      */
     'treatAsGrossAmount'?: boolean;
-    /**
-     * 
-     * @type {FeeInfo}
-     * @memberof TransactionResponse
-     */
     'feeInfo'?: FeeInfo;
     /**
      * The asset which was withdrawn to pay the transaction fee, for example ETH for EVM-based blockchains, BTC for Tether Omni.
-     * @type {string}
-     * @memberof TransactionResponse
      */
     'feeCurrency'?: string;
     /**
      * The fee-paying asset requested at transaction creation via the `feeCurrency` field, if any.
-     * @type {string}
-     * @memberof TransactionResponse
      */
     'requestedFeeCurrency'?: string;
-    /**
-     * 
-     * @type {CantonDetails}
-     * @memberof TransactionResponse
-     */
     'cantonDetails'?: CantonDetails;
     /**
      * In case a single transaction resulted with multiple transfers, for example a result of a contract call, then this parameter specifies each transfer that took place on the blockchain. In case of a single transfer transaction, this parameter is empty.
-     * @type {Array<NetworkRecord>}
-     * @memberof TransactionResponse
      */
     'networkRecords'?: Array<NetworkRecord>;
     /**
      * The transaction’s creation date and time, in unix timestamp.
-     * @type {number}
-     * @memberof TransactionResponse
      */
     'createdAt'?: number;
     /**
      * The transaction’s last update date and time, in unix timestamp.
-     * @type {number}
-     * @memberof TransactionResponse
      */
     'lastUpdated'?: number;
     /**
      * The transaction’s expiration date and time, in unix timestamp. Only returned for transactions that have an expiration set.
-     * @type {number}
-     * @memberof TransactionResponse
      */
     'expiresAt'?: number;
     /**
      * User ID of the initiator of the transaction.
-     * @type {string}
-     * @memberof TransactionResponse
      */
     'createdBy'?: string;
     /**
      * User ID’s of the signers of the transaction.
-     * @type {Array<string>}
-     * @memberof TransactionResponse
      */
     'signedBy'?: Array<string>;
     /**
      * User ID of the user that rejected the transaction (in case it was rejected).
-     * @type {string}
-     * @memberof TransactionResponse
      */
     'rejectedBy'?: string;
-    /**
-     * 
-     * @type {AuthorizationInfo}
-     * @memberof TransactionResponse
-     */
     'authorizationInfo'?: AuthorizationInfo;
     /**
      * If the transaction originated from an exchange, this is the ID of this transaction at the exchange.
-     * @type {string}
-     * @memberof TransactionResponse
      */
     'exchangeTxId'?: string;
     /**
      * The ID for AML providers to associate the owner of funds with transactions.
-     * @type {string}
-     * @memberof TransactionResponse
      */
     'customerRefId'?: string;
     /**
      * The ID of the travel rule message from any travel rule provider. Used for  travel rule supporting functionality to associate transactions with existing  travel rule messages.
-     * @type {string}
-     * @memberof TransactionResponse
      */
     'travelRuleMessageId'?: string;
-    /**
-     * 
-     * @type {AmlScreeningResult}
-     * @memberof TransactionResponse
-     */
     'amlScreeningResult'?: AmlScreeningResult;
-    /**
-     * 
-     * @type {ComplianceResults}
-     * @memberof TransactionResponse
-     */
     'complianceResults'?: ComplianceResults;
     /**
      * Indicates the transaction was not broadcast by Fireblocks
-     * @type {boolean}
-     * @memberof TransactionResponse
      */
     'notBroadcastByFireblocks'?: boolean;
     /**
      * DApp URL for Web3 transactions
-     * @type {string}
-     * @memberof TransactionResponse
      */
     'dappUrl'?: string;
     /**
      * Gas limit for EVM-based blockchain transactions
-     * @type {string}
-     * @memberof TransactionResponse
      */
     'gasLimit'?: string;
     /**
      * Blockchain-specific index or identifier for the transaction
-     * @type {string}
-     * @memberof TransactionResponse
      */
     'blockchainIndex'?: string;
     /**
      * Solana rent payment amount
-     * @type {string}
-     * @memberof TransactionResponse
      */
     'paidRent'?: string;
-    /**
-     * 
-     * @type {ExtraParameters}
-     * @memberof TransactionResponse
-     */
     'extraParameters'?: ExtraParameters;
-    /**
-     * 
-     * @type {SignedMessages}
-     * @memberof TransactionResponse
-     */
     'signedMessages'?: SignedMessages;
     /**
      * The number of confirmations of the transaction. The number will increase until the transaction will be considered completed according to the confirmation policy.
-     * @type {number}
-     * @memberof TransactionResponse
      */
     'numOfConfirmations'?: number;
-    /**
-     * 
-     * @type {BlockInfo}
-     * @memberof TransactionResponse
-     */
     'blockInfo'?: BlockInfo;
     /**
      * For UTXO based assets this is the vOut, for Ethereum based, this is the index of the event of the contract call.  **Note:** This field is not returned if a transaction uses the `destinations` object with more than one value.
-     * @type {number}
-     * @memberof TransactionResponse
      */
     'index'?: number;
-    /**
-     * 
-     * @type {RewardInfo}
-     * @memberof TransactionResponse
-     */
     'rewardInfo'?: RewardInfo;
-    /**
-     * 
-     * @type {FeePayerInfo}
-     * @memberof TransactionResponse
-     */
     'feePayerInfo'?: FeePayerInfo;
-    /**
-     * 
-     * @type {GaslessInfo}
-     * @memberof TransactionResponse
-     */
     'gaslessInfo'?: GaslessInfo;
-    /**
-     * 
-     * @type {Array<SystemMessageInfo>}
-     * @memberof TransactionResponse
-     */
     'systemMessages'?: Array<SystemMessageInfo>;
-    /**
-     * 
-     * @type {string}
-     * @memberof TransactionResponse
-     */
     'addressType'?: TransactionResponseAddressTypeEnum;
     /**
      * The amount requested by the user. Deprecated - please use the `amountInfo` field for accuracy.
-     * @type {number}
-     * @memberof TransactionResponse
      * @deprecated
      */
     'requestedAmount'?: number;
     /**
      * If the transfer is a withdrawal from an exchange, the actual amount that was requested to be transferred. Otherwise, the requested amount. Deprecated - please use the `amountInfo` field for accuracy.
-     * @type {number}
-     * @memberof TransactionResponse
      * @deprecated
      */
     'amount'?: number;
     /**
      * The net amount of the transaction, after fee deduction. Deprecated - please use the `amountInfo` field for accuracy.
-     * @type {number}
-     * @memberof TransactionResponse
      * @deprecated
      */
     'netAmount'?: number;
     /**
      * The USD value of the requested amount. Deprecated - please use the `amountInfo` field for accuracy.
-     * @type {number}
-     * @memberof TransactionResponse
      * @deprecated
      */
     'amountUSD'?: number | null;
     /**
      * The total fee deducted by the exchange from the actual requested amount (`serviceFee` = `amount` - `netAmount`). Deprecated - please use the `feeInfo` field for accuracy.
-     * @type {number}
-     * @memberof TransactionResponse
      * @deprecated
      */
     'serviceFee'?: number;
     /**
      * Deprecated - please use the `feeInfo` field for accuracy.
-     * @type {number}
-     * @memberof TransactionResponse
      * @deprecated
      */
     'fee'?: number;
     /**
      * The fee paid to the network. Deprecated - please use the `feeInfo` field for accuracy.
-     * @type {number}
-     * @memberof TransactionResponse
      * @deprecated
      */
     'networkFee'?: number;
     /**
      * The transaction\'s revert reason. This field will be returned when  `subStatus` =  \'SMART_CONTRACT_EXECUTION_FAILED\'.
-     * @type {string}
-     * @memberof TransactionResponse
      */
     'errorDescription'?: string;
     /**
      * if the transaction is a replace by fee (RBF) transaction, this is the hash of the transsaction that was replaced
-     * @type {string}
-     * @memberof TransactionResponse
      */
     'replacedTxHash'?: string;
     /**
      * blockchain nonce for the transaction
-     * @type {string}
-     * @memberof TransactionResponse
      */
     'nonce'?: string;
     /**
      * A JSON used to store additional data that is blockchain-specific.  **TON (Early Access).** For TON transfers the object contains:  | Field | Description | | --- | --- | | `tonTransferType` | `NATIVE` for a TON transfer, `JETTON` for a token transfer. | | `hashes` | Hex hashes of the transfer: `externalIncoming`, and either `tonTransfer` (native) or `jettonTransfer` (Jetton). | | `messageContent` | The message body (comment) of the transfer, as a base64 string. | | `isFeeExcess` | `true` only on the transaction that records the excess TON returned by a Jetton transfer to one of your wallets other than the sender. That transaction is a plain native transfer to the wallet, its top-level `feeInfo` has only a `recipient` struct, like any regular recipient. Omitted otherwise. | | `feeBreakdowns` | The fee details of the wallets of your workspace in the transfer: one entry per wallet. Available when the feature is enabled for your workspace. The totals of each wallet are in the top-level `feeInfo` of the transaction, in its `sender` and `recipient` structs (`feesDeducted`, `valueCredited`). |  All amounts inside `feeBreakdowns` are integer strings in **nanoTON** (1 TON = 1,000,000,000 nanoTON), unlike the top-level `feeInfo`, which is in TON.  Each entry of `feeBreakdowns` contains:  | Field | Description | | --- | --- | | `role` | `SENDER` or `RECIPIENT`: the role of the wallet in the transfer. | | `address` | The wallet, as `raw` and `userFriendly` addresses. | | `txHash` | The hash of the wallet\'s own on-chain transaction. Omitted for a Jetton `recipient` with no transaction of its own (see below). | | `feeBreakdown.totalOutMsgsForwardFees` | The sum of the forwarding fees of the messages sent by the wallet\'s transaction. | | `feeBreakdown.chainReported` | The fee components reported by the blockchain for the wallet\'s transaction: `totalFees`, `storageFees`, `gasFees`, `actionFees` and `forwardFees`, and, when applicable, `importFee`, `bounceFees` and `actionFine`. `totalFees` is the sum of `storageFees`, `importFee`, `gasFees`, `actionFees` and `bounceFees`. | | `feeBreakdown.fundingSpent` | The rest of the sender\'s loss beyond the fees in this entry: for a Jetton `sender`, the TON the wallet attached to fund the token wallets and did not get back; for a wallet that sends through a second transaction of its own (a Highload wallet), also the fees of that transaction. For the same wallet, `feeInfo.<role>.feesDeducted` = `totalFees` + `totalOutMsgsForwardFees` + `fundingSpent` (`fundingSpent` is 0 when absent), converted from nanoTON to TON. |  A Jetton transfer sent without a forward amount sends the recipient no notification, so the recipient wallet has no transaction and pays nothing: its entry has no `txHash`, all its figures are `\"0\"` and `feeInfo.recipient.feesDeducted` is `\"0.000000000\"`. An amount that could not be established from on-chain data is reported as no entry and no struct in `feeInfo` for that role.  Only the wallets that belong to the notified workspace appear in `feeBreakdowns`. A transfer between two wallets of your own workspace is a single transaction and carries an entry for each wallet (tell them apart by `role`), and the top-level `feeInfo` has both a `sender` and a `recipient` struct.  `blockchainInfo` is kept to 2,048 characters. When a very long message pushes a TON transfer over that, the optional details are dropped to make it fit: `feeBreakdowns` go first when the message fits without them, `messageContent` goes when the breakdowns fit without it, and both go when neither does. The `hashes`, `tonTransferType`, `isFeeExcess` and the top-level `feeInfo` are always kept.  Example of a Jetton transfer sent from one of your wallets (addresses and hashes are placeholders):  ```json {   \"tonTransferType\": \"JETTON\",   \"hashes\": {     \"externalIncoming\": \"0000000000000000000000000000000000000000000000000000000000000001\",     \"jettonTransfer\": \"0000000000000000000000000000000000000000000000000000000000000002\"   },   \"messageContent\": \"te6cckEBAQEAAgAAAEysuc0=\",   \"feeBreakdowns\": [     {       \"address\": {         \"raw\": \"0:0000000000000000000000000000000000000000000000000000000000000003\",         \"userFriendly\": \"0QAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\"       },       \"txHash\": \"0000000000000000000000000000000000000000000000000000000000000004\",       \"feeBreakdown\": {         \"totalOutMsgsForwardFees\": \"86046\",         \"chainReported\": {           \"totalFees\": \"475291\",           \"storageFees\": \"1\",           \"gasFees\": \"220534\",           \"actionFees\": \"43022\",           \"forwardFees\": \"129068\",           \"importFee\": \"211734\"         },         \"fundingSpent\": \"17125078\"       }     }   ] } ```
-     * @type {object}
-     * @memberof TransactionResponse
      */
     'blockchainInfo'?: object;
 }
@@ -476,7 +289,7 @@ export interface TransactionResponse {
 export const TransactionResponseAddressTypeEnum = {
     Empty: '',
     Whitelisted: 'WHITELISTED',
-    OneTime: 'ONE_TIME'
+    OneTime: 'ONE_TIME',
 } as const;
 
 export type TransactionResponseAddressTypeEnum = typeof TransactionResponseAddressTypeEnum[keyof typeof TransactionResponseAddressTypeEnum];

@@ -14,14 +14,9 @@
 
 
 
-/**
- * 
- * @export
- * @enum {string}
- */
 
 export const PrefundedSettlementType = {
-    Prefunded: 'PREFUNDED'
+    Prefunded: 'PREFUNDED',
 } as const;
 
 export type PrefundedSettlementType = typeof PrefundedSettlementType[keyof typeof PrefundedSettlementType];

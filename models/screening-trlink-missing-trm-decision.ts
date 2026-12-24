@@ -15,30 +15,29 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { ScreeningTRLinkAmount } from './screening-trlink-amount';
+import type { ScreeningTRLinkAmount } from './screening-trlink-amount';
 // May contain unused imports in some cases
 // @ts-ignore
-import { ScreeningTRLinkMissingTrmRule } from './screening-trlink-missing-trm-rule';
+import type { ScreeningTRLinkMissingTrmRule } from './screening-trlink-missing-trm-rule';
 // May contain unused imports in some cases
 // @ts-ignore
-import { TRLinkMissingTrmActionEnum } from './trlink-missing-trm-action-enum';
+import type { TRLinkMissingTrmActionEnum } from './trlink-missing-trm-action-enum';
 // May contain unused imports in some cases
 // @ts-ignore
-import { TransactionOperationEnum } from './transaction-operation-enum';
+import type { TransactionOperationEnum } from './transaction-operation-enum';
 // May contain unused imports in some cases
 // @ts-ignore
-import { TransferPeerSubTypeEnum } from './transfer-peer-sub-type-enum';
+import type { TransferPeerSubTypeEnum } from './transfer-peer-sub-type-enum';
 // May contain unused imports in some cases
 // @ts-ignore
-import { TransferPeerTypeEnum2 } from './transfer-peer-type-enum2';
+import type { TransferPeerTypeEnum2 } from './transfer-peer-type-enum2';
 // May contain unused imports in some cases
 // @ts-ignore
-import { TravelRuleDirectionEnum } from './travel-rule-direction-enum';
+import type { TravelRuleDirectionEnum } from './travel-rule-direction-enum';
 
 /**
  * @type ScreeningTRLinkMissingTrmDecision
  * Interface for reporting missing TRM screening decisions in ITRLinkResult
- * @export
  */
 export type ScreeningTRLinkMissingTrmDecision = ScreeningTRLinkMissingTrmRule;
 

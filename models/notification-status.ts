@@ -16,15 +16,13 @@
 
 /**
  * The status of the Notification
- * @export
- * @enum {string}
  */
 
 export const NotificationStatus = {
     Completed: 'COMPLETED',
     Failed: 'FAILED',
     InProgress: 'IN_PROGRESS',
-    OnHold: 'ON_HOLD'
+    OnHold: 'ON_HOLD',
 } as const;
 
 export type NotificationStatus = typeof NotificationStatus[keyof typeof NotificationStatus];

@@ -15,63 +15,38 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { TravelRuleValidateDateAndPlaceOfBirth } from './travel-rule-validate-date-and-place-of-birth';
+import type { TravelRuleValidateDateAndPlaceOfBirth } from './travel-rule-validate-date-and-place-of-birth';
 // May contain unused imports in some cases
 // @ts-ignore
-import { TravelRuleValidateGeographicAddress } from './travel-rule-validate-geographic-address';
+import type { TravelRuleValidateGeographicAddress } from './travel-rule-validate-geographic-address';
 // May contain unused imports in some cases
 // @ts-ignore
-import { TravelRuleValidateNationalIdentification } from './travel-rule-validate-national-identification';
+import type { TravelRuleValidateNationalIdentification } from './travel-rule-validate-national-identification';
 // May contain unused imports in some cases
 // @ts-ignore
-import { TravelRuleValidateNaturalPersonNameIdentifier } from './travel-rule-validate-natural-person-name-identifier';
+import type { TravelRuleValidateNaturalPersonNameIdentifier } from './travel-rule-validate-natural-person-name-identifier';
 
-/**
- * 
- * @export
- * @interface TravelRuleValidateNaturalPerson
- */
 export interface TravelRuleValidateNaturalPerson {
     /**
      * An array of structured name identifiers for the natural person, referencing the TravelRuleNaturalPersonNameIdentifier schema.
-     * @type {Array<TravelRuleValidateNaturalPersonNameIdentifier>}
-     * @memberof TravelRuleValidateNaturalPerson
      */
     'name'?: Array<TravelRuleValidateNaturalPersonNameIdentifier>;
     /**
      * An array of geographic addresses associated with the natural person, referencing the TravelRuleGeographicAddress schema.
-     * @type {Array<TravelRuleValidateGeographicAddress>}
-     * @memberof TravelRuleValidateNaturalPerson
      */
     'geographicAddress'?: Array<TravelRuleValidateGeographicAddress>;
-    /**
-     * 
-     * @type {TravelRuleValidateNationalIdentification}
-     * @memberof TravelRuleValidateNaturalPerson
-     */
     'nationalIdentification'?: TravelRuleValidateNationalIdentification;
-    /**
-     * 
-     * @type {TravelRuleValidateDateAndPlaceOfBirth}
-     * @memberof TravelRuleValidateNaturalPerson
-     */
     'dateAndPlaceOfBirth'?: TravelRuleValidateDateAndPlaceOfBirth;
     /**
      * A unique identifier for the customer within the organization\'s context.
-     * @type {string}
-     * @memberof TravelRuleValidateNaturalPerson
      */
     'customerIdentification'?: string;
     /**
      * The ISO-3166 Alpha-2 country code of the natural person\'s residence.
-     * @type {string}
-     * @memberof TravelRuleValidateNaturalPerson
      */
     'countryOfResidence'?: string;
     /**
      * A distinct identifier that uniquely identifies the customer within the organization.
-     * @type {string}
-     * @memberof TravelRuleValidateNaturalPerson
      */
     'customerNumber'?: string;
 }

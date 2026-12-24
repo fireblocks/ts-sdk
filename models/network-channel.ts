@@ -16,21 +16,9 @@
 
 /**
  * Deprecated in the only used reference - NetworkConnectionResponse
- * @export
- * @interface NetworkChannel
  */
 export interface NetworkChannel {
-    /**
-     * 
-     * @type {string}
-     * @memberof NetworkChannel
-     */
     'networkId'?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof NetworkChannel
-     */
     'name'?: string;
 }
 

@@ -22,33 +22,32 @@ import { convertToFireblocksResponse } from "../response/fireblocksResponse";
 import { URL, URLSearchParams } from 'url';
 // Some imports not used depending on template conditions
 // @ts-ignore
-import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction } from '../common';
+import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction, replaceWithSerializableTypeIfNeeded } from '../common';
 import { assertParamExistsAndNotEmpty } from '../utils/validation_utils';
 // @ts-ignore
-import { BASE_PATH, COLLECTION_FORMATS, RequestArgs, BaseAPI, RequiredError, operationServerMap } from '../base';
+import { BASE_PATH, COLLECTION_FORMATS, type RequestArgs, BaseAPI, RequiredError, operationServerMap } from '../base';
 // @ts-ignore
-import { DraftReviewAndValidationResponse } from '../models';
+import type { DraftReviewAndValidationResponse } from '../models';
 // @ts-ignore
-import { ErrorSchema } from '../models';
+import type { ErrorSchema } from '../models';
 // @ts-ignore
-import { PolicyAndValidationResponse } from '../models';
+import type { PolicyAndValidationResponse } from '../models';
 // @ts-ignore
-import { PolicyRuleQuotaRequest } from '../models';
+import type { PolicyRuleQuotaRequest } from '../models';
 // @ts-ignore
-import { PolicyRuleQuotaResponse } from '../models';
+import type { PolicyRuleQuotaResponse } from '../models';
 // @ts-ignore
-import { PolicyType } from '../models';
+import type { PolicyType } from '../models';
 // @ts-ignore
-import { PublishDraftRequest } from '../models';
+import type { PublishDraftRequest } from '../models';
 // @ts-ignore
-import { PublishResult } from '../models';
+import type { PublishResult } from '../models';
 // @ts-ignore
-import { ReadOnlyDraftReviewAndValidationResponse } from '../models';
+import type { ReadOnlyDraftReviewAndValidationResponse } from '../models';
 // @ts-ignore
-import { UpdateDraftRequest } from '../models';
+import type { UpdateDraftRequest } from '../models';
 /**
  * PolicyEditorV2Api - axios parameter creator
- * @export
  */
 export const PolicyEditorV2ApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
@@ -81,8 +80,8 @@ export const PolicyEditorV2ApiAxiosParamCreator = function (configuration?: Conf
                 localVarQueryParameter['policyType'] = policyType;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -121,8 +120,8 @@ export const PolicyEditorV2ApiAxiosParamCreator = function (configuration?: Conf
                 localVarQueryParameter['policyType'] = policyType;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -161,8 +160,8 @@ export const PolicyEditorV2ApiAxiosParamCreator = function (configuration?: Conf
                 localVarQueryParameter['policyType'] = policyType;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -198,14 +197,12 @@ export const PolicyEditorV2ApiAxiosParamCreator = function (configuration?: Conf
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -242,14 +239,12 @@ export const PolicyEditorV2ApiAxiosParamCreator = function (configuration?: Conf
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -286,14 +281,12 @@ export const PolicyEditorV2ApiAxiosParamCreator = function (configuration?: Conf
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -309,7 +302,6 @@ export const PolicyEditorV2ApiAxiosParamCreator = function (configuration?: Conf
 
 /**
  * PolicyEditorV2Api - functional programming interface
- * @export
  */
 export const PolicyEditorV2ApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = PolicyEditorV2ApiAxiosParamCreator(configuration)
@@ -400,7 +392,6 @@ export const PolicyEditorV2ApiFp = function(configuration?: Configuration) {
 
 /**
  * PolicyEditorV2Api - factory interface
- * @export
  */
 export const PolicyEditorV2ApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = PolicyEditorV2ApiFp(configuration)
@@ -470,114 +461,72 @@ export const PolicyEditorV2ApiFactory = function (configuration?: Configuration,
 
 /**
  * Request parameters for getActivePolicy operation in PolicyEditorV2Api.
- * @export
- * @interface PolicyEditorV2ApiGetActivePolicyRequest
  */
 export interface PolicyEditorV2ApiGetActivePolicyRequest {
     /**
      * The policy type(s) to retrieve. Can be a single type or multiple types by repeating the parameter (e.g., ?policyType&#x3D;TRANSFER&amp;policyType&#x3D;MINT).
-     * @type {PolicyType}
-     * @memberof PolicyEditorV2ApiGetActivePolicy
      */
     readonly policyType: PolicyType
 }
 
 /**
  * Request parameters for getDraft operation in PolicyEditorV2Api.
- * @export
- * @interface PolicyEditorV2ApiGetDraftRequest
  */
 export interface PolicyEditorV2ApiGetDraftRequest {
     /**
      * The policy type(s) to retrieve. Can be a single type or multiple types by repeating the parameter (e.g., ?policyType&#x3D;TRANSFER&amp;policyType&#x3D;MINT).
-     * @type {PolicyType}
-     * @memberof PolicyEditorV2ApiGetDraft
      */
     readonly policyType: PolicyType
 }
 
 /**
  * Request parameters for getDraftReadOnly operation in PolicyEditorV2Api.
- * @export
- * @interface PolicyEditorV2ApiGetDraftReadOnlyRequest
  */
 export interface PolicyEditorV2ApiGetDraftReadOnlyRequest {
     /**
      * The policy type(s) to retrieve. Can be a single type or multiple types by repeating the parameter (e.g., ?policyType&#x3D;TRANSFER&amp;policyType&#x3D;MINT).
-     * @type {PolicyType}
-     * @memberof PolicyEditorV2ApiGetDraftReadOnly
      */
     readonly policyType: PolicyType
 }
 
 /**
  * Request parameters for getPolicyRuleQuota operation in PolicyEditorV2Api.
- * @export
- * @interface PolicyEditorV2ApiGetPolicyRuleQuotaRequest
  */
 export interface PolicyEditorV2ApiGetPolicyRuleQuotaRequest {
-    /**
-     * 
-     * @type {PolicyRuleQuotaRequest}
-     * @memberof PolicyEditorV2ApiGetPolicyRuleQuota
-     */
     readonly policyRuleQuotaRequest: PolicyRuleQuotaRequest
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof PolicyEditorV2ApiGetPolicyRuleQuota
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for publishDraft operation in PolicyEditorV2Api.
- * @export
- * @interface PolicyEditorV2ApiPublishDraftRequest
  */
 export interface PolicyEditorV2ApiPublishDraftRequest {
-    /**
-     * 
-     * @type {PublishDraftRequest}
-     * @memberof PolicyEditorV2ApiPublishDraft
-     */
     readonly publishDraftRequest: PublishDraftRequest
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof PolicyEditorV2ApiPublishDraft
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for updateDraft operation in PolicyEditorV2Api.
- * @export
- * @interface PolicyEditorV2ApiUpdateDraftRequest
  */
 export interface PolicyEditorV2ApiUpdateDraftRequest {
-    /**
-     * 
-     * @type {UpdateDraftRequest}
-     * @memberof PolicyEditorV2ApiUpdateDraft
-     */
     readonly updateDraftRequest: UpdateDraftRequest
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof PolicyEditorV2ApiUpdateDraft
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * PolicyEditorV2Api - object-oriented interface
- * @export
- * @class PolicyEditorV2Api
- * @extends {BaseAPI}
  */
 export class PolicyEditorV2Api extends BaseAPI {
     /**
@@ -586,7 +535,6 @@ export class PolicyEditorV2Api extends BaseAPI {
      * @param {PolicyEditorV2ApiGetActivePolicyRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof PolicyEditorV2Api
      */
     public getActivePolicy(requestParameters: PolicyEditorV2ApiGetActivePolicyRequest) {
         return PolicyEditorV2ApiFp(this.configuration).getActivePolicy(requestParameters.policyType).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -598,7 +546,6 @@ export class PolicyEditorV2Api extends BaseAPI {
      * @param {PolicyEditorV2ApiGetDraftRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof PolicyEditorV2Api
      */
     public getDraft(requestParameters: PolicyEditorV2ApiGetDraftRequest) {
         return PolicyEditorV2ApiFp(this.configuration).getDraft(requestParameters.policyType).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -610,7 +557,6 @@ export class PolicyEditorV2Api extends BaseAPI {
      * @param {PolicyEditorV2ApiGetDraftReadOnlyRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof PolicyEditorV2Api
      */
     public getDraftReadOnly(requestParameters: PolicyEditorV2ApiGetDraftReadOnlyRequest) {
         return PolicyEditorV2ApiFp(this.configuration).getDraftReadOnly(requestParameters.policyType).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -622,7 +568,6 @@ export class PolicyEditorV2Api extends BaseAPI {
      * @param {PolicyEditorV2ApiGetPolicyRuleQuotaRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof PolicyEditorV2Api
      */
     public getPolicyRuleQuota(requestParameters: PolicyEditorV2ApiGetPolicyRuleQuotaRequest) {
         return PolicyEditorV2ApiFp(this.configuration).getPolicyRuleQuota(requestParameters.policyRuleQuotaRequest, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -634,7 +579,6 @@ export class PolicyEditorV2Api extends BaseAPI {
      * @param {PolicyEditorV2ApiPublishDraftRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof PolicyEditorV2Api
      */
     public publishDraft(requestParameters: PolicyEditorV2ApiPublishDraftRequest) {
         return PolicyEditorV2ApiFp(this.configuration).publishDraft(requestParameters.publishDraftRequest, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -646,7 +590,6 @@ export class PolicyEditorV2Api extends BaseAPI {
      * @param {PolicyEditorV2ApiUpdateDraftRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof PolicyEditorV2Api
      */
     public updateDraft(requestParameters: PolicyEditorV2ApiUpdateDraftRequest) {
         return PolicyEditorV2ApiFp(this.configuration).updateDraft(requestParameters.updateDraftRequest, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);

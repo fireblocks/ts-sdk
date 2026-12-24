@@ -15,20 +15,19 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { CantonCallCreateCommand } from './canton-call-create-command';
+import type { CantonCallCreateCommand } from './canton-call-create-command';
 // May contain unused imports in some cases
 // @ts-ignore
-import { CantonCallCreateCommandItem } from './canton-call-create-command-item';
+import type { CantonCallCreateCommandItem } from './canton-call-create-command-item';
 // May contain unused imports in some cases
 // @ts-ignore
-import { CantonCallExerciseCommand } from './canton-call-exercise-command';
+import type { CantonCallExerciseCommand } from './canton-call-exercise-command';
 // May contain unused imports in some cases
 // @ts-ignore
-import { CantonCallExerciseCommandItem } from './canton-call-exercise-command-item';
+import type { CantonCallExerciseCommandItem } from './canton-call-exercise-command-item';
 
 /**
  * @type CantonCallJsCommandsCommandsInner
- * @export
  */
 export type CantonCallJsCommandsCommandsInner = CantonCallCreateCommandItem | CantonCallExerciseCommandItem;
 

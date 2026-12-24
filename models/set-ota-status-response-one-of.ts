@@ -14,16 +14,9 @@
 
 
 
-/**
- * 
- * @export
- * @interface SetOtaStatusResponseOneOf
- */
 export interface SetOtaStatusResponseOneOf {
     /**
      * Message indicating the result of the operation for example when no config change is needed
-     * @type {string}
-     * @memberof SetOtaStatusResponseOneOf
      */
     'message'?: string;
 }

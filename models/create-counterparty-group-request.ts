@@ -16,26 +16,18 @@
 
 /**
  * Request body for creating a new counterparty group
- * @export
- * @interface CreateCounterpartyGroupRequest
  */
 export interface CreateCounterpartyGroupRequest {
     /**
      * Human-readable name of the group
-     * @type {string}
-     * @memberof CreateCounterpartyGroupRequest
      */
     'name': string;
     /**
      * List of jurisdiction codes to associate with the group
-     * @type {Array<string>}
-     * @memberof CreateCounterpartyGroupRequest
      */
     'jurisdictionCodes': Array<string>;
     /**
      * Optional description of the group
-     * @type {string}
-     * @memberof CreateCounterpartyGroupRequest
      */
     'description'?: string;
 }

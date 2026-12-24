@@ -16,12 +16,10 @@
 
 /**
  * Order type for quote orders
- * @export
- * @enum {string}
  */
 
 export const QuoteExecutionTypeEnum = {
-    Quote: 'QUOTE'
+    Quote: 'QUOTE',
 } as const;
 
 export type QuoteExecutionTypeEnum = typeof QuoteExecutionTypeEnum[keyof typeof QuoteExecutionTypeEnum];

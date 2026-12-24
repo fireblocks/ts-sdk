@@ -15,48 +15,31 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { CollectionTokenMetadataAttributeDto } from './collection-token-metadata-attribute-dto';
+import type { CollectionTokenMetadataAttributeDto } from './collection-token-metadata-attribute-dto';
 
-/**
- * 
- * @export
- * @interface CollectionTokenMetadataDto
- */
 export interface CollectionTokenMetadataDto {
     /**
      * Token\'s name
-     * @type {string}
-     * @memberof CollectionTokenMetadataDto
      */
     'name': string;
     /**
      * Token\'s description
-     * @type {string}
-     * @memberof CollectionTokenMetadataDto
      */
     'description': string;
     /**
      * Token\'s image URL
-     * @type {string}
-     * @memberof CollectionTokenMetadataDto
      */
     'image'?: string;
     /**
      * Token\'s animation URL
-     * @type {string}
-     * @memberof CollectionTokenMetadataDto
      */
     'animation_url'?: string;
     /**
      * Token\'s external URL
-     * @type {string}
-     * @memberof CollectionTokenMetadataDto
      */
     'external_url'?: string;
     /**
      * Token\'s metadata attributes
-     * @type {Array<CollectionTokenMetadataAttributeDto>}
-     * @memberof CollectionTokenMetadataDto
      */
     'attributes'?: Array<CollectionTokenMetadataAttributeDto>;
 }

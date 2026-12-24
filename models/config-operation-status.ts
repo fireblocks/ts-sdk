@@ -14,17 +14,12 @@
 
 
 
-/**
- * 
- * @export
- * @enum {string}
- */
 
 export const ConfigOperationStatus = {
     Pending: 'PENDING',
     ValidationInProgress: 'VALIDATION_IN_PROGRESS',
     ReadyForExecution: 'READY_FOR_EXECUTION',
-    ValidationFailed: 'VALIDATION_FAILED'
+    ValidationFailed: 'VALIDATION_FAILED',
 } as const;
 
 export type ConfigOperationStatus = typeof ConfigOperationStatus[keyof typeof ConfigOperationStatus];

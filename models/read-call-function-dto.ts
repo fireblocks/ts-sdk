@@ -15,19 +15,9 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { ReadCallFunctionDtoAbiFunction } from './read-call-function-dto-abi-function';
+import type { ReadCallFunctionDtoAbiFunction } from './read-call-function-dto-abi-function';
 
-/**
- * 
- * @export
- * @interface ReadCallFunctionDto
- */
 export interface ReadCallFunctionDto {
-    /**
-     * 
-     * @type {ReadCallFunctionDtoAbiFunction}
-     * @memberof ReadCallFunctionDto
-     */
     'abiFunction': ReadCallFunctionDtoAbiFunction;
 }
 

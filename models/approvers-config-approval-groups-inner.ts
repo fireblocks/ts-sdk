@@ -15,34 +15,17 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { PolicyGroupIds } from './policy-group-ids';
+import type { PolicyGroupIds } from './policy-group-ids';
 // May contain unused imports in some cases
 // @ts-ignore
-import { PolicyUserIds } from './policy-user-ids';
+import type { PolicyUserIds } from './policy-user-ids';
 
-/**
- * 
- * @export
- * @interface ApproversConfigApprovalGroupsInner
- */
 export interface ApproversConfigApprovalGroupsInner {
     /**
      * Approval threshold
-     * @type {number}
-     * @memberof ApproversConfigApprovalGroupsInner
      */
     'threshold': number;
-    /**
-     * 
-     * @type {PolicyUserIds}
-     * @memberof ApproversConfigApprovalGroupsInner
-     */
     'users'?: PolicyUserIds;
-    /**
-     * 
-     * @type {PolicyGroupIds}
-     * @memberof ApproversConfigApprovalGroupsInner
-     */
     'groups'?: PolicyGroupIds;
 }
 

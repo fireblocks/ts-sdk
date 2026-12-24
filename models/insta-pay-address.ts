@@ -15,30 +15,16 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { AccountHolderDetails } from './account-holder-details';
+import type { AccountHolderDetails } from './account-holder-details';
 
-/**
- * 
- * @export
- * @interface InstaPayAddress
- */
 export interface InstaPayAddress {
-    /**
-     * 
-     * @type {AccountHolderDetails}
-     * @memberof InstaPayAddress
-     */
     'accountHolder': AccountHolderDetails;
     /**
      * Name of the recipient\'s bank or wallet (e.g. BDO, BPI, GCash, Maya)
-     * @type {string}
-     * @memberof InstaPayAddress
      */
     'bankName': string;
     /**
      * Recipient bank account or wallet number
-     * @type {string}
-     * @memberof InstaPayAddress
      */
     'accountNumber': string;
 }

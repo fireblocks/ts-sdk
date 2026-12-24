@@ -16,14 +16,12 @@
 
 /**
  * The type of the data to decode.
- * @export
- * @enum {string}
  */
 
 export const ContractDataDecodeDataType = {
     Error: 'ERROR',
     Log: 'LOG',
-    Function: 'FUNCTION'
+    Function: 'FUNCTION',
 } as const;
 
 export type ContractDataDecodeDataType = typeof ContractDataDecodeDataType[keyof typeof ContractDataDecodeDataType];

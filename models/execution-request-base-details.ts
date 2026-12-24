@@ -15,52 +15,26 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { Side } from './side';
+import type { Side } from './side';
 // May contain unused imports in some cases
 // @ts-ignore
-import { TransferRail } from './transfer-rail';
+import type { TransferRail } from './transfer-rail';
 
-/**
- * 
- * @export
- * @interface ExecutionRequestBaseDetails
- */
 export interface ExecutionRequestBaseDetails {
-    /**
-     * 
-     * @type {Side}
-     * @memberof ExecutionRequestBaseDetails
-     */
     'side': Side;
     /**
      * Amount in baseAssetId. BUY = base amount to receive; SELL = base amount to sell.
-     * @type {string}
-     * @memberof ExecutionRequestBaseDetails
      */
     'baseAmount': string;
     /**
      * The asset you receive on BUY / give on SELL.
-     * @type {string}
-     * @memberof ExecutionRequestBaseDetails
      */
     'baseAssetId': string;
     /**
      * Counter asset used to pay/receive
-     * @type {string}
-     * @memberof ExecutionRequestBaseDetails
      */
     'quoteAssetId': string;
-    /**
-     * 
-     * @type {TransferRail}
-     * @memberof ExecutionRequestBaseDetails
-     */
     'baseAssetRail'?: TransferRail;
-    /**
-     * 
-     * @type {TransferRail}
-     * @memberof ExecutionRequestBaseDetails
-     */
     'quoteAssetRail'?: TransferRail;
 }
 

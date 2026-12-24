@@ -15,19 +15,12 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { ActiveContractsFiltersByParty } from './active-contracts-filters-by-party';
+import type { ActiveContractsFiltersByParty } from './active-contracts-filters-by-party';
 
 /**
  * Canton\'s `eventFormat`. `filtersForAnyParty` and `verbose` are not supported. `filtersByParty` must hold exactly one key.
- * @export
- * @interface ActiveContractsEventFormat
  */
 export interface ActiveContractsEventFormat {
-    /**
-     * 
-     * @type {ActiveContractsFiltersByParty}
-     * @memberof ActiveContractsEventFormat
-     */
     'filtersByParty': ActiveContractsFiltersByParty;
 }
 

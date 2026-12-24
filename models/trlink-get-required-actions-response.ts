@@ -15,18 +15,14 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { TRLinkRequiredAction } from './trlink-required-action';
+import type { TRLinkRequiredAction } from './trlink-required-action';
 
 /**
  * Response containing the list of required actions for a TRM
- * @export
- * @interface TRLinkGetRequiredActionsResponse
  */
 export interface TRLinkGetRequiredActionsResponse {
     /**
      * List of required actions for the TRM
-     * @type {Array<TRLinkRequiredAction>}
-     * @memberof TRLinkGetRequiredActionsResponse
      */
     'actions': Array<TRLinkRequiredAction>;
 }

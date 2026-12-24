@@ -15,13 +15,8 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { AuditLogData } from './audit-log-data';
+import type { AuditLogData } from './audit-log-data';
 
-/**
- * 
- * @export
- * @interface AuditLogsData
- */
 export interface AuditLogsData extends Array<AuditLogData> {
 }
 

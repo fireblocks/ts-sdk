@@ -15,30 +15,19 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { SmartTransferTicket } from './smart-transfer-ticket';
+import type { SmartTransferTicket } from './smart-transfer-ticket';
 
-/**
- * 
- * @export
- * @interface SmartTransferTicketFilteredResponse
- */
 export interface SmartTransferTicketFilteredResponse {
     /**
      * Result message
-     * @type {string}
-     * @memberof SmartTransferTicketFilteredResponse
      */
     'message': string | null;
     /**
      * Unique id of next filtered result
-     * @type {string}
-     * @memberof SmartTransferTicketFilteredResponse
      */
     'after': string;
     /**
      * Result that match given query criteria
-     * @type {Array<SmartTransferTicket>}
-     * @memberof SmartTransferTicketFilteredResponse
      */
     'data': Array<SmartTransferTicket>;
 }

@@ -15,27 +15,26 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { ActiveContractsInterfaceFilter } from './active-contracts-interface-filter';
+import type { ActiveContractsInterfaceFilter } from './active-contracts-interface-filter';
 // May contain unused imports in some cases
 // @ts-ignore
-import { ActiveContractsInterfaceFilterBody } from './active-contracts-interface-filter-body';
+import type { ActiveContractsInterfaceFilterBody } from './active-contracts-interface-filter-body';
 // May contain unused imports in some cases
 // @ts-ignore
-import { ActiveContractsTemplateFilter } from './active-contracts-template-filter';
+import type { ActiveContractsTemplateFilter } from './active-contracts-template-filter';
 // May contain unused imports in some cases
 // @ts-ignore
-import { ActiveContractsTemplateFilterBody } from './active-contracts-template-filter-body';
+import type { ActiveContractsTemplateFilterBody } from './active-contracts-template-filter-body';
 // May contain unused imports in some cases
 // @ts-ignore
-import { ActiveContractsWildcardFilter } from './active-contracts-wildcard-filter';
+import type { ActiveContractsWildcardFilter } from './active-contracts-wildcard-filter';
 // May contain unused imports in some cases
 // @ts-ignore
-import { ActiveContractsWildcardFilterBody } from './active-contracts-wildcard-filter-body';
+import type { ActiveContractsWildcardFilterBody } from './active-contracts-wildcard-filter-body';
 
 /**
  * @type ActiveContractsCumulativeFilterIdentifierFilter
  * Exactly one of a template, an interface or a wildcard filter.
- * @export
  */
 export type ActiveContractsCumulativeFilterIdentifierFilter = ActiveContractsInterfaceFilter | ActiveContractsTemplateFilter | ActiveContractsWildcardFilter;
 

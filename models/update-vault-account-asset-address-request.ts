@@ -14,16 +14,9 @@
 
 
 
-/**
- * 
- * @export
- * @interface UpdateVaultAccountAssetAddressRequest
- */
 export interface UpdateVaultAccountAssetAddressRequest {
     /**
      * The address description
-     * @type {string}
-     * @memberof UpdateVaultAccountAssetAddressRequest
      */
     'description'?: string;
 }

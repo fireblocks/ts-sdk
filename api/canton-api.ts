@@ -22,27 +22,26 @@ import { convertToFireblocksResponse } from "../response/fireblocksResponse";
 import { URL, URLSearchParams } from 'url';
 // Some imports not used depending on template conditions
 // @ts-ignore
-import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction } from '../common';
+import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction, replaceWithSerializableTypeIfNeeded } from '../common';
 import { assertParamExistsAndNotEmpty } from '../utils/validation_utils';
 // @ts-ignore
-import { BASE_PATH, COLLECTION_FORMATS, RequestArgs, BaseAPI, RequiredError, operationServerMap } from '../base';
+import { BASE_PATH, COLLECTION_FORMATS, type RequestArgs, BaseAPI, RequiredError, operationServerMap } from '../base';
 // @ts-ignore
-import { ActiveContractsRequest } from '../models';
+import type { ActiveContractsRequest } from '../models';
 // @ts-ignore
-import { ActiveContractsResponse } from '../models';
+import type { ActiveContractsResponse } from '../models';
 // @ts-ignore
-import { CallAccepted } from '../models';
+import type { CallAccepted } from '../models';
 // @ts-ignore
-import { CantonCall } from '../models';
+import type { CantonCall } from '../models';
 // @ts-ignore
-import { ErrorSchema } from '../models';
+import type { ErrorSchema } from '../models';
 // @ts-ignore
-import { OfferResponse } from '../models';
+import type { OfferResponse } from '../models';
 // @ts-ignore
-import { OfferResponseAccepted } from '../models';
+import type { OfferResponseAccepted } from '../models';
 /**
  * CantonApi - axios parameter creator
- * @export
  */
 export const CantonApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
@@ -72,14 +71,12 @@ export const CantonApiAxiosParamCreator = function (configuration?: Configuratio
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -116,14 +113,12 @@ export const CantonApiAxiosParamCreator = function (configuration?: Configuratio
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -147,7 +142,7 @@ export const CantonApiAxiosParamCreator = function (configuration?: Configuratio
             assertParamExists('respondToCantonOffer', 'offerResponse', offerResponse)
             assertParamExistsAndNotEmpty('respondToCantonOffer', 'offerId', offerId)
             const localVarPath = `/operations/canton/offers/{offerId}/responses`
-                .replace(`{${"offerId"}}`, encodeURIComponent(String(offerId)));
+                .replace('{offerId}', encodeURIComponent(String(offerId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -163,14 +158,12 @@ export const CantonApiAxiosParamCreator = function (configuration?: Configuratio
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -186,7 +179,6 @@ export const CantonApiAxiosParamCreator = function (configuration?: Configuratio
 
 /**
  * CantonApi - functional programming interface
- * @export
  */
 export const CantonApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = CantonApiAxiosParamCreator(configuration)
@@ -239,7 +231,6 @@ export const CantonApiFp = function(configuration?: Configuration) {
 
 /**
  * CantonApi - factory interface
- * @export
  */
 export const CantonApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = CantonApiFp(configuration)
@@ -279,79 +270,47 @@ export const CantonApiFactory = function (configuration?: Configuration, basePat
 
 /**
  * Request parameters for createCantonCall operation in CantonApi.
- * @export
- * @interface CantonApiCreateCantonCallRequest
  */
 export interface CantonApiCreateCantonCallRequest {
-    /**
-     * 
-     * @type {CantonCall}
-     * @memberof CantonApiCreateCantonCall
-     */
     readonly cantonCall: CantonCall
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof CantonApiCreateCantonCall
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for getCantonActiveContracts operation in CantonApi.
- * @export
- * @interface CantonApiGetCantonActiveContractsRequest
  */
 export interface CantonApiGetCantonActiveContractsRequest {
-    /**
-     * 
-     * @type {ActiveContractsRequest}
-     * @memberof CantonApiGetCantonActiveContracts
-     */
     readonly activeContractsRequest: ActiveContractsRequest
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof CantonApiGetCantonActiveContracts
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for respondToCantonOffer operation in CantonApi.
- * @export
- * @interface CantonApiRespondToCantonOfferRequest
  */
 export interface CantonApiRespondToCantonOfferRequest {
-    /**
-     * 
-     * @type {OfferResponse}
-     * @memberof CantonApiRespondToCantonOffer
-     */
     readonly offerResponse: OfferResponse
 
     /**
      * The Fireblocks transaction id of the incoming offer being answered.
-     * @type {string}
-     * @memberof CantonApiRespondToCantonOffer
      */
     readonly offerId: string
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof CantonApiRespondToCantonOffer
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * CantonApi - object-oriented interface
- * @export
- * @class CantonApi
- * @extends {BaseAPI}
  */
 export class CantonApi extends BaseAPI {
     /**
@@ -360,7 +319,6 @@ export class CantonApi extends BaseAPI {
      * @param {CantonApiCreateCantonCallRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof CantonApi
      */
     public createCantonCall(requestParameters: CantonApiCreateCantonCallRequest) {
         return CantonApiFp(this.configuration).createCantonCall(requestParameters.cantonCall, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -372,7 +330,6 @@ export class CantonApi extends BaseAPI {
      * @param {CantonApiGetCantonActiveContractsRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof CantonApi
      */
     public getCantonActiveContracts(requestParameters: CantonApiGetCantonActiveContractsRequest) {
         return CantonApiFp(this.configuration).getCantonActiveContracts(requestParameters.activeContractsRequest, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -384,7 +341,6 @@ export class CantonApi extends BaseAPI {
      * @param {CantonApiRespondToCantonOfferRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof CantonApi
      */
     public respondToCantonOffer(requestParameters: CantonApiRespondToCantonOfferRequest) {
         return CantonApiFp(this.configuration).respondToCantonOffer(requestParameters.offerResponse, requestParameters.offerId, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);

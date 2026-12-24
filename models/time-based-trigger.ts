@@ -16,26 +16,18 @@
 
 /**
  * The schedule for this deposit automation.
- * @export
- * @interface TimeBasedTrigger
  */
 export interface TimeBasedTrigger {
     /**
      * How often the deposit runs, in units of intervalUnit.
-     * @type {number}
-     * @memberof TimeBasedTrigger
      */
     'intervalValue': number;
     /**
      * The unit for intervalValue.
-     * @type {string}
-     * @memberof TimeBasedTrigger
      */
     'intervalUnit': TimeBasedTriggerIntervalUnitEnum;
     /**
      * Minimum USDC balance required before a deposit runs. Set to \"0\" to sweep the full available balance every time, with no minimum.
-     * @type {string}
-     * @memberof TimeBasedTrigger
      */
     'balanceThreshold': string;
 }
@@ -43,7 +35,7 @@ export interface TimeBasedTrigger {
 export const TimeBasedTriggerIntervalUnitEnum = {
     Minutes: 'MINUTES',
     Hours: 'HOURS',
-    Days: 'DAYS'
+    Days: 'DAYS',
 } as const;
 
 export type TimeBasedTriggerIntervalUnitEnum = typeof TimeBasedTriggerIntervalUnitEnum[keyof typeof TimeBasedTriggerIntervalUnitEnum];

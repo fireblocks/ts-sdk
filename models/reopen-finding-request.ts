@@ -16,26 +16,20 @@
 
 /**
  * Request to reopen a FSPM finding.
- * @export
- * @interface ReopenFindingRequest
  */
 export interface ReopenFindingRequest {
     /**
      * Marks the finding as open again.
-     * @type {string}
-     * @memberof ReopenFindingRequest
      */
     'status': ReopenFindingRequestStatusEnum;
     /**
      * Ignored when reopening a finding.
-     * @type {string}
-     * @memberof ReopenFindingRequest
      */
     'statusUpdatedReason'?: string;
 }
 
 export const ReopenFindingRequestStatusEnum = {
-    Open: 'OPEN'
+    Open: 'OPEN',
 } as const;
 
 export type ReopenFindingRequestStatusEnum = typeof ReopenFindingRequestStatusEnum[keyof typeof ReopenFindingRequestStatusEnum];

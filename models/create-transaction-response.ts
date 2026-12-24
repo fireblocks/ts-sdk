@@ -15,31 +15,17 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { SystemMessageInfo } from './system-message-info';
+import type { SystemMessageInfo } from './system-message-info';
 
-/**
- * 
- * @export
- * @interface CreateTransactionResponse
- */
 export interface CreateTransactionResponse {
     /**
      * The ID of the transaction.
-     * @type {string}
-     * @memberof CreateTransactionResponse
      */
     'id'?: string;
     /**
      * The primary status of the transaction. For details, see [Primary transaction statuses.] (https://developers.fireblocks.com/reference/primary-transaction-statuses)
-     * @type {string}
-     * @memberof CreateTransactionResponse
      */
     'status'?: string;
-    /**
-     * 
-     * @type {Array<SystemMessageInfo>}
-     * @memberof CreateTransactionResponse
-     */
     'systemMessages'?: Array<SystemMessageInfo>;
 }
 

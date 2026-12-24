@@ -14,22 +14,13 @@
 
 
 
-/**
- * 
- * @export
- * @interface AssetInternalServerErrorResponse
- */
 export interface AssetInternalServerErrorResponse {
     /**
      * Internal server error code
-     * @type {string}
-     * @memberof AssetInternalServerErrorResponse
      */
     'message': string;
     /**
      * Error code
-     * @type {number}
-     * @memberof AssetInternalServerErrorResponse
      */
     'code': number;
 }

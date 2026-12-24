@@ -15,54 +15,37 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { QuorumApprovalState } from './quorum-approval-state';
+import type { QuorumApprovalState } from './quorum-approval-state';
 
 /**
  * The flattened shape used when the request has a single sub-request with a single tier, which is the common case. The threshold and approval count sit directly on the quorum object instead of inside `rulesets`.
- * @export
- * @interface SimpleQuorum
  */
 export interface SimpleQuorum {
     /**
      * Discriminator identifying the flattened single-tier shape.
-     * @type {string}
-     * @memberof SimpleQuorum
      */
     'type': SimpleQuorumTypeEnum;
     /**
      * Number of approvals this request requires.
-     * @type {number}
-     * @memberof SimpleQuorum
      */
     'threshold': number;
     /**
      * Approvals collected so far toward `threshold`.
-     * @type {number}
-     * @memberof SimpleQuorum
      */
     'currentApprovalCount': number;
-    /**
-     * 
-     * @type {QuorumApprovalState}
-     * @memberof SimpleQuorum
-     */
     'status': QuorumApprovalState;
     /**
      * Present only when this request additionally requires the workspace owner\'s approval. `false` means the owner has not approved yet, which is why `status` can remain `PENDING` even once `currentApprovalCount` reaches `threshold`. Absent when no owner approval is required.
-     * @type {boolean}
-     * @memberof SimpleQuorum
      */
     'isMandatoryOwnerApproved'?: boolean;
     /**
      * Indexes into the top-level `users` array identifying the users who may approve. Returned only for `quorumStatusMode=FULL`; omitted otherwise.
-     * @type {Array<number>}
-     * @memberof SimpleQuorum
      */
     'members'?: Array<number>;
 }
 
 export const SimpleQuorumTypeEnum = {
-    Simple: 'SIMPLE'
+    Simple: 'SIMPLE',
 } as const;
 
 export type SimpleQuorumTypeEnum = typeof SimpleQuorumTypeEnum[keyof typeof SimpleQuorumTypeEnum];

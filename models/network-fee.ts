@@ -14,40 +14,16 @@
 
 
 
-/**
- * 
- * @export
- * @interface NetworkFee
- */
 export interface NetworkFee {
-    /**
-     * 
-     * @type {string}
-     * @memberof NetworkFee
-     */
     'feePerByte'?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof NetworkFee
-     */
     'gasPrice'?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof NetworkFee
-     */
     'networkFee'?: string;
     /**
      * (optional) Base Fee according to EIP-1559 (ETH assets)
-     * @type {string}
-     * @memberof NetworkFee
      */
     'baseFee'?: string;
     /**
      * (optional) Priority Fee according to EIP-1559 (ETH assets)
-     * @type {string}
-     * @memberof NetworkFee
      */
     'priorityFee'?: string;
 }

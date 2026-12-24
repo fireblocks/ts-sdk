@@ -14,11 +14,6 @@
 
 
 
-/**
- * 
- * @export
- * @enum {string}
- */
 
 export const ExecutionOperationStatus = {
     Pending: 'PENDING',
@@ -32,7 +27,7 @@ export const ExecutionOperationStatus = {
     ExecutionRequested: 'EXECUTION_REQUESTED',
     ExecutionInProgress: 'EXECUTION_IN_PROGRESS',
     ExecutionCompleted: 'EXECUTION_COMPLETED',
-    ExecutionFailed: 'EXECUTION_FAILED'
+    ExecutionFailed: 'EXECUTION_FAILED',
 } as const;
 
 export type ExecutionOperationStatus = typeof ExecutionOperationStatus[keyof typeof ExecutionOperationStatus];

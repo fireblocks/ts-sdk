@@ -14,22 +14,13 @@
 
 
 
-/**
- * 
- * @export
- * @interface SmartTransferBadRequestResponse
- */
 export interface SmartTransferBadRequestResponse {
     /**
      * Bad request error message
-     * @type {string}
-     * @memberof SmartTransferBadRequestResponse
      */
     'message': string;
     /**
      * Bad request error code
-     * @type {string}
-     * @memberof SmartTransferBadRequestResponse
      */
     'code': string;
 }

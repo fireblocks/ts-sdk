@@ -15,55 +15,33 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { ByorkTimeoutRange } from './byork-timeout-range';
+import type { ByorkTimeoutRange } from './byork-timeout-range';
 
 /**
  * BYORK Light configuration for the tenant: wait-for-response timeouts, active flag, provider, last update time, and allowed timeout ranges for validation.
- * @export
- * @interface ByorkConfigResponse
  */
 export interface ByorkConfigResponse {
     /**
      * Timeout in seconds for incoming BYORK wait-for-response
-     * @type {number}
-     * @memberof ByorkConfigResponse
      */
     'incomingTimeoutSeconds'?: number;
     /**
      * Timeout in seconds for outgoing BYORK wait-for-response
-     * @type {number}
-     * @memberof ByorkConfigResponse
      */
     'outgoingTimeoutSeconds'?: number;
     /**
      * Whether BYORK Light is active for the tenant
-     * @type {boolean}
-     * @memberof ByorkConfigResponse
      */
     'active'?: boolean;
     /**
      * Provider identifier
-     * @type {string}
-     * @memberof ByorkConfigResponse
      */
     'provider'?: string;
     /**
      * Last update timestamp of the configuration
-     * @type {string}
-     * @memberof ByorkConfigResponse
      */
     'lastUpdate'?: string;
-    /**
-     * 
-     * @type {ByorkTimeoutRange}
-     * @memberof ByorkConfigResponse
-     */
     'timeoutRangeIncoming'?: ByorkTimeoutRange;
-    /**
-     * 
-     * @type {ByorkTimeoutRange}
-     * @memberof ByorkConfigResponse
-     */
     'timeoutRangeOutgoing'?: ByorkTimeoutRange;
 }
 

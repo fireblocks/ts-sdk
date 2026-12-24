@@ -16,14 +16,10 @@
 
 /**
  * Result of adding vault account ids to the workspace opt-out list for the address registry.
- * @export
- * @interface AddressRegistryAddVaultOptOutsResponse
  */
 export interface AddressRegistryAddVaultOptOutsResponse {
     /**
      * Number of vault ids from the request that were processed. An empty `vaultAccountIds` list is rejected with HTTP 400, not a 200 with zero.
-     * @type {number}
-     * @memberof AddressRegistryAddVaultOptOutsResponse
      */
     'acceptedCount': number;
 }

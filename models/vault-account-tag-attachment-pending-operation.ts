@@ -15,36 +15,20 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { TagAttachmentOperationAction } from './tag-attachment-operation-action';
+import type { TagAttachmentOperationAction } from './tag-attachment-operation-action';
 
-/**
- * 
- * @export
- * @interface VaultAccountTagAttachmentPendingOperation
- */
 export interface VaultAccountTagAttachmentPendingOperation {
     /**
      * The ID of the vault account
-     * @type {string}
-     * @memberof VaultAccountTagAttachmentPendingOperation
      */
     'vaultAccountId': string;
     /**
      * Tag ID
-     * @type {string}
-     * @memberof VaultAccountTagAttachmentPendingOperation
      */
     'tagId': string;
-    /**
-     * 
-     * @type {TagAttachmentOperationAction}
-     * @memberof VaultAccountTagAttachmentPendingOperation
-     */
     'action': TagAttachmentOperationAction;
     /**
      * Pending approval request ID
-     * @type {string}
-     * @memberof VaultAccountTagAttachmentPendingOperation
      */
     'approvalRequestId': string;
 }

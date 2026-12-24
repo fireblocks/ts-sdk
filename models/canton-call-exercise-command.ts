@@ -16,32 +16,22 @@
 
 /**
  * Exercise a choice on an existing contract.
- * @export
- * @interface CantonCallExerciseCommand
  */
 export interface CantonCallExerciseCommand {
     /**
      * The template or interface of the contract.
-     * @type {string}
-     * @memberof CantonCallExerciseCommand
      */
     'templateId': string;
     /**
      * The contract to exercise on.
-     * @type {string}
-     * @memberof CantonCallExerciseCommand
      */
     'contractId': string;
     /**
      * The choice name.
-     * @type {string}
-     * @memberof CantonCallExerciseCommand
      */
     'choice': string;
     /**
      * The choice argument, forwarded to the ledger as sent. Any JSON value.
-     * @type {any}
-     * @memberof CantonCallExerciseCommand
      */
     'choiceArgument': any;
 }

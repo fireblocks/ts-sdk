@@ -16,20 +16,14 @@
 
 /**
  * Basic external wallet request with address information
- * @export
- * @interface BasicAddressRequest
  */
 export interface BasicAddressRequest {
     /**
      * The wallet\'s address (or xpub) of the external wallet
-     * @type {string}
-     * @memberof BasicAddressRequest
      */
     'address': string;
     /**
      * For XRP wallets, the destination tag; for EOS/XLM, the memo; for the fiat providers (BLINC by BCB Group), the Bank Transfer Description
-     * @type {string}
-     * @memberof BasicAddressRequest
      */
     'tag'?: string;
 }

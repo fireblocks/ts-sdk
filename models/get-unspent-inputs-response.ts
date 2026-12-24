@@ -15,13 +15,8 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { UnspentInputsResponse } from './unspent-inputs-response';
+import type { UnspentInputsResponse } from './unspent-inputs-response';
 
-/**
- * 
- * @export
- * @interface GetUnspentInputsResponse
- */
 export interface GetUnspentInputsResponse extends Array<UnspentInputsResponse> {
 }
 

@@ -15,79 +15,48 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { TRLinkPreScreeningRule } from './trlink-pre-screening-rule';
+import type { TRLinkPreScreeningRule } from './trlink-pre-screening-rule';
 // May contain unused imports in some cases
 // @ts-ignore
-import { TRLinkProviderResult } from './trlink-provider-result';
+import type { TRLinkProviderResult } from './trlink-provider-result';
 // May contain unused imports in some cases
 // @ts-ignore
-import { TRLinkRegistrationStatus } from './trlink-registration-status';
+import type { TRLinkRegistrationStatus } from './trlink-registration-status';
 
 /**
  * TRLink registration result containing status and metadata
- * @export
- * @interface TRLinkRegistrationResult
  */
 export interface TRLinkRegistrationResult {
-    /**
-     * 
-     * @type {TRLinkRegistrationStatus}
-     * @memberof TRLinkRegistrationResult
-     */
     'status': TRLinkRegistrationStatus;
     /**
      * Unix timestamp of the registration
-     * @type {number}
-     * @memberof TRLinkRegistrationResult
      */
     'timestamp': number;
     /**
      * The TRLink provider name
-     * @type {string}
-     * @memberof TRLinkRegistrationResult
      */
     'provider'?: string;
     /**
      * Whether the registration was successful
-     * @type {boolean}
-     * @memberof TRLinkRegistrationResult
      */
     'success'?: boolean;
     /**
      * Destination record identifier
-     * @type {string}
-     * @memberof TRLinkRegistrationResult
      */
     'destRecordId'?: string;
     /**
      * Travel rule message identifier for linking
-     * @type {string}
-     * @memberof TRLinkRegistrationResult
      */
     'travelRuleMessageId'?: string;
     /**
      * Customer integration identifier
-     * @type {string}
-     * @memberof TRLinkRegistrationResult
      */
     'customerIntegrationId'?: string;
     /**
      * Customer short name
-     * @type {string}
-     * @memberof TRLinkRegistrationResult
      */
     'customerShortName'?: string;
-    /**
-     * 
-     * @type {TRLinkProviderResult}
-     * @memberof TRLinkRegistrationResult
-     */
     'result'?: TRLinkProviderResult;
-    /**
-     * 
-     * @type {TRLinkPreScreeningRule}
-     * @memberof TRLinkRegistrationResult
-     */
     'matchedPrescreeningRule'?: TRLinkPreScreeningRule;
 }
 

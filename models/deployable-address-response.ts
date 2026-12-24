@@ -16,14 +16,10 @@
 
 /**
  * Response DTO containing a deployable address
- * @export
- * @interface DeployableAddressResponse
  */
 export interface DeployableAddressResponse {
     /**
      * The deployable address
-     * @type {string}
-     * @memberof DeployableAddressResponse
      */
     'address': string;
 }

@@ -22,19 +22,18 @@ import { convertToFireblocksResponse } from "../response/fireblocksResponse";
 import { URL, URLSearchParams } from 'url';
 // Some imports not used depending on template conditions
 // @ts-ignore
-import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction } from '../common';
+import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction, replaceWithSerializableTypeIfNeeded } from '../common';
 import { assertParamExistsAndNotEmpty } from '../utils/validation_utils';
 // @ts-ignore
-import { BASE_PATH, COLLECTION_FORMATS, RequestArgs, BaseAPI, RequiredError, operationServerMap } from '../base';
+import { BASE_PATH, COLLECTION_FORMATS, type RequestArgs, BaseAPI, RequiredError, operationServerMap } from '../base';
 // @ts-ignore
-import { CreateTempoTransferRequest } from '../models';
+import type { CreateTempoTransferRequest } from '../models';
 // @ts-ignore
-import { CreateTempoTransferResponse } from '../models';
+import type { CreateTempoTransferResponse } from '../models';
 // @ts-ignore
-import { ErrorSchema } from '../models';
+import type { ErrorSchema } from '../models';
 /**
  * TempoApi - axios parameter creator
- * @export
  */
 export const TempoApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
@@ -64,14 +63,12 @@ export const TempoApiAxiosParamCreator = function (configuration?: Configuration
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -87,7 +84,6 @@ export const TempoApiAxiosParamCreator = function (configuration?: Configuration
 
 /**
  * TempoApi - functional programming interface
- * @export
  */
 export const TempoApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = TempoApiAxiosParamCreator(configuration)
@@ -111,7 +107,6 @@ export const TempoApiFp = function(configuration?: Configuration) {
 
 /**
  * TempoApi - factory interface
- * @export
  */
 export const TempoApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = TempoApiFp(configuration)
@@ -131,30 +126,18 @@ export const TempoApiFactory = function (configuration?: Configuration, basePath
 
 /**
  * Request parameters for createTempoTransfer operation in TempoApi.
- * @export
- * @interface TempoApiCreateTempoTransferRequest
  */
 export interface TempoApiCreateTempoTransferRequest {
-    /**
-     * 
-     * @type {CreateTempoTransferRequest}
-     * @memberof TempoApiCreateTempoTransfer
-     */
     readonly createTempoTransferRequest: CreateTempoTransferRequest
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof TempoApiCreateTempoTransfer
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * TempoApi - object-oriented interface
- * @export
- * @class TempoApi
- * @extends {BaseAPI}
  */
 export class TempoApi extends BaseAPI {
     /**
@@ -163,7 +146,6 @@ export class TempoApi extends BaseAPI {
      * @param {TempoApiCreateTempoTransferRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof TempoApi
      */
     public createTempoTransfer(requestParameters: TempoApiCreateTempoTransferRequest) {
         return TempoApiFp(this.configuration).createTempoTransfer(requestParameters.createTempoTransferRequest, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);

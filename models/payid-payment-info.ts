@@ -16,78 +16,58 @@
 
 /**
  * PayID payment information for Australian dollar transfers
- * @export
- * @interface PayidPaymentInfo
  */
 export interface PayidPaymentInfo {
     /**
      * The payment rail type for PayID transfers
-     * @type {string}
-     * @memberof PayidPaymentInfo
      */
     'rail': PayidPaymentInfoRailEnum;
     /**
      * The addressing system used for PayID transfers
-     * @type {string}
-     * @memberof PayidPaymentInfo
      */
     'addressingSystem': PayidPaymentInfoAddressingSystemEnum;
     /**
      * The given name (first name) of the account holder
-     * @type {string}
-     * @memberof PayidPaymentInfo
      */
     'accountHolderGivenName': string;
     /**
      * The surname (last name) of the account holder
-     * @type {string}
-     * @memberof PayidPaymentInfo
      */
     'accountHolderSurname': string;
     /**
      * The country for the transfer (ISO 3166-1 alpha-2 code)
-     * @type {string}
-     * @memberof PayidPaymentInfo
      */
     'country': string;
     /**
      * The PayID identifier (email, phone, ABN, or organization ID)
-     * @type {string}
-     * @memberof PayidPaymentInfo
      */
     'value': string;
     /**
      * The type of PayID being used
-     * @type {string}
-     * @memberof PayidPaymentInfo
      */
     'type': PayidPaymentInfoTypeEnum;
     /**
      * Bank State Branch (BSB) number (6 digits, format XXX-XXX)
-     * @type {string}
-     * @memberof PayidPaymentInfo
      */
     'bsb': string;
     /**
      * Australian bank account number
-     * @type {string}
-     * @memberof PayidPaymentInfo
      */
     'accountNumber': string;
 }
 
 export const PayidPaymentInfoRailEnum = {
-    Payid: 'PAYID'
+    Payid: 'PAYID',
 } as const;
 
 export type PayidPaymentInfoRailEnum = typeof PayidPaymentInfoRailEnum[keyof typeof PayidPaymentInfoRailEnum];
 export const PayidPaymentInfoAddressingSystemEnum = {
-    Payid: 'PAYID'
+    Payid: 'PAYID',
 } as const;
 
 export type PayidPaymentInfoAddressingSystemEnum = typeof PayidPaymentInfoAddressingSystemEnum[keyof typeof PayidPaymentInfoAddressingSystemEnum];
 export const PayidPaymentInfoTypeEnum = {
-    Email: 'EMAIL'
+    Email: 'EMAIL',
 } as const;
 
 export type PayidPaymentInfoTypeEnum = typeof PayidPaymentInfoTypeEnum[keyof typeof PayidPaymentInfoTypeEnum];

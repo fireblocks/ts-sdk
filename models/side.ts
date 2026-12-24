@@ -16,13 +16,11 @@
 
 /**
  * BUY: receive base / pay quote; SELL: give base / receive quote.
- * @export
- * @enum {string}
  */
 
 export const Side = {
     Buy: 'BUY',
-    Sell: 'SELL'
+    Sell: 'SELL',
 } as const;
 
 export type Side = typeof Side[keyof typeof Side];

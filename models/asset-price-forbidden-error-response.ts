@@ -14,22 +14,13 @@
 
 
 
-/**
- * 
- * @export
- * @interface AssetPriceForbiddenErrorResponse
- */
 export interface AssetPriceForbiddenErrorResponse {
     /**
      * Forbidden error message
-     * @type {string}
-     * @memberof AssetPriceForbiddenErrorResponse
      */
     'message': string;
     /**
      * Error code
-     * @type {number}
-     * @memberof AssetPriceForbiddenErrorResponse
      */
     'code': number;
 }

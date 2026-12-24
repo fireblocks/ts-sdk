@@ -14,35 +14,10 @@
 
 
 
-/**
- * 
- * @export
- * @interface Transaction
- */
 export interface Transaction {
-    /**
-     * 
-     * @type {string}
-     * @memberof Transaction
-     */
     'id': string;
-    /**
-     * 
-     * @type {string}
-     * @memberof Transaction
-     */
     'state': TransactionStateEnum;
-    /**
-     * 
-     * @type {number}
-     * @memberof Transaction
-     */
     'timestamp'?: number;
-    /**
-     * 
-     * @type {string}
-     * @memberof Transaction
-     */
     'instructionId'?: string;
 }
 
@@ -65,7 +40,7 @@ export const TransactionStateEnum = {
     Rejected: 'REJECTED',
     Blocked: 'BLOCKED',
     Failed: 'FAILED',
-    Timeout: 'TIMEOUT'
+    Timeout: 'TIMEOUT',
 } as const;
 
 export type TransactionStateEnum = typeof TransactionStateEnum[keyof typeof TransactionStateEnum];

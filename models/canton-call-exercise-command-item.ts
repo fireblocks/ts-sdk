@@ -15,19 +15,12 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { CantonCallExerciseCommand } from './canton-call-exercise-command';
+import type { CantonCallExerciseCommand } from './canton-call-exercise-command';
 
 /**
  * A command that exercises a choice. The key is the Canton command name.
- * @export
- * @interface CantonCallExerciseCommandItem
  */
 export interface CantonCallExerciseCommandItem {
-    /**
-     * 
-     * @type {CantonCallExerciseCommand}
-     * @memberof CantonCallExerciseCommandItem
-     */
     'ExerciseCommand': CantonCallExerciseCommand;
 }
 

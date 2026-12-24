@@ -15,30 +15,15 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { MobileMoneyAddress } from './mobile-money-address';
+import type { MobileMoneyAddress } from './mobile-money-address';
 
-/**
- * 
- * @export
- * @interface MobileMoneyDestination
- */
 export interface MobileMoneyDestination {
-    /**
-     * 
-     * @type {string}
-     * @memberof MobileMoneyDestination
-     */
     'type': MobileMoneyDestinationTypeEnum;
-    /**
-     * 
-     * @type {MobileMoneyAddress}
-     * @memberof MobileMoneyDestination
-     */
     'address': MobileMoneyAddress;
 }
 
 export const MobileMoneyDestinationTypeEnum = {
-    MobileMoney: 'MOBILE_MONEY'
+    MobileMoney: 'MOBILE_MONEY',
 } as const;
 
 export type MobileMoneyDestinationTypeEnum = typeof MobileMoneyDestinationTypeEnum[keyof typeof MobileMoneyDestinationTypeEnum];

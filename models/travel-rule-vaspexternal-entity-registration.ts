@@ -16,26 +16,18 @@
 
 /**
  * The registration state of the VASP as reported by an external registry.
- * @export
- * @interface TravelRuleVASPExternalEntityRegistration
  */
 export interface TravelRuleVASPExternalEntityRegistration {
     /**
      * The registration status at the external registry, for example `ISSUED`, `LAPSED` or `RETIRED`. The value set is defined by the registry, not by Fireblocks.
-     * @type {string}
-     * @memberof TravelRuleVASPExternalEntityRegistration
      */
     'status'?: string | null;
     /**
      * The date the registration is next due for renewal at the external registry.
-     * @type {string}
-     * @memberof TravelRuleVASPExternalEntityRegistration
      */
     'nextRenewalDate'?: string | null;
     /**
      * The level to which the registry has corroborated the entity data, for example `FULLY_CORROBORATED`. The value set is defined by the registry, not by Fireblocks.
-     * @type {string}
-     * @memberof TravelRuleVASPExternalEntityRegistration
      */
     'corroborationLevel'?: string | null;
 }

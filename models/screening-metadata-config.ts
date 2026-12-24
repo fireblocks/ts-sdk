@@ -16,74 +16,41 @@
 
 /**
  * Screening metadata configuration
- * @export
- * @interface ScreeningMetadataConfig
  */
 export interface ScreeningMetadataConfig {
     /**
      * Direction of transaction
-     * @type {string}
-     * @memberof ScreeningMetadataConfig
      */
     'direction'?: ScreeningMetadataConfigDirectionEnum;
     /**
      * Screening provider
-     * @type {string}
-     * @memberof ScreeningMetadataConfig
      */
     'provider'?: ScreeningMetadataConfigProviderEnum | null;
     /**
      * Risk rating threshold
-     * @type {string}
-     * @memberof ScreeningMetadataConfig
      */
     'riskRating'?: ScreeningMetadataConfigRiskRatingEnum;
     /**
      * Risk score threshold
-     * @type {string}
-     * @memberof ScreeningMetadataConfig
      */
     'riskScore'?: string;
     /**
      * Exposure type
-     * @type {string}
-     * @memberof ScreeningMetadataConfig
      */
     'exposureType'?: ScreeningMetadataConfigExposureTypeEnum;
-    /**
-     * 
-     * @type {Array<string>}
-     * @memberof ScreeningMetadataConfig
-     */
     'category'?: Array<string>;
-    /**
-     * 
-     * @type {Array<string>}
-     * @memberof ScreeningMetadataConfig
-     */
     'name'?: Array<string>;
-    /**
-     * 
-     * @type {Array<string>}
-     * @memberof ScreeningMetadataConfig
-     */
     'categoryId'?: Array<string>;
     /**
      * Transaction status
-     * @type {string}
-     * @memberof ScreeningMetadataConfig
      */
     'status'?: ScreeningMetadataConfigStatusEnum;
     /**
      * Source address
-     * @type {string}
-     * @memberof ScreeningMetadataConfig
      */
     'sourceAddress'?: string;
     /**
      * Destination address
-     * @type {string}
-     * @memberof ScreeningMetadataConfig
      */
     'destAddress'?: string;
 }
@@ -91,7 +58,7 @@ export interface ScreeningMetadataConfig {
 export const ScreeningMetadataConfigDirectionEnum = {
     Inbound: 'INBOUND',
     Outbound: 'OUTBOUND',
-    Any: 'ANY'
+    Any: 'ANY',
 } as const;
 
 export type ScreeningMetadataConfigDirectionEnum = typeof ScreeningMetadataConfigDirectionEnum[keyof typeof ScreeningMetadataConfigDirectionEnum];
@@ -100,7 +67,7 @@ export const ScreeningMetadataConfigProviderEnum = {
     ChainalysisV2: 'CHAINALYSIS_V2',
     Elliptic: 'ELLIPTIC',
     EllipticHolistic: 'ELLIPTIC_HOLISTIC',
-    Notabene: 'NOTABENE'
+    Notabene: 'NOTABENE',
 } as const;
 
 export type ScreeningMetadataConfigProviderEnum = typeof ScreeningMetadataConfigProviderEnum[keyof typeof ScreeningMetadataConfigProviderEnum];
@@ -109,14 +76,14 @@ export const ScreeningMetadataConfigRiskRatingEnum = {
     Medium: 'MEDIUM',
     High: 'HIGH',
     Severe: 'SEVERE',
-    Any: 'ANY'
+    Any: 'ANY',
 } as const;
 
 export type ScreeningMetadataConfigRiskRatingEnum = typeof ScreeningMetadataConfigRiskRatingEnum[keyof typeof ScreeningMetadataConfigRiskRatingEnum];
 export const ScreeningMetadataConfigExposureTypeEnum = {
     Direct: 'DIRECT',
     Indirect: 'INDIRECT',
-    Any: 'ANY'
+    Any: 'ANY',
 } as const;
 
 export type ScreeningMetadataConfigExposureTypeEnum = typeof ScreeningMetadataConfigExposureTypeEnum[keyof typeof ScreeningMetadataConfigExposureTypeEnum];
@@ -126,7 +93,7 @@ export const ScreeningMetadataConfigStatusEnum = {
     Rejected: 'REJECTED',
     Failed: 'FAILED',
     Canceled: 'CANCELED',
-    BlockingTimeExpired: 'BLOCKING_TIME_EXPIRED'
+    BlockingTimeExpired: 'BLOCKING_TIME_EXPIRED',
 } as const;
 
 export type ScreeningMetadataConfigStatusEnum = typeof ScreeningMetadataConfigStatusEnum[keyof typeof ScreeningMetadataConfigStatusEnum];

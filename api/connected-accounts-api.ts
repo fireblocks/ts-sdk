@@ -22,47 +22,46 @@ import { convertToFireblocksResponse } from "../response/fireblocksResponse";
 import { URL, URLSearchParams } from 'url';
 // Some imports not used depending on template conditions
 // @ts-ignore
-import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction } from '../common';
+import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction, replaceWithSerializableTypeIfNeeded } from '../common';
 import { assertParamExistsAndNotEmpty } from '../utils/validation_utils';
 // @ts-ignore
-import { BASE_PATH, COLLECTION_FORMATS, RequestArgs, BaseAPI, RequiredError, operationServerMap } from '../base';
+import { BASE_PATH, COLLECTION_FORMATS, type RequestArgs, BaseAPI, RequiredError, operationServerMap } from '../base';
 // @ts-ignore
-import { AddConnectedAccountRequest } from '../models';
+import type { AddConnectedAccountRequest } from '../models';
 // @ts-ignore
-import { AddConnectedAccountResponse } from '../models';
+import type { AddConnectedAccountResponse } from '../models';
 // @ts-ignore
-import { AllowlistEntryResponse } from '../models';
+import type { AllowlistEntryResponse } from '../models';
 // @ts-ignore
-import { AllowlistEntryStatus } from '../models';
+import type { AllowlistEntryStatus } from '../models';
 // @ts-ignore
-import { AllowlistResponse } from '../models';
+import type { AllowlistResponse } from '../models';
 // @ts-ignore
-import { ConnectedAccountBalancesResponse } from '../models';
+import type { ConnectedAccountBalancesResponse } from '../models';
 // @ts-ignore
-import { ConnectedAccountErrorResponse } from '../models';
+import type { ConnectedAccountErrorResponse } from '../models';
 // @ts-ignore
-import { ConnectedAccountRateResponse } from '../models';
+import type { ConnectedAccountRateResponse } from '../models';
 // @ts-ignore
-import { ConnectedAccountTradingPairsResponse } from '../models';
+import type { ConnectedAccountTradingPairsResponse } from '../models';
 // @ts-ignore
-import { ConnectedAccountsResponse } from '../models';
+import type { ConnectedAccountsResponse } from '../models';
 // @ts-ignore
-import { ConnectedSingleAccountResponse } from '../models';
+import type { ConnectedSingleAccountResponse } from '../models';
 // @ts-ignore
-import { ErrorSchema } from '../models';
+import type { ErrorSchema } from '../models';
 // @ts-ignore
-import { GetConnectedAccountsCredentialsPublicKeyResponse } from '../models';
+import type { GetConnectedAccountsCredentialsPublicKeyResponse } from '../models';
 // @ts-ignore
-import { RenameConnectedAccountRequest } from '../models';
+import type { RenameConnectedAccountRequest } from '../models';
 // @ts-ignore
-import { RenameConnectedAccountResponse } from '../models';
+import type { RenameConnectedAccountResponse } from '../models';
 // @ts-ignore
-import { UpdateConnectedAccountCredentialsRequest } from '../models';
+import type { UpdateConnectedAccountCredentialsRequest } from '../models';
 // @ts-ignore
-import { UpdateConnectedAccountCredentialsResponse } from '../models';
+import type { UpdateConnectedAccountCredentialsResponse } from '../models';
 /**
  * ConnectedAccountsApi - axios parameter creator
- * @export
  */
 export const ConnectedAccountsApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
@@ -92,14 +91,12 @@ export const ConnectedAccountsApiAxiosParamCreator = function (configuration?: C
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -120,7 +117,7 @@ export const ConnectedAccountsApiAxiosParamCreator = function (configuration?: C
         disconnectConnectedAccount: async (accountId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             assertParamExistsAndNotEmpty('disconnectConnectedAccount', 'accountId', accountId)
             const localVarPath = `/connected_accounts/{accountId}`
-                .replace(`{${"accountId"}}`, encodeURIComponent(String(accountId)));
+                .replace('{accountId}', encodeURIComponent(String(accountId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -136,8 +133,8 @@ export const ConnectedAccountsApiAxiosParamCreator = function (configuration?: C
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -157,7 +154,7 @@ export const ConnectedAccountsApiAxiosParamCreator = function (configuration?: C
         getConnectedAccount: async (accountId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             assertParamExistsAndNotEmpty('getConnectedAccount', 'accountId', accountId)
             const localVarPath = `/connected_accounts/{accountId}`
-                .replace(`{${"accountId"}}`, encodeURIComponent(String(accountId)));
+                .replace('{accountId}', encodeURIComponent(String(accountId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -173,8 +170,8 @@ export const ConnectedAccountsApiAxiosParamCreator = function (configuration?: C
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -201,7 +198,7 @@ export const ConnectedAccountsApiAxiosParamCreator = function (configuration?: C
         getConnectedAccountAllowlist: async (accountId: string, status?: AllowlistEntryStatus, assetId?: string, networkId?: string, address?: string, pageCursor?: string, pageSize?: number, order?: GetConnectedAccountAllowlistOrderEnum, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             assertParamExistsAndNotEmpty('getConnectedAccountAllowlist', 'accountId', accountId)
             const localVarPath = `/connected_accounts/{accountId}/allowlist`
-                .replace(`{${"accountId"}}`, encodeURIComponent(String(accountId)));
+                .replace('{accountId}', encodeURIComponent(String(accountId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -245,8 +242,8 @@ export const ConnectedAccountsApiAxiosParamCreator = function (configuration?: C
                 localVarQueryParameter['order'] = order;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -268,8 +265,8 @@ export const ConnectedAccountsApiAxiosParamCreator = function (configuration?: C
             assertParamExistsAndNotEmpty('getConnectedAccountAllowlistEntry', 'accountId', accountId)
             assertParamExistsAndNotEmpty('getConnectedAccountAllowlistEntry', 'allowlistId', allowlistId)
             const localVarPath = `/connected_accounts/{accountId}/allowlist/{allowlistId}`
-                .replace(`{${"accountId"}}`, encodeURIComponent(String(accountId)))
-                .replace(`{${"allowlistId"}}`, encodeURIComponent(String(allowlistId)));
+                .replace('{accountId}', encodeURIComponent(String(accountId)))
+                .replace('{allowlistId}', encodeURIComponent(String(allowlistId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -285,8 +282,8 @@ export const ConnectedAccountsApiAxiosParamCreator = function (configuration?: C
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -308,7 +305,7 @@ export const ConnectedAccountsApiAxiosParamCreator = function (configuration?: C
         getConnectedAccountBalances: async (accountId: string, pageSize?: number, pageCursor?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             assertParamExistsAndNotEmpty('getConnectedAccountBalances', 'accountId', accountId)
             const localVarPath = `/connected_accounts/{accountId}/balances`
-                .replace(`{${"accountId"}}`, encodeURIComponent(String(accountId)));
+                .replace('{accountId}', encodeURIComponent(String(accountId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -332,8 +329,8 @@ export const ConnectedAccountsApiAxiosParamCreator = function (configuration?: C
                 localVarQueryParameter['pageCursor'] = pageCursor;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -357,7 +354,7 @@ export const ConnectedAccountsApiAxiosParamCreator = function (configuration?: C
             assertParamExistsAndNotEmpty('getConnectedAccountRates', 'baseAssetId', baseAssetId)
             assertParamExistsAndNotEmpty('getConnectedAccountRates', 'quoteAssetId', quoteAssetId)
             const localVarPath = `/connected_accounts/{accountId}/rates`
-                .replace(`{${"accountId"}}`, encodeURIComponent(String(accountId)));
+                .replace('{accountId}', encodeURIComponent(String(accountId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -381,8 +378,8 @@ export const ConnectedAccountsApiAxiosParamCreator = function (configuration?: C
                 localVarQueryParameter['quoteAssetId'] = quoteAssetId;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -404,7 +401,7 @@ export const ConnectedAccountsApiAxiosParamCreator = function (configuration?: C
         getConnectedAccountTradingPairs: async (accountId: string, pageSize?: number, pageCursor?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             assertParamExistsAndNotEmpty('getConnectedAccountTradingPairs', 'accountId', accountId)
             const localVarPath = `/connected_accounts/{accountId}/manifest/capabilities/trading/pairs`
-                .replace(`{${"accountId"}}`, encodeURIComponent(String(accountId)));
+                .replace('{accountId}', encodeURIComponent(String(accountId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -428,8 +425,8 @@ export const ConnectedAccountsApiAxiosParamCreator = function (configuration?: C
                 localVarQueryParameter['pageCursor'] = pageCursor;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -477,8 +474,8 @@ export const ConnectedAccountsApiAxiosParamCreator = function (configuration?: C
                 localVarQueryParameter['pageCursor'] = pageCursor;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -511,8 +508,8 @@ export const ConnectedAccountsApiAxiosParamCreator = function (configuration?: C
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -535,7 +532,7 @@ export const ConnectedAccountsApiAxiosParamCreator = function (configuration?: C
             assertParamExists('renameConnectedAccount', 'renameConnectedAccountRequest', renameConnectedAccountRequest)
             assertParamExistsAndNotEmpty('renameConnectedAccount', 'accountId', accountId)
             const localVarPath = `/connected_accounts/{accountId}/rename`
-                .replace(`{${"accountId"}}`, encodeURIComponent(String(accountId)));
+                .replace('{accountId}', encodeURIComponent(String(accountId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -551,14 +548,12 @@ export const ConnectedAccountsApiAxiosParamCreator = function (configuration?: C
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -580,7 +575,7 @@ export const ConnectedAccountsApiAxiosParamCreator = function (configuration?: C
         syncConnectedAccountAllowlist: async (accountId: string, idempotencyKey?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             assertParamExistsAndNotEmpty('syncConnectedAccountAllowlist', 'accountId', accountId)
             const localVarPath = `/connected_accounts/{accountId}/allowlist/sync`
-                .replace(`{${"accountId"}}`, encodeURIComponent(String(accountId)));
+                .replace('{accountId}', encodeURIComponent(String(accountId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -596,12 +591,11 @@ export const ConnectedAccountsApiAxiosParamCreator = function (configuration?: C
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -624,7 +618,7 @@ export const ConnectedAccountsApiAxiosParamCreator = function (configuration?: C
             assertParamExists('updateConnectedAccountCredentials', 'updateConnectedAccountCredentialsRequest', updateConnectedAccountCredentialsRequest)
             assertParamExistsAndNotEmpty('updateConnectedAccountCredentials', 'accountId', accountId)
             const localVarPath = `/connected_accounts/{accountId}/credentials`
-                .replace(`{${"accountId"}}`, encodeURIComponent(String(accountId)));
+                .replace('{accountId}', encodeURIComponent(String(accountId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -640,14 +634,12 @@ export const ConnectedAccountsApiAxiosParamCreator = function (configuration?: C
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -663,7 +655,6 @@ export const ConnectedAccountsApiAxiosParamCreator = function (configuration?: C
 
 /**
  * ConnectedAccountsApi - functional programming interface
- * @export
  */
 export const ConnectedAccountsApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = ConnectedAccountsApiAxiosParamCreator(configuration)
@@ -863,7 +854,6 @@ export const ConnectedAccountsApiFp = function(configuration?: Configuration) {
 
 /**
  * ConnectedAccountsApi - factory interface
- * @export
  */
 export const ConnectedAccountsApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = ConnectedAccountsApiFp(configuration)
@@ -1002,331 +992,227 @@ export const ConnectedAccountsApiFactory = function (configuration?: Configurati
 
 /**
  * Request parameters for addConnectedAccount operation in ConnectedAccountsApi.
- * @export
- * @interface ConnectedAccountsApiAddConnectedAccountRequest
  */
 export interface ConnectedAccountsApiAddConnectedAccountRequest {
-    /**
-     * 
-     * @type {AddConnectedAccountRequest}
-     * @memberof ConnectedAccountsApiAddConnectedAccount
-     */
     readonly addConnectedAccountRequest: AddConnectedAccountRequest
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof ConnectedAccountsApiAddConnectedAccount
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for disconnectConnectedAccount operation in ConnectedAccountsApi.
- * @export
- * @interface ConnectedAccountsApiDisconnectConnectedAccountRequest
  */
 export interface ConnectedAccountsApiDisconnectConnectedAccountRequest {
     /**
      * The ID of the account to disconnect.
-     * @type {string}
-     * @memberof ConnectedAccountsApiDisconnectConnectedAccount
      */
     readonly accountId: string
 }
 
 /**
  * Request parameters for getConnectedAccount operation in ConnectedAccountsApi.
- * @export
- * @interface ConnectedAccountsApiGetConnectedAccountRequest
  */
 export interface ConnectedAccountsApiGetConnectedAccountRequest {
     /**
      * The ID of the account to fetch.
-     * @type {string}
-     * @memberof ConnectedAccountsApiGetConnectedAccount
      */
     readonly accountId: string
 }
 
 /**
  * Request parameters for getConnectedAccountAllowlist operation in ConnectedAccountsApi.
- * @export
- * @interface ConnectedAccountsApiGetConnectedAccountAllowlistRequest
  */
 export interface ConnectedAccountsApiGetConnectedAccountAllowlistRequest {
     /**
      * The connected account identifier
-     * @type {string}
-     * @memberof ConnectedAccountsApiGetConnectedAccountAllowlist
      */
     readonly accountId: string
 
     /**
      * Filter by allowlist entry status
-     * @type {AllowlistEntryStatus}
-     * @memberof ConnectedAccountsApiGetConnectedAccountAllowlist
      */
     readonly status?: AllowlistEntryStatus
 
     /**
      * Filter by Fireblocks asset ID.  See [List assets](https://developers.fireblocks.com/reference/listassets) for the canonical list of Fireblocks asset IDs. 
-     * @type {string}
-     * @memberof ConnectedAccountsApiGetConnectedAccountAllowlist
      */
     readonly assetId?: string
 
     /**
      * Filter by Fireblocks network ID.  See [List blockchains](https://developers.fireblocks.com/reference/listblockchains) for the canonical list of Fireblocks blockchain identifiers. 
-     * @type {string}
-     * @memberof ConnectedAccountsApiGetConnectedAccountAllowlist
      */
     readonly networkId?: string
 
     /**
      * Filter by specific address
-     * @type {string}
-     * @memberof ConnectedAccountsApiGetConnectedAccountAllowlist
      */
     readonly address?: string
 
     /**
      * Pagination cursor for next page
-     * @type {string}
-     * @memberof ConnectedAccountsApiGetConnectedAccountAllowlist
      */
     readonly pageCursor?: string
 
     /**
      * Maximum number of entries to return
-     * @type {number}
-     * @memberof ConnectedAccountsApiGetConnectedAccountAllowlist
      */
     readonly pageSize?: number
 
     /**
      * Sort order (ASC or DESC).
-     * @type {'ASC' | 'DESC'}
-     * @memberof ConnectedAccountsApiGetConnectedAccountAllowlist
      */
     readonly order?: GetConnectedAccountAllowlistOrderEnum
 }
 
 /**
  * Request parameters for getConnectedAccountAllowlistEntry operation in ConnectedAccountsApi.
- * @export
- * @interface ConnectedAccountsApiGetConnectedAccountAllowlistEntryRequest
  */
 export interface ConnectedAccountsApiGetConnectedAccountAllowlistEntryRequest {
     /**
      * The connected account identifier
-     * @type {string}
-     * @memberof ConnectedAccountsApiGetConnectedAccountAllowlistEntry
      */
     readonly accountId: string
 
     /**
      * The Fireblocks allowlist entry identifier
-     * @type {string}
-     * @memberof ConnectedAccountsApiGetConnectedAccountAllowlistEntry
      */
     readonly allowlistId: string
 }
 
 /**
  * Request parameters for getConnectedAccountBalances operation in ConnectedAccountsApi.
- * @export
- * @interface ConnectedAccountsApiGetConnectedAccountBalancesRequest
  */
 export interface ConnectedAccountsApiGetConnectedAccountBalancesRequest {
     /**
      * The ID of the account to fetch balances for.
-     * @type {string}
-     * @memberof ConnectedAccountsApiGetConnectedAccountBalances
      */
     readonly accountId: string
 
     /**
      * Page size for pagination.
-     * @type {number}
-     * @memberof ConnectedAccountsApiGetConnectedAccountBalances
      */
     readonly pageSize?: number
 
     /**
      * Page cursor for pagination.
-     * @type {string}
-     * @memberof ConnectedAccountsApiGetConnectedAccountBalances
      */
     readonly pageCursor?: string
 }
 
 /**
  * Request parameters for getConnectedAccountRates operation in ConnectedAccountsApi.
- * @export
- * @interface ConnectedAccountsApiGetConnectedAccountRatesRequest
  */
 export interface ConnectedAccountsApiGetConnectedAccountRatesRequest {
     /**
      * The ID of the account to fetch rates for.
-     * @type {string}
-     * @memberof ConnectedAccountsApiGetConnectedAccountRates
      */
     readonly accountId: string
 
     /**
      * The ID of the asset to fetch rates for.
-     * @type {string}
-     * @memberof ConnectedAccountsApiGetConnectedAccountRates
      */
     readonly baseAssetId: string
 
     /**
      * The ID of the asset to get the rates nominally.
-     * @type {string}
-     * @memberof ConnectedAccountsApiGetConnectedAccountRates
      */
     readonly quoteAssetId: string
 }
 
 /**
  * Request parameters for getConnectedAccountTradingPairs operation in ConnectedAccountsApi.
- * @export
- * @interface ConnectedAccountsApiGetConnectedAccountTradingPairsRequest
  */
 export interface ConnectedAccountsApiGetConnectedAccountTradingPairsRequest {
     /**
      * The ID of the account to fetch supported pairs for.
-     * @type {string}
-     * @memberof ConnectedAccountsApiGetConnectedAccountTradingPairs
      */
     readonly accountId: string
 
     /**
      * Page size for pagination.
-     * @type {number}
-     * @memberof ConnectedAccountsApiGetConnectedAccountTradingPairs
      */
     readonly pageSize?: number
 
     /**
      * Page cursor for pagination.
-     * @type {string}
-     * @memberof ConnectedAccountsApiGetConnectedAccountTradingPairs
      */
     readonly pageCursor?: string
 }
 
 /**
  * Request parameters for getConnectedAccounts operation in ConnectedAccountsApi.
- * @export
- * @interface ConnectedAccountsApiGetConnectedAccountsRequest
  */
 export interface ConnectedAccountsApiGetConnectedAccountsRequest {
     /**
      * Whether to include only main accounts in the response.
-     * @type {boolean}
-     * @memberof ConnectedAccountsApiGetConnectedAccounts
      */
     readonly mainAccounts?: boolean
 
     /**
      * Page size for pagination.
-     * @type {number}
-     * @memberof ConnectedAccountsApiGetConnectedAccounts
      */
     readonly pageSize?: number
 
     /**
      * Page cursor for pagination.
-     * @type {string}
-     * @memberof ConnectedAccountsApiGetConnectedAccounts
      */
     readonly pageCursor?: string
 }
 
 /**
  * Request parameters for renameConnectedAccount operation in ConnectedAccountsApi.
- * @export
- * @interface ConnectedAccountsApiRenameConnectedAccountRequest
  */
 export interface ConnectedAccountsApiRenameConnectedAccountRequest {
-    /**
-     * 
-     * @type {RenameConnectedAccountRequest}
-     * @memberof ConnectedAccountsApiRenameConnectedAccount
-     */
     readonly renameConnectedAccountRequest: RenameConnectedAccountRequest
 
     /**
      * The unique identifier of the connected account
-     * @type {string}
-     * @memberof ConnectedAccountsApiRenameConnectedAccount
      */
     readonly accountId: string
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof ConnectedAccountsApiRenameConnectedAccount
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for syncConnectedAccountAllowlist operation in ConnectedAccountsApi.
- * @export
- * @interface ConnectedAccountsApiSyncConnectedAccountAllowlistRequest
  */
 export interface ConnectedAccountsApiSyncConnectedAccountAllowlistRequest {
     /**
      * The connected account identifier
-     * @type {string}
-     * @memberof ConnectedAccountsApiSyncConnectedAccountAllowlist
      */
     readonly accountId: string
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof ConnectedAccountsApiSyncConnectedAccountAllowlist
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for updateConnectedAccountCredentials operation in ConnectedAccountsApi.
- * @export
- * @interface ConnectedAccountsApiUpdateConnectedAccountCredentialsRequest
  */
 export interface ConnectedAccountsApiUpdateConnectedAccountCredentialsRequest {
-    /**
-     * 
-     * @type {UpdateConnectedAccountCredentialsRequest}
-     * @memberof ConnectedAccountsApiUpdateConnectedAccountCredentials
-     */
     readonly updateConnectedAccountCredentialsRequest: UpdateConnectedAccountCredentialsRequest
 
     /**
      * The unique identifier of the connected account whose API key credentials are being replaced.
-     * @type {string}
-     * @memberof ConnectedAccountsApiUpdateConnectedAccountCredentials
      */
     readonly accountId: string
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof ConnectedAccountsApiUpdateConnectedAccountCredentials
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * ConnectedAccountsApi - object-oriented interface
- * @export
- * @class ConnectedAccountsApi
- * @extends {BaseAPI}
  */
 export class ConnectedAccountsApi extends BaseAPI {
     /**
@@ -1335,7 +1221,6 @@ export class ConnectedAccountsApi extends BaseAPI {
      * @param {ConnectedAccountsApiAddConnectedAccountRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof ConnectedAccountsApi
      */
     public addConnectedAccount(requestParameters: ConnectedAccountsApiAddConnectedAccountRequest) {
         return ConnectedAccountsApiFp(this.configuration).addConnectedAccount(requestParameters.addConnectedAccountRequest, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -1347,7 +1232,6 @@ export class ConnectedAccountsApi extends BaseAPI {
      * @param {ConnectedAccountsApiDisconnectConnectedAccountRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof ConnectedAccountsApi
      */
     public disconnectConnectedAccount(requestParameters: ConnectedAccountsApiDisconnectConnectedAccountRequest) {
         return ConnectedAccountsApiFp(this.configuration).disconnectConnectedAccount(requestParameters.accountId).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -1359,7 +1243,6 @@ export class ConnectedAccountsApi extends BaseAPI {
      * @param {ConnectedAccountsApiGetConnectedAccountRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof ConnectedAccountsApi
      */
     public getConnectedAccount(requestParameters: ConnectedAccountsApiGetConnectedAccountRequest) {
         return ConnectedAccountsApiFp(this.configuration).getConnectedAccount(requestParameters.accountId).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -1371,7 +1254,6 @@ export class ConnectedAccountsApi extends BaseAPI {
      * @param {ConnectedAccountsApiGetConnectedAccountAllowlistRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof ConnectedAccountsApi
      */
     public getConnectedAccountAllowlist(requestParameters: ConnectedAccountsApiGetConnectedAccountAllowlistRequest) {
         return ConnectedAccountsApiFp(this.configuration).getConnectedAccountAllowlist(requestParameters.accountId, requestParameters.status, requestParameters.assetId, requestParameters.networkId, requestParameters.address, requestParameters.pageCursor, requestParameters.pageSize, requestParameters.order).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -1383,7 +1265,6 @@ export class ConnectedAccountsApi extends BaseAPI {
      * @param {ConnectedAccountsApiGetConnectedAccountAllowlistEntryRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof ConnectedAccountsApi
      */
     public getConnectedAccountAllowlistEntry(requestParameters: ConnectedAccountsApiGetConnectedAccountAllowlistEntryRequest) {
         return ConnectedAccountsApiFp(this.configuration).getConnectedAccountAllowlistEntry(requestParameters.accountId, requestParameters.allowlistId).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -1395,7 +1276,6 @@ export class ConnectedAccountsApi extends BaseAPI {
      * @param {ConnectedAccountsApiGetConnectedAccountBalancesRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof ConnectedAccountsApi
      */
     public getConnectedAccountBalances(requestParameters: ConnectedAccountsApiGetConnectedAccountBalancesRequest) {
         return ConnectedAccountsApiFp(this.configuration).getConnectedAccountBalances(requestParameters.accountId, requestParameters.pageSize, requestParameters.pageCursor).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -1407,7 +1287,6 @@ export class ConnectedAccountsApi extends BaseAPI {
      * @param {ConnectedAccountsApiGetConnectedAccountRatesRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof ConnectedAccountsApi
      */
     public getConnectedAccountRates(requestParameters: ConnectedAccountsApiGetConnectedAccountRatesRequest) {
         return ConnectedAccountsApiFp(this.configuration).getConnectedAccountRates(requestParameters.accountId, requestParameters.baseAssetId, requestParameters.quoteAssetId).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -1419,7 +1298,6 @@ export class ConnectedAccountsApi extends BaseAPI {
      * @param {ConnectedAccountsApiGetConnectedAccountTradingPairsRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof ConnectedAccountsApi
      */
     public getConnectedAccountTradingPairs(requestParameters: ConnectedAccountsApiGetConnectedAccountTradingPairsRequest) {
         return ConnectedAccountsApiFp(this.configuration).getConnectedAccountTradingPairs(requestParameters.accountId, requestParameters.pageSize, requestParameters.pageCursor).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -1431,7 +1309,6 @@ export class ConnectedAccountsApi extends BaseAPI {
      * @param {ConnectedAccountsApiGetConnectedAccountsRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof ConnectedAccountsApi
      */
     public getConnectedAccounts(requestParameters: ConnectedAccountsApiGetConnectedAccountsRequest = {}) {
         return ConnectedAccountsApiFp(this.configuration).getConnectedAccounts(requestParameters.mainAccounts, requestParameters.pageSize, requestParameters.pageCursor).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -1442,7 +1319,6 @@ export class ConnectedAccountsApi extends BaseAPI {
      * @summary Get public key to encrypt connected account credentials
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof ConnectedAccountsApi
      */
     public getConnectedAccountsCredentialsPublicKey() {
         return ConnectedAccountsApiFp(this.configuration).getConnectedAccountsCredentialsPublicKey().then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -1454,7 +1330,6 @@ export class ConnectedAccountsApi extends BaseAPI {
      * @param {ConnectedAccountsApiRenameConnectedAccountRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof ConnectedAccountsApi
      */
     public renameConnectedAccount(requestParameters: ConnectedAccountsApiRenameConnectedAccountRequest) {
         return ConnectedAccountsApiFp(this.configuration).renameConnectedAccount(requestParameters.renameConnectedAccountRequest, requestParameters.accountId, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -1466,7 +1341,6 @@ export class ConnectedAccountsApi extends BaseAPI {
      * @param {ConnectedAccountsApiSyncConnectedAccountAllowlistRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof ConnectedAccountsApi
      */
     public syncConnectedAccountAllowlist(requestParameters: ConnectedAccountsApiSyncConnectedAccountAllowlistRequest) {
         return ConnectedAccountsApiFp(this.configuration).syncConnectedAccountAllowlist(requestParameters.accountId, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -1478,18 +1352,14 @@ export class ConnectedAccountsApi extends BaseAPI {
      * @param {ConnectedAccountsApiUpdateConnectedAccountCredentialsRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof ConnectedAccountsApi
      */
     public updateConnectedAccountCredentials(requestParameters: ConnectedAccountsApiUpdateConnectedAccountCredentialsRequest) {
         return ConnectedAccountsApiFp(this.configuration).updateConnectedAccountCredentials(requestParameters.updateConnectedAccountCredentialsRequest, requestParameters.accountId, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
     }
 }
 
-/**
- * @export
- */
 export const GetConnectedAccountAllowlistOrderEnum = {
     Asc: 'ASC',
-    Desc: 'DESC'
+    Desc: 'DESC',
 } as const;
 export type GetConnectedAccountAllowlistOrderEnum = typeof GetConnectedAccountAllowlistOrderEnum[keyof typeof GetConnectedAccountAllowlistOrderEnum];

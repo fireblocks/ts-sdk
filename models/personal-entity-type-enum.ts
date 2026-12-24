@@ -14,14 +14,9 @@
 
 
 
-/**
- * 
- * @export
- * @enum {string}
- */
 
 export const PersonalEntityTypeEnum = {
-    Individual: 'INDIVIDUAL'
+    Individual: 'INDIVIDUAL',
 } as const;
 
 export type PersonalEntityTypeEnum = typeof PersonalEntityTypeEnum[keyof typeof PersonalEntityTypeEnum];

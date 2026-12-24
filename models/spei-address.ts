@@ -15,30 +15,16 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { AccountHolderDetails } from './account-holder-details';
+import type { AccountHolderDetails } from './account-holder-details';
 
-/**
- * 
- * @export
- * @interface SpeiAddress
- */
 export interface SpeiAddress {
-    /**
-     * 
-     * @type {AccountHolderDetails}
-     * @memberof SpeiAddress
-     */
     'accountHolder': AccountHolderDetails;
     /**
      * The bank account number for the SPEI transfer.
-     * @type {string}
-     * @memberof SpeiAddress
      */
     'bankAccountNumber': string;
     /**
      * Name of the bank.
-     * @type {string}
-     * @memberof SpeiAddress
      */
     'bankName'?: string;
 }

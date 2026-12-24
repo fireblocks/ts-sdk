@@ -22,35 +22,34 @@ import { convertToFireblocksResponse } from "../response/fireblocksResponse";
 import { URL, URLSearchParams } from 'url';
 // Some imports not used depending on template conditions
 // @ts-ignore
-import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction } from '../common';
+import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction, replaceWithSerializableTypeIfNeeded } from '../common';
 import { assertParamExistsAndNotEmpty } from '../utils/validation_utils';
 // @ts-ignore
-import { BASE_PATH, COLLECTION_FORMATS, RequestArgs, BaseAPI, RequiredError, operationServerMap } from '../base';
+import { BASE_PATH, COLLECTION_FORMATS, type RequestArgs, BaseAPI, RequiredError, operationServerMap } from '../base';
 // @ts-ignore
-import { ErrorSchema } from '../models';
+import type { ErrorSchema } from '../models';
 // @ts-ignore
-import { TravelRuleGetAllVASPsResponse } from '../models';
+import type { TravelRuleGetAllVASPsResponse } from '../models';
 // @ts-ignore
-import { TravelRuleUpdateVASPDetails } from '../models';
+import type { TravelRuleUpdateVASPDetails } from '../models';
 // @ts-ignore
-import { TravelRuleVASP } from '../models';
+import type { TravelRuleVASP } from '../models';
 // @ts-ignore
-import { TravelRuleValidateFullTransactionRequest } from '../models';
+import type { TravelRuleValidateFullTransactionRequest } from '../models';
 // @ts-ignore
-import { TravelRuleValidateTransactionRequest } from '../models';
+import type { TravelRuleValidateTransactionRequest } from '../models';
 // @ts-ignore
-import { TravelRuleValidateTransactionResponse } from '../models';
+import type { TravelRuleValidateTransactionResponse } from '../models';
 // @ts-ignore
-import { TravelRuleVaspForVault } from '../models';
+import type { TravelRuleVaspForVault } from '../models';
 // @ts-ignore
-import { TrustProofOfAddressCreateResponse } from '../models';
+import type { TrustProofOfAddressCreateResponse } from '../models';
 // @ts-ignore
-import { TrustProofOfAddressRequest } from '../models';
+import type { TrustProofOfAddressRequest } from '../models';
 // @ts-ignore
-import { TrustProofOfAddressResponse } from '../models';
+import type { TrustProofOfAddressResponse } from '../models';
 /**
  * TravelRuleApi - axios parameter creator
- * @export
  */
 export const TravelRuleApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
@@ -80,14 +79,12 @@ export const TravelRuleApiAxiosParamCreator = function (configuration?: Configur
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -108,7 +105,7 @@ export const TravelRuleApiAxiosParamCreator = function (configuration?: Configur
         getTrustProofOfAddress: async (transactionId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             assertParamExistsAndNotEmpty('getTrustProofOfAddress', 'transactionId', transactionId)
             const localVarPath = `/screening/travel_rule/providers/trust/proof_of_address/{transactionId}`
-                .replace(`{${"transactionId"}}`, encodeURIComponent(String(transactionId)));
+                .replace('{transactionId}', encodeURIComponent(String(transactionId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -124,8 +121,8 @@ export const TravelRuleApiAxiosParamCreator = function (configuration?: Configur
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -146,7 +143,7 @@ export const TravelRuleApiAxiosParamCreator = function (configuration?: Configur
         getVASPByDID: async (did: string, fields?: Array<GetVASPByDIDFieldsEnum>, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             assertParamExistsAndNotEmpty('getVASPByDID', 'did', did)
             const localVarPath = `/screening/travel_rule/vasp/{did}`
-                .replace(`{${"did"}}`, encodeURIComponent(String(did)));
+                .replace('{did}', encodeURIComponent(String(did)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -166,8 +163,8 @@ export const TravelRuleApiAxiosParamCreator = function (configuration?: Configur
                 localVarQueryParameter['fields'] = fields;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -230,8 +227,8 @@ export const TravelRuleApiAxiosParamCreator = function (configuration?: Configur
                 localVarQueryParameter['pageCursor'] = pageCursor;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -251,7 +248,7 @@ export const TravelRuleApiAxiosParamCreator = function (configuration?: Configur
         getVaspForVault: async (vaultAccountId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             assertParamExistsAndNotEmpty('getVaspForVault', 'vaultAccountId', vaultAccountId)
             const localVarPath = `/screening/travel_rule/vault/{vaultAccountId}/vasp`
-                .replace(`{${"vaultAccountId"}}`, encodeURIComponent(String(vaultAccountId)));
+                .replace('{vaultAccountId}', encodeURIComponent(String(vaultAccountId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -267,8 +264,8 @@ export const TravelRuleApiAxiosParamCreator = function (configuration?: Configur
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -291,7 +288,7 @@ export const TravelRuleApiAxiosParamCreator = function (configuration?: Configur
             assertParamExists('setVaspForVault', 'travelRuleVaspForVault', travelRuleVaspForVault)
             assertParamExistsAndNotEmpty('setVaspForVault', 'vaultAccountId', vaultAccountId)
             const localVarPath = `/screening/travel_rule/vault/{vaultAccountId}/vasp`
-                .replace(`{${"vaultAccountId"}}`, encodeURIComponent(String(vaultAccountId)));
+                .replace('{vaultAccountId}', encodeURIComponent(String(vaultAccountId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -307,14 +304,12 @@ export const TravelRuleApiAxiosParamCreator = function (configuration?: Configur
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -351,14 +346,12 @@ export const TravelRuleApiAxiosParamCreator = function (configuration?: Configur
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -400,14 +393,12 @@ export const TravelRuleApiAxiosParamCreator = function (configuration?: Configur
                 localVarQueryParameter['notation'] = notation;
             }
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -450,14 +441,12 @@ export const TravelRuleApiAxiosParamCreator = function (configuration?: Configur
                 localVarQueryParameter['notation'] = notation;
             }
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -473,7 +462,6 @@ export const TravelRuleApiAxiosParamCreator = function (configuration?: Configur
 
 /**
  * TravelRuleApi - functional programming interface
- * @export
  */
 export const TravelRuleApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = TravelRuleApiAxiosParamCreator(configuration)
@@ -615,7 +603,6 @@ export const TravelRuleApiFp = function(configuration?: Configuration) {
 
 /**
  * TravelRuleApi - factory interface
- * @export
  */
 export const TravelRuleApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = TravelRuleApiFp(configuration)
@@ -716,233 +703,151 @@ export const TravelRuleApiFactory = function (configuration?: Configuration, bas
 
 /**
  * Request parameters for createTrustProofOfAddress operation in TravelRuleApi.
- * @export
- * @interface TravelRuleApiCreateTrustProofOfAddressRequest
  */
 export interface TravelRuleApiCreateTrustProofOfAddressRequest {
-    /**
-     * 
-     * @type {TrustProofOfAddressRequest}
-     * @memberof TravelRuleApiCreateTrustProofOfAddress
-     */
     readonly trustProofOfAddressRequest: TrustProofOfAddressRequest
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof TravelRuleApiCreateTrustProofOfAddress
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for getTrustProofOfAddress operation in TravelRuleApi.
- * @export
- * @interface TravelRuleApiGetTrustProofOfAddressRequest
  */
 export interface TravelRuleApiGetTrustProofOfAddressRequest {
     /**
      * Fireblocks transaction ID (UUID format)
-     * @type {string}
-     * @memberof TravelRuleApiGetTrustProofOfAddress
      */
     readonly transactionId: string
 }
 
 /**
  * Request parameters for getVASPByDID operation in TravelRuleApi.
- * @export
- * @interface TravelRuleApiGetVASPByDIDRequest
  */
 export interface TravelRuleApiGetVASPByDIDRequest {
     /**
      * The Decentralized Identifier (DID) of the VASP.
-     * @type {string}
-     * @memberof TravelRuleApiGetVASPByDID
      */
     readonly did: string
 
     /**
      * The VASP fields to return.  Optional. If omitted, or supplied with an empty value, the complete VASP record is returned, which is the same as passing &#x60;all&#x60;.  Most field names return exactly the requested field. A few behave differently: &#x60;documents&#x60; and &#x60;ddq&#x60; return a small default set of identifying fields instead of the requested one, and &#x60;travelRule_EMAIL&#x60; returns an empty object. An unrecognised field name causes an error.
-     * @type {TravelRuleFieldsEnum}
-     * @memberof TravelRuleApiGetVASPByDID
      */
     readonly fields?: Array<GetVASPByDIDFieldsEnum>
 }
 
 /**
  * Request parameters for getVASPs operation in TravelRuleApi.
- * @export
- * @interface TravelRuleApiGetVASPsRequest
  */
 export interface TravelRuleApiGetVASPsRequest {
     /**
      * Field to order by
-     * @type {'ASC' | 'DESC'}
-     * @memberof TravelRuleApiGetVASPs
      */
     readonly order?: GetVASPsOrderEnum
 
     /**
      * Records per page
-     * @type {number}
-     * @memberof TravelRuleApiGetVASPs
      */
     readonly pageSize?: number
 
     /**
      * The VASP fields to return.  Optional. If omitted, each VASP is returned with a default subset of six fields: &#x60;did&#x60;, &#x60;name&#x60;, &#x60;website&#x60;, &#x60;logo&#x60;, &#x60;incorporationCountry&#x60; and &#x60;jurisdictions&#x60;. Pass &#x60;all&#x60; to return the complete record for each VASP.  Most field names return exactly the requested field. A few behave differently: &#x60;documents&#x60; and &#x60;ddq&#x60; return a small default set of identifying fields instead of the requested one, and &#x60;travelRule_EMAIL&#x60; returns an empty object. An unrecognised field name causes an error.
-     * @type {TravelRuleFieldsEnum}
-     * @memberof TravelRuleApiGetVASPs
      */
     readonly fields?: Array<GetVASPsFieldsEnum>
 
     /**
      * Search query
-     * @type {string}
-     * @memberof TravelRuleApiGetVASPs
      */
     readonly search?: string
 
     /**
      * Filter by the VASP\&#39;s review status. Possible values include: \&quot;TRUSTED\&quot;, \&quot;BLOCKED\&quot;, \&quot;MANUAL\&quot;, or \&quot;NULL\&quot;. When provided, only VASPs that match the specified reviewValue will be returned (i.e., VASPs that have already been reviewed to this status).
-     * @type {'TRUSTED' | 'BLOCKED' | 'MANUAL' | 'null'}
-     * @memberof TravelRuleApiGetVASPs
      */
     readonly reviewValue?: GetVASPsReviewValueEnum
 
     /**
      * Cursor for pagination. When provided, the response will include the next page of results.
-     * @type {string}
-     * @memberof TravelRuleApiGetVASPs
      */
     readonly pageCursor?: string
 }
 
 /**
  * Request parameters for getVaspForVault operation in TravelRuleApi.
- * @export
- * @interface TravelRuleApiGetVaspForVaultRequest
  */
 export interface TravelRuleApiGetVaspForVaultRequest {
     /**
      * The ID of the vault account
-     * @type {string}
-     * @memberof TravelRuleApiGetVaspForVault
      */
     readonly vaultAccountId: string
 }
 
 /**
  * Request parameters for setVaspForVault operation in TravelRuleApi.
- * @export
- * @interface TravelRuleApiSetVaspForVaultRequest
  */
 export interface TravelRuleApiSetVaspForVaultRequest {
-    /**
-     * 
-     * @type {TravelRuleVaspForVault}
-     * @memberof TravelRuleApiSetVaspForVault
-     */
     readonly travelRuleVaspForVault: TravelRuleVaspForVault
 
     /**
      * The ID of the vault account
-     * @type {string}
-     * @memberof TravelRuleApiSetVaspForVault
      */
     readonly vaultAccountId: string
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof TravelRuleApiSetVaspForVault
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for updateVasp operation in TravelRuleApi.
- * @export
- * @interface TravelRuleApiUpdateVaspRequest
  */
 export interface TravelRuleApiUpdateVaspRequest {
-    /**
-     * 
-     * @type {TravelRuleUpdateVASPDetails}
-     * @memberof TravelRuleApiUpdateVasp
-     */
     readonly travelRuleUpdateVASPDetails: TravelRuleUpdateVASPDetails
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof TravelRuleApiUpdateVasp
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for validateFullTravelRuleTransaction operation in TravelRuleApi.
- * @export
- * @interface TravelRuleApiValidateFullTravelRuleTransactionRequest
  */
 export interface TravelRuleApiValidateFullTravelRuleTransactionRequest {
-    /**
-     * 
-     * @type {TravelRuleValidateFullTransactionRequest}
-     * @memberof TravelRuleApiValidateFullTravelRuleTransaction
-     */
     readonly travelRuleValidateFullTransactionRequest: TravelRuleValidateFullTransactionRequest
 
     /**
      * Specifies the notation of the transaction. Possible values are: - &#x60;notabene&#x60;: Uses Notabene notation (default behavior). - &#x60;fireblocks&#x60;: Uses Fireblocks notation, with automatic translation of asset tickers and amounts. - &#x60;&lt;none&gt;&#x60;: Defaults to &#x60;notabene&#x60; for backward compatibility. **Note:** The default value for the &#x60;notation&#x60; parameter will change from &#x60;notabene&#x60; to &#x60;fireblocks&#x60; Update your integrations accordingly.
-     * @type {TravelRuleNotationEnum}
-     * @memberof TravelRuleApiValidateFullTravelRuleTransaction
      */
     readonly notation?: Array<ValidateFullTravelRuleTransactionNotationEnum>
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof TravelRuleApiValidateFullTravelRuleTransaction
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for validateTravelRuleTransaction operation in TravelRuleApi.
- * @export
- * @interface TravelRuleApiValidateTravelRuleTransactionRequest
  */
 export interface TravelRuleApiValidateTravelRuleTransactionRequest {
-    /**
-     * 
-     * @type {TravelRuleValidateTransactionRequest}
-     * @memberof TravelRuleApiValidateTravelRuleTransaction
-     */
     readonly travelRuleValidateTransactionRequest: TravelRuleValidateTransactionRequest
 
     /**
      * Specifies the notation of the transaction. Possible values are: - &#x60;notabene&#x60;: Uses Notabene notation (default behavior). - &#x60;fireblocks&#x60;: Uses Fireblocks notation, with automatic translation of asset tickers and amounts. - &#x60;&lt;none&gt;&#x60;: Defaults to &#x60;notabene&#x60; for backward compatibility. **Note:** The default value for the &#x60;notation&#x60; parameter will change from &#x60;notabene&#x60; to &#x60;fireblocks&#x60; Update your integrations accordingly.
-     * @type {TravelRuleNotationEnum}
-     * @memberof TravelRuleApiValidateTravelRuleTransaction
      */
     readonly notation?: Array<ValidateTravelRuleTransactionNotationEnum>
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof TravelRuleApiValidateTravelRuleTransaction
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * TravelRuleApi - object-oriented interface
- * @export
- * @class TravelRuleApi
- * @extends {BaseAPI}
  */
 export class TravelRuleApi extends BaseAPI {
     /**
@@ -951,7 +856,6 @@ export class TravelRuleApi extends BaseAPI {
      * @param {TravelRuleApiCreateTrustProofOfAddressRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof TravelRuleApi
      */
     public createTrustProofOfAddress(requestParameters: TravelRuleApiCreateTrustProofOfAddressRequest) {
         return TravelRuleApiFp(this.configuration).createTrustProofOfAddress(requestParameters.trustProofOfAddressRequest, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -963,7 +867,6 @@ export class TravelRuleApi extends BaseAPI {
      * @param {TravelRuleApiGetTrustProofOfAddressRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof TravelRuleApi
      */
     public getTrustProofOfAddress(requestParameters: TravelRuleApiGetTrustProofOfAddressRequest) {
         return TravelRuleApiFp(this.configuration).getTrustProofOfAddress(requestParameters.transactionId).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -975,7 +878,6 @@ export class TravelRuleApi extends BaseAPI {
      * @param {TravelRuleApiGetVASPByDIDRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof TravelRuleApi
      */
     public getVASPByDID(requestParameters: TravelRuleApiGetVASPByDIDRequest) {
         return TravelRuleApiFp(this.configuration).getVASPByDID(requestParameters.did, requestParameters.fields).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -987,7 +889,6 @@ export class TravelRuleApi extends BaseAPI {
      * @param {TravelRuleApiGetVASPsRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof TravelRuleApi
      */
     public getVASPs(requestParameters: TravelRuleApiGetVASPsRequest = {}) {
         return TravelRuleApiFp(this.configuration).getVASPs(requestParameters.order, requestParameters.pageSize, requestParameters.fields, requestParameters.search, requestParameters.reviewValue, requestParameters.pageCursor).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -999,7 +900,6 @@ export class TravelRuleApi extends BaseAPI {
      * @param {TravelRuleApiGetVaspForVaultRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof TravelRuleApi
      */
     public getVaspForVault(requestParameters: TravelRuleApiGetVaspForVaultRequest) {
         return TravelRuleApiFp(this.configuration).getVaspForVault(requestParameters.vaultAccountId).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -1011,7 +911,6 @@ export class TravelRuleApi extends BaseAPI {
      * @param {TravelRuleApiSetVaspForVaultRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof TravelRuleApi
      */
     public setVaspForVault(requestParameters: TravelRuleApiSetVaspForVaultRequest) {
         return TravelRuleApiFp(this.configuration).setVaspForVault(requestParameters.travelRuleVaspForVault, requestParameters.vaultAccountId, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -1023,7 +922,6 @@ export class TravelRuleApi extends BaseAPI {
      * @param {TravelRuleApiUpdateVaspRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof TravelRuleApi
      */
     public updateVasp(requestParameters: TravelRuleApiUpdateVaspRequest) {
         return TravelRuleApiFp(this.configuration).updateVasp(requestParameters.travelRuleUpdateVASPDetails, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -1035,7 +933,6 @@ export class TravelRuleApi extends BaseAPI {
      * @param {TravelRuleApiValidateFullTravelRuleTransactionRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof TravelRuleApi
      */
     public validateFullTravelRuleTransaction(requestParameters: TravelRuleApiValidateFullTravelRuleTransactionRequest) {
         return TravelRuleApiFp(this.configuration).validateFullTravelRuleTransaction(requestParameters.travelRuleValidateFullTransactionRequest, requestParameters.notation, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -1048,16 +945,12 @@ export class TravelRuleApi extends BaseAPI {
      * @param {*} [options] Override http request option.
      * @deprecated
      * @throws {RequiredError}
-     * @memberof TravelRuleApi
      */
     public validateTravelRuleTransaction(requestParameters: TravelRuleApiValidateTravelRuleTransactionRequest) {
         return TravelRuleApiFp(this.configuration).validateTravelRuleTransaction(requestParameters.travelRuleValidateTransactionRequest, requestParameters.notation, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
     }
 }
 
-/**
- * @export
- */
 export const GetVASPByDIDFieldsEnum = {
     All: 'all',
     Did: 'did',
@@ -1140,20 +1033,14 @@ export const GetVASPByDIDFieldsEnum = {
     ParentGateway: 'parentGateway',
     IsActiveSender: 'isActiveSender',
     IsActiveReceiver: 'isActiveReceiver',
-    Subsidiaries: 'subsidiaries'
+    Subsidiaries: 'subsidiaries',
 } as const;
 export type GetVASPByDIDFieldsEnum = typeof GetVASPByDIDFieldsEnum[keyof typeof GetVASPByDIDFieldsEnum];
-/**
- * @export
- */
 export const GetVASPsOrderEnum = {
     Asc: 'ASC',
-    Desc: 'DESC'
+    Desc: 'DESC',
 } as const;
 export type GetVASPsOrderEnum = typeof GetVASPsOrderEnum[keyof typeof GetVASPsOrderEnum];
-/**
- * @export
- */
 export const GetVASPsFieldsEnum = {
     All: 'all',
     Did: 'did',
@@ -1236,32 +1123,22 @@ export const GetVASPsFieldsEnum = {
     ParentGateway: 'parentGateway',
     IsActiveSender: 'isActiveSender',
     IsActiveReceiver: 'isActiveReceiver',
-    Subsidiaries: 'subsidiaries'
+    Subsidiaries: 'subsidiaries',
 } as const;
 export type GetVASPsFieldsEnum = typeof GetVASPsFieldsEnum[keyof typeof GetVASPsFieldsEnum];
-/**
- * @export
- */
 export const GetVASPsReviewValueEnum = {
     Trusted: 'TRUSTED',
     Blocked: 'BLOCKED',
     Manual: 'MANUAL',
-    Null: 'null'
 } as const;
 export type GetVASPsReviewValueEnum = typeof GetVASPsReviewValueEnum[keyof typeof GetVASPsReviewValueEnum];
-/**
- * @export
- */
 export const ValidateFullTravelRuleTransactionNotationEnum = {
     Fireblocks: 'fireblocks',
-    Notabene: 'notabene'
+    Notabene: 'notabene',
 } as const;
 export type ValidateFullTravelRuleTransactionNotationEnum = typeof ValidateFullTravelRuleTransactionNotationEnum[keyof typeof ValidateFullTravelRuleTransactionNotationEnum];
-/**
- * @export
- */
 export const ValidateTravelRuleTransactionNotationEnum = {
     Fireblocks: 'fireblocks',
-    Notabene: 'notabene'
+    Notabene: 'notabene',
 } as const;
 export type ValidateTravelRuleTransactionNotationEnum = typeof ValidateTravelRuleTransactionNotationEnum[keyof typeof ValidateTravelRuleTransactionNotationEnum];
