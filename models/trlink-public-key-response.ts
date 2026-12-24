@@ -15,25 +15,13 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { TRLinkJwkPublicKey } from './trlink-jwk-public-key';
+import type { TRLinkJwkPublicKey } from './trlink-jwk-public-key';
 
-/**
- * 
- * @export
- * @interface TRLinkPublicKeyResponse
- */
 export interface TRLinkPublicKeyResponse {
     /**
      * Partner issuer identifier
-     * @type {string}
-     * @memberof TRLinkPublicKeyResponse
      */
     'issuer': string;
-    /**
-     * 
-     * @type {TRLinkJwkPublicKey}
-     * @memberof TRLinkPublicKeyResponse
-     */
     'publicKey': TRLinkJwkPublicKey;
 }
 

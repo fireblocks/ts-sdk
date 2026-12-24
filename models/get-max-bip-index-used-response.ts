@@ -14,22 +14,13 @@
 
 
 
-/**
- * 
- * @export
- * @interface GetMaxBipIndexUsedResponse
- */
 export interface GetMaxBipIndexUsedResponse {
     /**
      * The maximum BIP44 address index used for the vault account and asset
-     * @type {number}
-     * @memberof GetMaxBipIndexUsedResponse
      */
     'maxBip44AddressIndexUsed'?: number;
     /**
      * The maximum BIP44 change address index used for the vault account and asset
-     * @type {number}
-     * @memberof GetMaxBipIndexUsedResponse
      */
     'maxBip44ChangeAddressIndexUsed'?: number;
 }

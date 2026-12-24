@@ -16,38 +16,26 @@
 
 /**
  * Decoded event log from a blockchain transaction, or null when the event could not be decoded. Note - Additional dynamic properties may be present beyond the required ones.
- * @export
- * @interface DecodedLog
  */
 export interface DecodedLog {
     /**
      * Contract address that emitted the log
-     * @type {string}
-     * @memberof DecodedLog
      */
     'address': string;
     /**
      * Hash of the block containing this log
-     * @type {string}
-     * @memberof DecodedLog
      */
     'blockHash': string;
     /**
      * Block number containing this log
-     * @type {string}
-     * @memberof DecodedLog
      */
     'blockNumber': string;
     /**
      * Hash of the transaction that generated this log
-     * @type {string}
-     * @memberof DecodedLog
      */
     'transactionHash': string;
     /**
      * Index of the log in the transaction
-     * @type {string}
-     * @memberof DecodedLog
      */
     'logIndex': string;
 }

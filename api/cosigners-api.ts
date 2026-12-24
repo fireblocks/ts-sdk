@@ -22,39 +22,38 @@ import { convertToFireblocksResponse } from "../response/fireblocksResponse";
 import { URL, URLSearchParams } from 'url';
 // Some imports not used depending on template conditions
 // @ts-ignore
-import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction } from '../common';
+import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction, replaceWithSerializableTypeIfNeeded } from '../common';
 import { assertParamExistsAndNotEmpty } from '../utils/validation_utils';
 // @ts-ignore
-import { BASE_PATH, COLLECTION_FORMATS, RequestArgs, BaseAPI, RequiredError, operationServerMap } from '../base';
+import { BASE_PATH, COLLECTION_FORMATS, type RequestArgs, BaseAPI, RequiredError, operationServerMap } from '../base';
 // @ts-ignore
-import { AddCosignerRequest } from '../models';
+import type { AddCosignerRequest } from '../models';
 // @ts-ignore
-import { AddCosignerResponse } from '../models';
+import type { AddCosignerResponse } from '../models';
 // @ts-ignore
-import { ApiUsersPaginatedResponse } from '../models';
+import type { ApiUsersPaginatedResponse } from '../models';
 // @ts-ignore
-import { Cosigner } from '../models';
+import type { Cosigner } from '../models';
 // @ts-ignore
-import { CosignerApiUser } from '../models';
+import type { CosignerApiUser } from '../models';
 // @ts-ignore
-import { CosignersPaginatedResponse } from '../models';
+import type { CosignersPaginatedResponse } from '../models';
 // @ts-ignore
-import { ErrorSchema } from '../models';
+import type { ErrorSchema } from '../models';
 // @ts-ignore
-import { PairApiUserRequest } from '../models';
+import type { PairApiUserRequest } from '../models';
 // @ts-ignore
-import { PairApiUserResponse } from '../models';
+import type { PairApiUserResponse } from '../models';
 // @ts-ignore
-import { RenameCosigner } from '../models';
+import type { RenameCosigner } from '../models';
 // @ts-ignore
-import { Status } from '../models';
+import type { Status } from '../models';
 // @ts-ignore
-import { UpdateCallbackHandlerRequest } from '../models';
+import type { UpdateCallbackHandlerRequest } from '../models';
 // @ts-ignore
-import { UpdateCallbackHandlerResponse } from '../models';
+import type { UpdateCallbackHandlerResponse } from '../models';
 /**
  * CosignersApi - axios parameter creator
- * @export
  */
 export const CosignersApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
@@ -84,14 +83,12 @@ export const CosignersApiAxiosParamCreator = function (configuration?: Configura
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -112,7 +109,7 @@ export const CosignersApiAxiosParamCreator = function (configuration?: Configura
         getCosigner: async (cosignerId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             assertParamExistsAndNotEmpty('getCosigner', 'cosignerId', cosignerId)
             const localVarPath = `/cosigners/{cosignerId}`
-                .replace(`{${"cosignerId"}}`, encodeURIComponent(String(cosignerId)));
+                .replace('{cosignerId}', encodeURIComponent(String(cosignerId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -128,8 +125,8 @@ export const CosignersApiAxiosParamCreator = function (configuration?: Configura
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -151,8 +148,8 @@ export const CosignersApiAxiosParamCreator = function (configuration?: Configura
             assertParamExistsAndNotEmpty('getCosignerApiUser', 'cosignerId', cosignerId)
             assertParamExistsAndNotEmpty('getCosignerApiUser', 'apiUserId', apiUserId)
             const localVarPath = `/cosigners/{cosignerId}/api_users/{apiUserId}`
-                .replace(`{${"cosignerId"}}`, encodeURIComponent(String(cosignerId)))
-                .replace(`{${"apiUserId"}}`, encodeURIComponent(String(apiUserId)));
+                .replace('{cosignerId}', encodeURIComponent(String(cosignerId)))
+                .replace('{apiUserId}', encodeURIComponent(String(apiUserId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -168,8 +165,8 @@ export const CosignersApiAxiosParamCreator = function (configuration?: Configura
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -193,9 +190,9 @@ export const CosignersApiAxiosParamCreator = function (configuration?: Configura
             assertParamExistsAndNotEmpty('getCosignerApiUserRequestStatus', 'apiUserId', apiUserId)
             assertParamExistsAndNotEmpty('getCosignerApiUserRequestStatus', 'requestId', requestId)
             const localVarPath = `/cosigners/{cosignerId}/api_users/{apiUserId}/{requestId}`
-                .replace(`{${"cosignerId"}}`, encodeURIComponent(String(cosignerId)))
-                .replace(`{${"apiUserId"}}`, encodeURIComponent(String(apiUserId)))
-                .replace(`{${"requestId"}}`, encodeURIComponent(String(requestId)));
+                .replace('{cosignerId}', encodeURIComponent(String(cosignerId)))
+                .replace('{apiUserId}', encodeURIComponent(String(apiUserId)))
+                .replace('{requestId}', encodeURIComponent(String(requestId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -211,8 +208,8 @@ export const CosignersApiAxiosParamCreator = function (configuration?: Configura
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -235,7 +232,7 @@ export const CosignersApiAxiosParamCreator = function (configuration?: Configura
         getCosignerApiUsers: async (cosignerId: string, order?: GetCosignerApiUsersOrderEnum, pageCursor?: string, pageSize?: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             assertParamExistsAndNotEmpty('getCosignerApiUsers', 'cosignerId', cosignerId)
             const localVarPath = `/cosigners/{cosignerId}/api_users`
-                .replace(`{${"cosignerId"}}`, encodeURIComponent(String(cosignerId)));
+                .replace('{cosignerId}', encodeURIComponent(String(cosignerId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -263,8 +260,8 @@ export const CosignersApiAxiosParamCreator = function (configuration?: Configura
                 localVarQueryParameter['pageSize'] = pageSize;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -312,8 +309,8 @@ export const CosignersApiAxiosParamCreator = function (configuration?: Configura
                 localVarQueryParameter['pageSize'] = pageSize;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -338,8 +335,8 @@ export const CosignersApiAxiosParamCreator = function (configuration?: Configura
             assertParamExistsAndNotEmpty('pairCosignerApiUser', 'cosignerId', cosignerId)
             assertParamExistsAndNotEmpty('pairCosignerApiUser', 'apiUserId', apiUserId)
             const localVarPath = `/cosigners/{cosignerId}/api_users/{apiUserId}`
-                .replace(`{${"cosignerId"}}`, encodeURIComponent(String(cosignerId)))
-                .replace(`{${"apiUserId"}}`, encodeURIComponent(String(apiUserId)));
+                .replace('{cosignerId}', encodeURIComponent(String(cosignerId)))
+                .replace('{apiUserId}', encodeURIComponent(String(apiUserId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -355,14 +352,12 @@ export const CosignersApiAxiosParamCreator = function (configuration?: Configura
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -385,7 +380,7 @@ export const CosignersApiAxiosParamCreator = function (configuration?: Configura
             assertParamExists('renameCosigner', 'renameCosigner', renameCosigner)
             assertParamExistsAndNotEmpty('renameCosigner', 'cosignerId', cosignerId)
             const localVarPath = `/cosigners/{cosignerId}`
-                .replace(`{${"cosignerId"}}`, encodeURIComponent(String(cosignerId)));
+                .replace('{cosignerId}', encodeURIComponent(String(cosignerId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -401,9 +396,8 @@ export const CosignersApiAxiosParamCreator = function (configuration?: Configura
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
-
-    
             localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
@@ -427,8 +421,8 @@ export const CosignersApiAxiosParamCreator = function (configuration?: Configura
             assertParamExistsAndNotEmpty('unpairCosignerApiUser', 'cosignerId', cosignerId)
             assertParamExistsAndNotEmpty('unpairCosignerApiUser', 'apiUserId', apiUserId)
             const localVarPath = `/cosigners/{cosignerId}/api_users/{apiUserId}`
-                .replace(`{${"cosignerId"}}`, encodeURIComponent(String(cosignerId)))
-                .replace(`{${"apiUserId"}}`, encodeURIComponent(String(apiUserId)));
+                .replace('{cosignerId}', encodeURIComponent(String(cosignerId)))
+                .replace('{apiUserId}', encodeURIComponent(String(apiUserId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -444,8 +438,8 @@ export const CosignersApiAxiosParamCreator = function (configuration?: Configura
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -469,8 +463,8 @@ export const CosignersApiAxiosParamCreator = function (configuration?: Configura
             assertParamExistsAndNotEmpty('updateCosignerApiUserCallbackHandler', 'cosignerId', cosignerId)
             assertParamExistsAndNotEmpty('updateCosignerApiUserCallbackHandler', 'apiUserId', apiUserId)
             const localVarPath = `/cosigners/{cosignerId}/api_users/{apiUserId}`
-                .replace(`{${"cosignerId"}}`, encodeURIComponent(String(cosignerId)))
-                .replace(`{${"apiUserId"}}`, encodeURIComponent(String(apiUserId)));
+                .replace('{cosignerId}', encodeURIComponent(String(cosignerId)))
+                .replace('{apiUserId}', encodeURIComponent(String(apiUserId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -486,9 +480,8 @@ export const CosignersApiAxiosParamCreator = function (configuration?: Configura
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
-
-    
             localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
@@ -505,7 +498,6 @@ export const CosignersApiAxiosParamCreator = function (configuration?: Configura
 
 /**
  * CosignersApi - functional programming interface
- * @export
  */
 export const CosignersApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = CosignersApiAxiosParamCreator(configuration)
@@ -661,7 +653,6 @@ export const CosignersApiFp = function(configuration?: Configuration) {
 
 /**
  * CosignersApi - factory interface
- * @export
  */
 export const CosignersApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = CosignersApiFp(configuration)
@@ -771,261 +762,171 @@ export const CosignersApiFactory = function (configuration?: Configuration, base
 
 /**
  * Request parameters for addCosigner operation in CosignersApi.
- * @export
- * @interface CosignersApiAddCosignerRequest
  */
 export interface CosignersApiAddCosignerRequest {
-    /**
-     * 
-     * @type {AddCosignerRequest}
-     * @memberof CosignersApiAddCosigner
-     */
     readonly addCosignerRequest: AddCosignerRequest
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof CosignersApiAddCosigner
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for getCosigner operation in CosignersApi.
- * @export
- * @interface CosignersApiGetCosignerRequest
  */
 export interface CosignersApiGetCosignerRequest {
     /**
      * The unique identifier of the cosigner
-     * @type {string}
-     * @memberof CosignersApiGetCosigner
      */
     readonly cosignerId: string
 }
 
 /**
  * Request parameters for getCosignerApiUser operation in CosignersApi.
- * @export
- * @interface CosignersApiGetCosignerApiUserRequest
  */
 export interface CosignersApiGetCosignerApiUserRequest {
     /**
      * The unique identifier of the cosigner
-     * @type {string}
-     * @memberof CosignersApiGetCosignerApiUser
      */
     readonly cosignerId: string
 
     /**
      * The unique identifier of the API user
-     * @type {string}
-     * @memberof CosignersApiGetCosignerApiUser
      */
     readonly apiUserId: string
 }
 
 /**
  * Request parameters for getCosignerApiUserRequestStatus operation in CosignersApi.
- * @export
- * @interface CosignersApiGetCosignerApiUserRequestStatusRequest
  */
 export interface CosignersApiGetCosignerApiUserRequestStatusRequest {
     /**
      * The unique identifier of the cosigner
-     * @type {string}
-     * @memberof CosignersApiGetCosignerApiUserRequestStatus
      */
     readonly cosignerId: string
 
     /**
      * The unique identifier of the API user
-     * @type {string}
-     * @memberof CosignersApiGetCosignerApiUserRequestStatus
      */
     readonly apiUserId: string
 
-    /**
-     * 
-     * @type {string}
-     * @memberof CosignersApiGetCosignerApiUserRequestStatus
-     */
     readonly requestId: string
 }
 
 /**
  * Request parameters for getCosignerApiUsers operation in CosignersApi.
- * @export
- * @interface CosignersApiGetCosignerApiUsersRequest
  */
 export interface CosignersApiGetCosignerApiUsersRequest {
     /**
      * The unique identifier of the cosigner
-     * @type {string}
-     * @memberof CosignersApiGetCosignerApiUsers
      */
     readonly cosignerId: string
 
     /**
      * ASC / DESC ordering (default DESC)
-     * @type {'ASC' | 'DESC'}
-     * @memberof CosignersApiGetCosignerApiUsers
      */
     readonly order?: GetCosignerApiUsersOrderEnum
 
     /**
      * Cursor of the required page
-     * @type {string}
-     * @memberof CosignersApiGetCosignerApiUsers
      */
     readonly pageCursor?: string
 
     /**
      * Maximum number of items in the page
-     * @type {number}
-     * @memberof CosignersApiGetCosignerApiUsers
      */
     readonly pageSize?: number
 }
 
 /**
  * Request parameters for getCosigners operation in CosignersApi.
- * @export
- * @interface CosignersApiGetCosignersRequest
  */
 export interface CosignersApiGetCosignersRequest {
     /**
      * ASC / DESC ordering (default DESC)
-     * @type {'ASC' | 'DESC'}
-     * @memberof CosignersApiGetCosigners
      */
     readonly order?: GetCosignersOrderEnum
 
     /**
      * Cursor of the required page
-     * @type {string}
-     * @memberof CosignersApiGetCosigners
      */
     readonly pageCursor?: string
 
     /**
      * Maximum number of items in the page
-     * @type {number}
-     * @memberof CosignersApiGetCosigners
      */
     readonly pageSize?: number
 }
 
 /**
  * Request parameters for pairCosignerApiUser operation in CosignersApi.
- * @export
- * @interface CosignersApiPairCosignerApiUserRequest
  */
 export interface CosignersApiPairCosignerApiUserRequest {
-    /**
-     * 
-     * @type {PairApiUserRequest}
-     * @memberof CosignersApiPairCosignerApiUser
-     */
     readonly pairApiUserRequest: PairApiUserRequest
 
     /**
      * The unique identifier of the cosigner
-     * @type {string}
-     * @memberof CosignersApiPairCosignerApiUser
      */
     readonly cosignerId: string
 
     /**
      * The unique identifier of the API user
-     * @type {string}
-     * @memberof CosignersApiPairCosignerApiUser
      */
     readonly apiUserId: string
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof CosignersApiPairCosignerApiUser
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for renameCosigner operation in CosignersApi.
- * @export
- * @interface CosignersApiRenameCosignerRequest
  */
 export interface CosignersApiRenameCosignerRequest {
-    /**
-     * 
-     * @type {RenameCosigner}
-     * @memberof CosignersApiRenameCosigner
-     */
     readonly renameCosigner: RenameCosigner
 
     /**
      * The unique identifier of the cosigner
-     * @type {string}
-     * @memberof CosignersApiRenameCosigner
      */
     readonly cosignerId: string
 }
 
 /**
  * Request parameters for unpairCosignerApiUser operation in CosignersApi.
- * @export
- * @interface CosignersApiUnpairCosignerApiUserRequest
  */
 export interface CosignersApiUnpairCosignerApiUserRequest {
     /**
      * The unique identifier of the cosigner
-     * @type {string}
-     * @memberof CosignersApiUnpairCosignerApiUser
      */
     readonly cosignerId: string
 
     /**
      * The unique identifier of the API user
-     * @type {string}
-     * @memberof CosignersApiUnpairCosignerApiUser
      */
     readonly apiUserId: string
 }
 
 /**
  * Request parameters for updateCosignerApiUserCallbackHandler operation in CosignersApi.
- * @export
- * @interface CosignersApiUpdateCosignerApiUserCallbackHandlerRequest
  */
 export interface CosignersApiUpdateCosignerApiUserCallbackHandlerRequest {
-    /**
-     * 
-     * @type {UpdateCallbackHandlerRequest}
-     * @memberof CosignersApiUpdateCosignerApiUserCallbackHandler
-     */
     readonly updateCallbackHandlerRequest: UpdateCallbackHandlerRequest
 
     /**
      * The unique identifier of the cosigner
-     * @type {string}
-     * @memberof CosignersApiUpdateCosignerApiUserCallbackHandler
      */
     readonly cosignerId: string
 
     /**
      * The unique identifier of the API user
-     * @type {string}
-     * @memberof CosignersApiUpdateCosignerApiUserCallbackHandler
      */
     readonly apiUserId: string
 }
 
 /**
  * CosignersApi - object-oriented interface
- * @export
- * @class CosignersApi
- * @extends {BaseAPI}
  */
 export class CosignersApi extends BaseAPI {
     /**
@@ -1034,7 +935,6 @@ export class CosignersApi extends BaseAPI {
      * @param {CosignersApiAddCosignerRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof CosignersApi
      */
     public addCosigner(requestParameters: CosignersApiAddCosignerRequest) {
         return CosignersApiFp(this.configuration).addCosigner(requestParameters.addCosignerRequest, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -1046,7 +946,6 @@ export class CosignersApi extends BaseAPI {
      * @param {CosignersApiGetCosignerRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof CosignersApi
      */
     public getCosigner(requestParameters: CosignersApiGetCosignerRequest) {
         return CosignersApiFp(this.configuration).getCosigner(requestParameters.cosignerId).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -1058,7 +957,6 @@ export class CosignersApi extends BaseAPI {
      * @param {CosignersApiGetCosignerApiUserRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof CosignersApi
      */
     public getCosignerApiUser(requestParameters: CosignersApiGetCosignerApiUserRequest) {
         return CosignersApiFp(this.configuration).getCosignerApiUser(requestParameters.cosignerId, requestParameters.apiUserId).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -1070,7 +968,6 @@ export class CosignersApi extends BaseAPI {
      * @param {CosignersApiGetCosignerApiUserRequestStatusRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof CosignersApi
      */
     public getCosignerApiUserRequestStatus(requestParameters: CosignersApiGetCosignerApiUserRequestStatusRequest) {
         return CosignersApiFp(this.configuration).getCosignerApiUserRequestStatus(requestParameters.cosignerId, requestParameters.apiUserId, requestParameters.requestId).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -1082,7 +979,6 @@ export class CosignersApi extends BaseAPI {
      * @param {CosignersApiGetCosignerApiUsersRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof CosignersApi
      */
     public getCosignerApiUsers(requestParameters: CosignersApiGetCosignerApiUsersRequest) {
         return CosignersApiFp(this.configuration).getCosignerApiUsers(requestParameters.cosignerId, requestParameters.order, requestParameters.pageCursor, requestParameters.pageSize).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -1094,7 +990,6 @@ export class CosignersApi extends BaseAPI {
      * @param {CosignersApiGetCosignersRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof CosignersApi
      */
     public getCosigners(requestParameters: CosignersApiGetCosignersRequest = {}) {
         return CosignersApiFp(this.configuration).getCosigners(requestParameters.order, requestParameters.pageCursor, requestParameters.pageSize).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -1106,7 +1001,6 @@ export class CosignersApi extends BaseAPI {
      * @param {CosignersApiPairCosignerApiUserRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof CosignersApi
      */
     public pairCosignerApiUser(requestParameters: CosignersApiPairCosignerApiUserRequest) {
         return CosignersApiFp(this.configuration).pairCosignerApiUser(requestParameters.pairApiUserRequest, requestParameters.cosignerId, requestParameters.apiUserId, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -1118,7 +1012,6 @@ export class CosignersApi extends BaseAPI {
      * @param {CosignersApiRenameCosignerRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof CosignersApi
      */
     public renameCosigner(requestParameters: CosignersApiRenameCosignerRequest) {
         return CosignersApiFp(this.configuration).renameCosigner(requestParameters.renameCosigner, requestParameters.cosignerId).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -1130,7 +1023,6 @@ export class CosignersApi extends BaseAPI {
      * @param {CosignersApiUnpairCosignerApiUserRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof CosignersApi
      */
     public unpairCosignerApiUser(requestParameters: CosignersApiUnpairCosignerApiUserRequest) {
         return CosignersApiFp(this.configuration).unpairCosignerApiUser(requestParameters.cosignerId, requestParameters.apiUserId).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -1142,26 +1034,19 @@ export class CosignersApi extends BaseAPI {
      * @param {CosignersApiUpdateCosignerApiUserCallbackHandlerRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof CosignersApi
      */
     public updateCosignerApiUserCallbackHandler(requestParameters: CosignersApiUpdateCosignerApiUserCallbackHandlerRequest) {
         return CosignersApiFp(this.configuration).updateCosignerApiUserCallbackHandler(requestParameters.updateCallbackHandlerRequest, requestParameters.cosignerId, requestParameters.apiUserId).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
     }
 }
 
-/**
- * @export
- */
 export const GetCosignerApiUsersOrderEnum = {
     Asc: 'ASC',
-    Desc: 'DESC'
+    Desc: 'DESC',
 } as const;
 export type GetCosignerApiUsersOrderEnum = typeof GetCosignerApiUsersOrderEnum[keyof typeof GetCosignerApiUsersOrderEnum];
-/**
- * @export
- */
 export const GetCosignersOrderEnum = {
     Asc: 'ASC',
-    Desc: 'DESC'
+    Desc: 'DESC',
 } as const;
 export type GetCosignersOrderEnum = typeof GetCosignersOrderEnum[keyof typeof GetCosignersOrderEnum];

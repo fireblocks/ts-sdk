@@ -15,12 +15,10 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { RoleDetails } from './role-details';
+import type { RoleDetails } from './role-details';
 
 /**
  * Active RBAC roles on the contract, keyed by role name (e.g. DEFAULT_ADMIN_ROLE, MINTER_ROLE). Each entry contains the on-chain role hash, a human-readable description, and the list of accounts currently granted that role.
- * @export
- * @interface ActiveRolesMap
  */
 export interface ActiveRolesMap {
     [key: string]: RoleDetails;

@@ -15,36 +15,23 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { TypedMessageTransactionStatusEnum } from './typed-message-transaction-status-enum';
+import type { TypedMessageTransactionStatusEnum } from './typed-message-transaction-status-enum';
 
 /**
  * Response containing the TRUST-compatible encoded signature
- * @export
- * @interface TrustProofOfAddressResponse
  */
 export interface TrustProofOfAddressResponse {
     /**
      * Transaction ID from Fireblocks (UUID format)
-     * @type {string}
-     * @memberof TrustProofOfAddressResponse
      */
     'transactionId': string;
-    /**
-     * 
-     * @type {TypedMessageTransactionStatusEnum}
-     * @memberof TrustProofOfAddressResponse
-     */
     'status': TypedMessageTransactionStatusEnum;
     /**
      * TRUST-compatible encoded signature for proof of address verification. 
-     * @type {string}
-     * @memberof TrustProofOfAddressResponse
      */
     'signature': string;
     /**
      * Hex public key of the Fireblocks vault key that produced the signature. Present only when `status` is `SIGNED` or `COMPLETED`, and only if Fireblocks returned it. TRUST requires this key for SUI, TON and XTZ (as `auxProofData.encryptedPublicKey`). 
-     * @type {string}
-     * @memberof TrustProofOfAddressResponse
      */
     'publicKey'?: string;
 }

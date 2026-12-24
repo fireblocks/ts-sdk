@@ -15,61 +15,30 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { AccessTypeResponse } from './access-type-response';
+import type { AccessTypeResponse } from './access-type-response';
 // May contain unused imports in some cases
 // @ts-ignore
-import { Side } from './side';
+import type { Side } from './side';
 // May contain unused imports in some cases
 // @ts-ignore
-import { TransferRail } from './transfer-rail';
+import type { TransferRail } from './transfer-rail';
 
-/**
- * 
- * @export
- * @interface Rate
- */
 export interface Rate {
-    /**
-     * 
-     * @type {AccessTypeResponse}
-     * @memberof Rate
-     */
     'via': AccessTypeResponse;
     /**
      * The source asset identifier
-     * @type {string}
-     * @memberof Rate
      */
     'baseAssetId': string;
     /**
      * The target asset identifier
-     * @type {string}
-     * @memberof Rate
      */
     'quoteAssetId': string;
     /**
      * The indicative exchange rate — the number of units of the quote asset that equal 1 unit of the base asset. For example, if base is BTC and quote is USD, a rate of 75000 means 1 BTC = 75,000 USD.
-     * @type {string}
-     * @memberof Rate
      */
     'rate': string;
-    /**
-     * 
-     * @type {TransferRail}
-     * @memberof Rate
-     */
     'baseAssetRail'?: TransferRail;
-    /**
-     * 
-     * @type {TransferRail}
-     * @memberof Rate
-     */
     'quoteAssetRail'?: TransferRail;
-    /**
-     * 
-     * @type {Side}
-     * @memberof Rate
-     */
     'side'?: Side;
 }
 

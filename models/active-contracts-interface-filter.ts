@@ -15,19 +15,12 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { ActiveContractsInterfaceFilterBody } from './active-contracts-interface-filter-body';
+import type { ActiveContractsInterfaceFilterBody } from './active-contracts-interface-filter-body';
 
 /**
  * Match one interface. The key is the Canton filter name.
- * @export
- * @interface ActiveContractsInterfaceFilter
  */
 export interface ActiveContractsInterfaceFilter {
-    /**
-     * 
-     * @type {ActiveContractsInterfaceFilterBody}
-     * @memberof ActiveContractsInterfaceFilter
-     */
     'InterfaceFilter': ActiveContractsInterfaceFilterBody;
 }
 

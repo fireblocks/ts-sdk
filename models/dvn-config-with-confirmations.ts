@@ -14,34 +14,21 @@
 
 
 
-/**
- * 
- * @export
- * @interface DvnConfigWithConfirmations
- */
 export interface DvnConfigWithConfirmations {
     /**
      * Array of required DVN Ethereum addresses that sign ULN messages.
-     * @type {Array<string>}
-     * @memberof DvnConfigWithConfirmations
      */
     'dvnAddresses': Array<string>;
     /**
      * Minimum number of DVN signatures required (M-of-N).
-     * @type {number}
-     * @memberof DvnConfigWithConfirmations
      */
     'optionalThreshold': number;
     /**
      * Number of block confirmations required
-     * @type {number}
-     * @memberof DvnConfigWithConfirmations
      */
     'confirmations': number;
     /**
      * Array of optional DVN Ethereum addresses that sign ULN messages.
-     * @type {Array<string>}
-     * @memberof DvnConfigWithConfirmations
      */
     'optionalDVNAddresses'?: Array<string>;
 }

@@ -14,22 +14,13 @@
 
 
 
-/**
- * 
- * @export
- * @interface PaginatedAddressResponsePaging
- */
 export interface PaginatedAddressResponsePaging {
     /**
      * A string representing a cursor. Users can use this with a new request to this API endpoint as the “before” request parameter to fetch the previous page of results.
-     * @type {string}
-     * @memberof PaginatedAddressResponsePaging
      */
     'before'?: string;
     /**
      * A string representing a cursor. Users can use this with a new request to this API endpoint as the “after” request parameter to fetch the next page of results.
-     * @type {string}
-     * @memberof PaginatedAddressResponsePaging
      */
     'after'?: string;
 }

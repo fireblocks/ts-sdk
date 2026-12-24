@@ -14,58 +14,37 @@
 
 
 
-/**
- * 
- * @export
- * @interface PositionRelatedTransaction
- */
 export interface PositionRelatedTransaction {
     /**
      * The transaction ID.
-     * @type {string}
-     * @memberof PositionRelatedTransaction
      */
     'txId': string;
     /**
      * ISO timestamp when the transaction was initiated (send time).
-     * @type {string}
-     * @memberof PositionRelatedTransaction
      */
     'timestamp': string;
     /**
      * Transaction outcome.
-     * @type {string}
-     * @memberof PositionRelatedTransaction
      */
     'status': PositionRelatedTransactionStatusEnum;
     /**
      * On-chain transaction hash. Absent while the transaction is pending.
-     * @type {string}
-     * @memberof PositionRelatedTransaction
      */
     'txHash'?: string;
     /**
      * Staking operation type. One of APPROVE, STAKE, UNSTAKE, WITHDRAW, CLAIM_REWARDS, SPLIT, CONSOLIDATE, MERGE, TRANSFER, AUTHORIZE, ADD_TO_STAKE. Absent on legacy persisted rows.
-     * @type {string}
-     * @memberof PositionRelatedTransaction
      */
     'stakingOperation'?: PositionRelatedTransactionStakingOperationEnum;
     /**
      * Portion of position amount this transaction moved (native units). Absent on legacy rows.
-     * @type {string}
-     * @memberof PositionRelatedTransaction
      */
     'amount'?: string;
     /**
      * User-provided note from the transfer request. Omitted when not set.
-     * @type {string}
-     * @memberof PositionRelatedTransaction
      */
     'txNote'?: string;
     /**
      * ISO timestamp when Cosmos unbonding is scheduled to end. Absent on other chains.
-     * @type {string}
-     * @memberof PositionRelatedTransaction
      */
     'completionTime'?: string;
 }
@@ -73,7 +52,7 @@ export interface PositionRelatedTransaction {
 export const PositionRelatedTransactionStatusEnum = {
     Pending: 'PENDING',
     Completed: 'COMPLETED',
-    Failed: 'FAILED'
+    Failed: 'FAILED',
 } as const;
 
 export type PositionRelatedTransactionStatusEnum = typeof PositionRelatedTransactionStatusEnum[keyof typeof PositionRelatedTransactionStatusEnum];
@@ -88,7 +67,7 @@ export const PositionRelatedTransactionStakingOperationEnum = {
     Merge: 'MERGE',
     Transfer: 'TRANSFER',
     Authorize: 'AUTHORIZE',
-    AddToStake: 'ADD_TO_STAKE'
+    AddToStake: 'ADD_TO_STAKE',
 } as const;
 
 export type PositionRelatedTransactionStakingOperationEnum = typeof PositionRelatedTransactionStakingOperationEnum[keyof typeof PositionRelatedTransactionStakingOperationEnum];

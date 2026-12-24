@@ -15,36 +15,23 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { GetActionResponse } from './get-action-response';
+import type { GetActionResponse } from './get-action-response';
 
-/**
- * 
- * @export
- * @interface GetActionsResponse
- */
 export interface GetActionsResponse {
     /**
      * Page of lending actions for this query.
-     * @type {Array<GetActionResponse>}
-     * @memberof GetActionsResponse
      */
     'data': Array<GetActionResponse>;
     /**
      * Total number of items matching the query.
-     * @type {number}
-     * @memberof GetActionsResponse
      */
     'total': number;
     /**
      * Opaque cursor for the next page; empty when there is no next page.
-     * @type {string}
-     * @memberof GetActionsResponse
      */
     'next'?: string;
     /**
      * Opaque cursor for the previous page; empty when there is no previous page.
-     * @type {string}
-     * @memberof GetActionsResponse
      */
     'prev'?: string;
 }

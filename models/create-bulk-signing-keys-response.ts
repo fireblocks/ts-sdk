@@ -14,16 +14,9 @@
 
 
 
-/**
- * 
- * @export
- * @interface CreateBulkSigningKeysResponse
- */
 export interface CreateBulkSigningKeysResponse {
     /**
      * Id of the registration job. Poll it for progress.
-     * @type {string}
-     * @memberof CreateBulkSigningKeysResponse
      */
     'jobId': string;
 }

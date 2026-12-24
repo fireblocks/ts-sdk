@@ -15,36 +15,20 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { TagAttachmentOperationAction } from './tag-attachment-operation-action';
+import type { TagAttachmentOperationAction } from './tag-attachment-operation-action';
 
-/**
- * 
- * @export
- * @interface VaultAccountTagAttachmentRejectedOperation
- */
 export interface VaultAccountTagAttachmentRejectedOperation {
     /**
      * The ID of the vault account
-     * @type {string}
-     * @memberof VaultAccountTagAttachmentRejectedOperation
      */
     'vaultAccountId': string;
     /**
      * Tag ID
-     * @type {string}
-     * @memberof VaultAccountTagAttachmentRejectedOperation
      */
     'tagId': string;
-    /**
-     * 
-     * @type {TagAttachmentOperationAction}
-     * @memberof VaultAccountTagAttachmentRejectedOperation
-     */
     'action': TagAttachmentOperationAction;
     /**
      * Reason for rejection
-     * @type {string}
-     * @memberof VaultAccountTagAttachmentRejectedOperation
      */
     'reason': VaultAccountTagAttachmentRejectedOperationReasonEnum;
 }
@@ -53,7 +37,7 @@ export const VaultAccountTagAttachmentRejectedOperationReasonEnum = {
     CapacityExceeded: 'CAPACITY_EXCEEDED',
     AttachmentAlreadyExists: 'ATTACHMENT_ALREADY_EXISTS',
     AttachmentDoesNotExist: 'ATTACHMENT_DOES_NOT_EXIST',
-    PendingRequestExists: 'PENDING_REQUEST_EXISTS'
+    PendingRequestExists: 'PENDING_REQUEST_EXISTS',
 } as const;
 
 export type VaultAccountTagAttachmentRejectedOperationReasonEnum = typeof VaultAccountTagAttachmentRejectedOperationReasonEnum[keyof typeof VaultAccountTagAttachmentRejectedOperationReasonEnum];

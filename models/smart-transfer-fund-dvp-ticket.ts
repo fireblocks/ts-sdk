@@ -14,28 +14,17 @@
 
 
 
-/**
- * 
- * @export
- * @interface SmartTransferFundDvpTicket
- */
 export interface SmartTransferFundDvpTicket {
     /**
      * Transaction fee
-     * @type {string}
-     * @memberof SmartTransferFundDvpTicket
      */
     'fee'?: string;
     /**
      * Transaction fee level.
-     * @type {string}
-     * @memberof SmartTransferFundDvpTicket
      */
     'feeLevel'?: SmartTransferFundDvpTicketFeeLevelEnum;
     /**
      * Transaction note
-     * @type {string}
-     * @memberof SmartTransferFundDvpTicket
      */
     'note'?: string;
 }
@@ -43,7 +32,7 @@ export interface SmartTransferFundDvpTicket {
 export const SmartTransferFundDvpTicketFeeLevelEnum = {
     Low: 'LOW',
     Medium: 'MEDIUM',
-    High: 'HIGH'
+    High: 'HIGH',
 } as const;
 
 export type SmartTransferFundDvpTicketFeeLevelEnum = typeof SmartTransferFundDvpTicketFeeLevelEnum[keyof typeof SmartTransferFundDvpTicketFeeLevelEnum];

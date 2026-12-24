@@ -16,14 +16,10 @@
 
 /**
  * Provider-specific response data wrapper
- * @export
- * @interface TRLinkProviderResult
  */
 export interface TRLinkProviderResult {
     /**
      * Raw provider response
-     * @type {object}
-     * @memberof TRLinkProviderResult
      */
     'providerResponse'?: object;
 }

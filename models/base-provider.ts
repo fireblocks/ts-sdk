@@ -15,42 +15,24 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { Manifest } from './manifest';
+import type { Manifest } from './manifest';
 
-/**
- * 
- * @export
- * @interface BaseProvider
- */
 export interface BaseProvider {
     /**
      * Unique identifier for the provider
-     * @type {string}
-     * @memberof BaseProvider
      */
     'id': string;
     /**
      * Display name of the provider
-     * @type {string}
-     * @memberof BaseProvider
      */
     'name': string;
     /**
      * Indicates whether the provider access model is through accounts or directly
-     * @type {boolean}
-     * @memberof BaseProvider
      */
     'accountBased': boolean;
-    /**
-     * 
-     * @type {Manifest}
-     * @memberof BaseProvider
-     */
     'manifest': Manifest;
     /**
      * URL to the logo image of the provider
-     * @type {string}
-     * @memberof BaseProvider
      */
     'logo'?: string;
 }

@@ -15,48 +15,30 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { AccountHolderDetails } from './account-holder-details';
+import type { AccountHolderDetails } from './account-holder-details';
 
-/**
- * 
- * @export
- * @interface PayidAddress
- */
 export interface PayidAddress {
-    /**
-     * 
-     * @type {AccountHolderDetails}
-     * @memberof PayidAddress
-     */
     'accountHolder': AccountHolderDetails;
     /**
      * The PayID identifier (email, phone, ABN, or organization ID)
-     * @type {string}
-     * @memberof PayidAddress
      */
     'value': string;
     /**
      * The type of PayID being used
-     * @type {string}
-     * @memberof PayidAddress
      */
     'type': PayidAddressTypeEnum;
     /**
      * Bank State Branch (BSB) number (6 digits, format XXX-XXX)
-     * @type {string}
-     * @memberof PayidAddress
      */
     'bsb'?: string;
     /**
      * Australian bank account number
-     * @type {string}
-     * @memberof PayidAddress
      */
     'accountNumber'?: string;
 }
 
 export const PayidAddressTypeEnum = {
-    Email: 'EMAIL'
+    Email: 'EMAIL',
 } as const;
 
 export type PayidAddressTypeEnum = typeof PayidAddressTypeEnum[keyof typeof PayidAddressTypeEnum];

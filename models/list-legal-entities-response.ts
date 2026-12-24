@@ -15,30 +15,22 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { LegalEntityRegistration } from './legal-entity-registration';
+import type { LegalEntityRegistration } from './legal-entity-registration';
 
 /**
  * Paginated response containing a list of legal entity registrations
- * @export
- * @interface ListLegalEntitiesResponse
  */
 export interface ListLegalEntitiesResponse {
     /**
      * Legal entity registrations for the current page
-     * @type {Array<LegalEntityRegistration>}
-     * @memberof ListLegalEntitiesResponse
      */
     'data': Array<LegalEntityRegistration>;
     /**
      * Total number of legal entity registrations (optional)
-     * @type {number}
-     * @memberof ListLegalEntitiesResponse
      */
     'total'?: number;
     /**
      * Cursor to pass as `pageCursor` to retrieve the next page
-     * @type {string}
-     * @memberof ListLegalEntitiesResponse
      */
     'next'?: string;
 }

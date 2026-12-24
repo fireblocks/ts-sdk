@@ -15,36 +15,23 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { ParameterWithValue } from './parameter-with-value';
+import type { ParameterWithValue } from './parameter-with-value';
 
-/**
- * 
- * @export
- * @interface LeanAbiFunction
- */
 export interface LeanAbiFunction {
     /**
      * The function inputs
-     * @type {Array<ParameterWithValue>}
-     * @memberof LeanAbiFunction
      */
     'inputs': Array<ParameterWithValue>;
     /**
      * The function name
-     * @type {string}
-     * @memberof LeanAbiFunction
      */
     'name'?: string;
     /**
      * The function outputs
-     * @type {Array<ParameterWithValue>}
-     * @memberof LeanAbiFunction
      */
     'outputs'?: Array<ParameterWithValue>;
     /**
      * The state mutability of the function (e.g., view, pure, nonpayable, payable)
-     * @type {string}
-     * @memberof LeanAbiFunction
      */
     'stateMutability'?: LeanAbiFunctionStateMutabilityEnum;
 }
@@ -53,7 +40,7 @@ export const LeanAbiFunctionStateMutabilityEnum = {
     View: 'view',
     Pure: 'pure',
     Nonpayable: 'nonpayable',
-    Payable: 'payable'
+    Payable: 'payable',
 } as const;
 
 export type LeanAbiFunctionStateMutabilityEnum = typeof LeanAbiFunctionStateMutabilityEnum[keyof typeof LeanAbiFunctionStateMutabilityEnum];

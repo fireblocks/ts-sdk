@@ -15,36 +15,26 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { StepOperationConfig } from './step-operation-config';
+import type { StepOperationConfig } from './step-operation-config';
 
 /**
  * One step in a workflow, backed by a single connector.  A connector is the compliance provider integration that does the work — `kyt_trmlabs` is TRM Labs. The step declares which operations that connector handles; a screening naming an operation no step is configured for is refused, and the error reports the supported set.
- * @export
- * @interface StepConfig
  */
 export interface StepConfig {
     /**
      * Unique within the workflow.
-     * @type {string}
-     * @memberof StepConfig
      */
     'stepId': string;
     /**
      * Identifies which connector this step invokes.
-     * @type {string}
-     * @memberof StepConfig
      */
     'connectorId': string;
     /**
      * One entry per operation the step\'s connector handles.
-     * @type {Array<StepOperationConfig>}
-     * @memberof StepConfig
      */
     'operations': Array<StepOperationConfig>;
     /**
      * Execution order among the workflow\'s steps, lowest first.
-     * @type {number}
-     * @memberof StepConfig
      */
     'order': number;
 }

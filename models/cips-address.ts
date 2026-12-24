@@ -15,42 +15,24 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { AccountHolderDetails } from './account-holder-details';
+import type { AccountHolderDetails } from './account-holder-details';
 
-/**
- * 
- * @export
- * @interface CipsAddress
- */
 export interface CipsAddress {
-    /**
-     * 
-     * @type {AccountHolderDetails}
-     * @memberof CipsAddress
-     */
     'accountHolder': AccountHolderDetails;
     /**
      * Name of the recipient\'s bank
-     * @type {string}
-     * @memberof CipsAddress
      */
     'bankName': string;
     /**
      * ISO 3166-1 alpha-2 country code of the bank
-     * @type {string}
-     * @memberof CipsAddress
      */
     'bankCountry': string;
     /**
      * SWIFT/BIC code of the recipient bank
-     * @type {string}
-     * @memberof CipsAddress
      */
     'swiftCode': string;
     /**
      * Recipient bank account number
-     * @type {string}
-     * @memberof CipsAddress
      */
     'accountNumber': string;
 }

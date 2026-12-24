@@ -14,22 +14,13 @@
 
 
 
-/**
- * 
- * @export
- * @interface RoleGrantee
- */
 export interface RoleGrantee {
     /**
      * The address of the account that has been granted the role
-     * @type {string}
-     * @memberof RoleGrantee
      */
     'accountAddress': string;
     /**
      * The date when the role was granted to this account
-     * @type {string}
-     * @memberof RoleGrantee
      */
     'dateOfGrant': string;
 }

@@ -22,23 +22,22 @@ import { convertToFireblocksResponse } from "../response/fireblocksResponse";
 import { URL, URLSearchParams } from 'url';
 // Some imports not used depending on template conditions
 // @ts-ignore
-import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction } from '../common';
+import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction, replaceWithSerializableTypeIfNeeded } from '../common';
 import { assertParamExistsAndNotEmpty } from '../utils/validation_utils';
 // @ts-ignore
-import { BASE_PATH, COLLECTION_FORMATS, RequestArgs, BaseAPI, RequiredError, operationServerMap } from '../base';
+import { BASE_PATH, COLLECTION_FORMATS, type RequestArgs, BaseAPI, RequiredError, operationServerMap } from '../base';
 // @ts-ignore
-import { CreateConnectionRequest } from '../models';
+import type { CreateConnectionRequest } from '../models';
 // @ts-ignore
-import { CreateConnectionResponse } from '../models';
+import type { CreateConnectionResponse } from '../models';
 // @ts-ignore
-import { GetConnectionsResponse } from '../models';
+import type { GetConnectionsResponse } from '../models';
 // @ts-ignore
-import { GetFilterParameter } from '../models';
+import type { GetFilterParameter } from '../models';
 // @ts-ignore
-import { RespondToConnectionRequest } from '../models';
+import type { RespondToConnectionRequest } from '../models';
 /**
  * Web3ConnectionsApi - axios parameter creator
- * @export
  */
 export const Web3ConnectionsApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
@@ -69,18 +68,15 @@ export const Web3ConnectionsApiAxiosParamCreator = function (configuration?: Con
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
             if (xEndUserWalletId != null) {
                 localVarHeaderParameter['X-End-User-Wallet-Id'] = String(xEndUserWalletId);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -142,12 +138,11 @@ export const Web3ConnectionsApiAxiosParamCreator = function (configuration?: Con
                 localVarQueryParameter['next'] = next;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (xEndUserWalletId != null) {
                 localVarHeaderParameter['X-End-User-Wallet-Id'] = String(xEndUserWalletId);
             }
-
-
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -168,7 +163,7 @@ export const Web3ConnectionsApiAxiosParamCreator = function (configuration?: Con
         remove: async (id: string, xEndUserWalletId?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             assertParamExistsAndNotEmpty('remove', 'id', id)
             const localVarPath = `/connections/wc/{id}`
-                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+                .replace('{id}', encodeURIComponent(String(id)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -184,12 +179,10 @@ export const Web3ConnectionsApiAxiosParamCreator = function (configuration?: Con
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+
             if (xEndUserWalletId != null) {
                 localVarHeaderParameter['X-End-User-Wallet-Id'] = String(xEndUserWalletId);
             }
-
-
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -213,7 +206,7 @@ export const Web3ConnectionsApiAxiosParamCreator = function (configuration?: Con
             assertParamExists('submit', 'respondToConnectionRequest', respondToConnectionRequest)
             assertParamExistsAndNotEmpty('submit', 'id', id)
             const localVarPath = `/connections/wc/{id}`
-                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+                .replace('{id}', encodeURIComponent(String(id)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -229,18 +222,14 @@ export const Web3ConnectionsApiAxiosParamCreator = function (configuration?: Con
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
             if (xEndUserWalletId != null) {
                 localVarHeaderParameter['X-End-User-Wallet-Id'] = String(xEndUserWalletId);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -256,7 +245,6 @@ export const Web3ConnectionsApiAxiosParamCreator = function (configuration?: Con
 
 /**
  * Web3ConnectionsApi - functional programming interface
- * @export
  */
 export const Web3ConnectionsApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = Web3ConnectionsApiAxiosParamCreator(configuration)
@@ -329,7 +317,6 @@ export const Web3ConnectionsApiFp = function(configuration?: Configuration) {
 
 /**
  * Web3ConnectionsApi - factory interface
- * @export
  */
 export const Web3ConnectionsApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = Web3ConnectionsApiFp(configuration)
@@ -379,142 +366,95 @@ export const Web3ConnectionsApiFactory = function (configuration?: Configuration
 
 /**
  * Request parameters for create operation in Web3ConnectionsApi.
- * @export
- * @interface Web3ConnectionsApiCreateRequest
  */
 export interface Web3ConnectionsApiCreateRequest {
-    /**
-     * 
-     * @type {CreateConnectionRequest}
-     * @memberof Web3ConnectionsApiCreate
-     */
     readonly createConnectionRequest: CreateConnectionRequest
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof Web3ConnectionsApiCreate
      */
     readonly idempotencyKey?: string
 
     /**
      * Unique ID of the End-User wallet to the API request. Required for end-user wallet operations.
-     * @type {string}
-     * @memberof Web3ConnectionsApiCreate
      */
     readonly xEndUserWalletId?: string
 }
 
 /**
  * Request parameters for get operation in Web3ConnectionsApi.
- * @export
- * @interface Web3ConnectionsApiGetRequest
  */
 export interface Web3ConnectionsApiGetRequest {
     /**
      * Unique ID of the End-User wallet to the API request. Required for end-user wallet operations.
-     * @type {string}
-     * @memberof Web3ConnectionsApiGet
      */
     readonly xEndUserWalletId?: string
 
     /**
      * List order; ascending or descending.
-     * @type {'ASC' | 'DESC'}
-     * @memberof Web3ConnectionsApiGet
      */
     readonly order?: GetOrderEnum
 
     /**
      * Parsed filter object
-     * @type {GetFilterParameter}
-     * @memberof Web3ConnectionsApiGet
      */
     readonly filter?: GetFilterParameter
 
     /**
      * Property to sort Web3 connections by.
-     * @type {'id' | 'userId' | 'vaultAccountId' | 'createdAt' | 'feeLevel' | 'appUrl' | 'appName'}
-     * @memberof Web3ConnectionsApiGet
      */
     readonly sort?: GetSortEnum
 
     /**
      * Amount of results to return in the next page.
-     * @type {number}
-     * @memberof Web3ConnectionsApiGet
      */
     readonly pageSize?: number
 
     /**
      * Cursor to the next page
-     * @type {string}
-     * @memberof Web3ConnectionsApiGet
      */
     readonly next?: string
 }
 
 /**
  * Request parameters for remove operation in Web3ConnectionsApi.
- * @export
- * @interface Web3ConnectionsApiRemoveRequest
  */
 export interface Web3ConnectionsApiRemoveRequest {
     /**
      * The ID of the existing Web3 connection to remove.
-     * @type {string}
-     * @memberof Web3ConnectionsApiRemove
      */
     readonly id: string
 
     /**
      * Unique ID of the End-User wallet to the API request. Required for end-user wallet operations.
-     * @type {string}
-     * @memberof Web3ConnectionsApiRemove
      */
     readonly xEndUserWalletId?: string
 }
 
 /**
  * Request parameters for submit operation in Web3ConnectionsApi.
- * @export
- * @interface Web3ConnectionsApiSubmitRequest
  */
 export interface Web3ConnectionsApiSubmitRequest {
-    /**
-     * 
-     * @type {RespondToConnectionRequest}
-     * @memberof Web3ConnectionsApiSubmit
-     */
     readonly respondToConnectionRequest: RespondToConnectionRequest
 
     /**
      * The ID of the initiated Web3 connection to approve.
-     * @type {string}
-     * @memberof Web3ConnectionsApiSubmit
      */
     readonly id: string
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof Web3ConnectionsApiSubmit
      */
     readonly idempotencyKey?: string
 
     /**
      * Unique ID of the End-User wallet to the API request. Required for end-user wallet operations.
-     * @type {string}
-     * @memberof Web3ConnectionsApiSubmit
      */
     readonly xEndUserWalletId?: string
 }
 
 /**
  * Web3ConnectionsApi - object-oriented interface
- * @export
- * @class Web3ConnectionsApi
- * @extends {BaseAPI}
  */
 export class Web3ConnectionsApi extends BaseAPI {
     /**
@@ -523,7 +463,6 @@ export class Web3ConnectionsApi extends BaseAPI {
      * @param {Web3ConnectionsApiCreateRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof Web3ConnectionsApi
      */
     public create(requestParameters: Web3ConnectionsApiCreateRequest) {
         return Web3ConnectionsApiFp(this.configuration).create(requestParameters.createConnectionRequest, requestParameters.idempotencyKey, requestParameters.xEndUserWalletId).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -535,7 +474,6 @@ export class Web3ConnectionsApi extends BaseAPI {
      * @param {Web3ConnectionsApiGetRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof Web3ConnectionsApi
      */
     public get(requestParameters: Web3ConnectionsApiGetRequest = {}) {
         return Web3ConnectionsApiFp(this.configuration).get(requestParameters.xEndUserWalletId, requestParameters.order, requestParameters.filter, requestParameters.sort, requestParameters.pageSize, requestParameters.next).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -547,7 +485,6 @@ export class Web3ConnectionsApi extends BaseAPI {
      * @param {Web3ConnectionsApiRemoveRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof Web3ConnectionsApi
      */
     public remove(requestParameters: Web3ConnectionsApiRemoveRequest) {
         return Web3ConnectionsApiFp(this.configuration).remove(requestParameters.id, requestParameters.xEndUserWalletId).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -559,24 +496,17 @@ export class Web3ConnectionsApi extends BaseAPI {
      * @param {Web3ConnectionsApiSubmitRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof Web3ConnectionsApi
      */
     public submit(requestParameters: Web3ConnectionsApiSubmitRequest) {
         return Web3ConnectionsApiFp(this.configuration).submit(requestParameters.respondToConnectionRequest, requestParameters.id, requestParameters.idempotencyKey, requestParameters.xEndUserWalletId).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
     }
 }
 
-/**
- * @export
- */
 export const GetOrderEnum = {
     Asc: 'ASC',
-    Desc: 'DESC'
+    Desc: 'DESC',
 } as const;
 export type GetOrderEnum = typeof GetOrderEnum[keyof typeof GetOrderEnum];
-/**
- * @export
- */
 export const GetSortEnum = {
     Id: 'id',
     UserId: 'userId',
@@ -584,6 +514,6 @@ export const GetSortEnum = {
     CreatedAt: 'createdAt',
     FeeLevel: 'feeLevel',
     AppUrl: 'appUrl',
-    AppName: 'appName'
+    AppName: 'appName',
 } as const;
 export type GetSortEnum = typeof GetSortEnum[keyof typeof GetSortEnum];

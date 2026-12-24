@@ -15,36 +15,23 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { TotalSupplyItemDto } from './total-supply-item-dto';
+import type { TotalSupplyItemDto } from './total-supply-item-dto';
 
-/**
- * 
- * @export
- * @interface TotalSupplyPagedResponse2
- */
 export interface TotalSupplyPagedResponse2 {
     /**
      * Array of total supply data points
-     * @type {Array<TotalSupplyItemDto>}
-     * @memberof TotalSupplyPagedResponse2
      */
     'data': Array<TotalSupplyItemDto>;
     /**
      * Cursor for next page
-     * @type {string}
-     * @memberof TotalSupplyPagedResponse2
      */
     'next'?: string;
     /**
      * Cursor for previous page
-     * @type {string}
-     * @memberof TotalSupplyPagedResponse2
      */
     'prev'?: string;
     /**
      * Total count of items
-     * @type {number}
-     * @memberof TotalSupplyPagedResponse2
      */
     'total'?: number;
 }

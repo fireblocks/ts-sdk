@@ -15,24 +15,15 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { TRLinkManualDecisionAction } from './trlink-manual-decision-action';
+import type { TRLinkManualDecisionAction } from './trlink-manual-decision-action';
 
 /**
  * Request to manually accept or reject destinations waiting for a Travel Rule message (missing TRM)
- * @export
- * @interface TRLinkManualDecisionRequest
  */
 export interface TRLinkManualDecisionRequest {
-    /**
-     * 
-     * @type {TRLinkManualDecisionAction}
-     * @memberof TRLinkManualDecisionRequest
-     */
     'action': TRLinkManualDecisionAction;
     /**
      * Optional reason for the manual decision (e.g. \'Internal KYC approved\'). Do not include PII.
-     * @type {string}
-     * @memberof TRLinkManualDecisionRequest
      */
     'reason'?: string;
 }

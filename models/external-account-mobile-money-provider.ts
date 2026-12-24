@@ -14,18 +14,13 @@
 
 
 
-/**
- * 
- * @export
- * @enum {string}
- */
 
 export const ExternalAccountMobileMoneyProvider = {
     MPesa: 'M_PESA',
     Airtel: 'AIRTEL',
     Mtn: 'MTN',
     Tigo: 'TIGO',
-    Orange: 'ORANGE'
+    Orange: 'ORANGE',
 } as const;
 
 export type ExternalAccountMobileMoneyProvider = typeof ExternalAccountMobileMoneyProvider[keyof typeof ExternalAccountMobileMoneyProvider];

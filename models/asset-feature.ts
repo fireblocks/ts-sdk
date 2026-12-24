@@ -16,12 +16,10 @@
 
 /**
  * Asset feature
- * @export
- * @enum {string}
  */
 
 export const AssetFeature = {
-    Stablecoin: 'STABLECOIN'
+    Stablecoin: 'STABLECOIN',
 } as const;
 
 export type AssetFeature = typeof AssetFeature[keyof typeof AssetFeature];

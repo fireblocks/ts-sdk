@@ -14,17 +14,7 @@
 
 
 
-/**
- * 
- * @export
- * @interface DeleteNetworkIdResponse
- */
 export interface DeleteNetworkIdResponse {
-    /**
-     * 
-     * @type {boolean}
-     * @memberof DeleteNetworkIdResponse
-     */
     'success': boolean;
 }
 

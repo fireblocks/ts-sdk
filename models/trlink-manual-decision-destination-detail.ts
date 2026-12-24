@@ -16,26 +16,18 @@
 
 /**
  * Per-destination result of the manual decision
- * @export
- * @interface TRLinkManualDecisionDestinationDetail
  */
 export interface TRLinkManualDecisionDestinationDetail {
     /**
      * Destination screening record ID
-     * @type {string}
-     * @memberof TRLinkManualDecisionDestinationDetail
      */
     'destinationScreeningId': string;
     /**
      * Whether the decision was applied to this destination
-     * @type {boolean}
-     * @memberof TRLinkManualDecisionDestinationDetail
      */
     'applied': boolean;
     /**
      * Reason when applied is false. Common values: deferred apply (destination could not be updated immediately), already applied, status changed, trmId exists, destination not found.
-     * @type {string}
-     * @memberof TRLinkManualDecisionDestinationDetail
      */
     'skipReason'?: string | null;
 }

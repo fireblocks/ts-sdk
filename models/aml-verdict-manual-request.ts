@@ -14,29 +14,20 @@
 
 
 
-/**
- * 
- * @export
- * @interface AmlVerdictManualRequest
- */
 export interface AmlVerdictManualRequest {
     /**
      * The AML verdict to set for the transaction
-     * @type {string}
-     * @memberof AmlVerdictManualRequest
      */
     'verdict': AmlVerdictManualRequestVerdictEnum;
     /**
      * The transaction ID to set the verdict for
-     * @type {string}
-     * @memberof AmlVerdictManualRequest
      */
     'txId': string;
 }
 
 export const AmlVerdictManualRequestVerdictEnum = {
     Accept: 'ACCEPT',
-    Reject: 'REJECT'
+    Reject: 'REJECT',
 } as const;
 
 export type AmlVerdictManualRequestVerdictEnum = typeof AmlVerdictManualRequestVerdictEnum[keyof typeof AmlVerdictManualRequestVerdictEnum];

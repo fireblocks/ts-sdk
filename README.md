@@ -395,6 +395,13 @@ Class | Method | HTTP request | Description
 *InternalWalletsApi* | [**getInternalWalletAssetsPaginated**](docs/apis/InternalWalletsApi.md#getInternalWalletAssetsPaginated) | **GET** /internal_wallets/{walletId}/assets | List assets in an internal wallet (Paginated)
 *InternalWalletsApi* | [**getInternalWallets**](docs/apis/InternalWalletsApi.md#getInternalWallets) | **GET** /internal_wallets | List internal wallets
 *InternalWalletsApi* | [**setCustomerRefIdForInternalWallet**](docs/apis/InternalWalletsApi.md#setCustomerRefIdForInternalWallet) | **POST** /internal_wallets/{walletId}/set_customer_ref_id | Set an AML/KYT customer reference ID for internal wallet
+*InvestApi* | [**getInvestEligibility**](docs/apis/InvestApi.md#getInvestEligibility) | **GET** /invest/eligibility | Get list of invest eligibility verdicts
+*InvestApi* | [**getInvestPosition**](docs/apis/InvestApi.md#getInvestPosition) | **GET** /invest/positions/{positionId} | Get an invest position
+*InvestApi* | [**getInvestPositions**](docs/apis/InvestApi.md#getInvestPositions) | **GET** /invest/positions | Get list of invest positions
+*InvestApi* | [**getInvestProduct**](docs/apis/InvestApi.md#getInvestProduct) | **GET** /invest/products/{productId} | Get an invest product
+*InvestApi* | [**getInvestProductNav**](docs/apis/InvestApi.md#getInvestProductNav) | **GET** /invest/products/{productId}/nav | Get the latest net asset value of an invest product
+*InvestApi* | [**getInvestProducts**](docs/apis/InvestApi.md#getInvestProducts) | **GET** /invest/products | Get list of invest products
+*InvestApi* | [**getInvestProviders**](docs/apis/InvestApi.md#getInvestProviders) | **GET** /invest/providers | Get list of invest providers
 *KeyLinkApi* | [**createBulkSigningKeys**](docs/apis/KeyLinkApi.md#createBulkSigningKeys) | **POST** /key_link/signing_keys/bulk | Register signing keys in bulk
 *KeyLinkApi* | [**createSigningKey**](docs/apis/KeyLinkApi.md#createSigningKey) | **POST** /key_link/signing_keys | Add a new signing key
 *KeyLinkApi* | [**createValidationKey**](docs/apis/KeyLinkApi.md#createValidationKey) | **POST** /key_link/validation_keys | Add a new validation key
@@ -621,7 +628,7 @@ Class | Method | HTTP request | Description
 *UserGroupsApi* | [**updateUserGroup**](docs/apis/UserGroupsApi.md#updateUserGroup) | **PUT** /management/user_groups/{groupId} | Update user group
 *UsersApi* | [**getUsers**](docs/apis/UsersApi.md#getUsers) | **GET** /users | List users
 *VaultsApi* | [**activateAssetForVaultAccount**](docs/apis/VaultsApi.md#activateAssetForVaultAccount) | **POST** /vault/accounts/{vaultAccountId}/{assetId}/activate | Activate a wallet in a vault account
-*VaultsApi* | [**activateUsdcGatewayWalletBeta**](docs/apis/VaultsApi.md#activateUsdcGatewayWalletBeta) | **POST** /vault/accounts/{vaultAccountId}/usdc_gateway/activate | Activate a USDC Gateway wallet
+*VaultsApi* | [**activateUsdcGatewayWallet**](docs/apis/VaultsApi.md#activateUsdcGatewayWallet) | **POST** /vault/accounts/{vaultAccountId}/usdc_gateway/activate | Activate a USDC Gateway wallet
 *VaultsApi* | [**attachOrDetachTagsFromVaultAccounts**](docs/apis/VaultsApi.md#attachOrDetachTagsFromVaultAccounts) | **POST** /vault/accounts/attached_tags | Attach or detach tags from vault accounts
 *VaultsApi* | [**createLegacyAddress**](docs/apis/VaultsApi.md#createLegacyAddress) | **POST** /vault/accounts/{vaultAccountId}/{assetId}/addresses/{addressId}/create_legacy | Convert a segwit address to legacy format
 *VaultsApi* | [**createMultipleAccounts**](docs/apis/VaultsApi.md#createMultipleAccounts) | **POST** /vault/accounts/bulk | Bulk creation of new vault accounts
@@ -630,8 +637,8 @@ Class | Method | HTTP request | Description
 *VaultsApi* | [**createVaultAccount**](docs/apis/VaultsApi.md#createVaultAccount) | **POST** /vault/accounts | Create a new vault account
 *VaultsApi* | [**createVaultAccountAsset**](docs/apis/VaultsApi.md#createVaultAccountAsset) | **POST** /vault/accounts/{vaultAccountId}/{assetId} | Create a new vault wallet
 *VaultsApi* | [**createVaultAccountAssetAddress**](docs/apis/VaultsApi.md#createVaultAccountAssetAddress) | **POST** /vault/accounts/{vaultAccountId}/{assetId}/addresses | Create new asset deposit address
-*VaultsApi* | [**deactivateUsdcGatewayWalletBeta**](docs/apis/VaultsApi.md#deactivateUsdcGatewayWalletBeta) | **POST** /vault/accounts/{vaultAccountId}/usdc_gateway/deactivate | Deactivate a USDC Gateway wallet
-*VaultsApi* | [**disableUsdcGatewayDepositAutomationScheduleBeta**](docs/apis/VaultsApi.md#disableUsdcGatewayDepositAutomationScheduleBeta) | **DELETE** /vault/accounts/{vaultAccountId}/virtual_asset_wallet/usdc_gateway/deposit_automation/{automationId} | Stop a USDC Gateway deposit automation\&#39;s schedule
+*VaultsApi* | [**deactivateUsdcGatewayWallet**](docs/apis/VaultsApi.md#deactivateUsdcGatewayWallet) | **POST** /vault/accounts/{vaultAccountId}/usdc_gateway/deactivate | Deactivate a USDC Gateway wallet
+*VaultsApi* | [**disableUsdcGatewayDepositAutomationSchedule**](docs/apis/VaultsApi.md#disableUsdcGatewayDepositAutomationSchedule) | **DELETE** /vault/accounts/{vaultAccountId}/virtual_asset_wallet/usdc_gateway/deposit_automation/{automationId} | Stop a USDC Gateway deposit automation\&#39;s schedule
 *VaultsApi* | [**getAssetWallets**](docs/apis/VaultsApi.md#getAssetWallets) | **GET** /vault/asset_wallets | Get vault wallets (Paginated)
 *VaultsApi* | [**getCreateMultipleDepositAddressesJobStatus**](docs/apis/VaultsApi.md#getCreateMultipleDepositAddressesJobStatus) | **GET** /vault/accounts/addresses/bulk/{jobId} | Get the job status of the bulk deposit address creation
 *VaultsApi* | [**getCreateMultipleVaultAccountsJobStatus**](docs/apis/VaultsApi.md#getCreateMultipleVaultAccountsJobStatus) | **GET** /vault/accounts/bulk/{jobId} | Get job status of bulk creation of new vault accounts
@@ -643,8 +650,8 @@ Class | Method | HTTP request | Description
 *VaultsApi* | [**getPublicKeyInfo**](docs/apis/VaultsApi.md#getPublicKeyInfo) | **GET** /vault/public_key_info | Get the public key for a derivation path
 *VaultsApi* | [**getPublicKeyInfoForAddress**](docs/apis/VaultsApi.md#getPublicKeyInfoForAddress) | **GET** /vault/accounts/{vaultAccountId}/{assetId}/{change}/{addressIndex}/public_key_info | Get an asset\&#39;s public key
 *VaultsApi* | [**getUnspentInputs**](docs/apis/VaultsApi.md#getUnspentInputs) | **GET** /vault/accounts/{vaultAccountId}/{assetId}/unspent_inputs | Get UTXO unspent inputs information
-*VaultsApi* | [**getUsdcGatewayDepositAutomationBeta**](docs/apis/VaultsApi.md#getUsdcGatewayDepositAutomationBeta) | **GET** /vault/accounts/{vaultAccountId}/virtual_asset_wallet/usdc_gateway/deposit_automation | Read the USDC Gateway deposit automations for a vault account
-*VaultsApi* | [**getUsdcGatewayWalletInfoBeta**](docs/apis/VaultsApi.md#getUsdcGatewayWalletInfoBeta) | **GET** /vault/accounts/{vaultAccountId}/usdc_gateway | Get USDC Gateway wallet info
+*VaultsApi* | [**getUsdcGatewayDepositAutomation**](docs/apis/VaultsApi.md#getUsdcGatewayDepositAutomation) | **GET** /vault/accounts/{vaultAccountId}/virtual_asset_wallet/usdc_gateway/deposit_automation | Read the USDC Gateway deposit automations for a vault account
+*VaultsApi* | [**getUsdcGatewayWalletInfo**](docs/apis/VaultsApi.md#getUsdcGatewayWalletInfo) | **GET** /vault/accounts/{vaultAccountId}/usdc_gateway | Get USDC Gateway wallet info
 *VaultsApi* | [**getVaultAccount**](docs/apis/VaultsApi.md#getVaultAccount) | **GET** /vault/accounts/{vaultAccountId} | Get a vault account by ID
 *VaultsApi* | [**getVaultAccountAsset**](docs/apis/VaultsApi.md#getVaultAccountAsset) | **GET** /vault/accounts/{vaultAccountId}/{assetId} | Get the asset balance for a vault account
 *VaultsApi* | [**getVaultAccountAssetAddresses**](docs/apis/VaultsApi.md#getVaultAccountAssetAddresses) | **GET** /vault/accounts/{vaultAccountId}/{assetId}/addresses | Get asset addresses
@@ -656,13 +663,13 @@ Class | Method | HTTP request | Description
 *VaultsApi* | [**lookupVaultByAddress**](docs/apis/VaultsApi.md#lookupVaultByAddress) | **GET** /vault/lookup_by_address | Look up a vault account by blockchain address
 *VaultsApi* | [**registerTempoOmnibusWallet**](docs/apis/VaultsApi.md#registerTempoOmnibusWallet) | **POST** /vault/accounts/{vaultAccountId}/omnibus/TEMPO/{assetId}/register | Register a Tempo omnibus wallet
 *VaultsApi* | [**setCustomerRefIdForAddress**](docs/apis/VaultsApi.md#setCustomerRefIdForAddress) | **POST** /vault/accounts/{vaultAccountId}/{assetId}/addresses/{addressId}/set_customer_ref_id | Assign AML customer reference ID
-*VaultsApi* | [**setUsdcGatewayDepositAutomationBeta**](docs/apis/VaultsApi.md#setUsdcGatewayDepositAutomationBeta) | **POST** /vault/accounts/{vaultAccountId}/virtual_asset_wallet/usdc_gateway/deposit_automation | Set up a USDC Gateway deposit automation for a vault account
+*VaultsApi* | [**setUsdcGatewayDepositAutomation**](docs/apis/VaultsApi.md#setUsdcGatewayDepositAutomation) | **POST** /vault/accounts/{vaultAccountId}/virtual_asset_wallet/usdc_gateway/deposit_automation | Set up a USDC Gateway deposit automation for a vault account
 *VaultsApi* | [**setVaultAccountAutoFuel**](docs/apis/VaultsApi.md#setVaultAccountAutoFuel) | **POST** /vault/accounts/{vaultAccountId}/set_auto_fuel | Set auto fueling to on or off
 *VaultsApi* | [**setVaultAccountCustomerRefId**](docs/apis/VaultsApi.md#setVaultAccountCustomerRefId) | **POST** /vault/accounts/{vaultAccountId}/set_customer_ref_id | Set an AML/KYT ID for a vault account
 *VaultsApi* | [**triggerOmnibusSweep**](docs/apis/VaultsApi.md#triggerOmnibusSweep) | **POST** /vault/accounts/{vaultAccountId}/omnibus/EVM/{assetId}/sweep | Sweep omnibus deposit addresses
 *VaultsApi* | [**unhideVaultAccount**](docs/apis/VaultsApi.md#unhideVaultAccount) | **POST** /vault/accounts/{vaultAccountId}/unhide | Unhide a vault account in the console
 *VaultsApi* | [**updateOmnibusAddressDescription**](docs/apis/VaultsApi.md#updateOmnibusAddressDescription) | **PATCH** /vault/accounts/{vaultAccountId}/omnibus/{protocol}/{assetId}/addresses/{addressIndex} | Update an omnibus deposit address description
-*VaultsApi* | [**updateUsdcGatewayDepositAutomationBeta**](docs/apis/VaultsApi.md#updateUsdcGatewayDepositAutomationBeta) | **PATCH** /vault/accounts/{vaultAccountId}/virtual_asset_wallet/usdc_gateway/deposit_automation/{automationId} | Change a USDC Gateway deposit automation
+*VaultsApi* | [**updateUsdcGatewayDepositAutomation**](docs/apis/VaultsApi.md#updateUsdcGatewayDepositAutomation) | **PATCH** /vault/accounts/{vaultAccountId}/virtual_asset_wallet/usdc_gateway/deposit_automation/{automationId} | Change a USDC Gateway deposit automation
 *VaultsApi* | [**updateVaultAccount**](docs/apis/VaultsApi.md#updateVaultAccount) | **PUT** /vault/accounts/{vaultAccountId} | Rename a vault account
 *VaultsApi* | [**updateVaultAccountAssetAddress**](docs/apis/VaultsApi.md#updateVaultAccountAssetAddress) | **PUT** /vault/accounts/{vaultAccountId}/{assetId}/addresses/{addressId} | Update address description
 *VaultsApi* | [**updateVaultAccountAssetBalance**](docs/apis/VaultsApi.md#updateVaultAccountAssetBalance) | **POST** /vault/accounts/{vaultAccountId}/{assetId}/balance | Refresh asset balance data
@@ -950,8 +957,6 @@ Class | Method | HTTP request | Description
  - [ChainDescriptor](docs/models/ChainDescriptor.md)
  - [ChainInfoResponse](docs/models/ChainInfoResponse.md)
  - [ChannelDvnConfigWithConfirmations](docs/models/ChannelDvnConfigWithConfirmations.md)
- - [ChannelDvnConfigWithConfirmationsReceiveConfig](docs/models/ChannelDvnConfigWithConfirmationsReceiveConfig.md)
- - [ChannelDvnConfigWithConfirmationsSendConfig](docs/models/ChannelDvnConfigWithConfirmationsSendConfig.md)
  - [ChapsAddress](docs/models/ChapsAddress.md)
  - [ChapsDestination](docs/models/ChapsDestination.md)
  - [ChapsPaymentInfo](docs/models/ChapsPaymentInfo.md)
@@ -1071,7 +1076,6 @@ Class | Method | HTTP request | Description
  - [CreateInternalTransferRequest](docs/models/CreateInternalTransferRequest.md)
  - [CreateInternalWalletAssetRequest](docs/models/CreateInternalWalletAssetRequest.md)
  - [CreateMultichainTokenRequest](docs/models/CreateMultichainTokenRequest.md)
- - [CreateMultichainTokenRequestCreateParams](docs/models/CreateMultichainTokenRequestCreateParams.md)
  - [CreateMultipleAccountsRequest](docs/models/CreateMultipleAccountsRequest.md)
  - [CreateMultipleDepositAddressesJobStatus](docs/models/CreateMultipleDepositAddressesJobStatus.md)
  - [CreateMultipleDepositAddressesRequest](docs/models/CreateMultipleDepositAddressesRequest.md)
@@ -1235,6 +1239,9 @@ Class | Method | HTTP request | Description
  - [ExtraParameters](docs/models/ExtraParameters.md)
  - [Failure](docs/models/Failure.md)
  - [FailureReason](docs/models/FailureReason.md)
+ - [FedwireAddress](docs/models/FedwireAddress.md)
+ - [FedwireDestination](docs/models/FedwireDestination.md)
+ - [FedwirePaymentInfo](docs/models/FedwirePaymentInfo.md)
  - [Fee](docs/models/Fee.md)
  - [FeeBreakdown](docs/models/FeeBreakdown.md)
  - [FeeInfo](docs/models/FeeInfo.md)
@@ -1349,6 +1356,40 @@ Class | Method | HTTP request | Description
  - [InternalTransferDestination](docs/models/InternalTransferDestination.md)
  - [InternalTransferResponse](docs/models/InternalTransferResponse.md)
  - [InvalidParamaterValueError](docs/models/InvalidParamaterValueError.md)
+ - [InvestAssetClass](docs/models/InvestAssetClass.md)
+ - [InvestAverageAnnualTotalReturns](docs/models/InvestAverageAnnualTotalReturns.md)
+ - [InvestBpsFee](docs/models/InvestBpsFee.md)
+ - [InvestCostBasisMethod](docs/models/InvestCostBasisMethod.md)
+ - [InvestEligibility](docs/models/InvestEligibility.md)
+ - [InvestEligibilityGranularity](docs/models/InvestEligibilityGranularity.md)
+ - [InvestEligibilitySource](docs/models/InvestEligibilitySource.md)
+ - [InvestEligibilityState](docs/models/InvestEligibilityState.md)
+ - [InvestExpenseRatio](docs/models/InvestExpenseRatio.md)
+ - [InvestFee](docs/models/InvestFee.md)
+ - [InvestFeeType](docs/models/InvestFeeType.md)
+ - [InvestFixedFee](docs/models/InvestFixedFee.md)
+ - [InvestGetEligibilityResponse](docs/models/InvestGetEligibilityResponse.md)
+ - [InvestGetPositionsResponse](docs/models/InvestGetPositionsResponse.md)
+ - [InvestGetProductsResponse](docs/models/InvestGetProductsResponse.md)
+ - [InvestGetProvidersResponse](docs/models/InvestGetProvidersResponse.md)
+ - [InvestMinimumAmountRange](docs/models/InvestMinimumAmountRange.md)
+ - [InvestOrderExecutionStep](docs/models/InvestOrderExecutionStep.md)
+ - [InvestOrderSide](docs/models/InvestOrderSide.md)
+ - [InvestOrderTicketDisclosures](docs/models/InvestOrderTicketDisclosures.md)
+ - [InvestPosition](docs/models/InvestPosition.md)
+ - [InvestPositionLatestOrder](docs/models/InvestPositionLatestOrder.md)
+ - [InvestPositionOrderSummary](docs/models/InvestPositionOrderSummary.md)
+ - [InvestPositionStatus](docs/models/InvestPositionStatus.md)
+ - [InvestProduct](docs/models/InvestProduct.md)
+ - [InvestProductDisclosures](docs/models/InvestProductDisclosures.md)
+ - [InvestProductPerformance](docs/models/InvestProductPerformance.md)
+ - [InvestProvider](docs/models/InvestProvider.md)
+ - [InvestProviderDisclosures](docs/models/InvestProviderDisclosures.md)
+ - [InvestProviderType](docs/models/InvestProviderType.md)
+ - [InvestPurchaseType](docs/models/InvestPurchaseType.md)
+ - [InvestSecuritiesStatus](docs/models/InvestSecuritiesStatus.md)
+ - [InvestTradingPair](docs/models/InvestTradingPair.md)
+ - [InvestYieldBasis](docs/models/InvestYieldBasis.md)
  - [IssueApiUserPairingTokenResponse](docs/models/IssueApiUserPairingTokenResponse.md)
  - [IssueTokenMultichainResponse](docs/models/IssueTokenMultichainResponse.md)
  - [JobCreated](docs/models/JobCreated.md)

@@ -16,20 +16,14 @@
 
 /**
  * Minimum and maximum amount range specification
- * @export
- * @interface ScreeningPolicyAmountRange
  */
 export interface ScreeningPolicyAmountRange {
     /**
      * Minimum amount (inclusive)
-     * @type {string}
-     * @memberof ScreeningPolicyAmountRange
      */
     'min'?: string | null;
     /**
      * Maximum amount (inclusive)
-     * @type {string}
-     * @memberof ScreeningPolicyAmountRange
      */
     'max'?: string | null;
 }

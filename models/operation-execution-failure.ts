@@ -14,23 +14,8 @@
 
 
 
-/**
- * 
- * @export
- * @interface OperationExecutionFailure
- */
 export interface OperationExecutionFailure {
-    /**
-     * 
-     * @type {string}
-     * @memberof OperationExecutionFailure
-     */
     'reason': string;
-    /**
-     * 
-     * @type {{ [key: string]: any; }}
-     * @memberof OperationExecutionFailure
-     */
     'data'?: { [key: string]: any; };
 }
 

@@ -15,29 +15,28 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { AccessTypeResponse } from './access-type-response';
+import type { AccessTypeResponse } from './access-type-response';
 // May contain unused imports in some cases
 // @ts-ignore
-import { Fee } from './fee';
+import type { Fee } from './fee';
 // May contain unused imports in some cases
 // @ts-ignore
-import { Quote } from './quote';
+import type { Quote } from './quote';
 // May contain unused imports in some cases
 // @ts-ignore
-import { QuoteExecutionStep } from './quote-execution-step';
+import type { QuoteExecutionStep } from './quote-execution-step';
 // May contain unused imports in some cases
 // @ts-ignore
-import { QuoteOfferType } from './quote-offer-type';
+import type { QuoteOfferType } from './quote-offer-type';
 // May contain unused imports in some cases
 // @ts-ignore
-import { Side } from './side';
+import type { Side } from './side';
 // May contain unused imports in some cases
 // @ts-ignore
-import { TransferRail } from './transfer-rail';
+import type { TransferRail } from './transfer-rail';
 
 /**
  * @type QuoteOffer
- * @export
  */
 export type QuoteOffer = Quote & QuoteOfferType;
 

@@ -14,16 +14,9 @@
 
 
 
-/**
- * 
- * @export
- * @interface StakeResponse
- */
 export interface StakeResponse {
     /**
      * The unique identifier of the staking position
-     * @type {string}
-     * @memberof StakeResponse
      */
     'id': string;
 }

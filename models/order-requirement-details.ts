@@ -15,36 +15,26 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { OrderRequirementFile } from './order-requirement-file';
+import type { OrderRequirementFile } from './order-requirement-file';
 
 /**
  * Order requirement details for an order that is awaiting compliance requirements. Returned by GET /trading/orders/{orderId}/requirement.
- * @export
- * @interface OrderRequirementDetails
  */
 export interface OrderRequirementDetails {
     /**
      * Unique identifier of the order requirement request as issued by the provider.
-     * @type {string}
-     * @memberof OrderRequirementDetails
      */
     'requirementId': string;
     /**
      * A JSON Schema (Draft-7) in string format describing the shape of the `data` object expected on the corresponding POST /trading/orders/{orderId}/requirement/data request. The schema is the contract: the client builds the `data` payload to match it, and SDKs can validate before sending. The string content is expected to be valid JSON (application/json). 
-     * @type {string}
-     * @memberof OrderRequirementDetails
      */
     'requiredData': string;
     /**
      * Descriptors for files the provider requires as part of the order requirement response. Empty when no files are required. Each entry\'s `fileKey` is used to correlate uploads on the corresponding upload request.
-     * @type {Array<OrderRequirementFile>}
-     * @memberof OrderRequirementDetails
      */
     'requiredFiles': Array<OrderRequirementFile>;
     /**
      * ISO-8601 timestamp indicating when the order requirement submission is due.
-     * @type {string}
-     * @memberof OrderRequirementDetails
      */
     'dueBy'?: string;
 }

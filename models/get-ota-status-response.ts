@@ -14,16 +14,9 @@
 
 
 
-/**
- * 
- * @export
- * @interface GetOtaStatusResponse
- */
 export interface GetOtaStatusResponse {
     /**
      * Current OTA status
-     * @type {boolean}
-     * @memberof GetOtaStatusResponse
      */
     'enabled'?: boolean;
 }

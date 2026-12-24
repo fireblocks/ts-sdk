@@ -15,91 +15,31 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { AccessTypeResponse } from './access-type-response';
+import type { AccessTypeResponse } from './access-type-response';
 // May contain unused imports in some cases
 // @ts-ignore
-import { AccountReference } from './account-reference';
+import type { AccountReference } from './account-reference';
 // May contain unused imports in some cases
 // @ts-ignore
-import { OrderStatus } from './order-status';
+import type { OrderStatus } from './order-status';
 // May contain unused imports in some cases
 // @ts-ignore
-import { SettlementSourceAccount } from './settlement-source-account';
+import type { SettlementSourceAccount } from './settlement-source-account';
 // May contain unused imports in some cases
 // @ts-ignore
-import { Side } from './side';
+import type { Side } from './side';
 
-/**
- * 
- * @export
- * @interface OrderSummary
- */
 export interface OrderSummary {
-    /**
-     * 
-     * @type {string}
-     * @memberof OrderSummary
-     */
     'id': string;
-    /**
-     * 
-     * @type {AccessTypeResponse}
-     * @memberof OrderSummary
-     */
     'via': AccessTypeResponse;
-    /**
-     * 
-     * @type {Side}
-     * @memberof OrderSummary
-     */
     'side': Side;
-    /**
-     * 
-     * @type {string}
-     * @memberof OrderSummary
-     */
     'baseAmount': string;
-    /**
-     * 
-     * @type {string}
-     * @memberof OrderSummary
-     */
     'baseAssetId': string;
-    /**
-     * 
-     * @type {string}
-     * @memberof OrderSummary
-     */
     'quoteAssetId': string;
-    /**
-     * 
-     * @type {OrderStatus}
-     * @memberof OrderSummary
-     */
     'status': OrderStatus;
-    /**
-     * 
-     * @type {AccountReference}
-     * @memberof OrderSummary
-     */
     'destination': AccountReference;
-    /**
-     * 
-     * @type {string}
-     * @memberof OrderSummary
-     */
     'createdAt': string;
-    /**
-     * 
-     * @type {string}
-     * @memberof OrderSummary
-     */
     'quoteAmount'?: string;
-    /**
-     * 
-     * @type {SettlementSourceAccount}
-     * @memberof OrderSummary
-     */
     'source'?: SettlementSourceAccount;
 }
 

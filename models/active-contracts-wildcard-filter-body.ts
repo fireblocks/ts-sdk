@@ -15,19 +15,9 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { ActiveContractsWildcardFilterValue } from './active-contracts-wildcard-filter-value';
+import type { ActiveContractsWildcardFilterValue } from './active-contracts-wildcard-filter-value';
 
-/**
- * 
- * @export
- * @interface ActiveContractsWildcardFilterBody
- */
 export interface ActiveContractsWildcardFilterBody {
-    /**
-     * 
-     * @type {ActiveContractsWildcardFilterValue}
-     * @memberof ActiveContractsWildcardFilterBody
-     */
     'value': ActiveContractsWildcardFilterValue;
 }
 

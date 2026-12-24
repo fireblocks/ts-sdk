@@ -14,34 +14,20 @@
 
 
 
-/**
- * 
- * @export
- * @interface FiatTransfer
- */
 export interface FiatTransfer {
     /**
      * The amount of the fiat transfer.
-     * @type {string}
-     * @memberof FiatTransfer
      */
     'amount': string;
-    /**
-     * 
-     * @type {string}
-     * @memberof FiatTransfer
-     */
     'type'?: FiatTransferTypeEnum;
     /**
      * The reference ID for the fiat transfer.
-     * @type {string}
-     * @memberof FiatTransfer
      */
     'referenceId'?: string;
 }
 
 export const FiatTransferTypeEnum = {
-    Fiat: 'FIAT'
+    Fiat: 'FIAT',
 } as const;
 
 export type FiatTransferTypeEnum = typeof FiatTransferTypeEnum[keyof typeof FiatTransferTypeEnum];

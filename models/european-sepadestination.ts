@@ -15,30 +15,15 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { EuropeanSEPAAddress } from './european-sepaaddress';
+import type { EuropeanSEPAAddress } from './european-sepaaddress';
 
-/**
- * 
- * @export
- * @interface EuropeanSEPADestination
- */
 export interface EuropeanSEPADestination {
-    /**
-     * 
-     * @type {string}
-     * @memberof EuropeanSEPADestination
-     */
     'type': EuropeanSEPADestinationTypeEnum;
-    /**
-     * 
-     * @type {EuropeanSEPAAddress}
-     * @memberof EuropeanSEPADestination
-     */
     'address': EuropeanSEPAAddress;
 }
 
 export const EuropeanSEPADestinationTypeEnum = {
-    EuropeanSepa: 'EUROPEAN_SEPA'
+    EuropeanSepa: 'EUROPEAN_SEPA',
 } as const;
 
 export type EuropeanSEPADestinationTypeEnum = typeof EuropeanSEPADestinationTypeEnum[keyof typeof EuropeanSEPADestinationTypeEnum];

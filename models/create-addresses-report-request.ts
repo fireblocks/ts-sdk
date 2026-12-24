@@ -15,45 +15,29 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { AddressesFilters } from './addresses-filters';
+import type { AddressesFilters } from './addresses-filters';
 // May contain unused imports in some cases
 // @ts-ignore
-import { ReportOutputFormat } from './report-output-format';
+import type { ReportOutputFormat } from './report-output-format';
 
 /**
  * Request body for creating a new ADDRESSES report job
- * @export
- * @interface CreateAddressesReportRequest
  */
 export interface CreateAddressesReportRequest {
     /**
      * The type of report to generate.
-     * @type {string}
-     * @memberof CreateAddressesReportRequest
      */
     'reportType': CreateAddressesReportRequestReportTypeEnum;
-    /**
-     * 
-     * @type {ReportOutputFormat}
-     * @memberof CreateAddressesReportRequest
-     */
     'outputFormat': ReportOutputFormat;
     /**
      * Gzip the output file. Defaults to false.
-     * @type {boolean}
-     * @memberof CreateAddressesReportRequest
      */
     'compress'?: boolean;
-    /**
-     * 
-     * @type {AddressesFilters}
-     * @memberof CreateAddressesReportRequest
-     */
     'filters'?: AddressesFilters;
 }
 
 export const CreateAddressesReportRequestReportTypeEnum = {
-    Addresses: 'ADDRESSES'
+    Addresses: 'ADDRESSES',
 } as const;
 
 export type CreateAddressesReportRequestReportTypeEnum = typeof CreateAddressesReportRequestReportTypeEnum[keyof typeof CreateAddressesReportRequestReportTypeEnum];

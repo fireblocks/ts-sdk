@@ -16,26 +16,18 @@
 
 /**
  * Source peer path for transaction
- * @export
- * @interface TRLinkSourceTransferPeerPath
  */
 export interface TRLinkSourceTransferPeerPath {
     /**
      * Source peer type (e.g., VAULT_ACCOUNT, UNKNOWN)
-     * @type {string}
-     * @memberof TRLinkSourceTransferPeerPath
      */
     'type': string;
     /**
      * Source peer ID
-     * @type {string}
-     * @memberof TRLinkSourceTransferPeerPath
      */
     'id'?: string | null;
     /**
      * Source wallet ID
-     * @type {string}
-     * @memberof TRLinkSourceTransferPeerPath
      */
     'walletId'?: string | null;
 }

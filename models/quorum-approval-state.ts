@@ -16,13 +16,11 @@
 
 /**
  * Whether an approval requirement has been met. Treat this as authoritative rather than comparing the counts yourself: a group can show `currentApprovalCount` equal to `threshold` and still be `PENDING` when the request additionally requires the workspace owner\'s approval.
- * @export
- * @enum {string}
  */
 
 export const QuorumApprovalState = {
     Approved: 'APPROVED',
-    Pending: 'PENDING'
+    Pending: 'PENDING',
 } as const;
 
 export type QuorumApprovalState = typeof QuorumApprovalState[keyof typeof QuorumApprovalState];

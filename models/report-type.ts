@@ -16,13 +16,11 @@
 
 /**
  * The type of report to generate
- * @export
- * @enum {string}
  */
 
 export const ReportType = {
     Addresses: 'ADDRESSES',
-    VaultAccounts: 'VAULT_ACCOUNTS'
+    VaultAccounts: 'VAULT_ACCOUNTS',
 } as const;
 
 export type ReportType = typeof ReportType[keyof typeof ReportType];

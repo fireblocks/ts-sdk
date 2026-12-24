@@ -14,22 +14,13 @@
 
 
 
-/**
- * 
- * @export
- * @interface RenameVaultAccountResponse
- */
 export interface RenameVaultAccountResponse {
     /**
      * The new name of the vault account
-     * @type {string}
-     * @memberof RenameVaultAccountResponse
      */
     'name'?: string;
     /**
      * The ID of the vault account
-     * @type {string}
-     * @memberof RenameVaultAccountResponse
      */
     'id'?: string;
 }

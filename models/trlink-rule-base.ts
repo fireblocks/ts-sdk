@@ -15,126 +15,69 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { TRLinkAmount } from './trlink-amount';
+import type { TRLinkAmount } from './trlink-amount';
 // May contain unused imports in some cases
 // @ts-ignore
-import { TransactionDirection } from './transaction-direction';
+import type { TransactionDirection } from './transaction-direction';
 // May contain unused imports in some cases
 // @ts-ignore
-import { TransactionOperationEnum } from './transaction-operation-enum';
+import type { TransactionOperationEnum } from './transaction-operation-enum';
 // May contain unused imports in some cases
 // @ts-ignore
-import { TransferPeerSubTypeEnum } from './transfer-peer-sub-type-enum';
+import type { TransferPeerSubTypeEnum } from './transfer-peer-sub-type-enum';
 // May contain unused imports in some cases
 // @ts-ignore
-import { TransferPeerTypeEnum } from './transfer-peer-type-enum';
+import type { TransferPeerTypeEnum } from './transfer-peer-type-enum';
 
 /**
  * Base interface for TRLink policy rules
- * @export
- * @interface TRLinkRuleBase
  */
 export interface TRLinkRuleBase {
     /**
      * Reference to TrlinkCustomer.id
-     * @type {string}
-     * @memberof TRLinkRuleBase
      */
     'customerId'?: string;
-    /**
-     * 
-     * @type {TransactionDirection}
-     * @memberof TRLinkRuleBase
-     */
     'direction'?: TransactionDirection;
-    /**
-     * 
-     * @type {TransferPeerTypeEnum}
-     * @memberof TRLinkRuleBase
-     */
     'sourceType'?: TransferPeerTypeEnum;
-    /**
-     * 
-     * @type {TransferPeerSubTypeEnum}
-     * @memberof TRLinkRuleBase
-     */
     'sourceSubType'?: TransferPeerSubTypeEnum;
     /**
      * Source address
-     * @type {string}
-     * @memberof TRLinkRuleBase
      */
     'sourceAddress'?: string;
-    /**
-     * 
-     * @type {TransferPeerTypeEnum}
-     * @memberof TRLinkRuleBase
-     */
     'destType'?: TransferPeerTypeEnum;
-    /**
-     * 
-     * @type {TransferPeerSubTypeEnum}
-     * @memberof TRLinkRuleBase
-     */
     'destSubType'?: TransferPeerSubTypeEnum;
     /**
      * Destination address
-     * @type {string}
-     * @memberof TRLinkRuleBase
      */
     'destAddress'?: string;
     /**
      * Source ID
-     * @type {string}
-     * @memberof TRLinkRuleBase
      */
     'sourceId'?: string;
     /**
      * Destination ID
-     * @type {string}
-     * @memberof TRLinkRuleBase
      */
     'destId'?: string;
     /**
      * Asset symbol
-     * @type {string}
-     * @memberof TRLinkRuleBase
      */
     'asset'?: string;
     /**
      * Base asset symbol
-     * @type {string}
-     * @memberof TRLinkRuleBase
      */
     'baseAsset'?: string;
-    /**
-     * 
-     * @type {TRLinkAmount}
-     * @memberof TRLinkRuleBase
-     */
     'amount'?: TRLinkAmount;
     /**
      * Network protocol
-     * @type {string}
-     * @memberof TRLinkRuleBase
      */
     'networkProtocol'?: string;
-    /**
-     * 
-     * @type {TransactionOperationEnum}
-     * @memberof TRLinkRuleBase
-     */
     'operation'?: TransactionOperationEnum;
     /**
      * Rule description
-     * @type {string}
-     * @memberof TRLinkRuleBase
      */
     'description'?: string;
     /**
      * Whether this is a default rule
-     * @type {boolean}
-     * @memberof TRLinkRuleBase
      */
     'isDefault'?: boolean;
 }

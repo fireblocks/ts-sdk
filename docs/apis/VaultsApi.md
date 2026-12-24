@@ -5,7 +5,7 @@ All URIs are relative to https://developers.fireblocks.com/reference/
 Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**activateAssetForVaultAccount**](#activateAssetForVaultAccount) | **POST** /vault/accounts/{vaultAccountId}/{assetId}/activate | Activate a wallet in a vault account
-[**activateUsdcGatewayWalletBeta**](#activateUsdcGatewayWalletBeta) | **POST** /vault/accounts/{vaultAccountId}/usdc_gateway/activate | Activate a USDC Gateway wallet
+[**activateUsdcGatewayWallet**](#activateUsdcGatewayWallet) | **POST** /vault/accounts/{vaultAccountId}/usdc_gateway/activate | Activate a USDC Gateway wallet
 [**attachOrDetachTagsFromVaultAccounts**](#attachOrDetachTagsFromVaultAccounts) | **POST** /vault/accounts/attached_tags | Attach or detach tags from vault accounts
 [**createLegacyAddress**](#createLegacyAddress) | **POST** /vault/accounts/{vaultAccountId}/{assetId}/addresses/{addressId}/create_legacy | Convert a segwit address to legacy format
 [**createMultipleAccounts**](#createMultipleAccounts) | **POST** /vault/accounts/bulk | Bulk creation of new vault accounts
@@ -14,8 +14,8 @@ Method | HTTP request | Description
 [**createVaultAccount**](#createVaultAccount) | **POST** /vault/accounts | Create a new vault account
 [**createVaultAccountAsset**](#createVaultAccountAsset) | **POST** /vault/accounts/{vaultAccountId}/{assetId} | Create a new vault wallet
 [**createVaultAccountAssetAddress**](#createVaultAccountAssetAddress) | **POST** /vault/accounts/{vaultAccountId}/{assetId}/addresses | Create new asset deposit address
-[**deactivateUsdcGatewayWalletBeta**](#deactivateUsdcGatewayWalletBeta) | **POST** /vault/accounts/{vaultAccountId}/usdc_gateway/deactivate | Deactivate a USDC Gateway wallet
-[**disableUsdcGatewayDepositAutomationScheduleBeta**](#disableUsdcGatewayDepositAutomationScheduleBeta) | **DELETE** /vault/accounts/{vaultAccountId}/virtual_asset_wallet/usdc_gateway/deposit_automation/{automationId} | Stop a USDC Gateway deposit automation\&#39;s schedule
+[**deactivateUsdcGatewayWallet**](#deactivateUsdcGatewayWallet) | **POST** /vault/accounts/{vaultAccountId}/usdc_gateway/deactivate | Deactivate a USDC Gateway wallet
+[**disableUsdcGatewayDepositAutomationSchedule**](#disableUsdcGatewayDepositAutomationSchedule) | **DELETE** /vault/accounts/{vaultAccountId}/virtual_asset_wallet/usdc_gateway/deposit_automation/{automationId} | Stop a USDC Gateway deposit automation\&#39;s schedule
 [**getAssetWallets**](#getAssetWallets) | **GET** /vault/asset_wallets | Get vault wallets (Paginated)
 [**getCreateMultipleDepositAddressesJobStatus**](#getCreateMultipleDepositAddressesJobStatus) | **GET** /vault/accounts/addresses/bulk/{jobId} | Get the job status of the bulk deposit address creation
 [**getCreateMultipleVaultAccountsJobStatus**](#getCreateMultipleVaultAccountsJobStatus) | **GET** /vault/accounts/bulk/{jobId} | Get job status of bulk creation of new vault accounts
@@ -27,8 +27,8 @@ Method | HTTP request | Description
 [**getPublicKeyInfo**](#getPublicKeyInfo) | **GET** /vault/public_key_info | Get the public key for a derivation path
 [**getPublicKeyInfoForAddress**](#getPublicKeyInfoForAddress) | **GET** /vault/accounts/{vaultAccountId}/{assetId}/{change}/{addressIndex}/public_key_info | Get an asset\&#39;s public key
 [**getUnspentInputs**](#getUnspentInputs) | **GET** /vault/accounts/{vaultAccountId}/{assetId}/unspent_inputs | Get UTXO unspent inputs information
-[**getUsdcGatewayDepositAutomationBeta**](#getUsdcGatewayDepositAutomationBeta) | **GET** /vault/accounts/{vaultAccountId}/virtual_asset_wallet/usdc_gateway/deposit_automation | Read the USDC Gateway deposit automations for a vault account
-[**getUsdcGatewayWalletInfoBeta**](#getUsdcGatewayWalletInfoBeta) | **GET** /vault/accounts/{vaultAccountId}/usdc_gateway | Get USDC Gateway wallet info
+[**getUsdcGatewayDepositAutomation**](#getUsdcGatewayDepositAutomation) | **GET** /vault/accounts/{vaultAccountId}/virtual_asset_wallet/usdc_gateway/deposit_automation | Read the USDC Gateway deposit automations for a vault account
+[**getUsdcGatewayWalletInfo**](#getUsdcGatewayWalletInfo) | **GET** /vault/accounts/{vaultAccountId}/usdc_gateway | Get USDC Gateway wallet info
 [**getVaultAccount**](#getVaultAccount) | **GET** /vault/accounts/{vaultAccountId} | Get a vault account by ID
 [**getVaultAccountAsset**](#getVaultAccountAsset) | **GET** /vault/accounts/{vaultAccountId}/{assetId} | Get the asset balance for a vault account
 [**getVaultAccountAssetAddresses**](#getVaultAccountAssetAddresses) | **GET** /vault/accounts/{vaultAccountId}/{assetId}/addresses | Get asset addresses
@@ -40,13 +40,13 @@ Method | HTTP request | Description
 [**lookupVaultByAddress**](#lookupVaultByAddress) | **GET** /vault/lookup_by_address | Look up a vault account by blockchain address
 [**registerTempoOmnibusWallet**](#registerTempoOmnibusWallet) | **POST** /vault/accounts/{vaultAccountId}/omnibus/TEMPO/{assetId}/register | Register a Tempo omnibus wallet
 [**setCustomerRefIdForAddress**](#setCustomerRefIdForAddress) | **POST** /vault/accounts/{vaultAccountId}/{assetId}/addresses/{addressId}/set_customer_ref_id | Assign AML customer reference ID
-[**setUsdcGatewayDepositAutomationBeta**](#setUsdcGatewayDepositAutomationBeta) | **POST** /vault/accounts/{vaultAccountId}/virtual_asset_wallet/usdc_gateway/deposit_automation | Set up a USDC Gateway deposit automation for a vault account
+[**setUsdcGatewayDepositAutomation**](#setUsdcGatewayDepositAutomation) | **POST** /vault/accounts/{vaultAccountId}/virtual_asset_wallet/usdc_gateway/deposit_automation | Set up a USDC Gateway deposit automation for a vault account
 [**setVaultAccountAutoFuel**](#setVaultAccountAutoFuel) | **POST** /vault/accounts/{vaultAccountId}/set_auto_fuel | Set auto fueling to on or off
 [**setVaultAccountCustomerRefId**](#setVaultAccountCustomerRefId) | **POST** /vault/accounts/{vaultAccountId}/set_customer_ref_id | Set an AML/KYT ID for a vault account
 [**triggerOmnibusSweep**](#triggerOmnibusSweep) | **POST** /vault/accounts/{vaultAccountId}/omnibus/EVM/{assetId}/sweep | Sweep omnibus deposit addresses
 [**unhideVaultAccount**](#unhideVaultAccount) | **POST** /vault/accounts/{vaultAccountId}/unhide | Unhide a vault account in the console
 [**updateOmnibusAddressDescription**](#updateOmnibusAddressDescription) | **PATCH** /vault/accounts/{vaultAccountId}/omnibus/{protocol}/{assetId}/addresses/{addressIndex} | Update an omnibus deposit address description
-[**updateUsdcGatewayDepositAutomationBeta**](#updateUsdcGatewayDepositAutomationBeta) | **PATCH** /vault/accounts/{vaultAccountId}/virtual_asset_wallet/usdc_gateway/deposit_automation/{automationId} | Change a USDC Gateway deposit automation
+[**updateUsdcGatewayDepositAutomation**](#updateUsdcGatewayDepositAutomation) | **PATCH** /vault/accounts/{vaultAccountId}/virtual_asset_wallet/usdc_gateway/deposit_automation/{automationId} | Change a USDC Gateway deposit automation
 [**updateVaultAccount**](#updateVaultAccount) | **PUT** /vault/accounts/{vaultAccountId} | Rename a vault account
 [**updateVaultAccountAssetAddress**](#updateVaultAccountAssetAddress) | **PUT** /vault/accounts/{vaultAccountId}/{assetId}/addresses/{addressId} | Update address description
 [**updateVaultAccountAssetBalance**](#updateVaultAccountAssetBalance) | **POST** /vault/accounts/{vaultAccountId}/{assetId}/balance | Refresh asset balance data
@@ -121,8 +121,8 @@ No authorization required
 
 [[Back to top]](#) [[Back to API list]](../../README.md#documentation-for-api-endpoints) [[Back to Model list]](../../README.md#documentation-for-models) [[Back to README]](../../README.md)
 
-# **activateUsdcGatewayWalletBeta**
-> UsdcGatewayWalletStatusResponse activateUsdcGatewayWalletBeta()
+# **activateUsdcGatewayWallet**
+> UsdcGatewayWalletStatusResponse activateUsdcGatewayWallet()
 
 Activates the USDC Gateway wallet associated with the given vault account. If the wallet does not yet exist it is created in an activated state. Endpoint Permission: Admin, Non-Signing Admin, Signer, Approver.
 
@@ -132,7 +132,7 @@ Activates the USDC Gateway wallet associated with the given vault account. If th
 ```typescript
 import { readFileSync } from 'fs';
 import { Fireblocks, BasePath } from '@fireblocks/ts-sdk';
-import type { FireblocksResponse, VaultsApiActivateUsdcGatewayWalletBetaRequest, UsdcGatewayWalletStatusResponse } from '@fireblocks/ts-sdk';
+import type { FireblocksResponse, VaultsApiActivateUsdcGatewayWalletRequest, UsdcGatewayWalletStatusResponse } from '@fireblocks/ts-sdk';
 
 // Set the environment variables for authentication
 process.env.FIREBLOCKS_BASE_PATH = BasePath.Sandbox; // or assign directly to "https://sandbox-api.fireblocks.io/v1"
@@ -141,14 +141,14 @@ process.env.FIREBLOCKS_SECRET_KEY = readFileSync("./fireblocks_secret.key", "utf
 
 const fireblocks = new Fireblocks();
 
-let body: VaultsApiActivateUsdcGatewayWalletBetaRequest = {
+let body: VaultsApiActivateUsdcGatewayWalletRequest = {
   // string | The ID of the vault account
   vaultAccountId: vaultAccountId_example,
   // string | A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours. (optional)
   idempotencyKey: idempotencyKey_example,
 };
 
-fireblocks.vaults.activateUsdcGatewayWalletBeta(body).then((res: FireblocksResponse<UsdcGatewayWalletStatusResponse>) => {
+fireblocks.vaults.activateUsdcGatewayWallet(body).then((res: FireblocksResponse<UsdcGatewayWalletStatusResponse>) => {
   console.log('API called successfully. Returned data: ' + JSON.stringify(res, null, 2));
 }).catch((error:any) => console.error(error));
 ```
@@ -574,6 +574,10 @@ No authorization required
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | A Vault Account object |  * X-Request-ID -  <br>  |
+**400** | - Invalid request parameters (including invalid &#x60;tagIds&#x60;). - The customer reference ID includes characters that are not allowed. - A vault account with the same name already exists. - The vault account type is not supported by the workspace. - &#x60;autoAssign&#x60; is true but there are no available keys to assign. - The number of tags exceeds the maximum allowed per vault account.  |  * X-Request-ID -  <br>  |
+**403** | - &#x60;tagIds&#x60; was sent but creating vault accounts with tags is not enabled for the workspace. - Creating a vault account with protected tags is not allowed for this workspace.  |  * X-Request-ID -  <br>  |
+**404** | - One or more of the requested tags were not found.  |  * X-Request-ID -  <br>  |
+**409** | - One or more of the requested tags has a pending approval request.  |  * X-Request-ID -  <br>  |
 **0** | Error Response |  * X-Request-ID -  <br>  |
 
 [[Back to top]](#) [[Back to API list]](../../README.md#documentation-for-api-endpoints) [[Back to Model list]](../../README.md#documentation-for-models) [[Back to README]](../../README.md)
@@ -719,8 +723,8 @@ No authorization required
 
 [[Back to top]](#) [[Back to API list]](../../README.md#documentation-for-api-endpoints) [[Back to Model list]](../../README.md#documentation-for-models) [[Back to README]](../../README.md)
 
-# **deactivateUsdcGatewayWalletBeta**
-> UsdcGatewayWalletStatusResponse deactivateUsdcGatewayWalletBeta()
+# **deactivateUsdcGatewayWallet**
+> UsdcGatewayWalletStatusResponse deactivateUsdcGatewayWallet()
 
 Deactivates the USDC Gateway wallet associated with the given vault account. Endpoint Permission: Admin, Non-Signing Admin, Signer, Approver.
 
@@ -730,7 +734,7 @@ Deactivates the USDC Gateway wallet associated with the given vault account. End
 ```typescript
 import { readFileSync } from 'fs';
 import { Fireblocks, BasePath } from '@fireblocks/ts-sdk';
-import type { FireblocksResponse, VaultsApiDeactivateUsdcGatewayWalletBetaRequest, UsdcGatewayWalletStatusResponse } from '@fireblocks/ts-sdk';
+import type { FireblocksResponse, VaultsApiDeactivateUsdcGatewayWalletRequest, UsdcGatewayWalletStatusResponse } from '@fireblocks/ts-sdk';
 
 // Set the environment variables for authentication
 process.env.FIREBLOCKS_BASE_PATH = BasePath.Sandbox; // or assign directly to "https://sandbox-api.fireblocks.io/v1"
@@ -739,14 +743,14 @@ process.env.FIREBLOCKS_SECRET_KEY = readFileSync("./fireblocks_secret.key", "utf
 
 const fireblocks = new Fireblocks();
 
-let body: VaultsApiDeactivateUsdcGatewayWalletBetaRequest = {
+let body: VaultsApiDeactivateUsdcGatewayWalletRequest = {
   // string | The ID of the vault account
   vaultAccountId: vaultAccountId_example,
   // string | A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours. (optional)
   idempotencyKey: idempotencyKey_example,
 };
 
-fireblocks.vaults.deactivateUsdcGatewayWalletBeta(body).then((res: FireblocksResponse<UsdcGatewayWalletStatusResponse>) => {
+fireblocks.vaults.deactivateUsdcGatewayWallet(body).then((res: FireblocksResponse<UsdcGatewayWalletStatusResponse>) => {
   console.log('API called successfully. Returned data: ' + JSON.stringify(res, null, 2));
 }).catch((error:any) => console.error(error));
 ```
@@ -782,8 +786,8 @@ No authorization required
 
 [[Back to top]](#) [[Back to API list]](../../README.md#documentation-for-api-endpoints) [[Back to Model list]](../../README.md#documentation-for-models) [[Back to README]](../../README.md)
 
-# **disableUsdcGatewayDepositAutomationScheduleBeta**
-> disableUsdcGatewayDepositAutomationScheduleBeta()
+# **disableUsdcGatewayDepositAutomationSchedule**
+> disableUsdcGatewayDepositAutomationSchedule()
 
 Stops the schedule for an existing deposit automation. The automation itself stays configured, only its schedule stops. Turn it back on later with PATCH, without setting up the automation again from scratch. Endpoint Permission: Admin, Non-Signing Admin, Signer, Approver.
 
@@ -793,7 +797,7 @@ Stops the schedule for an existing deposit automation. The automation itself sta
 ```typescript
 import { readFileSync } from 'fs';
 import { Fireblocks, BasePath } from '@fireblocks/ts-sdk';
-import type { FireblocksResponse, VaultsApiDisableUsdcGatewayDepositAutomationScheduleBetaRequest } from '@fireblocks/ts-sdk';
+import type { FireblocksResponse, VaultsApiDisableUsdcGatewayDepositAutomationScheduleRequest } from '@fireblocks/ts-sdk';
 
 // Set the environment variables for authentication
 process.env.FIREBLOCKS_BASE_PATH = BasePath.Sandbox; // or assign directly to "https://sandbox-api.fireblocks.io/v1"
@@ -802,14 +806,14 @@ process.env.FIREBLOCKS_SECRET_KEY = readFileSync("./fireblocks_secret.key", "utf
 
 const fireblocks = new Fireblocks();
 
-let body: VaultsApiDisableUsdcGatewayDepositAutomationScheduleBetaRequest = {
+let body: VaultsApiDisableUsdcGatewayDepositAutomationScheduleRequest = {
   // string | The ID of the vault account
   vaultAccountId: vaultAccountId_example,
   // string | The ID of the deposit automation, returned when it was created or read
   automationId: 38400000-8cf0-11bd-b23e-10b96e4ef00d,
 };
 
-fireblocks.vaults.disableUsdcGatewayDepositAutomationScheduleBeta(body).then((res: FireblocksResponse<any>) => {
+fireblocks.vaults.disableUsdcGatewayDepositAutomationSchedule(body).then((res: FireblocksResponse<any>) => {
   console.log('API called successfully. Returned data: ' + JSON.stringify(res, null, 2));
 }).catch((error:any) => console.error(error));
 ```
@@ -1632,8 +1636,8 @@ No authorization required
 
 [[Back to top]](#) [[Back to API list]](../../README.md#documentation-for-api-endpoints) [[Back to Model list]](../../README.md#documentation-for-models) [[Back to README]](../../README.md)
 
-# **getUsdcGatewayDepositAutomationBeta**
-> GetAutomationSettingsResponse getUsdcGatewayDepositAutomationBeta()
+# **getUsdcGatewayDepositAutomation**
+> GetAutomationSettingsResponse getUsdcGatewayDepositAutomation()
 
 Returns the USDC Gateway deposit automations configured for the given vault account. Endpoint Permission: Admin, Non-Signing Admin, Signer, Approver, Editor, Viewer.
 
@@ -1643,7 +1647,7 @@ Returns the USDC Gateway deposit automations configured for the given vault acco
 ```typescript
 import { readFileSync } from 'fs';
 import { Fireblocks, BasePath } from '@fireblocks/ts-sdk';
-import type { FireblocksResponse, VaultsApiGetUsdcGatewayDepositAutomationBetaRequest, GetAutomationSettingsResponse } from '@fireblocks/ts-sdk';
+import type { FireblocksResponse, VaultsApiGetUsdcGatewayDepositAutomationRequest, GetAutomationSettingsResponse } from '@fireblocks/ts-sdk';
 
 // Set the environment variables for authentication
 process.env.FIREBLOCKS_BASE_PATH = BasePath.Sandbox; // or assign directly to "https://sandbox-api.fireblocks.io/v1"
@@ -1652,12 +1656,12 @@ process.env.FIREBLOCKS_SECRET_KEY = readFileSync("./fireblocks_secret.key", "utf
 
 const fireblocks = new Fireblocks();
 
-let body: VaultsApiGetUsdcGatewayDepositAutomationBetaRequest = {
+let body: VaultsApiGetUsdcGatewayDepositAutomationRequest = {
   // string | The ID of the vault account
   vaultAccountId: vaultAccountId_example,
 };
 
-fireblocks.vaults.getUsdcGatewayDepositAutomationBeta(body).then((res: FireblocksResponse<GetAutomationSettingsResponse>) => {
+fireblocks.vaults.getUsdcGatewayDepositAutomation(body).then((res: FireblocksResponse<GetAutomationSettingsResponse>) => {
   console.log('API called successfully. Returned data: ' + JSON.stringify(res, null, 2));
 }).catch((error:any) => console.error(error));
 ```
@@ -1692,8 +1696,8 @@ No authorization required
 
 [[Back to top]](#) [[Back to API list]](../../README.md#documentation-for-api-endpoints) [[Back to Model list]](../../README.md#documentation-for-models) [[Back to README]](../../README.md)
 
-# **getUsdcGatewayWalletInfoBeta**
-> UsdcGatewayWalletInfoResponse getUsdcGatewayWalletInfoBeta()
+# **getUsdcGatewayWalletInfo**
+> UsdcGatewayWalletInfoResponse getUsdcGatewayWalletInfo()
 
 Returns the USDC Gateway wallet information associated with the given vault account. Endpoint Permission: Admin, Non-Signing Admin, Signer, Approver, Editor, Viewer.
 
@@ -1703,7 +1707,7 @@ Returns the USDC Gateway wallet information associated with the given vault acco
 ```typescript
 import { readFileSync } from 'fs';
 import { Fireblocks, BasePath } from '@fireblocks/ts-sdk';
-import type { FireblocksResponse, VaultsApiGetUsdcGatewayWalletInfoBetaRequest, UsdcGatewayWalletInfoResponse } from '@fireblocks/ts-sdk';
+import type { FireblocksResponse, VaultsApiGetUsdcGatewayWalletInfoRequest, UsdcGatewayWalletInfoResponse } from '@fireblocks/ts-sdk';
 
 // Set the environment variables for authentication
 process.env.FIREBLOCKS_BASE_PATH = BasePath.Sandbox; // or assign directly to "https://sandbox-api.fireblocks.io/v1"
@@ -1712,12 +1716,12 @@ process.env.FIREBLOCKS_SECRET_KEY = readFileSync("./fireblocks_secret.key", "utf
 
 const fireblocks = new Fireblocks();
 
-let body: VaultsApiGetUsdcGatewayWalletInfoBetaRequest = {
+let body: VaultsApiGetUsdcGatewayWalletInfoRequest = {
   // string | The ID of the vault account
   vaultAccountId: vaultAccountId_example,
 };
 
-fireblocks.vaults.getUsdcGatewayWalletInfoBeta(body).then((res: FireblocksResponse<UsdcGatewayWalletInfoResponse>) => {
+fireblocks.vaults.getUsdcGatewayWalletInfo(body).then((res: FireblocksResponse<UsdcGatewayWalletInfoResponse>) => {
   console.log('API called successfully. Returned data: ' + JSON.stringify(res, null, 2));
 }).catch((error:any) => console.error(error));
 ```
@@ -2467,8 +2471,8 @@ No authorization required
 
 [[Back to top]](#) [[Back to API list]](../../README.md#documentation-for-api-endpoints) [[Back to Model list]](../../README.md#documentation-for-models) [[Back to README]](../../README.md)
 
-# **setUsdcGatewayDepositAutomationBeta**
-> SaveAutomationSettingsResponse setUsdcGatewayDepositAutomationBeta(automationSettingsRequest, )
+# **setUsdcGatewayDepositAutomation**
+> SaveAutomationSettingsResponse setUsdcGatewayDepositAutomation(automationSettingsRequest, )
 
 Turns on automatic deposits into the USDC Gateway wallet for the given vault account, on the schedule you choose. Returns an error if an automation already exists for this vault account and asset. Use PATCH to change it instead. Endpoint Permission: Admin, Non-Signing Admin, Signer, Approver.
 
@@ -2478,7 +2482,7 @@ Turns on automatic deposits into the USDC Gateway wallet for the given vault acc
 ```typescript
 import { readFileSync } from 'fs';
 import { Fireblocks, BasePath } from '@fireblocks/ts-sdk';
-import type { FireblocksResponse, VaultsApiSetUsdcGatewayDepositAutomationBetaRequest, SaveAutomationSettingsResponse } from '@fireblocks/ts-sdk';
+import type { FireblocksResponse, VaultsApiSetUsdcGatewayDepositAutomationRequest, SaveAutomationSettingsResponse } from '@fireblocks/ts-sdk';
 
 // Set the environment variables for authentication
 process.env.FIREBLOCKS_BASE_PATH = BasePath.Sandbox; // or assign directly to "https://sandbox-api.fireblocks.io/v1"
@@ -2487,7 +2491,7 @@ process.env.FIREBLOCKS_SECRET_KEY = readFileSync("./fireblocks_secret.key", "utf
 
 const fireblocks = new Fireblocks();
 
-let body: VaultsApiSetUsdcGatewayDepositAutomationBetaRequest = {
+let body: VaultsApiSetUsdcGatewayDepositAutomationRequest = {
   // AutomationSettingsRequest
   automationSettingsRequest: param_value,
   // string | The ID of the vault account
@@ -2496,7 +2500,7 @@ let body: VaultsApiSetUsdcGatewayDepositAutomationBetaRequest = {
   idempotencyKey: idempotencyKey_example,
 };
 
-fireblocks.vaults.setUsdcGatewayDepositAutomationBeta(body).then((res: FireblocksResponse<SaveAutomationSettingsResponse>) => {
+fireblocks.vaults.setUsdcGatewayDepositAutomation(body).then((res: FireblocksResponse<SaveAutomationSettingsResponse>) => {
   console.log('API called successfully. Returned data: ' + JSON.stringify(res, null, 2));
 }).catch((error:any) => console.error(error));
 ```
@@ -2869,8 +2873,8 @@ No authorization required
 
 [[Back to top]](#) [[Back to API list]](../../README.md#documentation-for-api-endpoints) [[Back to Model list]](../../README.md#documentation-for-models) [[Back to README]](../../README.md)
 
-# **updateUsdcGatewayDepositAutomationBeta**
-> AutomationSettingsResponse updateUsdcGatewayDepositAutomationBeta(updateAutomationSettingsRequest, )
+# **updateUsdcGatewayDepositAutomation**
+> AutomationSettingsResponse updateUsdcGatewayDepositAutomation(updateAutomationSettingsRequest, )
 
 Changes an existing USDC Gateway deposit automation for a vault account. Endpoint Permission: Admin, Non-Signing Admin, Signer, Approver.
 
@@ -2880,7 +2884,7 @@ Changes an existing USDC Gateway deposit automation for a vault account. Endpoin
 ```typescript
 import { readFileSync } from 'fs';
 import { Fireblocks, BasePath } from '@fireblocks/ts-sdk';
-import type { FireblocksResponse, VaultsApiUpdateUsdcGatewayDepositAutomationBetaRequest, AutomationSettingsResponse } from '@fireblocks/ts-sdk';
+import type { FireblocksResponse, VaultsApiUpdateUsdcGatewayDepositAutomationRequest, AutomationSettingsResponse } from '@fireblocks/ts-sdk';
 
 // Set the environment variables for authentication
 process.env.FIREBLOCKS_BASE_PATH = BasePath.Sandbox; // or assign directly to "https://sandbox-api.fireblocks.io/v1"
@@ -2889,7 +2893,7 @@ process.env.FIREBLOCKS_SECRET_KEY = readFileSync("./fireblocks_secret.key", "utf
 
 const fireblocks = new Fireblocks();
 
-let body: VaultsApiUpdateUsdcGatewayDepositAutomationBetaRequest = {
+let body: VaultsApiUpdateUsdcGatewayDepositAutomationRequest = {
   // UpdateAutomationSettingsRequest
   updateAutomationSettingsRequest: param_value,
   // string | The ID of the vault account
@@ -2900,7 +2904,7 @@ let body: VaultsApiUpdateUsdcGatewayDepositAutomationBetaRequest = {
   idempotencyKey: idempotencyKey_example,
 };
 
-fireblocks.vaults.updateUsdcGatewayDepositAutomationBeta(body).then((res: FireblocksResponse<AutomationSettingsResponse>) => {
+fireblocks.vaults.updateUsdcGatewayDepositAutomation(body).then((res: FireblocksResponse<AutomationSettingsResponse>) => {
   console.log('API called successfully. Returned data: ' + JSON.stringify(res, null, 2));
 }).catch((error:any) => console.error(error));
 ```

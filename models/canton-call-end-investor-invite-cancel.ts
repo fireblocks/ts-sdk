@@ -15,48 +15,32 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { EndInvestorPayload } from './end-investor-payload';
+import type { EndInvestorPayload } from './end-investor-payload';
 
-/**
- * 
- * @export
- * @interface CantonCallEndInvestorInviteCancel
- */
 export interface CantonCallEndInvestorInviteCancel {
     /**
      * Which call to make. Selects the shape of `payload`.
-     * @type {string}
-     * @memberof CantonCallEndInvestorInviteCancel
      */
     'type': CantonCallEndInvestorInviteCancelTypeEnum;
     /**
      * The vault account whose Canton wallet makes this call.
-     * @type {string}
-     * @memberof CantonCallEndInvestorInviteCancel
      */
     'vaultAccountId': string;
     /**
      * The blockchain the vault account\'s Canton party is connected to — `CANTON` or `CANTON_TEST`.
-     * @type {string}
-     * @memberof CantonCallEndInvestorInviteCancel
      */
     'blockchainId': CantonCallEndInvestorInviteCancelBlockchainIdEnum;
-    /**
-     * 
-     * @type {EndInvestorPayload}
-     * @memberof CantonCallEndInvestorInviteCancel
-     */
     'payload': EndInvestorPayload;
 }
 
 export const CantonCallEndInvestorInviteCancelTypeEnum = {
-    DtccEndInvestorInviteCancel: 'DTCC_END_INVESTOR_INVITE_CANCEL'
+    DtccEndInvestorInviteCancel: 'DTCC_END_INVESTOR_INVITE_CANCEL',
 } as const;
 
 export type CantonCallEndInvestorInviteCancelTypeEnum = typeof CantonCallEndInvestorInviteCancelTypeEnum[keyof typeof CantonCallEndInvestorInviteCancelTypeEnum];
 export const CantonCallEndInvestorInviteCancelBlockchainIdEnum = {
     Canton: 'CANTON',
-    CantonTest: 'CANTON_TEST'
+    CantonTest: 'CANTON_TEST',
 } as const;
 
 export type CantonCallEndInvestorInviteCancelBlockchainIdEnum = typeof CantonCallEndInvestorInviteCancelBlockchainIdEnum[keyof typeof CantonCallEndInvestorInviteCancelBlockchainIdEnum];

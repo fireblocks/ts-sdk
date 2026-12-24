@@ -15,36 +15,28 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { TRLinkMissingTrmRule2 } from './trlink-missing-trm-rule2';
+import type { TRLinkMissingTrmRule2 } from './trlink-missing-trm-rule2';
 // May contain unused imports in some cases
 // @ts-ignore
-import { TRLinkPostScreeningRule2 } from './trlink-post-screening-rule2';
+import type { TRLinkPostScreeningRule2 } from './trlink-post-screening-rule2';
 // May contain unused imports in some cases
 // @ts-ignore
-import { TRLinkPreScreeningRule2 } from './trlink-pre-screening-rule2';
+import type { TRLinkPreScreeningRule2 } from './trlink-pre-screening-rule2';
 
 /**
  * TRLink policy response containing pre-screening, post-screening, and missing TRM rules
- * @export
- * @interface TRLinkPolicyResponse
  */
 export interface TRLinkPolicyResponse {
     /**
      * Pre-screening rules that determine whether transactions should be screened
-     * @type {Array<TRLinkPreScreeningRule2>}
-     * @memberof TRLinkPolicyResponse
      */
     'preScreeningRules': Array<TRLinkPreScreeningRule2>;
     /**
      * Post-screening rules that determine actions based on screening results
-     * @type {Array<TRLinkPostScreeningRule2>}
-     * @memberof TRLinkPolicyResponse
      */
     'postScreeningRules': Array<TRLinkPostScreeningRule2>;
     /**
      * Rules for handling transactions when TRM screening data is unavailable
-     * @type {Array<TRLinkMissingTrmRule2>}
-     * @memberof TRLinkPolicyResponse
      */
     'missingTrmRules': Array<TRLinkMissingTrmRule2>;
 }

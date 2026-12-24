@@ -15,17 +15,16 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { InternalReference } from './internal-reference';
+import type { InternalReference } from './internal-reference';
 // May contain unused imports in some cases
 // @ts-ignore
-import { OneTimeAddressPeerType } from './one-time-address-peer-type';
+import type { OneTimeAddressPeerType } from './one-time-address-peer-type';
 // May contain unused imports in some cases
 // @ts-ignore
-import { OneTimeAddressReference } from './one-time-address-reference';
+import type { OneTimeAddressReference } from './one-time-address-reference';
 
 /**
  * @type AccountReference
- * @export
  */
 export type AccountReference = { type: 'EXCHANGE_ACCOUNT' } & InternalReference | { type: 'FIAT_ACCOUNT' } & InternalReference | { type: 'ONE_TIME_ADDRESS' } & OneTimeAddressReference | { type: 'UNMANAGED_WALLET' } & InternalReference | { type: 'VAULT_ACCOUNT' } & InternalReference;
 

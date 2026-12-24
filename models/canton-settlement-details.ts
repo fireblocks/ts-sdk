@@ -15,36 +15,23 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { CantonDomainEnum } from './canton-domain-enum';
+import type { CantonDomainEnum } from './canton-domain-enum';
 
 /**
  * The credit side of a delivery-versus-payment: a venue settled an allocation. Written once, at creation — the transaction is already complete when it appears.
- * @export
- * @interface CantonSettlementDetails
  */
 export interface CantonSettlementDetails {
     /**
      * The shape of this block. Stamped at creation and never changed, so a reader always knows which version it is holding.
-     * @type {number}
-     * @memberof CantonSettlementDetails
      */
     'version'?: number;
-    /**
-     * 
-     * @type {CantonDomainEnum}
-     * @memberof CantonSettlementDetails
-     */
     'domain'?: CantonDomainEnum;
     /**
      * The settlement type.
-     * @type {string}
-     * @memberof CantonSettlementDetails
      */
     'type'?: string;
     /**
      * The allocation this receipt settles.
-     * @type {string}
-     * @memberof CantonSettlementDetails
      */
     'originalTransactionId'?: string;
 }

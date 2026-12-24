@@ -15,19 +15,9 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { ActiveContractsTemplateFilterValue } from './active-contracts-template-filter-value';
+import type { ActiveContractsTemplateFilterValue } from './active-contracts-template-filter-value';
 
-/**
- * 
- * @export
- * @interface ActiveContractsTemplateFilterBody
- */
 export interface ActiveContractsTemplateFilterBody {
-    /**
-     * 
-     * @type {ActiveContractsTemplateFilterValue}
-     * @memberof ActiveContractsTemplateFilterBody
-     */
     'value': ActiveContractsTemplateFilterValue;
 }
 

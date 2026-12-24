@@ -17,7 +17,6 @@
 /**
  * @type TransactionRequestNetworkStaking
  * This feature is no longer supported.
- * @export
  */
 export type TransactionRequestNetworkStaking = number | string;
 

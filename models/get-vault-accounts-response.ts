@@ -15,13 +15,8 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { VaultAccount } from './vault-account';
+import type { VaultAccount } from './vault-account';
 
-/**
- * 
- * @export
- * @interface GetVaultAccountsResponse
- */
 export interface GetVaultAccountsResponse extends Array<VaultAccount> {
 }
 

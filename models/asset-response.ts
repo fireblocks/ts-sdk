@@ -15,40 +15,15 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { AssetMetadata } from './asset-metadata';
+import type { AssetMetadata } from './asset-metadata';
 // May contain unused imports in some cases
 // @ts-ignore
-import { AssetOnchain } from './asset-onchain';
+import type { AssetOnchain } from './asset-onchain';
 
-/**
- * 
- * @export
- * @interface AssetResponse
- */
 export interface AssetResponse {
-    /**
-     * 
-     * @type {string}
-     * @memberof AssetResponse
-     */
     'legacyId': string;
-    /**
-     * 
-     * @type {string}
-     * @memberof AssetResponse
-     */
     'assetClass': AssetResponseAssetClassEnum;
-    /**
-     * 
-     * @type {AssetOnchain}
-     * @memberof AssetResponse
-     */
     'onchain': AssetOnchain;
-    /**
-     * 
-     * @type {AssetMetadata}
-     * @memberof AssetResponse
-     */
     'metadata': AssetMetadata;
 }
 
@@ -56,7 +31,7 @@ export const AssetResponseAssetClassEnum = {
     Native: 'NATIVE',
     Ft: 'FT',
     Nft: 'NFT',
-    Sft: 'SFT'
+    Sft: 'SFT',
 } as const;
 
 export type AssetResponseAssetClassEnum = typeof AssetResponseAssetClassEnum[keyof typeof AssetResponseAssetClassEnum];

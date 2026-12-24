@@ -15,36 +15,20 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { FeeLevel } from './fee-level';
+import type { FeeLevel } from './fee-level';
 
-/**
- * 
- * @export
- * @interface ClaimRewardsRequest
- */
 export interface ClaimRewardsRequest {
     /**
      * id of position to withdraw rewards from
-     * @type {string}
-     * @memberof ClaimRewardsRequest
      */
     'id': string;
     /**
      * Represents the fee for a transaction, which can be specified as a percentage value. Only one of fee/feeLevel is required.
-     * @type {string}
-     * @memberof ClaimRewardsRequest
      */
     'fee'?: string;
-    /**
-     * 
-     * @type {FeeLevel}
-     * @memberof ClaimRewardsRequest
-     */
     'feeLevel'?: FeeLevel;
     /**
      * The note to associate with the transactions.
-     * @type {string}
-     * @memberof ClaimRewardsRequest
      */
     'txNote'?: string;
 }

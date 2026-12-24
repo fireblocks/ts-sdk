@@ -15,30 +15,15 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { InternalTransferAddress } from './internal-transfer-address';
+import type { InternalTransferAddress } from './internal-transfer-address';
 
-/**
- * 
- * @export
- * @interface InternalTransferDestination
- */
 export interface InternalTransferDestination {
-    /**
-     * 
-     * @type {string}
-     * @memberof InternalTransferDestination
-     */
     'type': InternalTransferDestinationTypeEnum;
-    /**
-     * 
-     * @type {InternalTransferAddress}
-     * @memberof InternalTransferDestination
-     */
     'address'?: InternalTransferAddress;
 }
 
 export const InternalTransferDestinationTypeEnum = {
-    InternalTransfer: 'INTERNAL_TRANSFER'
+    InternalTransfer: 'INTERNAL_TRANSFER',
 } as const;
 
 export type InternalTransferDestinationTypeEnum = typeof InternalTransferDestinationTypeEnum[keyof typeof InternalTransferDestinationTypeEnum];

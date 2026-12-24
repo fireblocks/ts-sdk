@@ -16,20 +16,14 @@
 
 /**
  * Participant identifier for AOT quota calculation
- * @export
- * @interface PolicyRuleQuotaParticipant
  */
 export interface PolicyRuleQuotaParticipant {
     /**
      * Participant identifier (integer for VAULT accounts, UUID for others)
-     * @type {string}
-     * @memberof PolicyRuleQuotaParticipant
      */
     'id': string;
     /**
      * Participant type
-     * @type {string}
-     * @memberof PolicyRuleQuotaParticipant
      */
     'type': string;
 }

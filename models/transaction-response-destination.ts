@@ -15,55 +15,29 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { AmlScreeningResult } from './aml-screening-result';
+import type { AmlScreeningResult } from './aml-screening-result';
 // May contain unused imports in some cases
 // @ts-ignore
-import { AuthorizationInfo } from './authorization-info';
+import type { AuthorizationInfo } from './authorization-info';
 // May contain unused imports in some cases
 // @ts-ignore
-import { DestinationTransferPeerPathResponse } from './destination-transfer-peer-path-response';
+import type { DestinationTransferPeerPathResponse } from './destination-transfer-peer-path-response';
 
-/**
- * 
- * @export
- * @interface TransactionResponseDestination
- */
 export interface TransactionResponseDestination {
     /**
      * The amount to be sent to this destination.
-     * @type {string}
-     * @memberof TransactionResponseDestination
      */
     'amount'?: string;
     /**
      * The USD value of the requested amount.
-     * @type {string}
-     * @memberof TransactionResponseDestination
      */
     'amountUSD'?: string;
     /**
      * The ID of the travel rule message from any travel rule provider. Used for  travel rule supporting functionality to associate transactions with existing  travel rule messages.
-     * @type {string}
-     * @memberof TransactionResponseDestination
      */
     'travelRuleMessageId'?: string;
-    /**
-     * 
-     * @type {AmlScreeningResult}
-     * @memberof TransactionResponseDestination
-     */
     'amlScreeningResult'?: AmlScreeningResult;
-    /**
-     * 
-     * @type {DestinationTransferPeerPathResponse}
-     * @memberof TransactionResponseDestination
-     */
     'destination'?: DestinationTransferPeerPathResponse;
-    /**
-     * 
-     * @type {AuthorizationInfo}
-     * @memberof TransactionResponseDestination
-     */
     'authorizationInfo'?: AuthorizationInfo;
 }
 

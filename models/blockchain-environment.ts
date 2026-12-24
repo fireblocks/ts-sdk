@@ -16,13 +16,11 @@
 
 /**
  * Blockchain network environment.
- * @export
- * @enum {string}
  */
 
 export const BlockchainEnvironment = {
     Mainnet: 'MAINNET',
-    Testnet: 'TESTNET'
+    Testnet: 'TESTNET',
 } as const;
 
 export type BlockchainEnvironment = typeof BlockchainEnvironment[keyof typeof BlockchainEnvironment];

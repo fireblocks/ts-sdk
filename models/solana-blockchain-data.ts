@@ -15,31 +15,20 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { SolanaRewardsBreakdown } from './solana-rewards-breakdown';
+import type { SolanaRewardsBreakdown } from './solana-rewards-breakdown';
 
 /**
  * Additional fields per blockchain - can be empty or missing if not initialized or no additional info exists. The type depends on the chainDescriptor value. For Solana (SOL), stake account address. For Ethereum (ETH), an empty object is returned as no specific data is available.
- * @export
- * @interface SolanaBlockchainData
  */
 export interface SolanaBlockchainData {
     /**
      * The stake account address matching the stakeAccountId.
-     * @type {string}
-     * @memberof SolanaBlockchainData
      */
     'stakeAccountAddress': string;
     /**
      * The value of the change level in the BIP32 path which was used to derive the stake account address.
-     * @type {number}
-     * @memberof SolanaBlockchainData
      */
     'stakeAccountDerivationChangeValue': number;
-    /**
-     * 
-     * @type {SolanaRewardsBreakdown}
-     * @memberof SolanaBlockchainData
-     */
     'rewardsBreakdown'?: SolanaRewardsBreakdown;
 }
 

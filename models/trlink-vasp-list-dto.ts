@@ -15,48 +15,27 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { TRLinkVaspGeographicAddress } from './trlink-vasp-geographic-address';
+import type { TRLinkVaspGeographicAddress } from './trlink-vasp-geographic-address';
 // May contain unused imports in some cases
 // @ts-ignore
-import { TRLinkVaspNationalIdentification } from './trlink-vasp-national-identification';
+import type { TRLinkVaspNationalIdentification } from './trlink-vasp-national-identification';
 
-/**
- * 
- * @export
- * @interface TRLinkVaspListDto
- */
 export interface TRLinkVaspListDto {
     [key: string]: any;
 
     /**
      * VASP unique identifier (DID format)
-     * @type {string}
-     * @memberof TRLinkVaspListDto
      */
     'id': string;
     /**
      * VASP display name
-     * @type {string}
-     * @memberof TRLinkVaspListDto
      */
     'name': string;
     /**
      * Legal entity name
-     * @type {string}
-     * @memberof TRLinkVaspListDto
      */
     'legalName'?: string | null;
-    /**
-     * 
-     * @type {TRLinkVaspNationalIdentification}
-     * @memberof TRLinkVaspListDto
-     */
     'nationalIdentification'?: TRLinkVaspNationalIdentification;
-    /**
-     * 
-     * @type {TRLinkVaspGeographicAddress}
-     * @memberof TRLinkVaspListDto
-     */
     'geographicAddress'?: TRLinkVaspGeographicAddress;
 }
 

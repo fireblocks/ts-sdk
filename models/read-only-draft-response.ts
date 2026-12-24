@@ -15,40 +15,27 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { PolicyMetadata } from './policy-metadata';
+import type { PolicyMetadata } from './policy-metadata';
 // May contain unused imports in some cases
 // @ts-ignore
-import { PolicyRule } from './policy-rule';
+import type { PolicyRule } from './policy-rule';
 
 /**
  * Response object for the read-only draft operation
- * @export
- * @interface ReadOnlyDraftResponse
  */
 export interface ReadOnlyDraftResponse {
     /**
      * Operation status
-     * @type {string}
-     * @memberof ReadOnlyDraftResponse
      */
     'status': string;
     /**
      * Draft rules
-     * @type {Array<PolicyRule>}
-     * @memberof ReadOnlyDraftResponse
      */
     'rules': Array<PolicyRule>;
     /**
      * Draft unique id. null when no draft is stored; the active policy is returned
-     * @type {string}
-     * @memberof ReadOnlyDraftResponse
      */
     'draftId': string | null;
-    /**
-     * 
-     * @type {PolicyMetadata}
-     * @memberof ReadOnlyDraftResponse
-     */
     'metadata': PolicyMetadata;
 }
 

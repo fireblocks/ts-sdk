@@ -15,13 +15,8 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { TokenOwnershipStatusUpdatePayload } from './token-ownership-status-update-payload';
+import type { TokenOwnershipStatusUpdatePayload } from './token-ownership-status-update-payload';
 
-/**
- * 
- * @export
- * @interface UpdateTokensOwnershipStatusRequest
- */
 export interface UpdateTokensOwnershipStatusRequest extends Array<TokenOwnershipStatusUpdatePayload> {
 }
 

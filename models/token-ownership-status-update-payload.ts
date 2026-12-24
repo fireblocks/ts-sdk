@@ -14,29 +14,20 @@
 
 
 
-/**
- * 
- * @export
- * @interface TokenOwnershipStatusUpdatePayload
- */
 export interface TokenOwnershipStatusUpdatePayload {
     /**
      * Token\'s asset id
-     * @type {string}
-     * @memberof TokenOwnershipStatusUpdatePayload
      */
     'assetId': string;
     /**
      * Token\'s ownership new status
-     * @type {string}
-     * @memberof TokenOwnershipStatusUpdatePayload
      */
     'status': TokenOwnershipStatusUpdatePayloadStatusEnum;
 }
 
 export const TokenOwnershipStatusUpdatePayloadStatusEnum = {
     Listed: 'LISTED',
-    Archived: 'ARCHIVED'
+    Archived: 'ARCHIVED',
 } as const;
 
 export type TokenOwnershipStatusUpdatePayloadStatusEnum = typeof TokenOwnershipStatusUpdatePayloadStatusEnum[keyof typeof TokenOwnershipStatusUpdatePayloadStatusEnum];

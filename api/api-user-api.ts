@@ -22,23 +22,22 @@ import { convertToFireblocksResponse } from "../response/fireblocksResponse";
 import { URL, URLSearchParams } from 'url';
 // Some imports not used depending on template conditions
 // @ts-ignore
-import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction } from '../common';
+import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction, replaceWithSerializableTypeIfNeeded } from '../common';
 import { assertParamExistsAndNotEmpty } from '../utils/validation_utils';
 // @ts-ignore
-import { BASE_PATH, COLLECTION_FORMATS, RequestArgs, BaseAPI, RequiredError, operationServerMap } from '../base';
+import { BASE_PATH, COLLECTION_FORMATS, type RequestArgs, BaseAPI, RequiredError, operationServerMap } from '../base';
 // @ts-ignore
-import { CreateAPIUser } from '../models';
+import type { CreateAPIUser } from '../models';
 // @ts-ignore
-import { ErrorResponse } from '../models';
+import type { ErrorResponse } from '../models';
 // @ts-ignore
-import { ErrorSchema } from '../models';
+import type { ErrorSchema } from '../models';
 // @ts-ignore
-import { GetAPIUsersResponse } from '../models';
+import type { GetAPIUsersResponse } from '../models';
 // @ts-ignore
-import { IssueApiUserPairingTokenResponse } from '../models';
+import type { IssueApiUserPairingTokenResponse } from '../models';
 /**
  * ApiUserApi - axios parameter creator
- * @export
  */
 export const ApiUserApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
@@ -67,14 +66,12 @@ export const ApiUserApiAxiosParamCreator = function (configuration?: Configurati
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -108,8 +105,8 @@ export const ApiUserApiAxiosParamCreator = function (configuration?: Configurati
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -130,7 +127,7 @@ export const ApiUserApiAxiosParamCreator = function (configuration?: Configurati
         issueApiUserPairingToken: async (userId: string, idempotencyKey?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             assertParamExistsAndNotEmpty('issueApiUserPairingToken', 'userId', userId)
             const localVarPath = `/management/api_users/{userId}/pairing_token`
-                .replace(`{${"userId"}}`, encodeURIComponent(String(userId)));
+                .replace('{userId}', encodeURIComponent(String(userId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -146,12 +143,11 @@ export const ApiUserApiAxiosParamCreator = function (configuration?: Configurati
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -166,7 +162,6 @@ export const ApiUserApiAxiosParamCreator = function (configuration?: Configurati
 
 /**
  * ApiUserApi - functional programming interface
- * @export
  */
 export const ApiUserApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = ApiUserApiAxiosParamCreator(configuration)
@@ -216,7 +211,6 @@ export const ApiUserApiFp = function(configuration?: Configuration) {
 
 /**
  * ApiUserApi - factory interface
- * @export
  */
 export const ApiUserApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = ApiUserApiFp(configuration)
@@ -255,51 +249,33 @@ export const ApiUserApiFactory = function (configuration?: Configuration, basePa
 
 /**
  * Request parameters for createApiUser operation in ApiUserApi.
- * @export
- * @interface ApiUserApiCreateApiUserRequest
  */
 export interface ApiUserApiCreateApiUserRequest {
-    /**
-     * 
-     * @type {CreateAPIUser}
-     * @memberof ApiUserApiCreateApiUser
-     */
     readonly createAPIUser?: CreateAPIUser
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof ApiUserApiCreateApiUser
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for issueApiUserPairingToken operation in ApiUserApi.
- * @export
- * @interface ApiUserApiIssueApiUserPairingTokenRequest
  */
 export interface ApiUserApiIssueApiUserPairingTokenRequest {
     /**
      * The ID of the api user
-     * @type {string}
-     * @memberof ApiUserApiIssueApiUserPairingToken
      */
     readonly userId: string
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof ApiUserApiIssueApiUserPairingToken
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * ApiUserApi - object-oriented interface
- * @export
- * @class ApiUserApi
- * @extends {BaseAPI}
  */
 export class ApiUserApi extends BaseAPI {
     /**
@@ -308,7 +284,6 @@ export class ApiUserApi extends BaseAPI {
      * @param {ApiUserApiCreateApiUserRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof ApiUserApi
      */
     public createApiUser(requestParameters: ApiUserApiCreateApiUserRequest = {}) {
         return ApiUserApiFp(this.configuration).createApiUser(requestParameters.createAPIUser, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -319,7 +294,6 @@ export class ApiUserApi extends BaseAPI {
      * @summary Get API Keys
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof ApiUserApi
      */
     public getApiUsers() {
         return ApiUserApiFp(this.configuration).getApiUsers().then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -331,7 +305,6 @@ export class ApiUserApi extends BaseAPI {
      * @param {ApiUserApiIssueApiUserPairingTokenRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof ApiUserApi
      */
     public issueApiUserPairingToken(requestParameters: ApiUserApiIssueApiUserPairingTokenRequest) {
         return ApiUserApiFp(this.configuration).issueApiUserPairingToken(requestParameters.userId, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);

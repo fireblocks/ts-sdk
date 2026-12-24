@@ -14,22 +14,13 @@
 
 
 
-/**
- * 
- * @export
- * @interface ScreeningUpdateConfigurations
- */
 export interface ScreeningUpdateConfigurations {
     /**
      * Flag to enable or disable bypass screening on tenant configuration.
-     * @type {boolean}
-     * @memberof ScreeningUpdateConfigurations
      */
     'disableBypass'?: boolean;
     /**
      * Flag to enable or disable unfreeze of transaction frozen by policy rule on tenant configuration.
-     * @type {boolean}
-     * @memberof ScreeningUpdateConfigurations
      */
     'disableUnfreeze'?: boolean;
 }

@@ -15,24 +15,15 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { WebhookEvent } from './webhook-event';
+import type { WebhookEvent } from './webhook-event';
 
-/**
- * 
- * @export
- * @interface ResendFailedNotificationsRequest
- */
 export interface ResendFailedNotificationsRequest {
     /**
      * (optional) Start time for the resend window in milliseconds since epoch up to 24 hours before the current time - Default if missing means 24 hours before the current time in milliseconds since epoch - Maximum value is current time in milliseconds since epoch - Minimum value is 24 hours before the current time in milliseconds since epoch 
-     * @type {number}
-     * @memberof ResendFailedNotificationsRequest
      */
     'startTime'?: number;
     /**
      * (optional) Event types to resend, default is all event types     - Default if missing means all events will be included     - Empty array means all events will be included 
-     * @type {Array<WebhookEvent>}
-     * @memberof ResendFailedNotificationsRequest
      */
     'events'?: Array<WebhookEvent>;
 }

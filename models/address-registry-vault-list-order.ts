@@ -16,13 +16,11 @@
 
 /**
  * Sort order for the vault opt-out list by vault account id (ascending is the default when omitted).
- * @export
- * @enum {string}
  */
 
 export const AddressRegistryVaultListOrder = {
     Asc: 'VAULT_OPT_OUT_LIST_ORDER_ASC',
-    Desc: 'VAULT_OPT_OUT_LIST_ORDER_DESC'
+    Desc: 'VAULT_OPT_OUT_LIST_ORDER_DESC',
 } as const;
 
 export type AddressRegistryVaultListOrder = typeof AddressRegistryVaultListOrder[keyof typeof AddressRegistryVaultListOrder];

@@ -16,14 +16,10 @@
 
 /**
  * A vault account excluded from the address registry for your workspace.
- * @export
- * @interface AddressRegistryVaultOptOutItem
  */
 export interface AddressRegistryVaultOptOutItem {
     /**
      * Vault account ID.
-     * @type {number}
-     * @memberof AddressRegistryVaultOptOutItem
      */
     'vaultAccountId': number;
 }

@@ -15,25 +15,16 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { ScreeningTRLinkPostScreeningRule } from './screening-trlink-post-screening-rule';
+import type { ScreeningTRLinkPostScreeningRule } from './screening-trlink-post-screening-rule';
 
 /**
  * Provider response and matched rule wrapper for TRLink screening results
- * @export
- * @interface TRLinkProviderResultWithRule2
  */
 export interface TRLinkProviderResultWithRule2 {
     /**
      * Raw provider response
-     * @type {object}
-     * @memberof TRLinkProviderResultWithRule2
      */
     'providerResponse'?: object;
-    /**
-     * 
-     * @type {ScreeningTRLinkPostScreeningRule}
-     * @memberof TRLinkProviderResultWithRule2
-     */
     'matchedRule'?: ScreeningTRLinkPostScreeningRule;
 }
 

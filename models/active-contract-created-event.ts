@@ -15,75 +15,50 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { ActiveContractCreateArgument } from './active-contract-create-argument';
+import type { ActiveContractCreateArgument } from './active-contract-create-argument';
 // May contain unused imports in some cases
 // @ts-ignore
-import { ActiveContractInterfaceView } from './active-contract-interface-view';
+import type { ActiveContractInterfaceView } from './active-contract-interface-view';
 
 /**
  * The event that created the contract.
- * @export
- * @interface ActiveContractCreatedEvent
  */
 export interface ActiveContractCreatedEvent {
     /**
      * The Canton contract id.
-     * @type {string}
-     * @memberof ActiveContractCreatedEvent
      */
     'contractId': string;
     /**
      * The template of the contract, in package-id form as the ledger reports it.
-     * @type {string}
-     * @memberof ActiveContractCreatedEvent
      */
     'templateId': string;
     /**
      * The package name of the template.
-     * @type {string}
-     * @memberof ActiveContractCreatedEvent
      */
     'packageName': string;
-    /**
-     * 
-     * @type {ActiveContractCreateArgument}
-     * @memberof ActiveContractCreatedEvent
-     */
     'createArgument': ActiveContractCreateArgument;
     /**
      * The signatory parties of the contract.
-     * @type {Array<string>}
-     * @memberof ActiveContractCreatedEvent
      */
     'signatories': Array<string>;
     /**
      * The observer parties of the contract.
-     * @type {Array<string>}
-     * @memberof ActiveContractCreatedEvent
      */
     'observers': Array<string>;
     /**
      * The parties that see the contract.
-     * @type {Array<string>}
-     * @memberof ActiveContractCreatedEvent
      */
     'witnessParties': Array<string>;
     /**
      * When the contract was created.
-     * @type {string}
-     * @memberof ActiveContractCreatedEvent
      */
     'createdAt': string;
     /**
      * Base64 blob for disclosing the contract. Only present when `includeCreatedEventBlob` is true on the matching filter.
-     * @type {string}
-     * @memberof ActiveContractCreatedEvent
      */
     'createdEventBlob'?: string;
     /**
      * Interface views. Only present for an `InterfaceFilter` with `includeInterfaceView`.
-     * @type {Array<ActiveContractInterfaceView>}
-     * @memberof ActiveContractCreatedEvent
      */
     'interfaceViews'?: Array<ActiveContractInterfaceView>;
 }

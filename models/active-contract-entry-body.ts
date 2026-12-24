@@ -15,19 +15,12 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { JsActiveContract } from './js-active-contract';
+import type { JsActiveContract } from './js-active-contract';
 
 /**
  * The contract entry. The key is the Canton entry kind.
- * @export
- * @interface ActiveContractEntryBody
  */
 export interface ActiveContractEntryBody {
-    /**
-     * 
-     * @type {JsActiveContract}
-     * @memberof ActiveContractEntryBody
-     */
     'JsActiveContract': JsActiveContract;
 }
 

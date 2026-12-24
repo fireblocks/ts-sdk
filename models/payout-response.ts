@@ -15,79 +15,32 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { PaymentAccountResponse } from './payment-account-response';
+import type { PaymentAccountResponse } from './payment-account-response';
 // May contain unused imports in some cases
 // @ts-ignore
-import { PayoutInitMethod } from './payout-init-method';
+import type { PayoutInitMethod } from './payout-init-method';
 // May contain unused imports in some cases
 // @ts-ignore
-import { PayoutInstructionResponse } from './payout-instruction-response';
+import type { PayoutInstructionResponse } from './payout-instruction-response';
 // May contain unused imports in some cases
 // @ts-ignore
-import { PayoutState } from './payout-state';
+import type { PayoutState } from './payout-state';
 // May contain unused imports in some cases
 // @ts-ignore
-import { PayoutStatus } from './payout-status';
+import type { PayoutStatus } from './payout-status';
 
-/**
- * 
- * @export
- * @interface PayoutResponse
- */
 export interface PayoutResponse {
-    /**
-     * 
-     * @type {string}
-     * @memberof PayoutResponse
-     */
     'payoutId': string;
-    /**
-     * 
-     * @type {PaymentAccountResponse}
-     * @memberof PayoutResponse
-     */
     'paymentAccount': PaymentAccountResponse;
-    /**
-     * 
-     * @type {number}
-     * @memberof PayoutResponse
-     */
     'createdAt': number;
-    /**
-     * 
-     * @type {PayoutState}
-     * @memberof PayoutResponse
-     */
     'state': PayoutState;
-    /**
-     * 
-     * @type {PayoutStatus}
-     * @memberof PayoutResponse
-     */
     'status': PayoutStatus;
-    /**
-     * 
-     * @type {Array<PayoutInstructionResponse>}
-     * @memberof PayoutResponse
-     */
     'instructionSet': Array<PayoutInstructionResponse>;
     /**
      * - INSUFFICIENT_BALANCE - SOURCE_TRANSLATION - SOURCE_NOT_UNIQUE - SOURCE_NOT_FOUND - SOURCE_TYPE_NOT_SUPPORTED - EMPTY_SOURCE - DESTINATION_TRANSLATION - DESTINATION_NOT_UNIQUE - DESTINATION_NOT_FOUND - EMPTY_DESTINATION - PARSING - UNKNOWN - FIREBLOCKS_CLIENT - TRANSACTION_SUBMISSION 
-     * @type {string}
-     * @memberof PayoutResponse
      */
     'reasonOfFailure'?: string;
-    /**
-     * 
-     * @type {PayoutInitMethod}
-     * @memberof PayoutResponse
-     */
     'initMethod'?: PayoutInitMethod;
-    /**
-     * 
-     * @type {string}
-     * @memberof PayoutResponse
-     */
     'reportUrl'?: string;
 }
 

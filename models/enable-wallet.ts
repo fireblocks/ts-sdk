@@ -14,16 +14,9 @@
 
 
 
-/**
- * 
- * @export
- * @interface EnableWallet
- */
 export interface EnableWallet {
     /**
      * Whether the wallet should be enabled or disabled
-     * @type {boolean}
-     * @memberof EnableWallet
      */
     'enabled': boolean;
 }

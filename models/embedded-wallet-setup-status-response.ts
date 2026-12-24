@@ -15,36 +15,22 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { EmbeddedWalletDeviceKeySetupResponse } from './embedded-wallet-device-key-setup-response';
+import type { EmbeddedWalletDeviceKeySetupResponse } from './embedded-wallet-device-key-setup-response';
 // May contain unused imports in some cases
 // @ts-ignore
-import { EmbeddedWalletRequiredAlgorithms } from './embedded-wallet-required-algorithms';
+import type { EmbeddedWalletRequiredAlgorithms } from './embedded-wallet-required-algorithms';
 // May contain unused imports in some cases
 // @ts-ignore
-import { EmbeddedWalletSetUpStatus } from './embedded-wallet-set-up-status';
+import type { EmbeddedWalletSetUpStatus } from './embedded-wallet-set-up-status';
 
-/**
- * 
- * @export
- * @interface EmbeddedWalletSetupStatusResponse
- */
 export interface EmbeddedWalletSetupStatusResponse {
-    /**
-     * 
-     * @type {EmbeddedWalletSetUpStatus}
-     * @memberof EmbeddedWalletSetupStatusResponse
-     */
     'status': EmbeddedWalletSetUpStatus;
     /**
      * Required algorithms for the wallet
-     * @type {Array<EmbeddedWalletRequiredAlgorithms>}
-     * @memberof EmbeddedWalletSetupStatusResponse
      */
     'requiredAlgorithms': Array<EmbeddedWalletRequiredAlgorithms>;
     /**
      * Setup status for each device
-     * @type {Array<EmbeddedWalletDeviceKeySetupResponse>}
-     * @memberof EmbeddedWalletSetupStatusResponse
      */
     'deviceSetupStatus': Array<EmbeddedWalletDeviceKeySetupResponse>;
 }

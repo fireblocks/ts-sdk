@@ -14,16 +14,9 @@
 
 
 
-/**
- * 
- * @export
- * @interface DirectAccessResponseInfo
- */
 export interface DirectAccessResponseInfo {
     /**
      * The underlying providers or tools that this direct-access route is composed of, in execution order. Response-only: this field is populated by the server and is never accepted from client requests.
-     * @type {Array<string>}
-     * @memberof DirectAccessResponseInfo
      */
     'subProviders'?: Array<string>;
 }

@@ -15,114 +15,72 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { DecodedLog } from './decoded-log';
+import type { DecodedLog } from './decoded-log';
 
-/**
- * 
- * @export
- * @interface OnchainTransaction
- */
 export interface OnchainTransaction {
     /**
      * Unique identifier for the transaction
-     * @type {string}
-     * @memberof OnchainTransaction
      */
     'id': string;
     /**
      * The blockchain base asset identifier
-     * @type {string}
-     * @memberof OnchainTransaction
      */
     'baseAssetId': string;
     /**
      * Hash of the block containing this transaction
-     * @type {string}
-     * @memberof OnchainTransaction
      */
     'blockHash': string;
     /**
      * Block number containing this transaction
-     * @type {number}
-     * @memberof OnchainTransaction
      */
     'blockNumber': number;
     /**
      * Timestamp when the block was mined
-     * @type {string}
-     * @memberof OnchainTransaction
      */
     'blockTimestamp': string;
     /**
      * Chain ID of the blockchain
-     * @type {number}
-     * @memberof OnchainTransaction
      */
     'chainId': number;
     /**
      * Cumulative gas used in the block up to this transaction
-     * @type {string}
-     * @memberof OnchainTransaction
      */
     'cumulativeGasUsed': string;
     /**
      * Effective gas price paid for the transaction
-     * @type {string}
-     * @memberof OnchainTransaction
      */
     'effectiveGasPrice': string;
     /**
      * Address that initiated the transaction
-     * @type {string}
-     * @memberof OnchainTransaction
      */
     'fromAddress': string;
     /**
      * Amount of gas used by this transaction
-     * @type {string}
-     * @memberof OnchainTransaction
      */
     'gasUsed': string;
     /**
      * Transaction status
-     * @type {string}
-     * @memberof OnchainTransaction
      */
     'status': string;
     /**
      * Hash of the transaction
-     * @type {string}
-     * @memberof OnchainTransaction
      */
     'transactionHash': string;
     /**
      * Index of the transaction in the block
-     * @type {string}
-     * @memberof OnchainTransaction
      */
     'transactionIndex': string;
     /**
      * Transaction type
-     * @type {string}
-     * @memberof OnchainTransaction
      */
     'type': string;
     /**
      * Contract address if this is a contract transaction
-     * @type {string}
-     * @memberof OnchainTransaction
      */
     'contractAddress'?: string | null;
-    /**
-     * 
-     * @type {DecodedLog}
-     * @memberof OnchainTransaction
-     */
     'decodedLogs'?: DecodedLog | null;
     /**
      * Address that received the transaction
-     * @type {string}
-     * @memberof OnchainTransaction
      */
     'toAddress'?: string | null;
 }

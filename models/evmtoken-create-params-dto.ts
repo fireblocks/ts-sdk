@@ -15,24 +15,15 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { ParameterWithValue } from './parameter-with-value';
+import type { ParameterWithValue } from './parameter-with-value';
 
-/**
- * 
- * @export
- * @interface EVMTokenCreateParamsDto
- */
 export interface EVMTokenCreateParamsDto {
     /**
      * The id of the contract template that will be used to create the token
-     * @type {string}
-     * @memberof EVMTokenCreateParamsDto
      */
     'contractId': string;
     /**
      * The deploy function parameters and values of the contract template
-     * @type {Array<ParameterWithValue>}
-     * @memberof EVMTokenCreateParamsDto
      */
     'deployFunctionParams'?: Array<ParameterWithValue>;
 }

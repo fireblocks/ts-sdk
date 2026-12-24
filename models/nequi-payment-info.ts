@@ -16,37 +16,29 @@
 
 /**
  * NEQUI payment information for Colombian mobile payment transfers (COP)
- * @export
- * @interface NequiPaymentInfo
  */
 export interface NequiPaymentInfo {
     /**
      * The payment rail type for NEQUI transfers
-     * @type {string}
-     * @memberof NequiPaymentInfo
      */
     'rail': NequiPaymentInfoRailEnum;
     /**
      * The addressing system used for NEQUI transfers
-     * @type {string}
-     * @memberof NequiPaymentInfo
      */
     'addressingSystem': NequiPaymentInfoAddressingSystemEnum;
     /**
      * Recipient phone number in E.164 format
-     * @type {string}
-     * @memberof NequiPaymentInfo
      */
     'phone': string;
 }
 
 export const NequiPaymentInfoRailEnum = {
-    Nequi: 'NEQUI'
+    Nequi: 'NEQUI',
 } as const;
 
 export type NequiPaymentInfoRailEnum = typeof NequiPaymentInfoRailEnum[keyof typeof NequiPaymentInfoRailEnum];
 export const NequiPaymentInfoAddressingSystemEnum = {
-    Nequi: 'NEQUI'
+    Nequi: 'NEQUI',
 } as const;
 
 export type NequiPaymentInfoAddressingSystemEnum = typeof NequiPaymentInfoAddressingSystemEnum[keyof typeof NequiPaymentInfoAddressingSystemEnum];

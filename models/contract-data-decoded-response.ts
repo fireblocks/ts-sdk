@@ -15,28 +15,16 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { ContractDataDecodeDataType } from './contract-data-decode-data-type';
+import type { ContractDataDecodeDataType } from './contract-data-decode-data-type';
 // May contain unused imports in some cases
 // @ts-ignore
-import { ContractDataDecodeResponseParams } from './contract-data-decode-response-params';
+import type { ContractDataDecodeResponseParams } from './contract-data-decode-response-params';
 
-/**
- * 
- * @export
- * @interface ContractDataDecodedResponse
- */
 export interface ContractDataDecodedResponse {
     /**
      * The decoded parameters of the contract function call.
-     * @type {Array<ContractDataDecodeResponseParams>}
-     * @memberof ContractDataDecodedResponse
      */
     'result': Array<ContractDataDecodeResponseParams>;
-    /**
-     * 
-     * @type {ContractDataDecodeDataType}
-     * @memberof ContractDataDecodedResponse
-     */
     'type': ContractDataDecodeDataType;
 }
 

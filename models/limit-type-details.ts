@@ -15,34 +15,17 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { LimitTypeEnum } from './limit-type-enum';
+import type { LimitTypeEnum } from './limit-type-enum';
 // May contain unused imports in some cases
 // @ts-ignore
-import { TimeInForce } from './time-in-force';
+import type { TimeInForce } from './time-in-force';
 
-/**
- * 
- * @export
- * @interface LimitTypeDetails
- */
 export interface LimitTypeDetails {
-    /**
-     * 
-     * @type {LimitTypeEnum}
-     * @memberof LimitTypeDetails
-     */
     'type': LimitTypeEnum;
     /**
      * Limit price for the order
-     * @type {string}
-     * @memberof LimitTypeDetails
      */
     'price': string;
-    /**
-     * 
-     * @type {TimeInForce}
-     * @memberof LimitTypeDetails
-     */
     'timeInForce': TimeInForce;
 }
 

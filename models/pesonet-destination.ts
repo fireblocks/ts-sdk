@@ -15,30 +15,18 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { PesonetAddress } from './pesonet-address';
+import type { PesonetAddress } from './pesonet-address';
 
-/**
- * 
- * @export
- * @interface PesonetDestination
- */
 export interface PesonetDestination {
     /**
      * The transfer rail type for the destination
-     * @type {string}
-     * @memberof PesonetDestination
      */
     'type': PesonetDestinationTypeEnum;
-    /**
-     * 
-     * @type {PesonetAddress}
-     * @memberof PesonetDestination
-     */
     'address': PesonetAddress;
 }
 
 export const PesonetDestinationTypeEnum = {
-    Pesonet: 'PESONET'
+    Pesonet: 'PESONET',
 } as const;
 
 export type PesonetDestinationTypeEnum = typeof PesonetDestinationTypeEnum[keyof typeof PesonetDestinationTypeEnum];

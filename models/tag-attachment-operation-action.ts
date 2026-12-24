@@ -14,15 +14,10 @@
 
 
 
-/**
- * 
- * @export
- * @enum {string}
- */
 
 export const TagAttachmentOperationAction = {
     Attach: 'ATTACH',
-    Detach: 'DETACH'
+    Detach: 'DETACH',
 } as const;
 
 export type TagAttachmentOperationAction = typeof TagAttachmentOperationAction[keyof typeof TagAttachmentOperationAction];

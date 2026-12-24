@@ -15,19 +15,9 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { ActiveRolesMap } from './active-roles-map';
+import type { ActiveRolesMap } from './active-roles-map';
 
-/**
- * 
- * @export
- * @interface ActiveRolesResponse
- */
 export interface ActiveRolesResponse {
-    /**
-     * 
-     * @type {ActiveRolesMap}
-     * @memberof ActiveRolesResponse
-     */
     'activeRoles': ActiveRolesMap;
 }
 

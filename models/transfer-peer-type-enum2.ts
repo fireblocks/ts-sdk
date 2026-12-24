@@ -16,8 +16,6 @@
 
 /**
  * Transfer peer type (source or destination)
- * @export
- * @enum {string}
  */
 
 export const TransferPeerTypeEnum2 = {
@@ -34,7 +32,7 @@ export const TransferPeerTypeEnum2 = {
     Unknown: 'UNKNOWN',
     EndUserWallet: 'END_USER_WALLET',
     ProgramCall: 'PROGRAM_CALL',
-    MultiDestination: 'MULTI_DESTINATION'
+    MultiDestination: 'MULTI_DESTINATION',
 } as const;
 
 export type TransferPeerTypeEnum2 = typeof TransferPeerTypeEnum2[keyof typeof TransferPeerTypeEnum2];

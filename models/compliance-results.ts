@@ -15,66 +15,35 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { AmlRegistrationResult } from './aml-registration-result';
+import type { AmlRegistrationResult } from './aml-registration-result';
 // May contain unused imports in some cases
 // @ts-ignore
-import { ComplianceResultStatusesEnum } from './compliance-result-statuses-enum';
+import type { ComplianceResultStatusesEnum } from './compliance-result-statuses-enum';
 // May contain unused imports in some cases
 // @ts-ignore
-import { ComplianceScreeningResult } from './compliance-screening-result';
+import type { ComplianceScreeningResult } from './compliance-screening-result';
 // May contain unused imports in some cases
 // @ts-ignore
-import { TRLinkRegistrationResult } from './trlink-registration-result';
+import type { TRLinkRegistrationResult } from './trlink-registration-result';
 // May contain unused imports in some cases
 // @ts-ignore
-import { TRLinkResult } from './trlink-result';
+import type { TRLinkResult } from './trlink-result';
 
 /**
  * The result of the Compliance AML/Travel Rule screening.
- * @export
- * @interface ComplianceResults
  */
 export interface ComplianceResults {
-    /**
-     * 
-     * @type {ComplianceScreeningResult}
-     * @memberof ComplianceResults
-     */
     'aml'?: ComplianceScreeningResult;
-    /**
-     * 
-     * @type {ComplianceScreeningResult}
-     * @memberof ComplianceResults
-     */
     'tr'?: ComplianceScreeningResult;
     /**
      * The list of all results of the AML screening.
-     * @type {Array<ComplianceScreeningResult>}
-     * @memberof ComplianceResults
      */
     'amlList'?: Array<ComplianceScreeningResult>;
-    /**
-     * 
-     * @type {ComplianceResultStatusesEnum}
-     * @memberof ComplianceResults
-     */
     'status'?: ComplianceResultStatusesEnum;
-    /**
-     * 
-     * @type {AmlRegistrationResult}
-     * @memberof ComplianceResults
-     */
     'amlRegistration'?: AmlRegistrationResult;
-    /**
-     * 
-     * @type {TRLinkRegistrationResult}
-     * @memberof ComplianceResults
-     */
     'trlinkRegistration'?: TRLinkRegistrationResult;
     /**
      * The list of TRLink destination screening results.
-     * @type {Array<TRLinkResult>}
-     * @memberof ComplianceResults
      */
     'trlinkDestinations'?: Array<TRLinkResult>;
 }

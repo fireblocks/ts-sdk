@@ -14,22 +14,13 @@
 
 
 
-/**
- * 
- * @export
- * @interface AccountBase
- */
 export interface AccountBase {
     /**
      * The ID of the account
-     * @type {string}
-     * @memberof AccountBase
      */
     'id': string;
     /**
      * The name of the account
-     * @type {string}
-     * @memberof AccountBase
      */
     'name': string;
 }

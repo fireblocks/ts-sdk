@@ -14,17 +14,12 @@
 
 
 
-/**
- * 
- * @export
- * @enum {string}
- */
 
 export const TRLinkPostScreeningAction = {
     Accept: 'ACCEPT',
     Alert: 'ALERT',
     Reject: 'REJECT',
-    Wait: 'WAIT'
+    Wait: 'WAIT',
 } as const;
 
 export type TRLinkPostScreeningAction = typeof TRLinkPostScreeningAction[keyof typeof TRLinkPostScreeningAction];

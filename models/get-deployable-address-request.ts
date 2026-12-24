@@ -15,36 +15,26 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { ParameterWithValue } from './parameter-with-value';
+import type { ParameterWithValue } from './parameter-with-value';
 
 /**
  * Request body for calculating deterministic address
- * @export
- * @interface GetDeployableAddressRequest
  */
 export interface GetDeployableAddressRequest {
     /**
      * The base asset identifier of the blockchain (legacyId) to calculate deterministic address
-     * @type {string}
-     * @memberof GetDeployableAddressRequest
      */
     'chainDescriptor': string;
     /**
      * The template identifier
-     * @type {string}
-     * @memberof GetDeployableAddressRequest
      */
     'templateId': string;
     /**
      * The deploy function parameters and values of the contract template
-     * @type {Array<ParameterWithValue>}
-     * @memberof GetDeployableAddressRequest
      */
     'initParams': Array<ParameterWithValue>;
     /**
      * The salt to calculate the deterministic address. Must be a number between 0 and 2^256 -1, for it to fit in the bytes32 parameter
-     * @type {string}
-     * @memberof GetDeployableAddressRequest
      */
     'salt': string;
 }

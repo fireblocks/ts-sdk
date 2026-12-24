@@ -14,16 +14,9 @@
 
 
 
-/**
- * 
- * @export
- * @interface EmbeddedWalletAssetRewardInfo
- */
 export interface EmbeddedWalletAssetRewardInfo {
     /**
      * Amount that is pending for rewards
-     * @type {string}
-     * @memberof EmbeddedWalletAssetRewardInfo
      */
     'pendingRewards': string;
 }

@@ -14,22 +14,13 @@
 
 
 
-/**
- * 
- * @export
- * @interface TravelRuleUpdateVASPDetails
- */
 export interface TravelRuleUpdateVASPDetails {
     /**
      * The decentralized identifier of the VASP
-     * @type {string}
-     * @memberof TravelRuleUpdateVASPDetails
      */
     'did': string;
     /**
      * The PII DID key of the VASP
-     * @type {string}
-     * @memberof TravelRuleUpdateVASPDetails
      */
     'pii_didkey': string;
 }

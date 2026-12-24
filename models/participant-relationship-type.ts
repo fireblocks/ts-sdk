@@ -14,16 +14,11 @@
 
 
 
-/**
- * 
- * @export
- * @enum {string}
- */
 
 export const ParticipantRelationshipType = {
     FirstParty: 'FirstParty',
     SecondParty: 'SecondParty',
-    ThirdParty: 'ThirdParty'
+    ThirdParty: 'ThirdParty',
 } as const;
 
 export type ParticipantRelationshipType = typeof ParticipantRelationshipType[keyof typeof ParticipantRelationshipType];

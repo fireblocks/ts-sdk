@@ -16,20 +16,14 @@
 
 /**
  * URL returned by the provider that the end user will be redirected to in order to complete the payment on the bank/mobile provider page. After completion, the bank/mobile provider redirects the end user back to successRedirectUrl (provided in the RAMP request)
- * @export
- * @interface PaymentRedirect
  */
 export interface PaymentRedirect {
     /**
      * URL to redirect to
-     * @type {string}
-     * @memberof PaymentRedirect
      */
     'url'?: string;
     /**
      * Expiration date of the redirect
-     * @type {string}
-     * @memberof PaymentRedirect
      */
     'expiresAt'?: string;
 }

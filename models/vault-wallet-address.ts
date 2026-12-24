@@ -14,77 +14,17 @@
 
 
 
-/**
- * 
- * @export
- * @interface VaultWalletAddress
- */
 export interface VaultWalletAddress {
-    /**
-     * 
-     * @type {string}
-     * @memberof VaultWalletAddress
-     */
     'assetId'?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof VaultWalletAddress
-     */
     'address'?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof VaultWalletAddress
-     */
     'description'?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof VaultWalletAddress
-     */
     'tag'?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof VaultWalletAddress
-     */
     'type'?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof VaultWalletAddress
-     */
     'customerRefId'?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof VaultWalletAddress
-     */
     'addressFormat'?: VaultWalletAddressAddressFormatEnum;
-    /**
-     * 
-     * @type {string}
-     * @memberof VaultWalletAddress
-     */
     'legacyAddress'?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof VaultWalletAddress
-     */
     'enterpriseAddress'?: string;
-    /**
-     * 
-     * @type {number}
-     * @memberof VaultWalletAddress
-     */
     'bip44AddressIndex'?: number;
-    /**
-     * 
-     * @type {boolean}
-     * @memberof VaultWalletAddress
-     */
     'userDefined'?: boolean;
 }
 
@@ -92,7 +32,7 @@ export const VaultWalletAddressAddressFormatEnum = {
     Segwit: 'SEGWIT',
     Legacy: 'LEGACY',
     Base: 'BASE',
-    Payment: 'PAYMENT'
+    Payment: 'PAYMENT',
 } as const;
 
 export type VaultWalletAddressAddressFormatEnum = typeof VaultWalletAddressAddressFormatEnum[keyof typeof VaultWalletAddressAddressFormatEnum];

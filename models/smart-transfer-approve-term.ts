@@ -14,46 +14,29 @@
 
 
 
-/**
- * 
- * @export
- * @interface SmartTransferApproveTerm
- */
 export interface SmartTransferApproveTerm {
     /**
      * Asset name
-     * @type {string}
-     * @memberof SmartTransferApproveTerm
      */
     'asset': string;
     /**
      * Amount
-     * @type {string}
-     * @memberof SmartTransferApproveTerm
      */
     'amount': string;
     /**
      * Id of the vault that is used as the source of the asset.
-     * @type {string}
-     * @memberof SmartTransferApproveTerm
      */
     'srcId': string;
     /**
      * Transaction fee
-     * @type {string}
-     * @memberof SmartTransferApproveTerm
      */
     'fee'?: string;
     /**
      * Transaction fee level.
-     * @type {string}
-     * @memberof SmartTransferApproveTerm
      */
     'feeLevel'?: SmartTransferApproveTermFeeLevelEnum;
     /**
      * Transaction note
-     * @type {string}
-     * @memberof SmartTransferApproveTerm
      */
     'note'?: string;
 }
@@ -61,7 +44,7 @@ export interface SmartTransferApproveTerm {
 export const SmartTransferApproveTermFeeLevelEnum = {
     Low: 'LOW',
     Medium: 'MEDIUM',
-    High: 'HIGH'
+    High: 'HIGH',
 } as const;
 
 export type SmartTransferApproveTermFeeLevelEnum = typeof SmartTransferApproveTermFeeLevelEnum[keyof typeof SmartTransferApproveTermFeeLevelEnum];

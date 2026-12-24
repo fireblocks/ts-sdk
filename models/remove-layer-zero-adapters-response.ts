@@ -15,24 +15,15 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { RemoveLayerZeroAdapterFailedResult } from './remove-layer-zero-adapter-failed-result';
+import type { RemoveLayerZeroAdapterFailedResult } from './remove-layer-zero-adapter-failed-result';
 
-/**
- * 
- * @export
- * @interface RemoveLayerZeroAdaptersResponse
- */
 export interface RemoveLayerZeroAdaptersResponse {
     /**
      * List of successfully deactivated adapter token link IDs
-     * @type {Array<string>}
-     * @memberof RemoveLayerZeroAdaptersResponse
      */
     'deactivated': Array<string>;
     /**
      * List of adapter token link IDs that failed to be removed
-     * @type {Array<RemoveLayerZeroAdapterFailedResult>}
-     * @memberof RemoveLayerZeroAdaptersResponse
      */
     'failed': Array<RemoveLayerZeroAdapterFailedResult>;
 }

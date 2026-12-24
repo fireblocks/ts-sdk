@@ -14,22 +14,13 @@
 
 
 
-/**
- * 
- * @export
- * @interface OmnibusAddressAmount
- */
 export interface OmnibusAddressAmount {
     /**
      * A deposit address of the omnibus account
-     * @type {string}
-     * @memberof OmnibusAddressAmount
      */
     'address': string;
     /**
      * The amount to sweep, as a positive decimal string
-     * @type {string}
-     * @memberof OmnibusAddressAmount
      */
     'amount': string;
 }

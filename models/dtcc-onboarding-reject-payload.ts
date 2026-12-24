@@ -14,16 +14,9 @@
 
 
 
-/**
- * 
- * @export
- * @interface DtccOnboardingRejectPayload
- */
 export interface DtccOnboardingRejectPayload {
     /**
      * Why the offer is being rejected. Recorded on-chain, where the counterparty can read it.
-     * @type {string}
-     * @memberof DtccOnboardingRejectPayload
      */
     'reason': string;
 }

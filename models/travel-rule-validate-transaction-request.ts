@@ -15,85 +15,53 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { TravelRuleAddress } from './travel-rule-address';
+import type { TravelRuleAddress } from './travel-rule-address';
 
-/**
- * 
- * @export
- * @interface TravelRuleValidateTransactionRequest
- */
 export interface TravelRuleValidateTransactionRequest {
     /**
      * Transaction asset symbol (BTC,ETH)
-     * @type {string}
-     * @memberof TravelRuleValidateTransactionRequest
      */
     'transactionAsset': string;
     /**
      * Transaction destination address
-     * @type {string}
-     * @memberof TravelRuleValidateTransactionRequest
      */
     'destination': string;
     /**
      * Transaction amount in the transaction asset
-     * @type {string}
-     * @memberof TravelRuleValidateTransactionRequest
      */
     'transactionAmount': string;
     /**
      * This is the identifier assigned to your VASP
-     * @type {string}
-     * @memberof TravelRuleValidateTransactionRequest
      */
     'originatorVASPdid': string;
     /**
      * \"True\" if the originator and beneficiary is the same person and you therefore do not need to collect any information. \"False\" if it is a third-party transfer.
-     * @type {boolean}
-     * @memberof TravelRuleValidateTransactionRequest
      */
     'originatorEqualsBeneficiary': boolean;
     /**
      * Number of decimals in the transaction asset. This is used to convert the transaction amount to the smallest unit of the asset
-     * @type {number}
-     * @memberof TravelRuleValidateTransactionRequest
      */
     'transactionAssetDecimals'?: number;
     /**
      * This will also check if the transaction is a TRAVEL_RULE in the beneficiary VASP\'s jurisdiction
-     * @type {boolean}
-     * @memberof TravelRuleValidateTransactionRequest
      */
     'travelRuleBehavior'?: boolean;
     /**
      * This is the identifier assigned to the VASP the funds are being sent to
-     * @type {string}
-     * @memberof TravelRuleValidateTransactionRequest
      */
     'beneficiaryVASPdid'?: string;
     /**
      * Beneficiary VASP name
-     * @type {string}
-     * @memberof TravelRuleValidateTransactionRequest
      */
     'beneficiaryVASPname'?: string;
     /**
      * Beneficiary  name
-     * @type {string}
-     * @memberof TravelRuleValidateTransactionRequest
      */
     'beneficiaryName'?: string;
     /**
      * Beneficiary  name
-     * @type {string}
-     * @memberof TravelRuleValidateTransactionRequest
      */
     'beneficiaryAccountNumber'?: string;
-    /**
-     * 
-     * @type {TravelRuleAddress}
-     * @memberof TravelRuleValidateTransactionRequest
-     */
     'beneficiaryAddress'?: TravelRuleAddress;
 }
 

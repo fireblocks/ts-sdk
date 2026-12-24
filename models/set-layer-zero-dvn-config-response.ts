@@ -14,16 +14,9 @@
 
 
 
-/**
- * 
- * @export
- * @interface SetLayerZeroDvnConfigResponse
- */
 export interface SetLayerZeroDvnConfigResponse {
     /**
      * Transaction IDs submitted to the network
-     * @type {Array<string>}
-     * @memberof SetLayerZeroDvnConfigResponse
      */
     'txnIds': Array<string>;
 }

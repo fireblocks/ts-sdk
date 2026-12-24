@@ -16,20 +16,14 @@
 
 /**
  * The outgoing transaction that carries the call.
- * @export
- * @interface CallAccepted
  */
 export interface CallAccepted {
     /**
      * The outgoing transaction that carries the call.
-     * @type {string}
-     * @memberof CallAccepted
      */
     'transactionId': string;
     /**
      * The transaction\'s status at the time of this response — `SUBMITTED`.
-     * @type {string}
-     * @memberof CallAccepted
      */
     'status': string;
 }

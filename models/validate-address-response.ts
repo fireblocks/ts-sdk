@@ -14,29 +14,9 @@
 
 
 
-/**
- * 
- * @export
- * @interface ValidateAddressResponse
- */
 export interface ValidateAddressResponse {
-    /**
-     * 
-     * @type {boolean}
-     * @memberof ValidateAddressResponse
-     */
     'isValid'?: boolean;
-    /**
-     * 
-     * @type {boolean}
-     * @memberof ValidateAddressResponse
-     */
     'isActive'?: boolean;
-    /**
-     * 
-     * @type {boolean}
-     * @memberof ValidateAddressResponse
-     */
     'requiresTag'?: boolean;
 }
 

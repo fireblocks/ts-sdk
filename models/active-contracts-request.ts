@@ -15,37 +15,26 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { ActiveContractsRequestPayload } from './active-contracts-request-payload';
+import type { ActiveContractsRequestPayload } from './active-contracts-request-payload';
 
 /**
  * Which vault account and blockchain to read, and the Canton filter to apply.
- * @export
- * @interface ActiveContractsRequest
  */
 export interface ActiveContractsRequest {
     /**
      * The vault account whose Canton wallet is read.
-     * @type {string}
-     * @memberof ActiveContractsRequest
      */
     'vaultAccountId': string;
     /**
      * The blockchain the vault account\'s Canton party is connected to.
-     * @type {string}
-     * @memberof ActiveContractsRequest
      */
     'blockchainId': ActiveContractsRequestBlockchainIdEnum;
-    /**
-     * 
-     * @type {ActiveContractsRequestPayload}
-     * @memberof ActiveContractsRequest
-     */
     'payload': ActiveContractsRequestPayload;
 }
 
 export const ActiveContractsRequestBlockchainIdEnum = {
     Canton: 'CANTON',
-    CantonTest: 'CANTON_TEST'
+    CantonTest: 'CANTON_TEST',
 } as const;
 
 export type ActiveContractsRequestBlockchainIdEnum = typeof ActiveContractsRequestBlockchainIdEnum[keyof typeof ActiveContractsRequestBlockchainIdEnum];

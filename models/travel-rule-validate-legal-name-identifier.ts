@@ -14,22 +14,13 @@
 
 
 
-/**
- * 
- * @export
- * @interface TravelRuleValidateLegalNameIdentifier
- */
 export interface TravelRuleValidateLegalNameIdentifier {
     /**
      * Name by which the legal person is known.
-     * @type {string}
-     * @memberof TravelRuleValidateLegalNameIdentifier
      */
     'legalPersonName': string;
     /**
      * Specifies the type of name for a legal person (IVMS101 LegalPersonNameTypeCode). Acceptable values are: - \'LEGL\': Legal name - official name under which the organisation is registered. - \'SHRT\': Short name of the organisation. - \'TRAD\': Trading name - name used by the business for commercial purposes.
-     * @type {string}
-     * @memberof TravelRuleValidateLegalNameIdentifier
      */
     'legalPersonNameIdentifierType': TravelRuleValidateLegalNameIdentifierLegalPersonNameIdentifierTypeEnum;
 }
@@ -37,7 +28,7 @@ export interface TravelRuleValidateLegalNameIdentifier {
 export const TravelRuleValidateLegalNameIdentifierLegalPersonNameIdentifierTypeEnum = {
     Legl: 'LEGL',
     Shrt: 'SHRT',
-    Trad: 'TRAD'
+    Trad: 'TRAD',
 } as const;
 
 export type TravelRuleValidateLegalNameIdentifierLegalPersonNameIdentifierTypeEnum = typeof TravelRuleValidateLegalNameIdentifierLegalPersonNameIdentifierTypeEnum[keyof typeof TravelRuleValidateLegalNameIdentifierLegalPersonNameIdentifierTypeEnum];

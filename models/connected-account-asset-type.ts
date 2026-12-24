@@ -14,15 +14,10 @@
 
 
 
-/**
- * 
- * @export
- * @enum {string}
- */
 
 export const ConnectedAccountAssetType = {
     Digital: 'DIGITAL',
-    Fiat: 'FIAT'
+    Fiat: 'FIAT',
 } as const;
 
 export type ConnectedAccountAssetType = typeof ConnectedAccountAssetType[keyof typeof ConnectedAccountAssetType];

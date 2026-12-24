@@ -16,14 +16,10 @@
 
 /**
  * Returned when a report job is successfully created. Use the `id` to poll for status via `GET /v1/reports/{reportId}`.
- * @export
- * @interface CreateReportResponse
  */
 export interface CreateReportResponse {
     /**
      * Unique identifier of the report job
-     * @type {string}
-     * @memberof CreateReportResponse
      */
     'id': string;
 }

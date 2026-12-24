@@ -15,43 +15,13 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { UnspentInput } from './unspent-input';
+import type { UnspentInput } from './unspent-input';
 
-/**
- * 
- * @export
- * @interface UnspentInputsResponse
- */
 export interface UnspentInputsResponse {
-    /**
-     * 
-     * @type {UnspentInput}
-     * @memberof UnspentInputsResponse
-     */
     'input'?: UnspentInput;
-    /**
-     * 
-     * @type {string}
-     * @memberof UnspentInputsResponse
-     */
     'address'?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof UnspentInputsResponse
-     */
     'amount'?: string;
-    /**
-     * 
-     * @type {number}
-     * @memberof UnspentInputsResponse
-     */
     'confirmations'?: number;
-    /**
-     * 
-     * @type {string}
-     * @memberof UnspentInputsResponse
-     */
     'status'?: string;
 }
 

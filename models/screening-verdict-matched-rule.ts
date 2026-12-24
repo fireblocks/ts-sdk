@@ -14,23 +14,8 @@
 
 
 
-/**
- * 
- * @export
- * @interface ScreeningVerdictMatchedRule
- */
 export interface ScreeningVerdictMatchedRule {
-    /**
-     * 
-     * @type {string}
-     * @memberof ScreeningVerdictMatchedRule
-     */
     'action'?: string;
-    /**
-     * 
-     * @type {Array<string>}
-     * @memberof ScreeningVerdictMatchedRule
-     */
     'category'?: Array<string>;
 }
 

@@ -16,13 +16,11 @@
 
 /**
  * Algorithm of the Fireblocks-held mTLS private key. A workspace may hold one key of each type, so a CSR is always returned for the type requested, and the type is echoed back on the response. ECDSA keys are smaller and quicker to issue, but the certificate authority signing the request has to accept an EC subject key, which some do not by default.
- * @export
- * @enum {string}
  */
 
 export const WebhookMtlsKeyAlgorithm = {
     Rsa: 'RSA',
-    Ecdsa: 'ECDSA'
+    Ecdsa: 'ECDSA',
 } as const;
 
 export type WebhookMtlsKeyAlgorithm = typeof WebhookMtlsKeyAlgorithm[keyof typeof WebhookMtlsKeyAlgorithm];

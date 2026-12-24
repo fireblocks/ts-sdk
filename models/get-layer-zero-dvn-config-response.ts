@@ -15,24 +15,15 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { ChannelDvnConfigWithConfirmations } from './channel-dvn-config-with-confirmations';
+import type { ChannelDvnConfigWithConfirmations } from './channel-dvn-config-with-confirmations';
 
-/**
- * 
- * @export
- * @interface GetLayerZeroDvnConfigResponse
- */
 export interface GetLayerZeroDvnConfigResponse {
     /**
      * Token-link ID of the adapter for which DVN configuration was queried.
-     * @type {string}
-     * @memberof GetLayerZeroDvnConfigResponse
      */
     'sourceAdapterTokenLinkId': string;
     /**
      * DVN configurations for each discovered (or explicitly requested) channel between the source adapter and its peers.
-     * @type {Array<ChannelDvnConfigWithConfirmations>}
-     * @memberof GetLayerZeroDvnConfigResponse
      */
     'channelConfigs': Array<ChannelDvnConfigWithConfirmations>;
 }

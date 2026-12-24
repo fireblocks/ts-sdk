@@ -16,20 +16,16 @@
 
 /**
  * Reject a CIP-56 allocation request. Carries no arguments.
- * @export
- * @interface OfferResponseAllocationReject
  */
 export interface OfferResponseAllocationReject {
     /**
      * How you are answering the offer — one of the offer transaction\'s `cantonDetails.offerResponse.availableResponses`. That list does not change after the offer arrives; check `expiresAt` and the transaction status to see whether it is still answerable.
-     * @type {string}
-     * @memberof OfferResponseAllocationReject
      */
     'responseType': OfferResponseAllocationRejectResponseTypeEnum;
 }
 
 export const OfferResponseAllocationRejectResponseTypeEnum = {
-    AllocationReject: 'ALLOCATION_REJECT'
+    AllocationReject: 'ALLOCATION_REJECT',
 } as const;
 
 export type OfferResponseAllocationRejectResponseTypeEnum = typeof OfferResponseAllocationRejectResponseTypeEnum[keyof typeof OfferResponseAllocationRejectResponseTypeEnum];

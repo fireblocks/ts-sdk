@@ -14,16 +14,9 @@
 
 
 
-/**
- * 
- * @export
- * @interface RewardsInfo
- */
 export interface RewardsInfo {
     /**
      * Amount that is pending for rewards
-     * @type {string}
-     * @memberof RewardsInfo
      */
     'pendingRewards'?: string;
 }

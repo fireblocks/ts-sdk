@@ -14,22 +14,13 @@
 
 
 
-/**
- * 
- * @export
- * @interface CreateWebhookMtlsConfigRequest
- */
 export interface CreateWebhookMtlsConfigRequest {
     /**
      * Signed client certificate PEM, issued for the CSR from `GET /v1/webhooks_settings/mtls_csr`. The private key it belongs to is derived from the certificate itself.
-     * @type {string}
-     * @memberof CreateWebhookMtlsConfigRequest
      */
     'signedCert': string;
     /**
      * A label for this mTLS configuration, to tell several certificates apart. Letters, digits and spaces only.
-     * @type {string}
-     * @memberof CreateWebhookMtlsConfigRequest
      */
     'name'?: string;
 }

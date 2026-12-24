@@ -16,13 +16,11 @@
 
 /**
  * The type of collection
- * @export
- * @enum {string}
  */
 
 export const CollectionType = {
     NonFungibleToken: 'NON_FUNGIBLE_TOKEN',
-    SemiFungibleToken: 'SEMI_FUNGIBLE_TOKEN'
+    SemiFungibleToken: 'SEMI_FUNGIBLE_TOKEN',
 } as const;
 
 export type CollectionType = typeof CollectionType[keyof typeof CollectionType];

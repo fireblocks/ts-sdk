@@ -15,31 +15,11 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { Destination } from './destination';
+import type { Destination } from './destination';
 
-/**
- * 
- * @export
- * @interface DisbursementAmountInstruction
- */
 export interface DisbursementAmountInstruction {
-    /**
-     * 
-     * @type {Destination}
-     * @memberof DisbursementAmountInstruction
-     */
     'payeeAccount': Destination;
-    /**
-     * 
-     * @type {string}
-     * @memberof DisbursementAmountInstruction
-     */
     'assetId': string;
-    /**
-     * 
-     * @type {string}
-     * @memberof DisbursementAmountInstruction
-     */
     'amount': string;
 }
 

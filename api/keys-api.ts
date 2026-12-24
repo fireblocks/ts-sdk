@@ -22,17 +22,16 @@ import { convertToFireblocksResponse } from "../response/fireblocksResponse";
 import { URL, URLSearchParams } from 'url';
 // Some imports not used depending on template conditions
 // @ts-ignore
-import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction } from '../common';
+import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction, replaceWithSerializableTypeIfNeeded } from '../common';
 import { assertParamExistsAndNotEmpty } from '../utils/validation_utils';
 // @ts-ignore
-import { BASE_PATH, COLLECTION_FORMATS, RequestArgs, BaseAPI, RequiredError, operationServerMap } from '../base';
+import { BASE_PATH, COLLECTION_FORMATS, type RequestArgs, BaseAPI, RequiredError, operationServerMap } from '../base';
 // @ts-ignore
-import { ErrorSchema } from '../models';
+import type { ErrorSchema } from '../models';
 // @ts-ignore
-import { GetMpcKeysResponse } from '../models';
+import type { GetMpcKeysResponse } from '../models';
 /**
  * KeysApi - axios parameter creator
- * @export
  */
 export const KeysApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
@@ -59,8 +58,8 @@ export const KeysApiAxiosParamCreator = function (configuration?: Configuration)
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -80,7 +79,7 @@ export const KeysApiAxiosParamCreator = function (configuration?: Configuration)
         getMpcKeysListByUser: async (userId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             assertParamExistsAndNotEmpty('getMpcKeysListByUser', 'userId', userId)
             const localVarPath = `/keys/mpc/list/{userId}`
-                .replace(`{${"userId"}}`, encodeURIComponent(String(userId)));
+                .replace('{userId}', encodeURIComponent(String(userId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -96,8 +95,8 @@ export const KeysApiAxiosParamCreator = function (configuration?: Configuration)
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -112,7 +111,6 @@ export const KeysApiAxiosParamCreator = function (configuration?: Configuration)
 
 /**
  * KeysApi - functional programming interface
- * @export
  */
 export const KeysApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = KeysApiAxiosParamCreator(configuration)
@@ -147,7 +145,6 @@ export const KeysApiFp = function(configuration?: Configuration) {
 
 /**
  * KeysApi - factory interface
- * @export
  */
 export const KeysApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = KeysApiFp(configuration)
@@ -176,23 +173,16 @@ export const KeysApiFactory = function (configuration?: Configuration, basePath?
 
 /**
  * Request parameters for getMpcKeysListByUser operation in KeysApi.
- * @export
- * @interface KeysApiGetMpcKeysListByUserRequest
  */
 export interface KeysApiGetMpcKeysListByUserRequest {
     /**
      * The id for the user
-     * @type {string}
-     * @memberof KeysApiGetMpcKeysListByUser
      */
     readonly userId: string
 }
 
 /**
  * KeysApi - object-oriented interface
- * @export
- * @class KeysApi
- * @extends {BaseAPI}
  */
 export class KeysApi extends BaseAPI {
     /**
@@ -200,7 +190,6 @@ export class KeysApi extends BaseAPI {
      * @summary Get list of mpc keys
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof KeysApi
      */
     public getMpcKeysList() {
         return KeysApiFp(this.configuration).getMpcKeysList().then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -212,7 +201,6 @@ export class KeysApi extends BaseAPI {
      * @param {KeysApiGetMpcKeysListByUserRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof KeysApi
      */
     public getMpcKeysListByUser(requestParameters: KeysApiGetMpcKeysListByUserRequest) {
         return KeysApiFp(this.configuration).getMpcKeysListByUser(requestParameters.userId).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);

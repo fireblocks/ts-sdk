@@ -15,21 +15,20 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { QuorumApprovalState } from './quorum-approval-state';
+import type { QuorumApprovalState } from './quorum-approval-state';
 // May contain unused imports in some cases
 // @ts-ignore
-import { QuorumRuleset } from './quorum-ruleset';
+import type { QuorumRuleset } from './quorum-ruleset';
 // May contain unused imports in some cases
 // @ts-ignore
-import { RulesetQuorum } from './ruleset-quorum';
+import type { RulesetQuorum } from './ruleset-quorum';
 // May contain unused imports in some cases
 // @ts-ignore
-import { SimpleQuorum } from './simple-quorum';
+import type { SimpleQuorum } from './simple-quorum';
 
 /**
  * @type QuorumStatusQuorum
  * The approval criteria and how far they have been met. `type` discriminates the two shapes: `SIMPLE` flattens the common single-tier case, `RULESET` is the general multi-tier form.
- * @export
  */
 export type QuorumStatusQuorum = { type: 'RULESET' } & RulesetQuorum | { type: 'SIMPLE' } & SimpleQuorum;
 

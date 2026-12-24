@@ -16,8 +16,6 @@
 
 /**
  * A free-form interface view.
- * @export
- * @interface ActiveContractInterfaceView
  */
 export interface ActiveContractInterfaceView {
     [key: string]: any;

@@ -15,40 +15,15 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { VaultAccount } from './vault-account';
+import type { VaultAccount } from './vault-account';
 // May contain unused imports in some cases
 // @ts-ignore
-import { VaultAccountsPagedResponsePaging } from './vault-accounts-paged-response-paging';
+import type { VaultAccountsPagedResponsePaging } from './vault-accounts-paged-response-paging';
 
-/**
- * 
- * @export
- * @interface VaultAccountsPagedResponse
- */
 export interface VaultAccountsPagedResponse {
-    /**
-     * 
-     * @type {Array<VaultAccount>}
-     * @memberof VaultAccountsPagedResponse
-     */
     'accounts'?: Array<VaultAccount>;
-    /**
-     * 
-     * @type {VaultAccountsPagedResponsePaging}
-     * @memberof VaultAccountsPagedResponse
-     */
     'paging'?: VaultAccountsPagedResponsePaging;
-    /**
-     * 
-     * @type {string}
-     * @memberof VaultAccountsPagedResponse
-     */
     'previousUrl'?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof VaultAccountsPagedResponse
-     */
     'nextUrl'?: string;
 }
 

@@ -15,37 +15,24 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { PolicyOperator } from './policy-operator';
+import type { PolicyOperator } from './policy-operator';
 
 /**
  * dApp address configuration for policy rules
- * @export
- * @interface DAppAddressConfig
  */
 export interface DAppAddressConfig {
     /**
      * Globally whitelisted addresses
-     * @type {Array<string>}
-     * @memberof DAppAddressConfig
      */
     'globalWhitelisted': Array<string>;
     /**
      * Tenant whitelisted addresses
-     * @type {Array<string>}
-     * @memberof DAppAddressConfig
      */
     'tenantWhitelisted': Array<string>;
     /**
      * Allowed all address
-     * @type {Array<string>}
-     * @memberof DAppAddressConfig
      */
     'urls': Array<string>;
-    /**
-     * 
-     * @type {PolicyOperator}
-     * @memberof DAppAddressConfig
-     */
     'operator': PolicyOperator;
 }
 

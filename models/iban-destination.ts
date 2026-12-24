@@ -15,30 +15,15 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { IbanAddress } from './iban-address';
+import type { IbanAddress } from './iban-address';
 
-/**
- * 
- * @export
- * @interface IbanDestination
- */
 export interface IbanDestination {
-    /**
-     * 
-     * @type {string}
-     * @memberof IbanDestination
-     */
     'type': IbanDestinationTypeEnum;
-    /**
-     * 
-     * @type {IbanAddress}
-     * @memberof IbanDestination
-     */
     'address': IbanAddress;
 }
 
 export const IbanDestinationTypeEnum = {
-    Iban: 'IBAN'
+    Iban: 'IBAN',
 } as const;
 
 export type IbanDestinationTypeEnum = typeof IbanDestinationTypeEnum[keyof typeof IbanDestinationTypeEnum];

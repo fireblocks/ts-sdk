@@ -15,19 +15,12 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { ReasonForPaymentEnum } from './reason-for-payment-enum';
+import type { ReasonForPaymentEnum } from './reason-for-payment-enum';
 
 /**
  * Information about the source and purpose of the funds being transacted. Used by providers that require additional context for compliance and reporting. Provide this field when the provider manifest indicates it is required. 
- * @export
- * @interface SourceOfFunds
  */
 export interface SourceOfFunds {
-    /**
-     * 
-     * @type {ReasonForPaymentEnum}
-     * @memberof SourceOfFunds
-     */
     'reasonForPayment'?: ReasonForPaymentEnum;
 }
 

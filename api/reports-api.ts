@@ -22,29 +22,28 @@ import { convertToFireblocksResponse } from "../response/fireblocksResponse";
 import { URL, URLSearchParams } from 'url';
 // Some imports not used depending on template conditions
 // @ts-ignore
-import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction } from '../common';
+import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction, replaceWithSerializableTypeIfNeeded } from '../common';
 import { assertParamExistsAndNotEmpty } from '../utils/validation_utils';
 // @ts-ignore
-import { BASE_PATH, COLLECTION_FORMATS, RequestArgs, BaseAPI, RequiredError, operationServerMap } from '../base';
+import { BASE_PATH, COLLECTION_FORMATS, type RequestArgs, BaseAPI, RequiredError, operationServerMap } from '../base';
 // @ts-ignore
-import { CreateReportRequest } from '../models';
+import type { CreateReportRequest } from '../models';
 // @ts-ignore
-import { CreateReportResponse } from '../models';
+import type { CreateReportResponse } from '../models';
 // @ts-ignore
-import { ErrorSchema } from '../models';
+import type { ErrorSchema } from '../models';
 // @ts-ignore
-import { ReportConflictResponse } from '../models';
+import type { ReportConflictResponse } from '../models';
 // @ts-ignore
-import { ReportJobResponse } from '../models';
+import type { ReportJobResponse } from '../models';
 // @ts-ignore
-import { ReportListResponse } from '../models';
+import type { ReportListResponse } from '../models';
 // @ts-ignore
-import { ReportStatus } from '../models';
+import type { ReportStatus } from '../models';
 // @ts-ignore
-import { ReportType } from '../models';
+import type { ReportType } from '../models';
 /**
  * ReportsApi - axios parameter creator
- * @export
  */
 export const ReportsApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
@@ -74,14 +73,12 @@ export const ReportsApiAxiosParamCreator = function (configuration?: Configurati
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -102,7 +99,7 @@ export const ReportsApiAxiosParamCreator = function (configuration?: Configurati
         getReport: async (reportId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             assertParamExistsAndNotEmpty('getReport', 'reportId', reportId)
             const localVarPath = `/reports/{reportId}`
-                .replace(`{${"reportId"}}`, encodeURIComponent(String(reportId)));
+                .replace('{reportId}', encodeURIComponent(String(reportId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -118,8 +115,8 @@ export const ReportsApiAxiosParamCreator = function (configuration?: Configurati
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -182,8 +179,8 @@ export const ReportsApiAxiosParamCreator = function (configuration?: Configurati
                 localVarQueryParameter['reportType'] = reportType;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -198,7 +195,6 @@ export const ReportsApiAxiosParamCreator = function (configuration?: Configurati
 
 /**
  * ReportsApi - functional programming interface
- * @export
  */
 export const ReportsApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = ReportsApiAxiosParamCreator(configuration)
@@ -253,7 +249,6 @@ export const ReportsApiFp = function(configuration?: Configuration) {
 
 /**
  * ReportsApi - factory interface
- * @export
  */
 export const ReportsApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = ReportsApiFp(configuration)
@@ -293,93 +288,63 @@ export const ReportsApiFactory = function (configuration?: Configuration, basePa
 
 /**
  * Request parameters for createReport operation in ReportsApi.
- * @export
- * @interface ReportsApiCreateReportRequest
  */
 export interface ReportsApiCreateReportRequest {
-    /**
-     * 
-     * @type {CreateReportRequest}
-     * @memberof ReportsApiCreateReport
-     */
     readonly createReportRequest: CreateReportRequest
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof ReportsApiCreateReport
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for getReport operation in ReportsApi.
- * @export
- * @interface ReportsApiGetReportRequest
  */
 export interface ReportsApiGetReportRequest {
     /**
      * The unique identifier of the report job
-     * @type {string}
-     * @memberof ReportsApiGetReport
      */
     readonly reportId: string
 }
 
 /**
  * Request parameters for listReports operation in ReportsApi.
- * @export
- * @interface ReportsApiListReportsRequest
  */
 export interface ReportsApiListReportsRequest {
     /**
      * Opaque cursor returned from a previous list call
-     * @type {string}
-     * @memberof ReportsApiListReports
      */
     readonly pageCursor?: string
 
     /**
      * Maximum number of items per page
-     * @type {number}
-     * @memberof ReportsApiListReports
      */
     readonly pageSize?: number
 
     /**
      * Field to sort by
-     * @type {'createdAt' | 'completedAt'}
-     * @memberof ReportsApiListReports
      */
     readonly sortBy?: ListReportsSortByEnum
 
     /**
      * Sort direction
-     * @type {'ASC' | 'DESC'}
-     * @memberof ReportsApiListReports
      */
     readonly order?: ListReportsOrderEnum
 
     /**
      * Filter by lifecycle status. Repeat the parameter to filter on multiple statuses (e.g., ?status&#x3D;QUEUED&amp;status&#x3D;PROCESSING).
-     * @type {Array<ReportStatus>}
-     * @memberof ReportsApiListReports
      */
     readonly status?: Array<ReportStatus>
 
     /**
      * Filter by report type. Repeat the parameter to filter on multiple types.
-     * @type {Array<ReportType>}
-     * @memberof ReportsApiListReports
      */
     readonly reportType?: Array<ReportType>
 }
 
 /**
  * ReportsApi - object-oriented interface
- * @export
- * @class ReportsApi
- * @extends {BaseAPI}
  */
 export class ReportsApi extends BaseAPI {
     /**
@@ -388,7 +353,6 @@ export class ReportsApi extends BaseAPI {
      * @param {ReportsApiCreateReportRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof ReportsApi
      */
     public createReport(requestParameters: ReportsApiCreateReportRequest) {
         return ReportsApiFp(this.configuration).createReport(requestParameters.createReportRequest, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -400,7 +364,6 @@ export class ReportsApi extends BaseAPI {
      * @param {ReportsApiGetReportRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof ReportsApi
      */
     public getReport(requestParameters: ReportsApiGetReportRequest) {
         return ReportsApiFp(this.configuration).getReport(requestParameters.reportId).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -412,26 +375,19 @@ export class ReportsApi extends BaseAPI {
      * @param {ReportsApiListReportsRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof ReportsApi
      */
     public listReports(requestParameters: ReportsApiListReportsRequest = {}) {
         return ReportsApiFp(this.configuration).listReports(requestParameters.pageCursor, requestParameters.pageSize, requestParameters.sortBy, requestParameters.order, requestParameters.status, requestParameters.reportType).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
     }
 }
 
-/**
- * @export
- */
 export const ListReportsSortByEnum = {
     CreatedAt: 'createdAt',
-    CompletedAt: 'completedAt'
+    CompletedAt: 'completedAt',
 } as const;
 export type ListReportsSortByEnum = typeof ListReportsSortByEnum[keyof typeof ListReportsSortByEnum];
-/**
- * @export
- */
 export const ListReportsOrderEnum = {
     Asc: 'ASC',
-    Desc: 'DESC'
+    Desc: 'DESC',
 } as const;
 export type ListReportsOrderEnum = typeof ListReportsOrderEnum[keyof typeof ListReportsOrderEnum];

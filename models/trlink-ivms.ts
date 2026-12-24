@@ -16,26 +16,18 @@
 
 /**
  * IVMS101 data structure containing encrypted PII
- * @export
- * @interface TRLinkIvms
  */
 export interface TRLinkIvms {
     /**
      * IVMS version
-     * @type {string}
-     * @memberof TRLinkIvms
      */
     'version': string;
     /**
      * Encrypted IVMS101 data containing originator and beneficiary information
-     * @type {string}
-     * @memberof TRLinkIvms
      */
     'data': string;
     /**
      * List of fields that are filled in the IVMS data
-     * @type {Array<string>}
-     * @memberof TRLinkIvms
      */
     'filledFields': Array<string>;
 }

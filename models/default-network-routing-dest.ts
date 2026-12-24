@@ -14,22 +14,15 @@
 
 
 
-/**
- * 
- * @export
- * @interface DefaultNetworkRoutingDest
- */
 export interface DefaultNetworkRoutingDest {
     /**
      * The network routing logic.
-     * @type {string}
-     * @memberof DefaultNetworkRoutingDest
      */
     'scheme': DefaultNetworkRoutingDestSchemeEnum;
 }
 
 export const DefaultNetworkRoutingDestSchemeEnum = {
-    Default: 'DEFAULT'
+    Default: 'DEFAULT',
 } as const;
 
 export type DefaultNetworkRoutingDestSchemeEnum = typeof DefaultNetworkRoutingDestSchemeEnum[keyof typeof DefaultNetworkRoutingDestSchemeEnum];

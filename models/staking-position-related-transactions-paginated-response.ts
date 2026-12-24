@@ -15,24 +15,15 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { PositionRelatedTransaction } from './position-related-transaction';
+import type { PositionRelatedTransaction } from './position-related-transaction';
 
-/**
- * 
- * @export
- * @interface StakingPositionRelatedTransactionsPaginatedResponse
- */
 export interface StakingPositionRelatedTransactionsPaginatedResponse {
     /**
      * The related transactions for the current page.
-     * @type {Array<PositionRelatedTransaction>}
-     * @memberof StakingPositionRelatedTransactionsPaginatedResponse
      */
     'data': Array<PositionRelatedTransaction>;
     /**
      * Cursor for the next page. Use this value in the pageCursor parameter to fetch the next page. Null if no more pages.
-     * @type {string}
-     * @memberof StakingPositionRelatedTransactionsPaginatedResponse
      */
     'next'?: string | null;
 }

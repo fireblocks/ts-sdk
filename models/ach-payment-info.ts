@@ -16,73 +16,55 @@
 
 /**
  * ACH payment information for US Automated Clearing House transfers
- * @export
- * @interface AchPaymentInfo
  */
 export interface AchPaymentInfo {
     /**
      * The payment rail type for ACH transfers
-     * @type {string}
-     * @memberof AchPaymentInfo
      */
     'rail': AchPaymentInfoRailEnum;
     /**
      * The addressing system used for ACH transfers
-     * @type {string}
-     * @memberof AchPaymentInfo
      */
     'addressingSystem': AchPaymentInfoAddressingSystemEnum;
     /**
      * The given name (first name) of the account holder
-     * @type {string}
-     * @memberof AchPaymentInfo
      */
     'accountHolderGivenName': string;
     /**
      * The surname (last name) of the account holder
-     * @type {string}
-     * @memberof AchPaymentInfo
      */
     'accountHolderSurname': string;
     /**
      * The country for the transfer (ISO 3166-1 alpha-2 code)
-     * @type {string}
-     * @memberof AchPaymentInfo
      */
     'country': string;
     /**
      * The bank account number
-     * @type {string}
-     * @memberof AchPaymentInfo
      */
     'accountNumber': string;
     /**
      * The bank routing number (ABA routing number)
-     * @type {string}
-     * @memberof AchPaymentInfo
      */
     'routingNumber': string;
     /**
      * The type of bank account
-     * @type {string}
-     * @memberof AchPaymentInfo
      */
     'accountType': AchPaymentInfoAccountTypeEnum;
 }
 
 export const AchPaymentInfoRailEnum = {
-    Ach: 'ACH'
+    Ach: 'ACH',
 } as const;
 
 export type AchPaymentInfoRailEnum = typeof AchPaymentInfoRailEnum[keyof typeof AchPaymentInfoRailEnum];
 export const AchPaymentInfoAddressingSystemEnum = {
-    Ach: 'ACH'
+    Ach: 'ACH',
 } as const;
 
 export type AchPaymentInfoAddressingSystemEnum = typeof AchPaymentInfoAddressingSystemEnum[keyof typeof AchPaymentInfoAddressingSystemEnum];
 export const AchPaymentInfoAccountTypeEnum = {
     Checking: 'CHECKING',
-    Savings: 'SAVINGS'
+    Savings: 'SAVINGS',
 } as const;
 
 export type AchPaymentInfoAccountTypeEnum = typeof AchPaymentInfoAccountTypeEnum[keyof typeof AchPaymentInfoAccountTypeEnum];

@@ -15,61 +15,24 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { SmartTransferCreateTicketTerm } from './smart-transfer-create-ticket-term';
+import type { SmartTransferCreateTicketTerm } from './smart-transfer-create-ticket-term';
 
-/**
- * 
- * @export
- * @interface SmartTransferCreateTicket
- */
 export interface SmartTransferCreateTicket {
-    /**
-     * 
-     * @type {string}
-     * @memberof SmartTransferCreateTicket
-     */
     'createdByNetworkId': string;
-    /**
-     * 
-     * @type {string}
-     * @memberof SmartTransferCreateTicket
-     */
     'type': SmartTransferCreateTicketTypeEnum;
     /**
      * Number of hours after which an OPEN ticket will expire if no term is funded.
-     * @type {number}
-     * @memberof SmartTransferCreateTicket
      */
     'expiresIn'?: number;
-    /**
-     * 
-     * @type {Array<SmartTransferCreateTicketTerm>}
-     * @memberof SmartTransferCreateTicket
-     */
     'terms'?: Array<SmartTransferCreateTicketTerm>;
-    /**
-     * 
-     * @type {string}
-     * @memberof SmartTransferCreateTicket
-     */
     'externalRefId'?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof SmartTransferCreateTicket
-     */
     'note'?: string;
-    /**
-     * 
-     * @type {boolean}
-     * @memberof SmartTransferCreateTicket
-     */
     'submit'?: boolean;
 }
 
 export const SmartTransferCreateTicketTypeEnum = {
     Async: 'ASYNC',
-    Dvp: 'DVP'
+    Dvp: 'DVP',
 } as const;
 
 export type SmartTransferCreateTicketTypeEnum = typeof SmartTransferCreateTicketTypeEnum[keyof typeof SmartTransferCreateTicketTypeEnum];

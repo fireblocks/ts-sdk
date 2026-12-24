@@ -16,14 +16,10 @@
 
 /**
  * Policy tag for matching
- * @export
- * @interface PolicyTag
  */
 export interface PolicyTag {
     /**
      * Tag identifier
-     * @type {string}
-     * @memberof PolicyTag
      */
     'id': string;
 }

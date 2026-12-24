@@ -16,15 +16,13 @@
 
 /**
  * Field to sort the blockchain list by.
- * @export
- * @enum {string}
  */
 
 export const BlockchainSortField = {
     CreatedAt: 'createdAt',
     ChainName: 'chainName',
     SymbolName: 'symbolName',
-    Status: 'status'
+    Status: 'status',
 } as const;
 
 export type BlockchainSortField = typeof BlockchainSortField[keyof typeof BlockchainSortField];

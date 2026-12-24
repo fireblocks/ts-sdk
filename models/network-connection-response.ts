@@ -15,64 +15,30 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { NetworkChannel } from './network-channel';
+import type { NetworkChannel } from './network-channel';
 // May contain unused imports in some cases
 // @ts-ignore
-import { NetworkConnectionRoutingPolicy } from './network-connection-routing-policy';
+import type { NetworkConnectionRoutingPolicy } from './network-connection-routing-policy';
 // May contain unused imports in some cases
 // @ts-ignore
-import { NetworkConnectionStatus } from './network-connection-status';
+import type { NetworkConnectionStatus } from './network-connection-status';
 // May contain unused imports in some cases
 // @ts-ignore
-import { NetworkId } from './network-id';
+import type { NetworkId } from './network-id';
 
-/**
- * 
- * @export
- * @interface NetworkConnectionResponse
- */
 export interface NetworkConnectionResponse {
-    /**
-     * 
-     * @type {string}
-     * @memberof NetworkConnectionResponse
-     */
     'id': string;
-    /**
-     * 
-     * @type {NetworkConnectionStatus}
-     * @memberof NetworkConnectionResponse
-     */
     'status': NetworkConnectionStatus;
-    /**
-     * 
-     * @type {NetworkId}
-     * @memberof NetworkConnectionResponse
-     */
     'localNetworkId': NetworkId;
-    /**
-     * 
-     * @type {NetworkId}
-     * @memberof NetworkConnectionResponse
-     */
     'remoteNetworkId': NetworkId;
-    /**
-     * 
-     * @type {NetworkConnectionRoutingPolicy}
-     * @memberof NetworkConnectionResponse
-     */
     'routingPolicy': NetworkConnectionRoutingPolicy;
     /**
      * Deprecated - Replaced by `localNetworkId`
-     * @type {NetworkChannel}
-     * @memberof NetworkConnectionResponse
      * @deprecated
      */
     'localChannel'?: NetworkChannel;
     /**
      * Deprecated - Replaced by `remoteNetworkId`
-     * @type {NetworkChannel}
-     * @memberof NetworkConnectionResponse
      * @deprecated
      */
     'remoteChannel'?: NetworkChannel;

@@ -15,105 +15,63 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { TRLinkDestinationTransferPeerPath } from './trlink-destination-transfer-peer-path';
+import type { TRLinkDestinationTransferPeerPath } from './trlink-destination-transfer-peer-path';
 // May contain unused imports in some cases
 // @ts-ignore
-import { TRLinkIvms } from './trlink-ivms';
+import type { TRLinkIvms } from './trlink-ivms';
 // May contain unused imports in some cases
 // @ts-ignore
-import { TRLinkSourceTransferPeerPath } from './trlink-source-transfer-peer-path';
+import type { TRLinkSourceTransferPeerPath } from './trlink-source-transfer-peer-path';
 // May contain unused imports in some cases
 // @ts-ignore
-import { TRLinkTransactionDirection } from './trlink-transaction-direction';
+import type { TRLinkTransactionDirection } from './trlink-transaction-direction';
 
 /**
  * Request to create a Travel Rule Message with IVMS101 PII data
- * @export
- * @interface TRLinkCreateTrmRequest
  */
 export interface TRLinkCreateTrmRequest {
-    /**
-     * 
-     * @type {TRLinkIvms}
-     * @memberof TRLinkCreateTrmRequest
-     */
     'ivms101': TRLinkIvms;
     /**
      * Asset identifier (required when txId not provided)
-     * @type {string}
-     * @memberof TRLinkCreateTrmRequest
      */
     'assetId'?: string | null;
     /**
      * Transaction amount (required when txId not provided)
-     * @type {string}
-     * @memberof TRLinkCreateTrmRequest
      */
     'amount'?: string | null;
     /**
      * Amount in USD (optional)
-     * @type {string}
-     * @memberof TRLinkCreateTrmRequest
      */
     'amountUSD'?: string | null;
-    /**
-     * 
-     * @type {TRLinkSourceTransferPeerPath}
-     * @memberof TRLinkCreateTrmRequest
-     */
     'source'?: TRLinkSourceTransferPeerPath;
     /**
      * Source address (optional)
-     * @type {string}
-     * @memberof TRLinkCreateTrmRequest
      */
     'srcAddress'?: string | null;
-    /**
-     * 
-     * @type {TRLinkDestinationTransferPeerPath}
-     * @memberof TRLinkCreateTrmRequest
-     */
     'destination'?: TRLinkDestinationTransferPeerPath;
     /**
      * Destination address (optional)
-     * @type {string}
-     * @memberof TRLinkCreateTrmRequest
      */
     'destAddress'?: string | null;
     /**
      * Destination tag (optional)
-     * @type {string}
-     * @memberof TRLinkCreateTrmRequest
      */
     'destTag'?: string | null;
     /**
      * Fireblocks transaction ID (optional) - RECOMMENDED for inbound transactions
-     * @type {string}
-     * @memberof TRLinkCreateTrmRequest
      */
     'txId'?: string | null;
     /**
      * Transaction hash (optional)
-     * @type {string}
-     * @memberof TRLinkCreateTrmRequest
      */
     'txHash'?: string | null;
-    /**
-     * 
-     * @type {TRLinkTransactionDirection}
-     * @memberof TRLinkCreateTrmRequest
-     */
     'direction'?: TRLinkTransactionDirection;
     /**
      * Originator VASP identifier - required for inbound transactions
-     * @type {string}
-     * @memberof TRLinkCreateTrmRequest
      */
     'originatorVaspId'?: string | null;
     /**
      * Beneficiary VASP identifier - required for outbound transactions
-     * @type {string}
-     * @memberof TRLinkCreateTrmRequest
      */
     'beneficiaryVaspId'?: string | null;
 }

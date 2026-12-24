@@ -13,14 +13,23 @@
  */
 
 
-// May contain unused imports in some cases
-// @ts-ignore
-import { DvnConfigWithConfirmations } from './dvn-config-with-confirmations';
 
 /**
- * @type ChannelDvnConfigWithConfirmationsSendConfig
- * @export
+ * How a yield figure was measured. Read it together with the yield value.
  */
-export type ChannelDvnConfigWithConfirmationsSendConfig = DvnConfigWithConfirmations;
+
+export const InvestYieldBasis = {
+    SevenDayApy: 'SEVEN_DAY_APY',
+    ThirtyDayApy: 'THIRTY_DAY_APY',
+    DistributionYield: 'DISTRIBUTION_YIELD',
+    DailyAccrualAnnualised: 'DAILY_ACCRUAL_ANNUALISED',
+    Target: 'TARGET',
+    Synthetic: 'SYNTHETIC',
+    SevenDaySecYield: 'SEVEN_DAY_SEC_YIELD',
+    ThirtyDaySecYield: 'THIRTY_DAY_SEC_YIELD',
+} as const;
+
+export type InvestYieldBasis = typeof InvestYieldBasis[keyof typeof InvestYieldBasis];
+
 
 

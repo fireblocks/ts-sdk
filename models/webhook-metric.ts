@@ -14,16 +14,9 @@
 
 
 
-/**
- * 
- * @export
- * @interface WebhookMetric
- */
 export interface WebhookMetric {
     /**
      * The value of the metric
-     * @type {string}
-     * @memberof WebhookMetric
      */
     'value': string;
 }

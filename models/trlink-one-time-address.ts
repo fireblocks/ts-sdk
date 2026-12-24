@@ -14,22 +14,13 @@
 
 
 
-/**
- * 
- * @export
- * @interface TRLinkOneTimeAddress
- */
 export interface TRLinkOneTimeAddress {
     /**
      * Blockchain address
-     * @type {string}
-     * @memberof TRLinkOneTimeAddress
      */
     'address': string;
     /**
      * Destination tag (memo, memo ID, etc.)
-     * @type {string}
-     * @memberof TRLinkOneTimeAddress
      */
     'tag'?: string | null;
 }

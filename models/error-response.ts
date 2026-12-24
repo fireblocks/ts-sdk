@@ -15,19 +15,9 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { ErrorResponseError } from './error-response-error';
+import type { ErrorResponseError } from './error-response-error';
 
-/**
- * 
- * @export
- * @interface ErrorResponse
- */
 export interface ErrorResponse {
-    /**
-     * 
-     * @type {ErrorResponseError}
-     * @memberof ErrorResponse
-     */
     'error': ErrorResponseError;
 }
 

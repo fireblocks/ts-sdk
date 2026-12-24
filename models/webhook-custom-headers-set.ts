@@ -16,38 +16,26 @@
 
 /**
  * A stored set of custom HTTP headers, referenced by webhooks and by OAuth credentials through their `webhookCustomHeadersId`. On a webhook the headers go out with every notification; on OAuth credentials they go out on the token request to your authorization server. Header values are write-only: only the names are returned.
- * @export
- * @interface WebhookCustomHeadersSet
  */
 export interface WebhookCustomHeadersSet {
     /**
      * The id of the custom headers set. Pass this as a webhook\'s, or OAuth credentials\', `webhookCustomHeadersId` to attach it.
-     * @type {string}
-     * @memberof WebhookCustomHeadersSet
      */
     'id': string;
     /**
      * The label given to this set.
-     * @type {string}
-     * @memberof WebhookCustomHeadersSet
      */
     'name': string;
     /**
      * Names of the headers in the set, lowercased. Header values are never returned.
-     * @type {Array<string>}
-     * @memberof WebhookCustomHeadersSet
      */
     'headerNames': Array<string>;
     /**
      * The date and time the set was created, in milliseconds.
-     * @type {number}
-     * @memberof WebhookCustomHeadersSet
      */
     'createdAt': number;
     /**
      * The date and time the set was last updated, in milliseconds.
-     * @type {number}
-     * @memberof WebhookCustomHeadersSet
      */
     'updatedAt': number;
 }

@@ -15,52 +15,22 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { InstructionAmount } from './instruction-amount';
+import type { InstructionAmount } from './instruction-amount';
 // May contain unused imports in some cases
 // @ts-ignore
-import { PayeeAccountResponse } from './payee-account-response';
+import type { PayeeAccountResponse } from './payee-account-response';
 // May contain unused imports in some cases
 // @ts-ignore
-import { PayoutInstructionState } from './payout-instruction-state';
+import type { PayoutInstructionState } from './payout-instruction-state';
 // May contain unused imports in some cases
 // @ts-ignore
-import { Transaction } from './transaction';
+import type { Transaction } from './transaction';
 
-/**
- * 
- * @export
- * @interface PayoutInstructionResponse
- */
 export interface PayoutInstructionResponse {
-    /**
-     * 
-     * @type {PayeeAccountResponse}
-     * @memberof PayoutInstructionResponse
-     */
     'payeeAccount': PayeeAccountResponse;
-    /**
-     * 
-     * @type {InstructionAmount}
-     * @memberof PayoutInstructionResponse
-     */
     'amount': InstructionAmount;
-    /**
-     * 
-     * @type {PayoutInstructionState}
-     * @memberof PayoutInstructionResponse
-     */
     'state': PayoutInstructionState;
-    /**
-     * 
-     * @type {Array<Transaction>}
-     * @memberof PayoutInstructionResponse
-     */
     'transactions': Array<Transaction>;
-    /**
-     * 
-     * @type {string}
-     * @memberof PayoutInstructionResponse
-     */
     'id'?: string;
 }
 

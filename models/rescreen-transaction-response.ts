@@ -14,16 +14,9 @@
 
 
 
-/**
- * 
- * @export
- * @interface RescreenTransactionResponse
- */
 export interface RescreenTransactionResponse {
     /**
      * Whether the rescreen was triggered successfully
-     * @type {boolean}
-     * @memberof RescreenTransactionResponse
      */
     'success': boolean;
 }

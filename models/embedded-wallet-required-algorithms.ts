@@ -14,15 +14,10 @@
 
 
 
-/**
- * 
- * @export
- * @enum {string}
- */
 
 export const EmbeddedWalletRequiredAlgorithms = {
     EcdsaSecp256K1: 'MPC_ECDSA_SECP256K1',
-    EddsaEd25519: 'MPC_EDDSA_ED25519'
+    EddsaEd25519: 'MPC_EDDSA_ED25519',
 } as const;
 
 export type EmbeddedWalletRequiredAlgorithms = typeof EmbeddedWalletRequiredAlgorithms[keyof typeof EmbeddedWalletRequiredAlgorithms];

@@ -14,46 +14,29 @@
 
 
 
-/**
- * 
- * @export
- * @interface CollectionMetadataDto
- */
 export interface CollectionMetadataDto {
     /**
      * Fireblocks collection id
-     * @type {string}
-     * @memberof CollectionMetadataDto
      */
     'fbCollectionId': string;
     /**
      * Collection\'s blockchain
-     * @type {string}
-     * @memberof CollectionMetadataDto
      */
     'blockchainDescriptor': string;
     /**
      * Collection name
-     * @type {string}
-     * @memberof CollectionMetadataDto
      */
     'name'?: string;
     /**
      * Collection symbol
-     * @type {string}
-     * @memberof CollectionMetadataDto
      */
     'symbol'?: string;
     /**
      * Collection contract standard
-     * @type {string}
-     * @memberof CollectionMetadataDto
      */
     'standard'?: string;
     /**
      * Collection contract address
-     * @type {string}
-     * @memberof CollectionMetadataDto
      */
     'contractAddress'?: string;
 }

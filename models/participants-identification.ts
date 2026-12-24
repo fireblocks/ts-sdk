@@ -15,25 +15,13 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { Identification } from './identification';
+import type { Identification } from './identification';
 
 /**
  * KYC/AML participant identification
- * @export
- * @interface ParticipantsIdentification
  */
 export interface ParticipantsIdentification {
-    /**
-     * 
-     * @type {Identification}
-     * @memberof ParticipantsIdentification
-     */
     'originator'?: Identification;
-    /**
-     * 
-     * @type {Identification}
-     * @memberof ParticipantsIdentification
-     */
     'beneficiary'?: Identification;
 }
 

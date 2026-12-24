@@ -14,17 +14,7 @@
 
 
 
-/**
- * 
- * @export
- * @interface WorkflowConfigurationId
- */
 export interface WorkflowConfigurationId {
-    /**
-     * 
-     * @type {string}
-     * @memberof WorkflowConfigurationId
-     */
     'configId': string;
 }
 

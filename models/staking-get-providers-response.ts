@@ -15,13 +15,8 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { Provider } from './provider';
+import type { Provider } from './provider';
 
-/**
- * 
- * @export
- * @interface StakingGetProvidersResponse
- */
 export interface StakingGetProvidersResponse extends Array<Provider> {
 }
 

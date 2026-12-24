@@ -14,28 +14,17 @@
 
 
 
-/**
- * 
- * @export
- * @interface AddCosignerRequest
- */
 export interface AddCosignerRequest {
     /**
      * The id of the API user to be paired with the cosigner
-     * @type {string}
-     * @memberof AddCosignerRequest
      */
     'apiUserId': string;
     /**
      * The name of the cosigner
-     * @type {string}
-     * @memberof AddCosignerRequest
      */
     'name': string;
     /**
      * Whether the cosigner already exists in another workspace
-     * @type {boolean}
-     * @memberof AddCosignerRequest
      */
     'existingCosigner'?: boolean;
 }

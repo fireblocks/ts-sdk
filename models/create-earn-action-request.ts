@@ -14,41 +14,28 @@
 
 
 
-/**
- * 
- * @export
- * @interface CreateEarnActionRequest
- */
 export interface CreateEarnActionRequest {
     /**
      * Whether to deposit into or withdraw from the lending opportunity.
-     * @type {string}
-     * @memberof CreateEarnActionRequest
      */
     'action': CreateEarnActionRequestActionEnum;
     /**
      * Identifier of the vault or market (lending opportunity).
-     * @type {string}
-     * @memberof CreateEarnActionRequest
      */
     'opportunityId': string;
     /**
      * Fireblocks vault account that will execute the action.
-     * @type {string}
-     * @memberof CreateEarnActionRequest
      */
     'vaultAccountId': string;
     /**
      * Human-readable token amount (e.g. \"1.6\") or the keyword \"max\" for the full position or available balance.
-     * @type {string}
-     * @memberof CreateEarnActionRequest
      */
     'amount': string;
 }
 
 export const CreateEarnActionRequestActionEnum = {
     Deposit: 'DEPOSIT',
-    Withdraw: 'WITHDRAW'
+    Withdraw: 'WITHDRAW',
 } as const;
 
 export type CreateEarnActionRequestActionEnum = typeof CreateEarnActionRequestActionEnum[keyof typeof CreateEarnActionRequestActionEnum];

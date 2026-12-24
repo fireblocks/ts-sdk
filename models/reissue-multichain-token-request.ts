@@ -14,40 +14,25 @@
 
 
 
-/**
- * 
- * @export
- * @interface ReissueMultichainTokenRequest
- */
 export interface ReissueMultichainTokenRequest {
     /**
      * The id of the vault account that initiated the request to issue the token
-     * @type {string}
-     * @memberof ReissueMultichainTokenRequest
      */
     'vaultAccountId': string;
     /**
      * The base asset identifiers of the blockchains you want to deploy to
-     * @type {Array<string>}
-     * @memberof ReissueMultichainTokenRequest
      */
     'chains': Array<string>;
     /**
      * Whether to use gasless deployment or not
-     * @type {boolean}
-     * @memberof ReissueMultichainTokenRequest
      */
     'useGasless'?: boolean;
     /**
      * Max fee amount for the deploy request. Interchangeable with the \'feeLevel\' field
-     * @type {string}
-     * @memberof ReissueMultichainTokenRequest
      */
     'fee'?: string;
     /**
      * Fee level for the deploy request. Interchangeable with the \'fee\' field
-     * @type {string}
-     * @memberof ReissueMultichainTokenRequest
      */
     'feeLevel'?: ReissueMultichainTokenRequestFeeLevelEnum;
 }
@@ -55,7 +40,7 @@ export interface ReissueMultichainTokenRequest {
 export const ReissueMultichainTokenRequestFeeLevelEnum = {
     Low: 'LOW',
     Medium: 'MEDIUM',
-    High: 'HIGH'
+    High: 'HIGH',
 } as const;
 
 export type ReissueMultichainTokenRequestFeeLevelEnum = typeof ReissueMultichainTokenRequestFeeLevelEnum[keyof typeof ReissueMultichainTokenRequestFeeLevelEnum];

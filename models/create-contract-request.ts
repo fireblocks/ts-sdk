@@ -14,16 +14,9 @@
 
 
 
-/**
- * 
- * @export
- * @interface CreateContractRequest
- */
 export interface CreateContractRequest {
     /**
      * the contract\'s display name
-     * @type {string}
-     * @memberof CreateContractRequest
      */
     'name'?: string;
 }

@@ -15,40 +15,24 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { FlowDirection } from './flow-direction';
+import type { FlowDirection } from './flow-direction';
 // May contain unused imports in some cases
 // @ts-ignore
-import { TransferRail } from './transfer-rail';
+import type { TransferRail } from './transfer-rail';
 
 /**
  * Override scoped by one or more dimensions. More dimensions = higher priority. Equal priority ties are broken by array order.  **Validation:** At least one of `asset`, `rail`, or `flowDirection` will be present.  Priority (highest to lowest): 1. asset + rail + flowDirection 2. asset + rail 2. asset + flowDirection 2. rail + flowDirection 3. asset only 3. rail only 3. flowDirection only 4. defaultSchema (no override matched) 
- * @export
- * @interface IdentificationPolicyOverride
  */
 export interface IdentificationPolicyOverride {
     /**
      * A JSON Schema (draft-07) in string format that validates the ParticipantsIdentification object on requests where the provider manifest declares a `participantsIdentificationPolicy` for that endpoint (e.g. POST /orders). Defines which fields from originator and/or beneficiary are required.  The schema uses oneOf to discriminate between INDIVIDUAL (PersonalIdentification)  and BUSINESS (BusinessIdentification) entity types for each participant.  For INDIVIDUAL: fullName, dateOfBirth, postalAddress, email, phone, idNumber, idType, etc. For BUSINESS: businessName, registrationNumber, postalAddress, email, phone, etc.  If you constrain `idType` or `additionalIdType` with a JSON Schema `enum`, use the same values as `PersonalIdentificationType` (authoritative list in that schema). The example below mirrors that enum.  The string content is expected to be valid JSON (application/json). 
-     * @type {string}
-     * @memberof IdentificationPolicyOverride
      */
     'schema': string;
     /**
      * Fireblocks asset ID (fiat or crypto).
-     * @type {string}
-     * @memberof IdentificationPolicyOverride
      */
     'asset'?: string;
-    /**
-     * 
-     * @type {TransferRail}
-     * @memberof IdentificationPolicyOverride
-     */
     'rail'?: TransferRail;
-    /**
-     * 
-     * @type {FlowDirection}
-     * @memberof IdentificationPolicyOverride
-     */
     'flowDirection'?: FlowDirection;
 }
 

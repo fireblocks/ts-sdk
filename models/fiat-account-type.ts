@@ -16,8 +16,6 @@
 
 /**
  * OTHER indicates the underlying provider isn\'t representable by this API version\'s enum (e.g. a newly onboarded provider, or one removed from this list) — it does not identify a specific provider, so it should not be used to key any client-side logic.
- * @export
- * @enum {string}
  */
 
 export const FiatAccountType = {
@@ -44,7 +42,7 @@ export const FiatAccountType = {
     Transfero: 'TRANSFERO',
     TransferoStaging: 'TRANSFERO_STAGING',
     ZenusDev: 'ZENUS_DEV',
-    Other: 'OTHER'
+    Other: 'OTHER',
 } as const;
 
 export type FiatAccountType = typeof FiatAccountType[keyof typeof FiatAccountType];

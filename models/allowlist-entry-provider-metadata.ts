@@ -16,8 +16,6 @@
 
 /**
  * Provider-specific pass-through data for this address. Treat as an opaque blob: the shape, set of keys, and value types vary by provider, by entry, and over time. Keys may be added, renamed, or removed without notice as providers evolve their integrations or as new providers are added. The example below illustrates one possible shape and is not a contract — do not program against specific keys. 
- * @export
- * @interface AllowlistEntryProviderMetadata
  */
 export interface AllowlistEntryProviderMetadata {
     [key: string]: any;

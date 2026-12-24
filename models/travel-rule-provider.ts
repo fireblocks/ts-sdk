@@ -16,8 +16,6 @@
 
 /**
  * Travel rule compliance provider
- * @export
- * @enum {string}
  */
 
 export const TravelRuleProvider = {
@@ -30,7 +28,7 @@ export const TravelRuleProvider = {
     Trisa: 'TRISA',
     Trust: 'TRUST',
     TwentyOneAnalytics: 'TWENTY_ONE_ANALYTICS',
-    VerifyVasp: 'VERIFY_VASP'
+    VerifyVasp: 'VERIFY_VASP',
 } as const;
 
 export type TravelRuleProvider = typeof TravelRuleProvider[keyof typeof TravelRuleProvider];

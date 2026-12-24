@@ -15,31 +15,11 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { NetworkFee } from './network-fee';
+import type { NetworkFee } from './network-fee';
 
-/**
- * 
- * @export
- * @interface EstimatedNetworkFeeResponse
- */
 export interface EstimatedNetworkFeeResponse {
-    /**
-     * 
-     * @type {NetworkFee}
-     * @memberof EstimatedNetworkFeeResponse
-     */
     'low': NetworkFee;
-    /**
-     * 
-     * @type {NetworkFee}
-     * @memberof EstimatedNetworkFeeResponse
-     */
     'medium': NetworkFee;
-    /**
-     * 
-     * @type {NetworkFee}
-     * @memberof EstimatedNetworkFeeResponse
-     */
     'high': NetworkFee;
 }
 

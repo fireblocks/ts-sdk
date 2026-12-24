@@ -15,19 +15,9 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { CallbackHandlerRequest } from './callback-handler-request';
+import type { CallbackHandlerRequest } from './callback-handler-request';
 
-/**
- * 
- * @export
- * @interface PairApiUserRequest
- */
 export interface PairApiUserRequest {
-    /**
-     * 
-     * @type {CallbackHandlerRequest}
-     * @memberof PairApiUserRequest
-     */
     'callbackHandler'?: CallbackHandlerRequest;
 }
 

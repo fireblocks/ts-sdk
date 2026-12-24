@@ -16,44 +16,30 @@
 
 /**
  * One row in the lending action execution sequence.
- * @export
- * @interface ActionRecord
  */
 export interface ActionRecord {
     /**
      * Kind of step in the lending sequence.
-     * @type {string}
-     * @memberof ActionRecord
      */
     'actionType': ActionRecordActionTypeEnum;
     /**
      * Step lifecycle status.
-     * @type {string}
-     * @memberof ActionRecord
      */
     'status': ActionRecordStatusEnum;
     /**
      * Last update time (ISO-8601); may be empty when status is NOT_STARTED.
-     * @type {string}
-     * @memberof ActionRecord
      */
     'updatedAt': string;
     /**
      * Fireblocks transaction id when applicable (unset when NOT_STARTED).
-     * @type {string}
-     * @memberof ActionRecord
      */
     'txId'?: string;
     /**
      * On-chain transaction hash when applicable (unset when NOT_STARTED).
-     * @type {string}
-     * @memberof ActionRecord
      */
     'txHash'?: string;
     /**
      * Error detail when the step failed.
-     * @type {string}
-     * @memberof ActionRecord
      */
     'errorMessage'?: string;
 }
@@ -61,7 +47,7 @@ export interface ActionRecord {
 export const ActionRecordActionTypeEnum = {
     Approve: 'APPROVE',
     Deposit: 'DEPOSIT',
-    Withdraw: 'WITHDRAW'
+    Withdraw: 'WITHDRAW',
 } as const;
 
 export type ActionRecordActionTypeEnum = typeof ActionRecordActionTypeEnum[keyof typeof ActionRecordActionTypeEnum];
@@ -73,7 +59,7 @@ export const ActionRecordStatusEnum = {
     Confirming: 'CONFIRMING',
     Completed: 'COMPLETED',
     Failed: 'FAILED',
-    Canceled: 'CANCELED'
+    Canceled: 'CANCELED',
 } as const;
 
 export type ActionRecordStatusEnum = typeof ActionRecordStatusEnum[keyof typeof ActionRecordStatusEnum];

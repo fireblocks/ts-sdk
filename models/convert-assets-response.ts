@@ -14,16 +14,9 @@
 
 
 
-/**
- * 
- * @export
- * @interface ConvertAssetsResponse
- */
 export interface ConvertAssetsResponse {
     /**
      * Indicates whether the conversion was successful
-     * @type {boolean}
-     * @memberof ConvertAssetsResponse
      */
     'success': boolean;
 }

@@ -15,57 +15,38 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { StepConfig } from './step-config';
+import type { StepConfig } from './step-config';
 // May contain unused imports in some cases
 // @ts-ignore
-import { WorkflowStatusEnum } from './workflow-status-enum';
+import type { WorkflowStatusEnum } from './workflow-status-enum';
 
 /**
  * A workflow\'s current definition, including its steps and each step\'s rule sets.  A workflow is the configuration a screening runs against: an ordered list of steps, each backed by one connector. It must be `ACTIVE` before a screening will accept it — `DRAFT` is the editing state, so a screening never runs against a half-finished configuration.
- * @export
- * @interface GetWorkflowResponse
  */
 export interface GetWorkflowResponse {
     /**
      * Unique identifier of the workflow.
-     * @type {string}
-     * @memberof GetWorkflowResponse
      */
     'workflowId': string;
-    /**
-     * 
-     * @type {WorkflowStatusEnum}
-     * @memberof GetWorkflowResponse
-     */
     'status': WorkflowStatusEnum;
     /**
      * User-facing display name for the workflow.
-     * @type {string}
-     * @memberof GetWorkflowResponse
      */
     'title': string;
     /**
      * Unix timestamp in seconds when the workflow was provisioned, encoded as a string.
-     * @type {string}
-     * @memberof GetWorkflowResponse
      */
     'createdAt': string;
     /**
      * Flat list — one step per connector.
-     * @type {Array<StepConfig>}
-     * @memberof GetWorkflowResponse
      */
     'steps': Array<StepConfig>;
     /**
      * The template this workflow was provisioned from, if any.
-     * @type {string}
-     * @memberof GetWorkflowResponse
      */
     'templateId'?: string | null;
     /**
      * User-facing free-text description of the workflow\'s purpose.
-     * @type {string}
-     * @memberof GetWorkflowResponse
      */
     'description'?: string | null;
 }

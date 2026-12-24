@@ -15,19 +15,12 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { CantonCallCreateCommand } from './canton-call-create-command';
+import type { CantonCallCreateCommand } from './canton-call-create-command';
 
 /**
  * A command that creates a contract. The key is the Canton command name.
- * @export
- * @interface CantonCallCreateCommandItem
  */
 export interface CantonCallCreateCommandItem {
-    /**
-     * 
-     * @type {CantonCallCreateCommand}
-     * @memberof CantonCallCreateCommandItem
-     */
     'CreateCommand': CantonCallCreateCommand;
 }
 

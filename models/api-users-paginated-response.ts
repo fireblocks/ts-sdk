@@ -15,24 +15,15 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { CosignerApiUser } from './cosigner-api-user';
+import type { CosignerApiUser } from './cosigner-api-user';
 
-/**
- * 
- * @export
- * @interface ApiUsersPaginatedResponse
- */
 export interface ApiUsersPaginatedResponse {
     /**
      * The data of the current page
-     * @type {Array<CosignerApiUser>}
-     * @memberof ApiUsersPaginatedResponse
      */
     'data': Array<CosignerApiUser>;
     /**
      * The ID of the next page
-     * @type {string}
-     * @memberof ApiUsersPaginatedResponse
      */
     'next'?: string | null;
 }

@@ -15,30 +15,16 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { PersonalIdentificationType } from './personal-identification-type';
+import type { PersonalIdentificationType } from './personal-identification-type';
 
-/**
- * 
- * @export
- * @interface PersonalIdentificationDocument
- */
 export interface PersonalIdentificationDocument {
     /**
      * The identification document number.
-     * @type {string}
-     * @memberof PersonalIdentificationDocument
      */
     'id'?: string;
-    /**
-     * 
-     * @type {PersonalIdentificationType}
-     * @memberof PersonalIdentificationDocument
-     */
     'type'?: PersonalIdentificationType;
     /**
      * The expiration date of the identification document.
-     * @type {string}
-     * @memberof PersonalIdentificationDocument
      */
     'expirationDate'?: string;
 }

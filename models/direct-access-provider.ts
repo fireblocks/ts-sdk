@@ -15,18 +15,17 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { BaseProvider } from './base-provider';
+import type { BaseProvider } from './base-provider';
 // May contain unused imports in some cases
 // @ts-ignore
-import { DirectAccessProviderInfo } from './direct-access-provider-info';
+import type { DirectAccessProviderInfo } from './direct-access-provider-info';
 // May contain unused imports in some cases
 // @ts-ignore
-import { Manifest } from './manifest';
+import type { Manifest } from './manifest';
 
 /**
  * @type DirectAccessProvider
  * Provider used without per-account linking (`accountBased` is `false`).
- * @export
  */
 export type DirectAccessProvider = BaseProvider & DirectAccessProviderInfo;
 

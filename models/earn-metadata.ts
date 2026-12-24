@@ -14,22 +14,13 @@
 
 
 
-/**
- * 
- * @export
- * @interface EarnMetadata
- */
 export interface EarnMetadata {
     /**
      * Protocol display name (e.g. \"Aave\", \"Aave Horizon\").
-     * @type {string}
-     * @memberof EarnMetadata
      */
     'name'?: string;
     /**
      * URL of the protocol\'s icon/logo.
-     * @type {string}
-     * @memberof EarnMetadata
      */
     'iconUrl'?: string;
 }

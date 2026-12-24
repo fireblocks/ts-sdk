@@ -15,19 +15,12 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { AdditionalInfoRequestAdditionalInfo } from './additional-info-request-additional-info';
+import type { AdditionalInfoRequestAdditionalInfo } from './additional-info-request-additional-info';
 
 /**
  * External wallet request with additional payment information for various payment rails
- * @export
- * @interface AdditionalInfoRequest
  */
 export interface AdditionalInfoRequest {
-    /**
-     * 
-     * @type {AdditionalInfoRequestAdditionalInfo}
-     * @memberof AdditionalInfoRequest
-     */
     'additionalInfo': AdditionalInfoRequestAdditionalInfo;
 }
 

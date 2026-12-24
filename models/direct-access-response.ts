@@ -15,15 +15,14 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { DirectAccess } from './direct-access';
+import type { DirectAccess } from './direct-access';
 // May contain unused imports in some cases
 // @ts-ignore
-import { DirectAccessResponseInfo } from './direct-access-response-info';
+import type { DirectAccessResponseInfo } from './direct-access-response-info';
 
 /**
  * @type DirectAccessResponse
  * Response-only counterpart of DirectAccess. Adds the server-populated `subProviders` field. Never use this schema in a request body — requests must keep using DirectAccess (via AccessType).
- * @export
  */
 export type DirectAccessResponse = DirectAccess & DirectAccessResponseInfo;
 

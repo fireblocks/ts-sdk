@@ -14,28 +14,17 @@
 
 
 
-/**
- * 
- * @export
- * @interface ConvertAssetsRequest
- */
 export interface ConvertAssetsRequest {
     /**
      * Name of the source asset (must be in a currency that is supported for conversions in the selected exchange type that corresponds to your exchange ID)
-     * @type {string}
-     * @memberof ConvertAssetsRequest
      */
     'srcAsset': string;
     /**
      * Name of the destination asset (must be in a currency that is supported for conversions in the selected exchange type that corresponds to your exchange ID)
-     * @type {string}
-     * @memberof ConvertAssetsRequest
      */
     'destAsset': string;
     /**
      * The amount to transfer (in the currency of the source asset)
-     * @type {number}
-     * @memberof ConvertAssetsRequest
      */
     'amount': number;
 }

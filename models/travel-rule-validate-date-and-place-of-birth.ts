@@ -16,20 +16,14 @@
 
 /**
  * Represents the date and place of birth for a natural person
- * @export
- * @interface TravelRuleValidateDateAndPlaceOfBirth
  */
 export interface TravelRuleValidateDateAndPlaceOfBirth {
     /**
      * Date of birth in ISO 8601 format (YYYY-MM-DD)
-     * @type {string}
-     * @memberof TravelRuleValidateDateAndPlaceOfBirth
      */
     'dateOfBirth'?: string;
     /**
      * Place of birth
-     * @type {string}
-     * @memberof TravelRuleValidateDateAndPlaceOfBirth
      */
     'placeOfBirth'?: string;
 }

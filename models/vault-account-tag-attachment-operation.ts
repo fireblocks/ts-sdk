@@ -15,31 +15,17 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { TagAttachmentOperationAction } from './tag-attachment-operation-action';
+import type { TagAttachmentOperationAction } from './tag-attachment-operation-action';
 
-/**
- * 
- * @export
- * @interface VaultAccountTagAttachmentOperation
- */
 export interface VaultAccountTagAttachmentOperation {
     /**
      * The ID of the vault account
-     * @type {string}
-     * @memberof VaultAccountTagAttachmentOperation
      */
     'vaultAccountId': string;
     /**
      * Tag ID
-     * @type {string}
-     * @memberof VaultAccountTagAttachmentOperation
      */
     'tagId': string;
-    /**
-     * 
-     * @type {TagAttachmentOperationAction}
-     * @memberof VaultAccountTagAttachmentOperation
-     */
     'action': TagAttachmentOperationAction;
 }
 

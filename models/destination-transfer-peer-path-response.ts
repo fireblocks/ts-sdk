@@ -15,57 +15,35 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { TransactionTag } from './transaction-tag';
+import type { TransactionTag } from './transaction-tag';
 // May contain unused imports in some cases
 // @ts-ignore
-import { TransferPeerPathType } from './transfer-peer-path-type';
+import type { TransferPeerPathType } from './transfer-peer-path-type';
 
 /**
  * Destination of the transaction.  **Note:** In case the transaction is sent to multiple destinations, the `destinations` parameter is be used instead of this.
- * @export
- * @interface DestinationTransferPeerPathResponse
  */
 export interface DestinationTransferPeerPathResponse {
-    /**
-     * 
-     * @type {TransferPeerPathType}
-     * @memberof DestinationTransferPeerPathResponse
-     */
     'type': TransferPeerPathType;
     /**
      * In case the type is set to `EXCHANGE_ACCOUNT` or `FIAT_ACCOUNT`, the specific exchange vendor name or fiat vendor name.In case the type is set to `INTERNAL_WALLET` or `EXTERNAL_WALLET`, the subType is set to `Internal` or `External`.
-     * @type {string}
-     * @memberof DestinationTransferPeerPathResponse
      */
     'subType'?: string;
     /**
      * The ID of the peer. You can retrieve the ID of each venue object using the endpoints for [listing vault accounts](https://developers.fireblocks.com/reference/getpagedvaultaccounts), [listing exchange account](https://developers.fireblocks.com/reference/getexchangeaccounts), [listing fiat accounts](https://developers.fireblocks.com/reference/getfiataccounts), [listing internal wallets](https://developers.fireblocks.com/reference/getinternalwallets), [listing external wallets](https://developers.fireblocks.com/reference/getexternalwallets), [listing network connections](https://developers.fireblocks.com/reference/getnetworkconnections). For the other types, this parameter is not needed.
-     * @type {string}
-     * @memberof DestinationTransferPeerPathResponse
      */
     'id'?: string | null;
     /**
      * The name of the peer.
-     * @type {string}
-     * @memberof DestinationTransferPeerPathResponse
      */
     'name'?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof DestinationTransferPeerPathResponse
-     */
     'walletId'?: string;
     /**
      * If this transaction is an exchange internal transfer, this field will be populated with the type of that trading account.
-     * @type {string}
-     * @memberof DestinationTransferPeerPathResponse
      */
     'tradingAccount'?: string | null;
     /**
      * Tags associated with the transaction\'s destination.
-     * @type {Array<TransactionTag>}
-     * @memberof DestinationTransferPeerPathResponse
      */
     'tags'?: Array<TransactionTag>;
 }

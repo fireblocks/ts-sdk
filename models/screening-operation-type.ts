@@ -14,14 +14,9 @@
 
 
 
-/**
- * 
- * @export
- * @enum {string}
- */
 
 export const ScreeningOperationType = {
-    Screening: 'SCREENING'
+    Screening: 'SCREENING',
 } as const;
 
 export type ScreeningOperationType = typeof ScreeningOperationType[keyof typeof ScreeningOperationType];

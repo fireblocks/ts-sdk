@@ -15,58 +15,38 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { AuditLogEntry } from './audit-log-entry';
+import type { AuditLogEntry } from './audit-log-entry';
 // May contain unused imports in some cases
 // @ts-ignore
-import { ComplianceScreeningStatusEnum } from './compliance-screening-status-enum';
+import type { ComplianceScreeningStatusEnum } from './compliance-screening-status-enum';
 // May contain unused imports in some cases
 // @ts-ignore
-import { ScreeningOutcomeEnum } from './screening-outcome-enum';
+import type { ScreeningOutcomeEnum } from './screening-outcome-enum';
 // May contain unused imports in some cases
 // @ts-ignore
-import { StepResult } from './step-result';
+import type { StepResult } from './step-result';
 
 /**
  * The current status, outcome, per-step results, and audit log for a screening.
- * @export
- * @interface GetScreeningResultResponse
  */
 export interface GetScreeningResultResponse {
     /**
      * Identifier of the screening being queried.
-     * @type {string}
-     * @memberof GetScreeningResultResponse
      */
     'screeningId': string;
     /**
      * Identifier of the workflow that produced this screening.
-     * @type {string}
-     * @memberof GetScreeningResultResponse
      */
     'workflowId': string;
-    /**
-     * 
-     * @type {ComplianceScreeningStatusEnum}
-     * @memberof GetScreeningResultResponse
-     */
     'screeningStatus': ComplianceScreeningStatusEnum;
     /**
      * Flat step list.
-     * @type {Array<StepResult>}
-     * @memberof GetScreeningResultResponse
      */
     'steps': Array<StepResult>;
     /**
      * Append-only audit trail for this screening.
-     * @type {Array<AuditLogEntry>}
-     * @memberof GetScreeningResultResponse
      */
     'auditLog': Array<AuditLogEntry>;
-    /**
-     * 
-     * @type {ScreeningOutcomeEnum}
-     * @memberof GetScreeningResultResponse
-     */
     'outcome'?: ScreeningOutcomeEnum | null;
 }
 

@@ -15,29 +15,28 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { ExecutionResponseBaseDetails } from './execution-response-base-details';
+import type { ExecutionResponseBaseDetails } from './execution-response-base-details';
 // May contain unused imports in some cases
 // @ts-ignore
-import { QuoteExecutionTypeDetails } from './quote-execution-type-details';
+import type { QuoteExecutionTypeDetails } from './quote-execution-type-details';
 // May contain unused imports in some cases
 // @ts-ignore
-import { QuoteExecutionTypeEnum } from './quote-execution-type-enum';
+import type { QuoteExecutionTypeEnum } from './quote-execution-type-enum';
 // May contain unused imports in some cases
 // @ts-ignore
-import { ReQuoteDetails } from './re-quote-details';
+import type { ReQuoteDetails } from './re-quote-details';
 // May contain unused imports in some cases
 // @ts-ignore
-import { ReQuoteDetailsReQuote } from './re-quote-details-re-quote';
+import type { ReQuoteDetailsReQuote } from './re-quote-details-re-quote';
 // May contain unused imports in some cases
 // @ts-ignore
-import { Side } from './side';
+import type { Side } from './side';
 // May contain unused imports in some cases
 // @ts-ignore
-import { TransferRail } from './transfer-rail';
+import type { TransferRail } from './transfer-rail';
 
 /**
  * @type QuoteExecutionWithRequoteResponseDetails
- * @export
  */
 export type QuoteExecutionWithRequoteResponseDetails = ExecutionResponseBaseDetails & QuoteExecutionTypeDetails & ReQuoteDetails;
 

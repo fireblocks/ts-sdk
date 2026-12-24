@@ -15,25 +15,10 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { AccountHolderDetails } from './account-holder-details';
+import type { AccountHolderDetails } from './account-holder-details';
 
-/**
- * 
- * @export
- * @interface IbanAddress
- */
 export interface IbanAddress {
-    /**
-     * 
-     * @type {AccountHolderDetails}
-     * @memberof IbanAddress
-     */
     'accountHolder': AccountHolderDetails;
-    /**
-     * 
-     * @type {string}
-     * @memberof IbanAddress
-     */
     'iban': string;
 }
 

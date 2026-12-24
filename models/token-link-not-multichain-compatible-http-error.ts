@@ -14,22 +14,13 @@
 
 
 
-/**
- * 
- * @export
- * @interface TokenLinkNotMultichainCompatibleHttpError
- */
 export interface TokenLinkNotMultichainCompatibleHttpError {
     /**
      * Bad request error message
-     * @type {string}
-     * @memberof TokenLinkNotMultichainCompatibleHttpError
      */
     'message': string;
     /**
      * Error code
-     * @type {number}
-     * @memberof TokenLinkNotMultichainCompatibleHttpError
      */
     'code': number;
 }

@@ -16,13 +16,11 @@
 
 /**
  * A workflow\'s status, which controls whether it can be screened against.  - `DRAFT` — the editing state. Rules can be changed while nothing is   screening against them, so a screening never runs against a half-finished   configuration. - `ACTIVE` — `POST /v1/compliance/orchestrator/screenings` accepts screenings against this workflow. 
- * @export
- * @enum {string}
  */
 
 export const WorkflowStatusEnum = {
     Active: 'ACTIVE',
-    Draft: 'DRAFT'
+    Draft: 'DRAFT',
 } as const;
 
 export type WorkflowStatusEnum = typeof WorkflowStatusEnum[keyof typeof WorkflowStatusEnum];

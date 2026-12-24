@@ -15,28 +15,13 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { CollectionOwnershipResponse } from './collection-ownership-response';
+import type { CollectionOwnershipResponse } from './collection-ownership-response';
 // May contain unused imports in some cases
 // @ts-ignore
-import { Paging } from './paging';
+import type { Paging } from './paging';
 
-/**
- * 
- * @export
- * @interface ListOwnedCollectionsResponse
- */
 export interface ListOwnedCollectionsResponse {
-    /**
-     * 
-     * @type {Paging}
-     * @memberof ListOwnedCollectionsResponse
-     */
     'paging'?: Paging;
-    /**
-     * 
-     * @type {Array<CollectionOwnershipResponse>}
-     * @memberof ListOwnedCollectionsResponse
-     */
     'data'?: Array<CollectionOwnershipResponse>;
 }
 

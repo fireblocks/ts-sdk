@@ -16,20 +16,14 @@
 
 /**
  * Amount range with minimum and maximum values
- * @export
- * @interface AmountRangeMinMax
  */
 export interface AmountRangeMinMax {
     /**
      * Minimum amount
-     * @type {string}
-     * @memberof AmountRangeMinMax
      */
     'min'?: string;
     /**
      * Maximum amount
-     * @type {string}
-     * @memberof AmountRangeMinMax
      */
     'max'?: string;
 }

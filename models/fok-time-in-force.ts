@@ -16,20 +16,16 @@
 
 /**
  * Fill-or-kill - the order must be filled in full at the limit price immediately, or not at all.
- * @export
- * @interface FokTimeInForce
  */
 export interface FokTimeInForce {
     /**
      * Discriminator for the fill-or-kill time-in-force type.
-     * @type {string}
-     * @memberof FokTimeInForce
      */
     'type': FokTimeInForceTypeEnum;
 }
 
 export const FokTimeInForceTypeEnum = {
-    Fok: 'FOK'
+    Fok: 'FOK',
 } as const;
 
 export type FokTimeInForceTypeEnum = typeof FokTimeInForceTypeEnum[keyof typeof FokTimeInForceTypeEnum];

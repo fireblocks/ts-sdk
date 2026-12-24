@@ -15,30 +15,15 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { SEPAAddress } from './sepaaddress';
+import type { SEPAAddress } from './sepaaddress';
 
-/**
- * 
- * @export
- * @interface SEPADestination
- */
 export interface SEPADestination {
-    /**
-     * 
-     * @type {string}
-     * @memberof SEPADestination
-     */
     'type': SEPADestinationTypeEnum;
-    /**
-     * 
-     * @type {SEPAAddress}
-     * @memberof SEPADestination
-     */
     'address': SEPAAddress;
 }
 
 export const SEPADestinationTypeEnum = {
-    Sepa: 'SEPA'
+    Sepa: 'SEPA',
 } as const;
 
 export type SEPADestinationTypeEnum = typeof SEPADestinationTypeEnum[keyof typeof SEPADestinationTypeEnum];

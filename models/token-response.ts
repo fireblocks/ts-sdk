@@ -15,85 +15,49 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { MediaEntityResponse } from './media-entity-response';
+import type { MediaEntityResponse } from './media-entity-response';
 // May contain unused imports in some cases
 // @ts-ignore
-import { SpamTokenResponse } from './spam-token-response';
+import type { SpamTokenResponse } from './spam-token-response';
 // May contain unused imports in some cases
 // @ts-ignore
-import { TokenCollectionResponse } from './token-collection-response';
+import type { TokenCollectionResponse } from './token-collection-response';
 
-/**
- * 
- * @export
- * @interface TokenResponse
- */
 export interface TokenResponse {
     /**
      * The Fireblocks NFT asset id
-     * @type {string}
-     * @memberof TokenResponse
      */
     'id': string;
     /**
      * Token id within the contract/collection
-     * @type {string}
-     * @memberof TokenResponse
      */
     'tokenId': string;
     /**
      * ERC721 / ERC1155
-     * @type {string}
-     * @memberof TokenResponse
      */
     'standard': string;
-    /**
-     * 
-     * @type {string}
-     * @memberof TokenResponse
-     */
     'blockchainDescriptor': TokenResponseBlockchainDescriptorEnum;
     /**
      * URL of the original token JSON metadata
-     * @type {string}
-     * @memberof TokenResponse
      */
     'metadataURI'?: string;
     /**
      * URL of the cached token JSON metadata
-     * @type {string}
-     * @memberof TokenResponse
      */
     'cachedMetadataURI'?: string;
     /**
      * Media items extracted from metadata JSON
-     * @type {Array<MediaEntityResponse>}
-     * @memberof TokenResponse
      */
     'media'?: Array<MediaEntityResponse>;
     /**
      * Token spam status
-     * @type {SpamTokenResponse}
-     * @memberof TokenResponse
      */
     'spam'?: SpamTokenResponse;
     /**
      * Parent collection information
-     * @type {TokenCollectionResponse}
-     * @memberof TokenResponse
      */
     'collection'?: TokenCollectionResponse;
-    /**
-     * 
-     * @type {string}
-     * @memberof TokenResponse
-     */
     'description'?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof TokenResponse
-     */
     'name'?: string;
 }
 
@@ -126,7 +90,7 @@ export const TokenResponseBlockchainDescriptorEnum = {
     Cronos: 'CRONOS',
     CronosTest: 'CRONOS_TEST',
     RobinhoodChainTestnetTest: 'ROBINHOOD_CHAIN_TESTNET_TEST',
-    Arb: 'ARB'
+    Arb: 'ARB',
 } as const;
 
 export type TokenResponseBlockchainDescriptorEnum = typeof TokenResponseBlockchainDescriptorEnum[keyof typeof TokenResponseBlockchainDescriptorEnum];

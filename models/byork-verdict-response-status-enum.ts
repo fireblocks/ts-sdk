@@ -16,15 +16,13 @@
 
 /**
  * PRE_ACCEPTED - Verdict stored and will be applied when processing reaches the point where your decision is needed. COMPLETED - Verdict final and processing complete. PENDING - Transaction in BYORK flow; no final verdict yet (awaiting decision or processing). RECEIVED - Verdict final and stored; processing not yet complete. 
- * @export
- * @enum {string}
  */
 
 export const ByorkVerdictResponseStatusEnum = {
     PreAccepted: 'PRE_ACCEPTED',
     Completed: 'COMPLETED',
     Pending: 'PENDING',
-    Received: 'RECEIVED'
+    Received: 'RECEIVED',
 } as const;
 
 export type ByorkVerdictResponseStatusEnum = typeof ByorkVerdictResponseStatusEnum[keyof typeof ByorkVerdictResponseStatusEnum];

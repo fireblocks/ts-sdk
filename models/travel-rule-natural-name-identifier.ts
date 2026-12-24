@@ -14,28 +14,17 @@
 
 
 
-/**
- * 
- * @export
- * @interface TravelRuleNaturalNameIdentifier
- */
 export interface TravelRuleNaturalNameIdentifier {
     /**
      * The primary identifier of the name. The value must be encrypted.
-     * @type {string}
-     * @memberof TravelRuleNaturalNameIdentifier
      */
     'primaryIdentifier'?: string;
     /**
      * The secondary identifier of the name. The value must be encrypted.
-     * @type {string}
-     * @memberof TravelRuleNaturalNameIdentifier
      */
     'secondaryIdentifier'?: string;
     /**
      * The type of the name identifier. The value must be encrypted. The value must be one of the following: [LEGL, DBA, TRAD, NICK, ALIA, MAID, FORM, PREV, BORN, OTHR].
-     * @type {string}
-     * @memberof TravelRuleNaturalNameIdentifier
      */
     'nameIdentifierType'?: string;
 }

@@ -14,16 +14,9 @@
 
 
 
-/**
- * 
- * @export
- * @interface AllowListPayload
- */
 export interface AllowListPayload {
     /**
      * Canton party ids to add or remove.
-     * @type {Array<string>}
-     * @memberof AllowListPayload
      */
     'wallets': Array<string>;
 }

@@ -16,8 +16,6 @@
 
 /**
  * The reason or purpose of the payment. Used by providers (e.g. CPN) that require a categorical reason for cross-border payment compliance and reporting. Optional at the API level; runtime enforcement is handled by the calling service against the provider\'s requirements. 
- * @export
- * @enum {string}
  */
 
 export const ReasonForPaymentEnum = {
@@ -53,7 +51,7 @@ export const ReasonForPaymentEnum = {
     RepatriationFundSettlement: 'REPATRIATION_FUND_SETTLEMENT',
     CorporateInvestment: 'CORPORATE_INVESTMENT',
     InterCompanyTransfer: 'INTER_COMPANY_TRANSFER',
-    OfficeOperatingExpenses: 'OFFICE_OPERATING_EXPENSES'
+    OfficeOperatingExpenses: 'OFFICE_OPERATING_EXPENSES',
 } as const;
 
 export type ReasonForPaymentEnum = typeof ReasonForPaymentEnum[keyof typeof ReasonForPaymentEnum];

@@ -15,37 +15,29 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { PolicyRuleError } from './policy-rule-error';
+import type { PolicyRuleError } from './policy-rule-error';
 
 /**
  * The rule validation result
- * @export
- * @interface PolicyRuleCheckResult
  */
 export interface PolicyRuleCheckResult {
     /**
      * Rule index number in the policy
-     * @type {number}
-     * @memberof PolicyRuleCheckResult
      */
     'index': number;
     /**
      * Validation status
-     * @type {string}
-     * @memberof PolicyRuleCheckResult
      */
     'status': PolicyRuleCheckResultStatusEnum;
     /**
      * A set of rule validation error objects
-     * @type {Array<PolicyRuleError>}
-     * @memberof PolicyRuleCheckResult
      */
     'errors': Array<PolicyRuleError>;
 }
 
 export const PolicyRuleCheckResultStatusEnum = {
     Ok: 'ok',
-    Failure: 'failure'
+    Failure: 'failure',
 } as const;
 
 export type PolicyRuleCheckResultStatusEnum = typeof PolicyRuleCheckResultStatusEnum[keyof typeof PolicyRuleCheckResultStatusEnum];

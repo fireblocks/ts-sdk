@@ -15,30 +15,15 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { AchAddress } from './ach-address';
+import type { AchAddress } from './ach-address';
 
-/**
- * 
- * @export
- * @interface AchDestination
- */
 export interface AchDestination {
-    /**
-     * 
-     * @type {string}
-     * @memberof AchDestination
-     */
     'type': AchDestinationTypeEnum;
-    /**
-     * 
-     * @type {AchAddress}
-     * @memberof AchDestination
-     */
     'address': AchAddress;
 }
 
 export const AchDestinationTypeEnum = {
-    Ach: 'ACH'
+    Ach: 'ACH',
 } as const;
 
 export type AchDestinationTypeEnum = typeof AchDestinationTypeEnum[keyof typeof AchDestinationTypeEnum];

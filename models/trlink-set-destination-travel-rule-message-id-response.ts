@@ -14,34 +14,21 @@
 
 
 
-/**
- * 
- * @export
- * @interface TRLinkSetDestinationTravelRuleMessageIdResponse
- */
 export interface TRLinkSetDestinationTravelRuleMessageIdResponse {
     /**
      * Whether the operation was successful
-     * @type {boolean}
-     * @memberof TRLinkSetDestinationTravelRuleMessageIdResponse
      */
     'success': boolean;
     /**
      * Number of destinations updated
-     * @type {number}
-     * @memberof TRLinkSetDestinationTravelRuleMessageIdResponse
      */
     'updatedDestinations': number;
     /**
      * Number of destinations that failed to update
-     * @type {number}
-     * @memberof TRLinkSetDestinationTravelRuleMessageIdResponse
      */
     'failedDestinations': number;
     /**
      * List of errors (if any)
-     * @type {Array<string>}
-     * @memberof TRLinkSetDestinationTravelRuleMessageIdResponse
      */
     'errors'?: Array<string> | null;
 }

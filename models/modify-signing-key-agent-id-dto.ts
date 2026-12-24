@@ -14,16 +14,9 @@
 
 
 
-/**
- * 
- * @export
- * @interface ModifySigningKeyAgentIdDto
- */
 export interface ModifySigningKeyAgentIdDto {
     /**
      * Id of user that represent agent servers which signs with the key
-     * @type {string}
-     * @memberof ModifySigningKeyAgentIdDto
      */
     'agentUserId': string;
 }

@@ -16,13 +16,11 @@
 
 /**
  * The scope of the asset
- * @export
- * @enum {string}
  */
 
 export const AssetScope = {
     Global: 'GLOBAL',
-    Local: 'LOCAL'
+    Local: 'LOCAL',
 } as const;
 
 export type AssetScope = typeof AssetScope[keyof typeof AssetScope];

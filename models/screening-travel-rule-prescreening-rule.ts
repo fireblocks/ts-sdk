@@ -15,124 +15,64 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { TransactionOperationEnum } from './transaction-operation-enum';
+import type { TransactionOperationEnum } from './transaction-operation-enum';
 // May contain unused imports in some cases
 // @ts-ignore
-import { TransferPeerSubTypeEnum } from './transfer-peer-sub-type-enum';
+import type { TransferPeerSubTypeEnum } from './transfer-peer-sub-type-enum';
 // May contain unused imports in some cases
 // @ts-ignore
-import { TransferPeerTypeEnum2 } from './transfer-peer-type-enum2';
+import type { TransferPeerTypeEnum2 } from './transfer-peer-type-enum2';
 // May contain unused imports in some cases
 // @ts-ignore
-import { TravelRuleActionEnum } from './travel-rule-action-enum';
+import type { TravelRuleActionEnum } from './travel-rule-action-enum';
 
 /**
  * Matched prescreening rule details. Prescreening rules are evaluated before the main screening to determine if screening is necessary or should be bypassed. 
- * @export
- * @interface ScreeningTravelRulePrescreeningRule
  */
 export interface ScreeningTravelRulePrescreeningRule {
     /**
      * Reason for bypass if prescreening rule triggered a bypass
-     * @type {string}
-     * @memberof ScreeningTravelRulePrescreeningRule
      */
     'bypassReason'?: string;
-    /**
-     * 
-     * @type {TransferPeerTypeEnum2}
-     * @memberof ScreeningTravelRulePrescreeningRule
-     */
     'sourceType'?: TransferPeerTypeEnum2;
-    /**
-     * 
-     * @type {TransferPeerSubTypeEnum}
-     * @memberof ScreeningTravelRulePrescreeningRule
-     */
     'sourceSubType'?: TransferPeerSubTypeEnum;
-    /**
-     * 
-     * @type {TransferPeerTypeEnum2}
-     * @memberof ScreeningTravelRulePrescreeningRule
-     */
     'destType'?: TransferPeerTypeEnum2;
-    /**
-     * 
-     * @type {TransferPeerSubTypeEnum}
-     * @memberof ScreeningTravelRulePrescreeningRule
-     */
     'destSubType'?: TransferPeerSubTypeEnum;
-    /**
-     * 
-     * @type {TransferPeerTypeEnum2}
-     * @memberof ScreeningTravelRulePrescreeningRule
-     */
     'transferPeerType'?: TransferPeerTypeEnum2;
-    /**
-     * 
-     * @type {TransferPeerSubTypeEnum}
-     * @memberof ScreeningTravelRulePrescreeningRule
-     */
     'transferPeerSubType'?: TransferPeerSubTypeEnum;
     /**
      * Destination address
-     * @type {string}
-     * @memberof ScreeningTravelRulePrescreeningRule
      */
     'destAddress'?: string;
     /**
      * Source ID
-     * @type {string}
-     * @memberof ScreeningTravelRulePrescreeningRule
      */
     'sourceId'?: string;
     /**
      * Destination ID
-     * @type {string}
-     * @memberof ScreeningTravelRulePrescreeningRule
      */
     'destId'?: string;
     /**
      * Asset identifier
-     * @type {string}
-     * @memberof ScreeningTravelRulePrescreeningRule
      */
     'asset'?: string;
     /**
      * Base asset
-     * @type {string}
-     * @memberof ScreeningTravelRulePrescreeningRule
      */
     'baseAsset'?: string;
     /**
      * Amount
-     * @type {number}
-     * @memberof ScreeningTravelRulePrescreeningRule
      */
     'amount'?: number;
     /**
      * Amount in USD
-     * @type {number}
-     * @memberof ScreeningTravelRulePrescreeningRule
      */
     'amountUSD'?: number;
     /**
      * Network protocol
-     * @type {string}
-     * @memberof ScreeningTravelRulePrescreeningRule
      */
     'networkProtocol'?: string;
-    /**
-     * 
-     * @type {TransactionOperationEnum}
-     * @memberof ScreeningTravelRulePrescreeningRule
-     */
     'operation'?: TransactionOperationEnum;
-    /**
-     * 
-     * @type {TravelRuleActionEnum}
-     * @memberof ScreeningTravelRulePrescreeningRule
-     */
     'action'?: TravelRuleActionEnum;
 }
 

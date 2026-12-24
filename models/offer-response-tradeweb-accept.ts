@@ -16,20 +16,16 @@
 
 /**
  * Accept a Tradeweb co-signing delegation offer. Carries no arguments.
- * @export
- * @interface OfferResponseTradewebAccept
  */
 export interface OfferResponseTradewebAccept {
     /**
      * How you are answering the offer — one of the offer transaction\'s `cantonDetails.offerResponse.availableResponses`. That list does not change after the offer arrives; check `expiresAt` and the transaction status to see whether it is still answerable.
-     * @type {string}
-     * @memberof OfferResponseTradewebAccept
      */
     'responseType': OfferResponseTradewebAcceptResponseTypeEnum;
 }
 
 export const OfferResponseTradewebAcceptResponseTypeEnum = {
-    TradewebCosigningDelegationAccept: 'TRADEWEB_COSIGNING_DELEGATION_ACCEPT'
+    TradewebCosigningDelegationAccept: 'TRADEWEB_COSIGNING_DELEGATION_ACCEPT',
 } as const;
 
 export type OfferResponseTradewebAcceptResponseTypeEnum = typeof OfferResponseTradewebAcceptResponseTypeEnum[keyof typeof OfferResponseTradewebAcceptResponseTypeEnum];

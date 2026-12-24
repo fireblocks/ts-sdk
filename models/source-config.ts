@@ -15,63 +15,46 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { AccountIdentifier } from './account-identifier';
+import type { AccountIdentifier } from './account-identifier';
 // May contain unused imports in some cases
 // @ts-ignore
-import { AccountType2 } from './account-type2';
+import type { AccountType2 } from './account-type2';
 // May contain unused imports in some cases
 // @ts-ignore
-import { PolicyOperator } from './policy-operator';
+import type { PolicyOperator } from './policy-operator';
 // May contain unused imports in some cases
 // @ts-ignore
-import { PolicyTag } from './policy-tag';
+import type { PolicyTag } from './policy-tag';
 
 /**
  * Source account configuration for policy rules
- * @export
- * @interface SourceConfig
  */
 export interface SourceConfig {
-    /**
-     * 
-     * @type {PolicyOperator}
-     * @memberof SourceConfig
-     */
     'operator': PolicyOperator;
     /**
      * Source account types
-     * @type {Array<AccountType2>}
-     * @memberof SourceConfig
      */
     'type'?: Array<AccountType2>;
     /**
      * Source account subtypes
-     * @type {Array<AccountIdentifier>}
-     * @memberof SourceConfig
      */
     'subType'?: Array<AccountIdentifier>;
     /**
      * Source account identifiers
-     * @type {Array<AccountIdentifier>}
-     * @memberof SourceConfig
      */
     'ids'?: Array<AccountIdentifier>;
     /**
      * Tags for source matching
-     * @type {Array<PolicyTag>}
-     * @memberof SourceConfig
      */
     'tags'?: Array<PolicyTag>;
     /**
      * Whether to match from account (relevant only for ORDER policy type)
-     * @type {string}
-     * @memberof SourceConfig
      */
     'matchFrom'?: SourceConfigMatchFromEnum;
 }
 
 export const SourceConfigMatchFromEnum = {
-    Account: 'ACCOUNT'
+    Account: 'ACCOUNT',
 } as const;
 
 export type SourceConfigMatchFromEnum = typeof SourceConfigMatchFromEnum[keyof typeof SourceConfigMatchFromEnum];

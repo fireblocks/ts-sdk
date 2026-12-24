@@ -16,38 +16,28 @@
 
 /**
  * Reverse-lookup result mapping a blockchain address to its owning vault account.
- * @export
- * @interface AddressReverseLookupResponse
  */
 export interface AddressReverseLookupResponse {
     /**
      * The queried blockchain address.
-     * @type {string}
-     * @memberof AddressReverseLookupResponse
      */
     'address': string;
     /**
      * Source type of the resolved address.
-     * @type {string}
-     * @memberof AddressReverseLookupResponse
      */
     'type': AddressReverseLookupResponseTypeEnum;
     /**
      * Vault account ID that owns the address.
-     * @type {string}
-     * @memberof AddressReverseLookupResponse
      */
     'vaultAccountId': string;
     /**
      * Blockchain assets associated with this address in the vault account.
-     * @type {Array<string>}
-     * @memberof AddressReverseLookupResponse
      */
     'blockchains': Array<string>;
 }
 
 export const AddressReverseLookupResponseTypeEnum = {
-    VaultAccount: 'VAULT_ACCOUNT'
+    VaultAccount: 'VAULT_ACCOUNT',
 } as const;
 
 export type AddressReverseLookupResponseTypeEnum = typeof AddressReverseLookupResponseTypeEnum[keyof typeof AddressReverseLookupResponseTypeEnum];

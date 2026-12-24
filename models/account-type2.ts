@@ -16,8 +16,6 @@
 
 /**
  * Type of account
- * @export
- * @enum {string}
  */
 
 export const AccountType2 = {
@@ -39,7 +37,7 @@ export const AccountType2 = {
     DappConnection: 'DAPP_CONNECTION',
     Unknown: 'UNKNOWN',
     Star: '*',
-    Any: 'ANY'
+    Any: 'ANY',
 } as const;
 
 export type AccountType2 = typeof AccountType2[keyof typeof AccountType2];

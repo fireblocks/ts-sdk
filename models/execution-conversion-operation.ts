@@ -15,61 +15,26 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { ConversionOperationExecution } from './conversion-operation-execution';
+import type { ConversionOperationExecution } from './conversion-operation-execution';
 // May contain unused imports in some cases
 // @ts-ignore
-import { ConversionOperationPreview } from './conversion-operation-preview';
+import type { ConversionOperationPreview } from './conversion-operation-preview';
 // May contain unused imports in some cases
 // @ts-ignore
-import { ConversionOperationType } from './conversion-operation-type';
+import type { ConversionOperationType } from './conversion-operation-type';
 // May contain unused imports in some cases
 // @ts-ignore
-import { ConversionValidationFailure } from './conversion-validation-failure';
+import type { ConversionValidationFailure } from './conversion-validation-failure';
 // May contain unused imports in some cases
 // @ts-ignore
-import { ExecutionOperationStatus } from './execution-operation-status';
+import type { ExecutionOperationStatus } from './execution-operation-status';
 
-/**
- * 
- * @export
- * @interface ExecutionConversionOperation
- */
 export interface ExecutionConversionOperation {
-    /**
-     * 
-     * @type {string}
-     * @memberof ExecutionConversionOperation
-     */
     'operationId': string;
-    /**
-     * 
-     * @type {ExecutionOperationStatus}
-     * @memberof ExecutionConversionOperation
-     */
     'status': ExecutionOperationStatus;
-    /**
-     * 
-     * @type {ConversionOperationType}
-     * @memberof ExecutionConversionOperation
-     */
     'operationType': ConversionOperationType;
-    /**
-     * 
-     * @type {ConversionValidationFailure}
-     * @memberof ExecutionConversionOperation
-     */
     'validationFailure'?: ConversionValidationFailure;
-    /**
-     * 
-     * @type {ConversionOperationPreview}
-     * @memberof ExecutionConversionOperation
-     */
     'preview'?: ConversionOperationPreview;
-    /**
-     * 
-     * @type {ConversionOperationExecution}
-     * @memberof ExecutionConversionOperation
-     */
     'execution'?: ConversionOperationExecution;
 }
 

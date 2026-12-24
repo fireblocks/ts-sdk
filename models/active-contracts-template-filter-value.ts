@@ -14,22 +14,13 @@
 
 
 
-/**
- * 
- * @export
- * @interface ActiveContractsTemplateFilterValue
- */
 export interface ActiveContractsTemplateFilterValue {
     /**
      * The template, as `#package-name:Module:Entity`.
-     * @type {string}
-     * @memberof ActiveContractsTemplateFilterValue
      */
     'templateId': string;
     /**
      * Return `createdEventBlob` on each contract.
-     * @type {boolean}
-     * @memberof ActiveContractsTemplateFilterValue
      */
     'includeCreatedEventBlob'?: boolean;
 }

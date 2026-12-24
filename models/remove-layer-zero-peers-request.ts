@@ -15,11 +15,10 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { SetLayerZeroPeersRequest } from './set-layer-zero-peers-request';
+import type { SetLayerZeroPeersRequest } from './set-layer-zero-peers-request';
 
 /**
  * @type RemoveLayerZeroPeersRequest
- * @export
  */
 export type RemoveLayerZeroPeersRequest = SetLayerZeroPeersRequest;
 

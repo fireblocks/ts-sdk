@@ -15,54 +15,35 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { AbiFunction } from './abi-function';
+import type { AbiFunction } from './abi-function';
 
-/**
- * 
- * @export
- * @interface ContractWithAbiDto
- */
 export interface ContractWithAbiDto {
     /**
      * The address of the contract
-     * @type {string}
-     * @memberof ContractWithAbiDto
      */
     'contractAddress': string;
     /**
      * The blockchain base assetId
-     * @type {string}
-     * @memberof ContractWithAbiDto
      */
     'baseAssetId': string;
     /**
      * The name of the contract
-     * @type {string}
-     * @memberof ContractWithAbiDto
      */
     'name': string;
     /**
      * The ABI of the contract
-     * @type {Array<AbiFunction>}
-     * @memberof ContractWithAbiDto
      */
     'abi': Array<AbiFunction>;
     /**
      * Whether the contract ABI is public
-     * @type {boolean}
-     * @memberof ContractWithAbiDto
      */
     'isPublic': boolean;
     /**
      * Whether the contract is a proxy contract
-     * @type {boolean}
-     * @memberof ContractWithAbiDto
      */
     'isProxy'?: boolean;
     /**
      * The implementation contract address
-     * @type {string}
-     * @memberof ContractWithAbiDto
      */
     'implementation'?: string;
 }

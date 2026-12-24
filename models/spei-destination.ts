@@ -15,30 +15,15 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { SpeiAddress } from './spei-address';
+import type { SpeiAddress } from './spei-address';
 
-/**
- * 
- * @export
- * @interface SpeiDestination
- */
 export interface SpeiDestination {
-    /**
-     * 
-     * @type {string}
-     * @memberof SpeiDestination
-     */
     'type': SpeiDestinationTypeEnum;
-    /**
-     * 
-     * @type {SpeiAddress}
-     * @memberof SpeiDestination
-     */
     'address': SpeiAddress;
 }
 
 export const SpeiDestinationTypeEnum = {
-    Spei: 'SPEI'
+    Spei: 'SPEI',
 } as const;
 
 export type SpeiDestinationTypeEnum = typeof SpeiDestinationTypeEnum[keyof typeof SpeiDestinationTypeEnum];

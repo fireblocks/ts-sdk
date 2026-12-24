@@ -15,24 +15,12 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { ByorkVerdictResponseStatusEnum } from './byork-verdict-response-status-enum';
+import type { ByorkVerdictResponseStatusEnum } from './byork-verdict-response-status-enum';
 
-/**
- * 
- * @export
- * @interface ByorkVerdictResponse
- */
 export interface ByorkVerdictResponse {
-    /**
-     * 
-     * @type {ByorkVerdictResponseStatusEnum}
-     * @memberof ByorkVerdictResponse
-     */
     'status': ByorkVerdictResponseStatusEnum;
     /**
      * Human-readable message
-     * @type {string}
-     * @memberof ByorkVerdictResponse
      */
     'message': string;
 }

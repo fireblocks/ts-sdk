@@ -16,8 +16,6 @@
 
 /**
  * Supported file formats for order requirement file uploads.
- * @export
- * @enum {string}
  */
 
 export const OrderRequirementAllowedFileType = {
@@ -30,7 +28,7 @@ export const OrderRequirementAllowedFileType = {
     Docx: 'DOCX',
     Xls: 'XLS',
     Xlsx: 'XLSX',
-    Csv: 'CSV'
+    Csv: 'CSV',
 } as const;
 
 export type OrderRequirementAllowedFileType = typeof OrderRequirementAllowedFileType[keyof typeof OrderRequirementAllowedFileType];

@@ -14,59 +14,14 @@
 
 
 
-/**
- * 
- * @export
- * @interface CreateVaultAssetResponse
- */
 export interface CreateVaultAssetResponse {
-    /**
-     * 
-     * @type {string}
-     * @memberof CreateVaultAssetResponse
-     */
     'id'?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof CreateVaultAssetResponse
-     */
     'address'?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof CreateVaultAssetResponse
-     */
     'legacyAddress'?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof CreateVaultAssetResponse
-     */
     'enterpriseAddress'?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof CreateVaultAssetResponse
-     */
     'tag'?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof CreateVaultAssetResponse
-     */
     'eosAccountName'?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof CreateVaultAssetResponse
-     */
     'status'?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof CreateVaultAssetResponse
-     */
     'activationTxId'?: string;
 }
 

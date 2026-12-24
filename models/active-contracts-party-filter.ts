@@ -15,18 +15,14 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { ActiveContractsCumulativeFilter } from './active-contracts-cumulative-filter';
+import type { ActiveContractsCumulativeFilter } from './active-contracts-cumulative-filter';
 
 /**
  * The filters that apply to one party.
- * @export
- * @interface ActiveContractsPartyFilter
  */
 export interface ActiveContractsPartyFilter {
     /**
      * Between 1 and 20 filters. A contract is returned when it matches any of them.
-     * @type {Array<ActiveContractsCumulativeFilter>}
-     * @memberof ActiveContractsPartyFilter
      */
     'cumulative': Array<ActiveContractsCumulativeFilter>;
 }

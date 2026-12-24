@@ -15,42 +15,24 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { Players } from './players';
+import type { Players } from './players';
 
-/**
- * 
- * @export
- * @interface MpcKey
- */
 export interface MpcKey {
-    /**
-     * 
-     * @type {string}
-     * @memberof MpcKey
-     */
     'keyId': string;
     /**
      * The user id that owns the key
-     * @type {string}
-     * @memberof MpcKey
      */
     'userId': string;
     /**
      * The algorithm of the key
-     * @type {number}
-     * @memberof MpcKey
      */
     'algorithm': number;
     /**
      * The players that are associated with the key
-     * @type {Array<Players>}
-     * @memberof MpcKey
      */
     'players': Array<Players>;
     /**
      * The last index used on this key
-     * @type {number}
-     * @memberof MpcKey
      */
     'lastPreprocessedIndex'?: number;
 }

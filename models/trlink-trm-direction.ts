@@ -16,13 +16,11 @@
 
 /**
  * Transaction direction for TRM (in = inbound, out = outbound)
- * @export
- * @enum {string}
  */
 
 export const TRLinkTrmDirection = {
     In: 'in',
-    Out: 'out'
+    Out: 'out',
 } as const;
 
 export type TRLinkTrmDirection = typeof TRLinkTrmDirection[keyof typeof TRLinkTrmDirection];

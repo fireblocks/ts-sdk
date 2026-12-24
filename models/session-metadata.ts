@@ -14,35 +14,10 @@
 
 
 
-/**
- * 
- * @export
- * @interface SessionMetadata
- */
 export interface SessionMetadata {
-    /**
-     * 
-     * @type {string}
-     * @memberof SessionMetadata
-     */
     'appUrl': string;
-    /**
-     * 
-     * @type {string}
-     * @memberof SessionMetadata
-     */
     'appName'?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof SessionMetadata
-     */
     'appDescription'?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof SessionMetadata
-     */
     'appIcon'?: string;
 }
 

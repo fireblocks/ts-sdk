@@ -14,22 +14,13 @@
 
 
 
-/**
- * 
- * @export
- * @interface GetBillingInfoResponse
- */
 export interface GetBillingInfoResponse {
     /**
      * Maximum number of activated blockchains allowed for this tenant (0 = not purchased).
-     * @type {number}
-     * @memberof GetBillingInfoResponse
      */
     'activatedBlockchainsLimit': number;
     /**
      * Number of blockchains currently in Activating, Activated, or Deactivating state for this tenant. Filter-independent (ignores list filters/pagination).
-     * @type {number}
-     * @memberof GetBillingInfoResponse
      */
     'activatedBlockchainsUsed': number;
 }

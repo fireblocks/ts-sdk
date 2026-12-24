@@ -15,31 +15,11 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { ExchangeAsset } from './exchange-asset';
+import type { ExchangeAsset } from './exchange-asset';
 
-/**
- * 
- * @export
- * @interface ExchangeTradingAccount
- */
 export interface ExchangeTradingAccount {
-    /**
-     * 
-     * @type {string}
-     * @memberof ExchangeTradingAccount
-     */
     'type'?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof ExchangeTradingAccount
-     */
     'name'?: string;
-    /**
-     * 
-     * @type {Array<ExchangeAsset>}
-     * @memberof ExchangeTradingAccount
-     */
     'assets'?: Array<ExchangeAsset>;
 }
 

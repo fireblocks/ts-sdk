@@ -15,34 +15,14 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { Account } from './account';
+import type { Account } from './account';
 // May contain unused imports in some cases
 // @ts-ignore
-import { DisbursementInstruction } from './disbursement-instruction';
+import type { DisbursementInstruction } from './disbursement-instruction';
 
-/**
- * 
- * @export
- * @interface DisbursementOperationExecutionParamsExecutionParams
- */
 export interface DisbursementOperationExecutionParamsExecutionParams {
-    /**
-     * 
-     * @type {string}
-     * @memberof DisbursementOperationExecutionParamsExecutionParams
-     */
     'amount'?: string;
-    /**
-     * 
-     * @type {Account}
-     * @memberof DisbursementOperationExecutionParamsExecutionParams
-     */
     'paymentAccount'?: Account;
-    /**
-     * 
-     * @type {Array<DisbursementInstruction>}
-     * @memberof DisbursementOperationExecutionParamsExecutionParams
-     */
     'instructionSet'?: Array<DisbursementInstruction>;
 }
 

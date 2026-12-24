@@ -14,22 +14,13 @@
 
 
 
-/**
- * 
- * @export
- * @interface EarnCurator
- */
 export interface EarnCurator {
     /**
      * Curator display name.
-     * @type {string}
-     * @memberof EarnCurator
      */
     'name'?: string;
     /**
      * URL of the curator\'s icon/logo.
-     * @type {string}
-     * @memberof EarnCurator
      */
     'iconUrl'?: string;
 }

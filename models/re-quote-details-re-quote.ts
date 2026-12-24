@@ -15,17 +15,16 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { MarketRequoteRequestDetails } from './market-requote-request-details';
+import type { MarketRequoteRequestDetails } from './market-requote-request-details';
 // May contain unused imports in some cases
 // @ts-ignore
-import { RetryRequoteRequestDetails } from './retry-requote-request-details';
+import type { RetryRequoteRequestDetails } from './retry-requote-request-details';
 // May contain unused imports in some cases
 // @ts-ignore
-import { RetryRequoteTypeEnum } from './retry-requote-type-enum';
+import type { RetryRequoteTypeEnum } from './retry-requote-type-enum';
 
 /**
  * @type ReQuoteDetailsReQuote
- * @export
  */
 export type ReQuoteDetailsReQuote = { type: 'MARKET' } & MarketRequoteRequestDetails | { type: 'RETRY' } & RetryRequoteRequestDetails;
 

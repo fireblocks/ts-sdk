@@ -15,121 +15,58 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { BypassReasonEnum } from './bypass-reason-enum';
+import type { BypassReasonEnum } from './bypass-reason-enum';
 // May contain unused imports in some cases
 // @ts-ignore
-import { ConnectorStatusEnum } from './connector-status-enum';
+import type { ConnectorStatusEnum } from './connector-status-enum';
 // May contain unused imports in some cases
 // @ts-ignore
-import { ConnectorVerdictEnum } from './connector-verdict-enum';
+import type { ConnectorVerdictEnum } from './connector-verdict-enum';
 // May contain unused imports in some cases
 // @ts-ignore
-import { RiskLevelEnum } from './risk-level-enum';
+import type { RiskLevelEnum } from './risk-level-enum';
 // May contain unused imports in some cases
 // @ts-ignore
-import { Rule } from './rule';
+import type { Rule } from './rule';
 // May contain unused imports in some cases
 // @ts-ignore
-import { ScreeningOperationEnum } from './screening-operation-enum';
+import type { ScreeningOperationEnum } from './screening-operation-enum';
 // May contain unused imports in some cases
 // @ts-ignore
-import { ScreeningOutcomeEnum } from './screening-outcome-enum';
+import type { ScreeningOutcomeEnum } from './screening-outcome-enum';
 // May contain unused imports in some cases
 // @ts-ignore
-import { StepResultMetadata } from './step-result-metadata';
+import type { StepResultMetadata } from './step-result-metadata';
 // May contain unused imports in some cases
 // @ts-ignore
-import { TriggerRuleOutcomeEnum } from './trigger-rule-outcome-enum';
+import type { TriggerRuleOutcomeEnum } from './trigger-rule-outcome-enum';
 
 /**
  * The result of one workflow step\'s execution during a screening.  Carries the step\'s outcome next to the two rule evaluations that produced it — which trigger rule decided the connector should run, and which outcome rule read the response — plus the provider\'s own verdict and risk level.  A step that did not screen carries a `bypassReason` instead of a risk level. Only `PASSED_BY_POLICY` means the policy deliberately let it through; every other reason means the check could not be performed, and the step is rejected rather than passed. A bypass is not an approval.
- * @export
- * @interface StepResult
  */
 export interface StepResult {
     /**
      * Identifier of this step within the workflow.
-     * @type {string}
-     * @memberof StepResult
      */
     'stepId': string;
     /**
      * Identifier of the connector that executed this step.
-     * @type {string}
-     * @memberof StepResult
      */
     'connectorId': string;
-    /**
-     * 
-     * @type {ScreeningOperationEnum}
-     * @memberof StepResult
-     */
     'operation': ScreeningOperationEnum;
-    /**
-     * 
-     * @type {TriggerRuleOutcomeEnum}
-     * @memberof StepResult
-     */
     'triggerRuleOutcome': TriggerRuleOutcomeEnum;
-    /**
-     * 
-     * @type {ScreeningOutcomeEnum}
-     * @memberof StepResult
-     */
     'outcomeRuleOutcome': ScreeningOutcomeEnum | null;
-    /**
-     * 
-     * @type {ScreeningOutcomeEnum}
-     * @memberof StepResult
-     */
     'outcome': ScreeningOutcomeEnum | null;
-    /**
-     * 
-     * @type {Rule}
-     * @memberof StepResult
-     */
     'matchedTriggerRule'?: Rule | null;
-    /**
-     * 
-     * @type {Rule}
-     * @memberof StepResult
-     */
     'matchedOutcomeRule'?: Rule | null;
-    /**
-     * 
-     * @type {StepResultMetadata}
-     * @memberof StepResult
-     */
     'metadata'?: StepResultMetadata;
     /**
      * The connector-side screening ticket identifier.
-     * @type {string}
-     * @memberof StepResult
      */
     'ticketId'?: string | null;
-    /**
-     * 
-     * @type {ConnectorVerdictEnum}
-     * @memberof StepResult
-     */
     'verdict'?: ConnectorVerdictEnum | null;
-    /**
-     * 
-     * @type {ConnectorStatusEnum}
-     * @memberof StepResult
-     */
     'connectorStatus'?: ConnectorStatusEnum | null;
-    /**
-     * 
-     * @type {BypassReasonEnum}
-     * @memberof StepResult
-     */
     'bypassReason'?: BypassReasonEnum | null;
-    /**
-     * 
-     * @type {RiskLevelEnum}
-     * @memberof StepResult
-     */
     'risk'?: RiskLevelEnum | null;
 }
 

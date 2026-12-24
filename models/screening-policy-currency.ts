@@ -14,15 +14,10 @@
 
 
 
-/**
- * 
- * @export
- * @enum {string}
- */
 
 export const ScreeningPolicyCurrency = {
     Usd: 'USD',
-    Native: 'NATIVE'
+    Native: 'NATIVE',
 } as const;
 
 export type ScreeningPolicyCurrency = typeof ScreeningPolicyCurrency[keyof typeof ScreeningPolicyCurrency];

@@ -15,45 +15,21 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { ExternalAccountMobileMoneyProvider } from './external-account-mobile-money-provider';
+import type { ExternalAccountMobileMoneyProvider } from './external-account-mobile-money-provider';
 // May contain unused imports in some cases
 // @ts-ignore
-import { ExternalAccountMobileMoneyType } from './external-account-mobile-money-type';
+import type { ExternalAccountMobileMoneyType } from './external-account-mobile-money-type';
 
-/**
- * 
- * @export
- * @interface ExternalAccountMobileMoney
- */
 export interface ExternalAccountMobileMoney {
-    /**
-     * 
-     * @type {ExternalAccountMobileMoneyType}
-     * @memberof ExternalAccountMobileMoney
-     */
     'type': ExternalAccountMobileMoneyType;
     /**
      * Mobile phone number in E.164 format
-     * @type {string}
-     * @memberof ExternalAccountMobileMoney
      */
     'mobilePhoneNumber': string;
-    /**
-     * 
-     * @type {ExternalAccountMobileMoneyProvider}
-     * @memberof ExternalAccountMobileMoney
-     */
     'provider': ExternalAccountMobileMoneyProvider;
-    /**
-     * 
-     * @type {string}
-     * @memberof ExternalAccountMobileMoney
-     */
     'email': string;
     /**
      * URL to redirect the end user back to after they complete the payment on the bank/mobile provider page (e.g., the merchant checkout page)
-     * @type {string}
-     * @memberof ExternalAccountMobileMoney
      */
     'successRedirectUrl'?: string;
 }

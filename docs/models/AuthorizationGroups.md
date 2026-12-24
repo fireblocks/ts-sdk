@@ -8,7 +8,7 @@
 |**users** | **{ [key: string]: string; }** |  | [optional] [default to undefined]|
 
 
-## Enum: { [key: string]: string; }
+## Enum: { [key: string]: AuthorizationGroupsUsersEnum; }
 
 
 * `PendingAuthorization` (value: `'PENDING_AUTHORIZATION'`)

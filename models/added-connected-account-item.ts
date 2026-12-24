@@ -15,36 +15,20 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { ConnectedAccountApprovalStatus } from './connected-account-approval-status';
+import type { ConnectedAccountApprovalStatus } from './connected-account-approval-status';
 
-/**
- * 
- * @export
- * @interface AddedConnectedAccountItem
- */
 export interface AddedConnectedAccountItem {
     /**
      * ID of the created account.
-     * @type {string}
-     * @memberof AddedConnectedAccountItem
      */
     'accountId': string;
     /**
      * Human-readable account name.
-     * @type {string}
-     * @memberof AddedConnectedAccountItem
      */
     'name': string;
-    /**
-     * 
-     * @type {ConnectedAccountApprovalStatus}
-     * @memberof AddedConnectedAccountItem
-     */
     'status': ConnectedAccountApprovalStatus;
     /**
      * Parent account ID — present only for sub-accounts in an NLV2 hierarchy.
-     * @type {string}
-     * @memberof AddedConnectedAccountItem
      */
     'parentAccountId'?: string;
 }

@@ -16,14 +16,12 @@
 
 /**
  * ACCEPT/REJECT - Final or pre-accepted verdict. WAIT - When status is PENDING (transaction awaiting decision). 
- * @export
- * @enum {string}
  */
 
 export const ByorkVerdictEnum = {
     Accept: 'ACCEPT',
     Reject: 'REJECT',
-    Wait: 'WAIT'
+    Wait: 'WAIT',
 } as const;
 
 export type ByorkVerdictEnum = typeof ByorkVerdictEnum[keyof typeof ByorkVerdictEnum];

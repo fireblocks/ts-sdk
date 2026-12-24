@@ -15,30 +15,16 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { QuoteExecutionTypeEnum } from './quote-execution-type-enum';
+import type { QuoteExecutionTypeEnum } from './quote-execution-type-enum';
 
-/**
- * 
- * @export
- * @interface QuoteExecutionTypeDetails
- */
 export interface QuoteExecutionTypeDetails {
-    /**
-     * 
-     * @type {QuoteExecutionTypeEnum}
-     * @memberof QuoteExecutionTypeDetails
-     */
     'type': QuoteExecutionTypeEnum;
     /**
      * Quote ID for quote orders
-     * @type {string}
-     * @memberof QuoteExecutionTypeDetails
      */
     'quoteId': string;
     /**
      * Quote amount for quote orders
-     * @type {string}
-     * @memberof QuoteExecutionTypeDetails
      */
     'quoteAmount': string;
 }

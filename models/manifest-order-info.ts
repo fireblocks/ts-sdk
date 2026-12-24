@@ -15,33 +15,25 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { ExecutionRequestDetailsType } from './execution-request-details-type';
+import type { ExecutionRequestDetailsType } from './execution-request-details-type';
 // May contain unused imports in some cases
 // @ts-ignore
-import { SettlementTypeEnum } from './settlement-type-enum';
+import type { SettlementTypeEnum } from './settlement-type-enum';
 
 /**
  * Defines requirements for the POST /orders endpoint.
- * @export
- * @interface ManifestOrderInfo
  */
 export interface ManifestOrderInfo {
     /**
      * Supported execution types when creating an order.
-     * @type {Array<ExecutionRequestDetailsType>}
-     * @memberof ManifestOrderInfo
      */
     'executionTypes': Array<ExecutionRequestDetailsType>;
     /**
      * Supported settlement types when creating an order. If present - settlement is required. If absent - no need to provide settlement. 
-     * @type {Array<SettlementTypeEnum>}
-     * @memberof ManifestOrderInfo
      */
     'settlementTypes'?: Array<SettlementTypeEnum>;
     /**
      * Information about the source and purpose of the funds being transacted. Used by providers that require additional context for compliance and reporting. Provide this field when the provider manifest indicates it is required. 
-     * @type {boolean}
-     * @memberof ManifestOrderInfo
      */
     'requiresReasonForPayment'?: boolean;
 }

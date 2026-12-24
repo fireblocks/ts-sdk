@@ -15,51 +15,28 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { NotificationStatus } from './notification-status';
+import type { NotificationStatus } from './notification-status';
 // May contain unused imports in some cases
 // @ts-ignore
-import { WebhookEvent } from './webhook-event';
+import type { WebhookEvent } from './webhook-event';
 
-/**
- * 
- * @export
- * @interface Notification
- */
 export interface Notification {
     /**
      * The id of the Notification
-     * @type {string}
-     * @memberof Notification
      */
     'id': string;
     /**
      * The creation date of the notification in milliseconds
-     * @type {number}
-     * @memberof Notification
      */
     'createdAt': number;
     /**
      * The date when the notification was updated in milliseconds
-     * @type {number}
-     * @memberof Notification
      */
     'updatedAt': number;
-    /**
-     * 
-     * @type {NotificationStatus}
-     * @memberof Notification
-     */
     'status': NotificationStatus;
-    /**
-     * 
-     * @type {WebhookEvent}
-     * @memberof Notification
-     */
     'eventType': WebhookEvent;
     /**
      * The resource id of the event which the Notification is listen to
-     * @type {string}
-     * @memberof Notification
      */
     'resourceId'?: string | null;
 }

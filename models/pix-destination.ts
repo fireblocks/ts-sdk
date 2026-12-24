@@ -15,30 +15,15 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { PixAddress } from './pix-address';
+import type { PixAddress } from './pix-address';
 
-/**
- * 
- * @export
- * @interface PixDestination
- */
 export interface PixDestination {
-    /**
-     * 
-     * @type {string}
-     * @memberof PixDestination
-     */
     'type': PixDestinationTypeEnum;
-    /**
-     * 
-     * @type {PixAddress}
-     * @memberof PixDestination
-     */
     'address': PixAddress;
 }
 
 export const PixDestinationTypeEnum = {
-    Pix: 'PIX'
+    Pix: 'PIX',
 } as const;
 
 export type PixDestinationTypeEnum = typeof PixDestinationTypeEnum[keyof typeof PixDestinationTypeEnum];

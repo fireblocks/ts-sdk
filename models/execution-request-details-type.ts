@@ -16,14 +16,12 @@
 
 /**
  * Execution type supported by the provider
- * @export
- * @enum {string}
  */
 
 export const ExecutionRequestDetailsType = {
     Quote: 'QUOTE',
     Market: 'MARKET',
-    Limit: 'LIMIT'
+    Limit: 'LIMIT',
 } as const;
 
 export type ExecutionRequestDetailsType = typeof ExecutionRequestDetailsType[keyof typeof ExecutionRequestDetailsType];

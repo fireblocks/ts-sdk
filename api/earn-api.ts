@@ -22,29 +22,28 @@ import { convertToFireblocksResponse } from "../response/fireblocksResponse";
 import { URL, URLSearchParams } from 'url';
 // Some imports not used depending on template conditions
 // @ts-ignore
-import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction } from '../common';
+import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction, replaceWithSerializableTypeIfNeeded } from '../common';
 import { assertParamExistsAndNotEmpty } from '../utils/validation_utils';
 // @ts-ignore
-import { BASE_PATH, COLLECTION_FORMATS, RequestArgs, BaseAPI, RequiredError, operationServerMap } from '../base';
+import { BASE_PATH, COLLECTION_FORMATS, type RequestArgs, BaseAPI, RequiredError, operationServerMap } from '../base';
 // @ts-ignore
-import { CreateEarnActionRequest } from '../models';
+import type { CreateEarnActionRequest } from '../models';
 // @ts-ignore
-import { CreateEarnActionResponse } from '../models';
+import type { CreateEarnActionResponse } from '../models';
 // @ts-ignore
-import { ErrorSchema } from '../models';
+import type { ErrorSchema } from '../models';
 // @ts-ignore
-import { GetActionResponse } from '../models';
+import type { GetActionResponse } from '../models';
 // @ts-ignore
-import { GetActionsResponse } from '../models';
+import type { GetActionsResponse } from '../models';
 // @ts-ignore
-import { GetOpportunitiesResponse } from '../models';
+import type { GetOpportunitiesResponse } from '../models';
 // @ts-ignore
-import { GetPositionsResponse } from '../models';
+import type { GetPositionsResponse } from '../models';
 // @ts-ignore
-import { GetProvidersResponse } from '../models';
+import type { GetProvidersResponse } from '../models';
 /**
  * EarnApi - axios parameter creator
- * @export
  */
 export const EarnApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
@@ -72,12 +71,11 @@ export const EarnApiAxiosParamCreator = function (configuration?: Configuration)
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -113,14 +111,12 @@ export const EarnApiAxiosParamCreator = function (configuration?: Configuration)
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -141,7 +137,7 @@ export const EarnApiAxiosParamCreator = function (configuration?: Configuration)
         getEarnAction: async (id: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             assertParamExistsAndNotEmpty('getEarnAction', 'id', id)
             const localVarPath = `/earn/actions/{id}`
-                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+                .replace('{id}', encodeURIComponent(String(id)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -157,8 +153,8 @@ export const EarnApiAxiosParamCreator = function (configuration?: Configuration)
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -211,8 +207,8 @@ export const EarnApiAxiosParamCreator = function (configuration?: Configuration)
                 localVarQueryParameter['order'] = order;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -265,8 +261,8 @@ export const EarnApiAxiosParamCreator = function (configuration?: Configuration)
                 localVarQueryParameter['order'] = order;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -329,8 +325,8 @@ export const EarnApiAxiosParamCreator = function (configuration?: Configuration)
                 localVarQueryParameter['order'] = order;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -383,8 +379,8 @@ export const EarnApiAxiosParamCreator = function (configuration?: Configuration)
                 localVarQueryParameter['order'] = order;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -399,7 +395,6 @@ export const EarnApiAxiosParamCreator = function (configuration?: Configuration)
 
 /**
  * EarnApi - functional programming interface
- * @export
  */
 export const EarnApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = EarnApiAxiosParamCreator(configuration)
@@ -515,7 +510,6 @@ export const EarnApiFp = function(configuration?: Configuration) {
 
 /**
  * EarnApi - factory interface
- * @export
  */
 export const EarnApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = EarnApiFp(configuration)
@@ -595,212 +589,142 @@ export const EarnApiFactory = function (configuration?: Configuration, basePath?
 
 /**
  * Request parameters for approveTermsOfService operation in EarnApi.
- * @export
- * @interface EarnApiApproveTermsOfServiceRequest
  */
 export interface EarnApiApproveTermsOfServiceRequest {
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof EarnApiApproveTermsOfService
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for createEarnAction operation in EarnApi.
- * @export
- * @interface EarnApiCreateEarnActionRequest
  */
 export interface EarnApiCreateEarnActionRequest {
-    /**
-     * 
-     * @type {CreateEarnActionRequest}
-     * @memberof EarnApiCreateEarnAction
-     */
     readonly createEarnActionRequest: CreateEarnActionRequest
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof EarnApiCreateEarnAction
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for getEarnAction operation in EarnApi.
- * @export
- * @interface EarnApiGetEarnActionRequest
  */
 export interface EarnApiGetEarnActionRequest {
     /**
      * Action sequence id (UUID).
-     * @type {string}
-     * @memberof EarnApiGetEarnAction
      */
     readonly id: string
 }
 
 /**
  * Request parameters for getEarnActions operation in EarnApi.
- * @export
- * @interface EarnApiGetEarnActionsRequest
  */
 export interface EarnApiGetEarnActionsRequest {
     /**
      * Cursor for the next or previous page of results.
-     * @type {string}
-     * @memberof EarnApiGetEarnActions
      */
     readonly pageCursor?: string
 
     /**
      * Number of items per page (default 100, max 100).
-     * @type {number}
-     * @memberof EarnApiGetEarnActions
      */
     readonly pageSize?: number
 
     /**
      * Field to sort results by.
-     * @type {'createdAt' | 'updatedAt'}
-     * @memberof EarnApiGetEarnActions
      */
     readonly sortBy?: GetEarnActionsSortByEnum
 
     /**
      * Sort order (ASC or DESC).
-     * @type {'ASC' | 'DESC'}
-     * @memberof EarnApiGetEarnActions
      */
     readonly order?: GetEarnActionsOrderEnum
 }
 
 /**
  * Request parameters for getEarnOpportunities operation in EarnApi.
- * @export
- * @interface EarnApiGetEarnOpportunitiesRequest
  */
 export interface EarnApiGetEarnOpportunitiesRequest {
     /**
      * Cursor for the next or previous page of results.
-     * @type {string}
-     * @memberof EarnApiGetEarnOpportunities
      */
     readonly pageCursor?: string
 
     /**
      * Number of items per page.
-     * @type {number}
-     * @memberof EarnApiGetEarnOpportunities
      */
     readonly pageSize?: number
 
     /**
      * Field to sort results by.
-     * @type {string}
-     * @memberof EarnApiGetEarnOpportunities
      */
     readonly sortBy?: string
 
     /**
      * Sort order (ASC or DESC).
-     * @type {'ASC' | 'DESC'}
-     * @memberof EarnApiGetEarnOpportunities
      */
     readonly order?: GetEarnOpportunitiesOrderEnum
 }
 
 /**
  * Request parameters for getEarnPositions operation in EarnApi.
- * @export
- * @interface EarnApiGetEarnPositionsRequest
  */
 export interface EarnApiGetEarnPositionsRequest {
-    /**
-     * 
-     * @type {number}
-     * @memberof EarnApiGetEarnPositions
-     */
     readonly chainId?: number
 
-    /**
-     * 
-     * @type {'MORPHO' | 'AAVE'}
-     * @memberof EarnApiGetEarnPositions
-     */
     readonly providerId?: GetEarnPositionsProviderIdEnum
 
     /**
      * Cursor for the next or previous page of results.
-     * @type {string}
-     * @memberof EarnApiGetEarnPositions
      */
     readonly pageCursor?: string
 
     /**
      * Number of items per page.
-     * @type {number}
-     * @memberof EarnApiGetEarnPositions
      */
     readonly pageSize?: number
 
     /**
      * Field to sort results by.
-     * @type {string}
-     * @memberof EarnApiGetEarnPositions
      */
     readonly sortBy?: string
 
     /**
      * Sort order (ASC or DESC).
-     * @type {'ASC' | 'DESC'}
-     * @memberof EarnApiGetEarnPositions
      */
     readonly order?: GetEarnPositionsOrderEnum
 }
 
 /**
  * Request parameters for getEarnProviders operation in EarnApi.
- * @export
- * @interface EarnApiGetEarnProvidersRequest
  */
 export interface EarnApiGetEarnProvidersRequest {
     /**
      * Cursor for the next or previous page of results.
-     * @type {string}
-     * @memberof EarnApiGetEarnProviders
      */
     readonly pageCursor?: string
 
     /**
      * Number of items per page.
-     * @type {number}
-     * @memberof EarnApiGetEarnProviders
      */
     readonly pageSize?: number
 
     /**
      * Field to sort results by.
-     * @type {string}
-     * @memberof EarnApiGetEarnProviders
      */
     readonly sortBy?: string
 
     /**
      * Sort order (ASC or DESC).
-     * @type {'ASC' | 'DESC'}
-     * @memberof EarnApiGetEarnProviders
      */
     readonly order?: GetEarnProvidersOrderEnum
 }
 
 /**
  * EarnApi - object-oriented interface
- * @export
- * @class EarnApi
- * @extends {BaseAPI}
  */
 export class EarnApi extends BaseAPI {
     /**
@@ -809,7 +733,6 @@ export class EarnApi extends BaseAPI {
      * @param {EarnApiApproveTermsOfServiceRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof EarnApi
      */
     public approveTermsOfService(requestParameters: EarnApiApproveTermsOfServiceRequest = {}) {
         return EarnApiFp(this.configuration).approveTermsOfService(requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -821,7 +744,6 @@ export class EarnApi extends BaseAPI {
      * @param {EarnApiCreateEarnActionRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof EarnApi
      */
     public createEarnAction(requestParameters: EarnApiCreateEarnActionRequest) {
         return EarnApiFp(this.configuration).createEarnAction(requestParameters.createEarnActionRequest, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -833,7 +755,6 @@ export class EarnApi extends BaseAPI {
      * @param {EarnApiGetEarnActionRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof EarnApi
      */
     public getEarnAction(requestParameters: EarnApiGetEarnActionRequest) {
         return EarnApiFp(this.configuration).getEarnAction(requestParameters.id).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -845,7 +766,6 @@ export class EarnApi extends BaseAPI {
      * @param {EarnApiGetEarnActionsRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof EarnApi
      */
     public getEarnActions(requestParameters: EarnApiGetEarnActionsRequest = {}) {
         return EarnApiFp(this.configuration).getEarnActions(requestParameters.pageCursor, requestParameters.pageSize, requestParameters.sortBy, requestParameters.order).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -857,7 +777,6 @@ export class EarnApi extends BaseAPI {
      * @param {EarnApiGetEarnOpportunitiesRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof EarnApi
      */
     public getEarnOpportunities(requestParameters: EarnApiGetEarnOpportunitiesRequest = {}) {
         return EarnApiFp(this.configuration).getEarnOpportunities(requestParameters.pageCursor, requestParameters.pageSize, requestParameters.sortBy, requestParameters.order).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -869,7 +788,6 @@ export class EarnApi extends BaseAPI {
      * @param {EarnApiGetEarnPositionsRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof EarnApi
      */
     public getEarnPositions(requestParameters: EarnApiGetEarnPositionsRequest = {}) {
         return EarnApiFp(this.configuration).getEarnPositions(requestParameters.chainId, requestParameters.providerId, requestParameters.pageCursor, requestParameters.pageSize, requestParameters.sortBy, requestParameters.order).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -881,58 +799,39 @@ export class EarnApi extends BaseAPI {
      * @param {EarnApiGetEarnProvidersRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof EarnApi
      */
     public getEarnProviders(requestParameters: EarnApiGetEarnProvidersRequest = {}) {
         return EarnApiFp(this.configuration).getEarnProviders(requestParameters.pageCursor, requestParameters.pageSize, requestParameters.sortBy, requestParameters.order).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
     }
 }
 
-/**
- * @export
- */
 export const GetEarnActionsSortByEnum = {
     CreatedAt: 'createdAt',
-    UpdatedAt: 'updatedAt'
+    UpdatedAt: 'updatedAt',
 } as const;
 export type GetEarnActionsSortByEnum = typeof GetEarnActionsSortByEnum[keyof typeof GetEarnActionsSortByEnum];
-/**
- * @export
- */
 export const GetEarnActionsOrderEnum = {
     Asc: 'ASC',
-    Desc: 'DESC'
+    Desc: 'DESC',
 } as const;
 export type GetEarnActionsOrderEnum = typeof GetEarnActionsOrderEnum[keyof typeof GetEarnActionsOrderEnum];
-/**
- * @export
- */
 export const GetEarnOpportunitiesOrderEnum = {
     Asc: 'ASC',
-    Desc: 'DESC'
+    Desc: 'DESC',
 } as const;
 export type GetEarnOpportunitiesOrderEnum = typeof GetEarnOpportunitiesOrderEnum[keyof typeof GetEarnOpportunitiesOrderEnum];
-/**
- * @export
- */
 export const GetEarnPositionsProviderIdEnum = {
     Morpho: 'MORPHO',
-    Aave: 'AAVE'
+    Aave: 'AAVE',
 } as const;
 export type GetEarnPositionsProviderIdEnum = typeof GetEarnPositionsProviderIdEnum[keyof typeof GetEarnPositionsProviderIdEnum];
-/**
- * @export
- */
 export const GetEarnPositionsOrderEnum = {
     Asc: 'ASC',
-    Desc: 'DESC'
+    Desc: 'DESC',
 } as const;
 export type GetEarnPositionsOrderEnum = typeof GetEarnPositionsOrderEnum[keyof typeof GetEarnPositionsOrderEnum];
-/**
- * @export
- */
 export const GetEarnProvidersOrderEnum = {
     Asc: 'ASC',
-    Desc: 'DESC'
+    Desc: 'DESC',
 } as const;
 export type GetEarnProvidersOrderEnum = typeof GetEarnProvidersOrderEnum[keyof typeof GetEarnProvidersOrderEnum];

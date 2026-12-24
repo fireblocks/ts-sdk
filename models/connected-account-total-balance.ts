@@ -14,28 +14,17 @@
 
 
 
-/**
- * 
- * @export
- * @interface ConnectedAccountTotalBalance
- */
 export interface ConnectedAccountTotalBalance {
     /**
      * The denominated currency value of the account.
-     * @type {string}
-     * @memberof ConnectedAccountTotalBalance
      */
     'amount': string;
     /**
      * The asset ID of the total balance.
-     * @type {string}
-     * @memberof ConnectedAccountTotalBalance
      */
     'denominatedAssetId': string;
     /**
      * Indicates whether the total amount represents the complete balance of all assets in the account. When true, all asset balances have been successfully converted to the denominated currency. When false, some assets could not be included in the total due to missing exchange rates or non-convertible assets.
-     * @type {boolean}
-     * @memberof ConnectedAccountTotalBalance
      */
     'hasFullAssetCoverage': boolean;
 }

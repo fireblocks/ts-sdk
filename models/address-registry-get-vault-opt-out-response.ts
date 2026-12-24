@@ -16,14 +16,10 @@
 
 /**
  * Whether the given vault account is excluded from the address registry for your workspace.
- * @export
- * @interface AddressRegistryGetVaultOptOutResponse
  */
 export interface AddressRegistryGetVaultOptOutResponse {
     /**
      * `true` if this vault account is excluded from the address registry; `false` if it is not excluded. 
-     * @type {boolean}
-     * @memberof AddressRegistryGetVaultOptOutResponse
      */
     'optedOut': boolean;
 }

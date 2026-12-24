@@ -14,22 +14,15 @@
 
 
 
-/**
- * 
- * @export
- * @interface RateOfferType
- */
 export interface RateOfferType {
     /**
      * The type of offer — RATE for indicative pricing.
-     * @type {string}
-     * @memberof RateOfferType
      */
     'offerType': RateOfferTypeOfferTypeEnum;
 }
 
 export const RateOfferTypeOfferTypeEnum = {
-    Rate: 'RATE'
+    Rate: 'RATE',
 } as const;
 
 export type RateOfferTypeOfferTypeEnum = typeof RateOfferTypeOfferTypeEnum[keyof typeof RateOfferTypeOfferTypeEnum];

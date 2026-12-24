@@ -14,16 +14,9 @@
 
 
 
-/**
- * 
- * @export
- * @interface RescreenTransactionRequest
- */
 export interface RescreenTransactionRequest {
     /**
      * When true, clears the existing travel rule message on the transaction before rescreening.
-     * @type {boolean}
-     * @memberof RescreenTransactionRequest
      */
     'resetTravelRuleMessage'?: boolean;
 }

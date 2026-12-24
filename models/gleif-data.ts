@@ -15,54 +15,38 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { GleifOtherLegalEntityName } from './gleif-other-legal-entity-name';
+import type { GleifOtherLegalEntityName } from './gleif-other-legal-entity-name';
 
 /**
  * GLEIF (Global Legal Entity Identifier Foundation) data for a legal entity
- * @export
- * @interface GleifData
  */
 export interface GleifData {
     /**
      * Legal Entity Identifier (LEI) code
-     * @type {string}
-     * @memberof GleifData
      */
     'lei': string;
     /**
      * Official legal name of the entity
-     * @type {string}
-     * @memberof GleifData
      */
     'legalName': string;
     /**
      * Country code of the legal address (ISO 3166-1 alpha-2)
-     * @type {string}
-     * @memberof GleifData
      */
     'legalAddressCountry': string;
     /**
      * Two-letter ISO 639-1 language code
-     * @type {string}
-     * @memberof GleifData
      */
     'legalNameLanguage'?: string;
     /**
      * Alternative names for the entity
-     * @type {Array<GleifOtherLegalEntityName>}
-     * @memberof GleifData
      */
     'otherNames'?: Array<GleifOtherLegalEntityName>;
     /**
      * Region or state of the legal address
-     * @type {string}
-     * @memberof GleifData
      */
     'legalAddressRegion'?: string;
     /**
      * Date when the LEI registration must be renewed
-     * @type {string}
-     * @memberof GleifData
      */
     'nextRenewalDate'?: string;
 }

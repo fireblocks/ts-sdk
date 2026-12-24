@@ -14,11 +14,6 @@
 
 
 
-/**
- * 
- * @export
- * @enum {string}
- */
 
 export const NetworkConnectionStatus = {
     WaitingForApproval: 'WAITING_FOR_APPROVAL',
@@ -29,7 +24,7 @@ export const NetworkConnectionStatus = {
     Rejected: 'REJECTED',
     RejectedByPeer: 'REJECTED_BY_PEER',
     Removed: 'REMOVED',
-    RemovedByPeer: 'REMOVED_BY_PEER'
+    RemovedByPeer: 'REMOVED_BY_PEER',
 } as const;
 
 export type NetworkConnectionStatus = typeof NetworkConnectionStatus[keyof typeof NetworkConnectionStatus];

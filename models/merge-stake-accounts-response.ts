@@ -14,16 +14,9 @@
 
 
 
-/**
- * 
- * @export
- * @interface MergeStakeAccountsResponse
- */
 export interface MergeStakeAccountsResponse {
     /**
      * The unique identifier of the merge position (the id of the destination position)
-     * @type {string}
-     * @memberof MergeStakeAccountsResponse
      */
     'id': string;
 }

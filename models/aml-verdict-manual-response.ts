@@ -14,23 +14,8 @@
 
 
 
-/**
- * 
- * @export
- * @interface AmlVerdictManualResponse
- */
 export interface AmlVerdictManualResponse {
-    /**
-     * 
-     * @type {boolean}
-     * @memberof AmlVerdictManualResponse
-     */
     'success': boolean;
-    /**
-     * 
-     * @type {string}
-     * @memberof AmlVerdictManualResponse
-     */
     'message': string;
 }
 

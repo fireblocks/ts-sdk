@@ -14,29 +14,9 @@
 
 
 
-/**
- * 
- * @export
- * @interface DropTransactionRequest
- */
 export interface DropTransactionRequest {
-    /**
-     * 
-     * @type {string}
-     * @memberof DropTransactionRequest
-     */
     'txId'?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof DropTransactionRequest
-     */
     'feeLevel'?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof DropTransactionRequest
-     */
     'gasPrice'?: string;
 }
 

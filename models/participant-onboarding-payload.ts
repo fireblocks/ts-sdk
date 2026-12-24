@@ -16,44 +16,30 @@
 
 /**
  * Optional, and so is every field in it: omit `payload` entirely to onboard with DTCC\'s published parties for the blockchain and the default expiry.
- * @export
- * @interface ParticipantOnboardingPayload
  */
 export interface ParticipantOnboardingPayload {
     /**
      * When the onboarding request expires if it has not been answered. RFC 3339.
-     * @type {string}
-     * @memberof ParticipantOnboardingPayload
      */
     'expiresAt'?: string;
     /**
      * DTCC infra operator party id. Optional — overrides the service\'s default for the blockchain.
-     * @type {string}
-     * @memberof ParticipantOnboardingPayload
      */
     'operator'?: string;
     /**
      * DTCC compliance party id. Optional — overrides the service\'s default for the blockchain.
-     * @type {string}
-     * @memberof ParticipantOnboardingPayload
      */
     'compliance'?: string;
     /**
      * DTCC registrar party id — co-signs the accept. Optional — overrides the service\'s default for the blockchain.
-     * @type {string}
-     * @memberof ParticipantOnboardingPayload
      */
     'registrar'?: string;
     /**
      * DTCC client onboarder party id — co-signs the accept. Optional — overrides the service\'s default for the blockchain.
-     * @type {string}
-     * @memberof ParticipantOnboardingPayload
      */
     'clientOnboarder'?: string;
     /**
      * DTCC upgrader party id — the Model Upgrade Tool authority. Optional — overrides the service\'s default for the blockchain.
-     * @type {string}
-     * @memberof ParticipantOnboardingPayload
      */
     'upgrader'?: string;
 }

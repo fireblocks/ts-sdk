@@ -14,23 +14,8 @@
 
 
 
-/**
- * 
- * @export
- * @interface ConversionOperationFailure
- */
 export interface ConversionOperationFailure {
-    /**
-     * 
-     * @type {string}
-     * @memberof ConversionOperationFailure
-     */
     'reason': ConversionOperationFailureReasonEnum;
-    /**
-     * 
-     * @type {{ [key: string]: any; }}
-     * @memberof ConversionOperationFailure
-     */
     'data'?: { [key: string]: any; };
 }
 
@@ -38,7 +23,7 @@ export const ConversionOperationFailureReasonEnum = {
     InvalidAmount: 'INVALID_AMOUNT',
     SlippageExceeded: 'SLIPPAGE_EXCEEDED',
     AmountTooSmall: 'AMOUNT_TOO_SMALL',
-    InsufficientFunds: 'INSUFFICIENT_FUNDS'
+    InsufficientFunds: 'INSUFFICIENT_FUNDS',
 } as const;
 
 export type ConversionOperationFailureReasonEnum = typeof ConversionOperationFailureReasonEnum[keyof typeof ConversionOperationFailureReasonEnum];

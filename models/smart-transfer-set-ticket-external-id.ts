@@ -14,16 +14,9 @@
 
 
 
-/**
- * 
- * @export
- * @interface SmartTransferSetTicketExternalId
- */
 export interface SmartTransferSetTicketExternalId {
     /**
      * Each workspace can set their own external id they want to refer to this Ticket
-     * @type {string}
-     * @memberof SmartTransferSetTicketExternalId
      */
     'externalRefId': string;
 }

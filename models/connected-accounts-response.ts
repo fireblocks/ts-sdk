@@ -15,30 +15,19 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { ConnectedAccount } from './connected-account';
+import type { ConnectedAccount } from './connected-account';
 
-/**
- * 
- * @export
- * @interface ConnectedAccountsResponse
- */
 export interface ConnectedAccountsResponse {
     /**
      * List of connected accounts matching the query.
-     * @type {Array<ConnectedAccount>}
-     * @memberof ConnectedAccountsResponse
      */
     'data': Array<ConnectedAccount>;
     /**
      * Total number of accounts by query.
-     * @type {number}
-     * @memberof ConnectedAccountsResponse
      */
     'total'?: number;
     /**
      * A cursor for the next page of results, if available.
-     * @type {string}
-     * @memberof ConnectedAccountsResponse
      */
     'next'?: string;
 }

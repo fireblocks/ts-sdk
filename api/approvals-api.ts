@@ -22,29 +22,28 @@ import { convertToFireblocksResponse } from "../response/fireblocksResponse";
 import { URL, URLSearchParams } from 'url';
 // Some imports not used depending on template conditions
 // @ts-ignore
-import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction } from '../common';
+import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction, replaceWithSerializableTypeIfNeeded } from '../common';
 import { assertParamExistsAndNotEmpty } from '../utils/validation_utils';
 // @ts-ignore
-import { BASE_PATH, COLLECTION_FORMATS, RequestArgs, BaseAPI, RequiredError, operationServerMap } from '../base';
+import { BASE_PATH, COLLECTION_FORMATS, type RequestArgs, BaseAPI, RequiredError, operationServerMap } from '../base';
 // @ts-ignore
-import { ApprovalRequestItem } from '../models';
+import type { ApprovalRequestItem } from '../models';
 // @ts-ignore
-import { ApproveApprovalRequest } from '../models';
+import type { ApproveApprovalRequest } from '../models';
 // @ts-ignore
-import { DeleteApprovalApiKeyResponse } from '../models';
+import type { DeleteApprovalApiKeyResponse } from '../models';
 // @ts-ignore
-import { ErrorSchema } from '../models';
+import type { ErrorSchema } from '../models';
 // @ts-ignore
-import { ListApprovalApiKeysResponse } from '../models';
+import type { ListApprovalApiKeysResponse } from '../models';
 // @ts-ignore
-import { ListApprovalsResponse } from '../models';
+import type { ListApprovalsResponse } from '../models';
 // @ts-ignore
-import { RegisterApprovalApiKeyRequest } from '../models';
+import type { RegisterApprovalApiKeyRequest } from '../models';
 // @ts-ignore
-import { RegisterApprovalApiKeyResponse } from '../models';
+import type { RegisterApprovalApiKeyResponse } from '../models';
 /**
  * ApprovalsApi - axios parameter creator
- * @export
  */
 export const ApprovalsApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
@@ -61,7 +60,7 @@ export const ApprovalsApiAxiosParamCreator = function (configuration?: Configura
             assertParamExists('approveApproval', 'approveApprovalRequest', approveApprovalRequest)
             assertParamExistsAndNotEmpty('approveApproval', 'requestId', requestId)
             const localVarPath = `/approvals/{requestId}/approve`
-                .replace(`{${"requestId"}}`, encodeURIComponent(String(requestId)));
+                .replace('{requestId}', encodeURIComponent(String(requestId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -77,14 +76,12 @@ export const ApprovalsApiAxiosParamCreator = function (configuration?: Configura
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -108,7 +105,7 @@ export const ApprovalsApiAxiosParamCreator = function (configuration?: Configura
             assertParamExists('createApprovalKey', 'registerApprovalApiKeyRequest', registerApprovalApiKeyRequest)
             assertParamExistsAndNotEmpty('createApprovalKey', 'userId', userId)
             const localVarPath = `/management/api_users/{userId}/approval_keys`
-                .replace(`{${"userId"}}`, encodeURIComponent(String(userId)));
+                .replace('{userId}', encodeURIComponent(String(userId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -124,14 +121,12 @@ export const ApprovalsApiAxiosParamCreator = function (configuration?: Configura
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -155,8 +150,8 @@ export const ApprovalsApiAxiosParamCreator = function (configuration?: Configura
             assertParamExistsAndNotEmpty('deleteApprovalKey', 'userId', userId)
             assertParamExistsAndNotEmpty('deleteApprovalKey', 'keyId', keyId)
             const localVarPath = `/management/api_users/{userId}/approval_keys/{keyId}`
-                .replace(`{${"userId"}}`, encodeURIComponent(String(userId)))
-                .replace(`{${"keyId"}}`, encodeURIComponent(String(keyId)));
+                .replace('{userId}', encodeURIComponent(String(userId)))
+                .replace('{keyId}', encodeURIComponent(String(keyId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -172,12 +167,11 @@ export const ApprovalsApiAxiosParamCreator = function (configuration?: Configura
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -199,7 +193,7 @@ export const ApprovalsApiAxiosParamCreator = function (configuration?: Configura
         getApprovalById: async (requestId: string, userId?: string, quorumStatusMode?: GetApprovalByIdQuorumStatusModeEnum, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             assertParamExistsAndNotEmpty('getApprovalById', 'requestId', requestId)
             const localVarPath = `/approvals/{requestId}`
-                .replace(`{${"requestId"}}`, encodeURIComponent(String(requestId)));
+                .replace('{requestId}', encodeURIComponent(String(requestId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -223,8 +217,8 @@ export const ApprovalsApiAxiosParamCreator = function (configuration?: Configura
                 localVarQueryParameter['quorumStatusMode'] = quorumStatusMode;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -246,7 +240,7 @@ export const ApprovalsApiAxiosParamCreator = function (configuration?: Configura
         getApprovalKeys: async (userId: string, pageSize?: number, pageCursor?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             assertParamExistsAndNotEmpty('getApprovalKeys', 'userId', userId)
             const localVarPath = `/management/api_users/{userId}/approval_keys`
-                .replace(`{${"userId"}}`, encodeURIComponent(String(userId)));
+                .replace('{userId}', encodeURIComponent(String(userId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -270,8 +264,8 @@ export const ApprovalsApiAxiosParamCreator = function (configuration?: Configura
                 localVarQueryParameter['pageCursor'] = pageCursor;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -334,8 +328,8 @@ export const ApprovalsApiAxiosParamCreator = function (configuration?: Configura
                 localVarQueryParameter['pageCursor'] = pageCursor;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -356,7 +350,7 @@ export const ApprovalsApiAxiosParamCreator = function (configuration?: Configura
         rejectApproval: async (requestId: string, idempotencyKey?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             assertParamExistsAndNotEmpty('rejectApproval', 'requestId', requestId)
             const localVarPath = `/approvals/{requestId}/reject`
-                .replace(`{${"requestId"}}`, encodeURIComponent(String(requestId)));
+                .replace('{requestId}', encodeURIComponent(String(requestId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -372,12 +366,11 @@ export const ApprovalsApiAxiosParamCreator = function (configuration?: Configura
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -392,7 +385,6 @@ export const ApprovalsApiAxiosParamCreator = function (configuration?: Configura
 
 /**
  * ApprovalsApi - functional programming interface
- * @export
  */
 export const ApprovalsApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = ApprovalsApiAxiosParamCreator(configuration)
@@ -509,7 +501,6 @@ export const ApprovalsApiFp = function(configuration?: Configuration) {
 
 /**
  * ApprovalsApi - factory interface
- * @export
  */
 export const ApprovalsApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = ApprovalsApiFp(configuration)
@@ -589,219 +580,150 @@ export const ApprovalsApiFactory = function (configuration?: Configuration, base
 
 /**
  * Request parameters for approveApproval operation in ApprovalsApi.
- * @export
- * @interface ApprovalsApiApproveApprovalRequest
  */
 export interface ApprovalsApiApproveApprovalRequest {
-    /**
-     * 
-     * @type {ApproveApprovalRequest}
-     * @memberof ApprovalsApiApproveApproval
-     */
     readonly approveApprovalRequest: ApproveApprovalRequest
 
     /**
      * The approval request ID.
-     * @type {string}
-     * @memberof ApprovalsApiApproveApproval
      */
     readonly requestId: string
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof ApprovalsApiApproveApproval
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for createApprovalKey operation in ApprovalsApi.
- * @export
- * @interface ApprovalsApiCreateApprovalKeyRequest
  */
 export interface ApprovalsApiCreateApprovalKeyRequest {
-    /**
-     * 
-     * @type {RegisterApprovalApiKeyRequest}
-     * @memberof ApprovalsApiCreateApprovalKey
-     */
     readonly registerApprovalApiKeyRequest: RegisterApprovalApiKeyRequest
 
     /**
      * The ID of the API user to register the approval key for.
-     * @type {string}
-     * @memberof ApprovalsApiCreateApprovalKey
      */
     readonly userId: string
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof ApprovalsApiCreateApprovalKey
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for deleteApprovalKey operation in ApprovalsApi.
- * @export
- * @interface ApprovalsApiDeleteApprovalKeyRequest
  */
 export interface ApprovalsApiDeleteApprovalKeyRequest {
     /**
      * The ID of the API user whose approval key to delete.
-     * @type {string}
-     * @memberof ApprovalsApiDeleteApprovalKey
      */
     readonly userId: string
 
     /**
      * The ID of the approval key to delete.
-     * @type {string}
-     * @memberof ApprovalsApiDeleteApprovalKey
      */
     readonly keyId: string
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof ApprovalsApiDeleteApprovalKey
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for getApprovalById operation in ApprovalsApi.
- * @export
- * @interface ApprovalsApiGetApprovalByIdRequest
  */
 export interface ApprovalsApiGetApprovalByIdRequest {
     /**
      * The approval request ID.
-     * @type {string}
-     * @memberof ApprovalsApiGetApprovalById
      */
     readonly requestId: string
 
     /**
      * Report &#x60;userStatus&#x60; for this user instead of the authenticated user. This selects whose approval state is returned; it does not change which requests can be fetched. Requires an Admin, Non-Signing Admin, Security Admin or Security Auditor role; other roles are rejected with 403.
-     * @type {string}
-     * @memberof ApprovalsApiGetApprovalById
      */
     readonly userId?: string
 
     /**
      * How much quorum detail to include in &#x60;quorumStatus&#x60;. &#x60;NONE&#x60; (the default) returns it as &#x60;null&#x60;. &#x60;SUMMARY&#x60; returns the approval thresholds, current counts and status. &#x60;FULL&#x60; adds &#x60;users&#x60; and the per-group &#x60;members&#x60; indexes identifying who may approve and who already has. Any other value is rejected with 400; the parameter is case-sensitive.
-     * @type {'NONE' | 'SUMMARY' | 'FULL'}
-     * @memberof ApprovalsApiGetApprovalById
      */
     readonly quorumStatusMode?: GetApprovalByIdQuorumStatusModeEnum
 }
 
 /**
  * Request parameters for getApprovalKeys operation in ApprovalsApi.
- * @export
- * @interface ApprovalsApiGetApprovalKeysRequest
  */
 export interface ApprovalsApiGetApprovalKeysRequest {
     /**
      * The ID of the API user whose approval keys to list.
-     * @type {string}
-     * @memberof ApprovalsApiGetApprovalKeys
      */
     readonly userId: string
 
     /**
      * Number of results per page. Maximum 15. Defaults to 10.
-     * @type {number}
-     * @memberof ApprovalsApiGetApprovalKeys
      */
     readonly pageSize?: number
 
     /**
      * Cursor returned from the previous response (the &#x60;next&#x60; field) to fetch the next page.
-     * @type {string}
-     * @memberof ApprovalsApiGetApprovalKeys
      */
     readonly pageCursor?: string
 }
 
 /**
  * Request parameters for getApprovals operation in ApprovalsApi.
- * @export
- * @interface ApprovalsApiGetApprovalsRequest
  */
 export interface ApprovalsApiGetApprovalsRequest {
     /**
      * When true, also include requests the authenticated user has already approved that are still pending overall. Defaults to false (only requests the user has not yet acted on).
-     * @type {boolean}
-     * @memberof ApprovalsApiGetApprovals
      */
     readonly includeUserApproved?: boolean
 
     /**
      * Return the pending requests for this user instead of the authenticated user. Requires an Admin, Non-Signing Admin, Security Admin or Security Auditor role; other roles are rejected with 403. Cannot be combined with &#x60;includeAllUsers&#x3D;true&#x60; — sending both is rejected with 400.
-     * @type {string}
-     * @memberof ApprovalsApiGetApprovals
      */
     readonly userId?: string
 
     /**
      * When true, return every pending request in the workspace instead of a single user\&#39;s queue. Defaults to false. Requires an Admin, Non-Signing Admin, Security Admin or Security Auditor role; other roles are rejected with 403. In this mode &#x60;userStatus&#x60; is always &#x60;USER_STATUS_NOT_APPLICABLE&#x60;, because the response is not scoped to one user, and &#x60;includeUserApproved&#x60; has no effect. Cannot be combined with &#x60;userId&#x60;.
-     * @type {boolean}
-     * @memberof ApprovalsApiGetApprovals
      */
     readonly includeAllUsers?: boolean
 
     /**
      * How much quorum detail to include in each request\&#39;s &#x60;quorumStatus&#x60;. &#x60;NONE&#x60; (the default) returns it as &#x60;null&#x60;. &#x60;SUMMARY&#x60; returns the approval thresholds, current counts and status. &#x60;FULL&#x60; is rejected with 400 on this endpoint because the per-approver breakdown requires a single request — use &#x60;GET /approvals/{requestId}&#x60; for it. Any other value is rejected with 400; the parameter is case-sensitive.
-     * @type {'NONE' | 'SUMMARY'}
-     * @memberof ApprovalsApiGetApprovals
      */
     readonly quorumStatusMode?: GetApprovalsQuorumStatusModeEnum
 
     /**
      * Number of results per page. Maximum 30. Defaults to 20.
-     * @type {number}
-     * @memberof ApprovalsApiGetApprovals
      */
     readonly pageSize?: number
 
     /**
      * Cursor from a previous response. Pass the &#x60;next&#x60; value to fetch the next page, or the &#x60;prev&#x60; value to fetch the previous page. Omit it for the first page.
-     * @type {string}
-     * @memberof ApprovalsApiGetApprovals
      */
     readonly pageCursor?: string
 }
 
 /**
  * Request parameters for rejectApproval operation in ApprovalsApi.
- * @export
- * @interface ApprovalsApiRejectApprovalRequest
  */
 export interface ApprovalsApiRejectApprovalRequest {
     /**
      * The approval request ID.
-     * @type {string}
-     * @memberof ApprovalsApiRejectApproval
      */
     readonly requestId: string
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof ApprovalsApiRejectApproval
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * ApprovalsApi - object-oriented interface
- * @export
- * @class ApprovalsApi
- * @extends {BaseAPI}
  */
 export class ApprovalsApi extends BaseAPI {
     /**
@@ -810,7 +732,6 @@ export class ApprovalsApi extends BaseAPI {
      * @param {ApprovalsApiApproveApprovalRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof ApprovalsApi
      */
     public approveApproval(requestParameters: ApprovalsApiApproveApprovalRequest) {
         return ApprovalsApiFp(this.configuration).approveApproval(requestParameters.approveApprovalRequest, requestParameters.requestId, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -822,7 +743,6 @@ export class ApprovalsApi extends BaseAPI {
      * @param {ApprovalsApiCreateApprovalKeyRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof ApprovalsApi
      */
     public createApprovalKey(requestParameters: ApprovalsApiCreateApprovalKeyRequest) {
         return ApprovalsApiFp(this.configuration).createApprovalKey(requestParameters.registerApprovalApiKeyRequest, requestParameters.userId, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -834,7 +754,6 @@ export class ApprovalsApi extends BaseAPI {
      * @param {ApprovalsApiDeleteApprovalKeyRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof ApprovalsApi
      */
     public deleteApprovalKey(requestParameters: ApprovalsApiDeleteApprovalKeyRequest) {
         return ApprovalsApiFp(this.configuration).deleteApprovalKey(requestParameters.userId, requestParameters.keyId, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -846,7 +765,6 @@ export class ApprovalsApi extends BaseAPI {
      * @param {ApprovalsApiGetApprovalByIdRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof ApprovalsApi
      */
     public getApprovalById(requestParameters: ApprovalsApiGetApprovalByIdRequest) {
         return ApprovalsApiFp(this.configuration).getApprovalById(requestParameters.requestId, requestParameters.userId, requestParameters.quorumStatusMode).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -858,7 +776,6 @@ export class ApprovalsApi extends BaseAPI {
      * @param {ApprovalsApiGetApprovalKeysRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof ApprovalsApi
      */
     public getApprovalKeys(requestParameters: ApprovalsApiGetApprovalKeysRequest) {
         return ApprovalsApiFp(this.configuration).getApprovalKeys(requestParameters.userId, requestParameters.pageSize, requestParameters.pageCursor).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -870,7 +787,6 @@ export class ApprovalsApi extends BaseAPI {
      * @param {ApprovalsApiGetApprovalsRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof ApprovalsApi
      */
     public getApprovals(requestParameters: ApprovalsApiGetApprovalsRequest = {}) {
         return ApprovalsApiFp(this.configuration).getApprovals(requestParameters.includeUserApproved, requestParameters.userId, requestParameters.includeAllUsers, requestParameters.quorumStatusMode, requestParameters.pageSize, requestParameters.pageCursor).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -882,27 +798,20 @@ export class ApprovalsApi extends BaseAPI {
      * @param {ApprovalsApiRejectApprovalRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof ApprovalsApi
      */
     public rejectApproval(requestParameters: ApprovalsApiRejectApprovalRequest) {
         return ApprovalsApiFp(this.configuration).rejectApproval(requestParameters.requestId, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
     }
 }
 
-/**
- * @export
- */
 export const GetApprovalByIdQuorumStatusModeEnum = {
     None: 'NONE',
     Summary: 'SUMMARY',
-    Full: 'FULL'
+    Full: 'FULL',
 } as const;
 export type GetApprovalByIdQuorumStatusModeEnum = typeof GetApprovalByIdQuorumStatusModeEnum[keyof typeof GetApprovalByIdQuorumStatusModeEnum];
-/**
- * @export
- */
 export const GetApprovalsQuorumStatusModeEnum = {
     None: 'NONE',
-    Summary: 'SUMMARY'
+    Summary: 'SUMMARY',
 } as const;
 export type GetApprovalsQuorumStatusModeEnum = typeof GetApprovalsQuorumStatusModeEnum[keyof typeof GetApprovalsQuorumStatusModeEnum];

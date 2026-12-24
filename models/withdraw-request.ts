@@ -15,42 +15,24 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { FeeLevel } from './fee-level';
+import type { FeeLevel } from './fee-level';
 
-/**
- * 
- * @export
- * @interface WithdrawRequest
- */
 export interface WithdrawRequest {
     /**
      * id of position to withdraw
-     * @type {string}
-     * @memberof WithdrawRequest
      */
     'id': string;
     /**
      * Represents the fee for a transaction, which can be specified as a percentage value. Only one of fee/feeLevel is required.
-     * @type {string}
-     * @memberof WithdrawRequest
      */
     'fee'?: string;
-    /**
-     * 
-     * @type {FeeLevel}
-     * @memberof WithdrawRequest
-     */
     'feeLevel'?: FeeLevel;
     /**
      * The note to associate with the transactions.
-     * @type {string}
-     * @memberof WithdrawRequest
      */
     'txNote'?: string;
     /**
      * Amount of tokens to withdraw. Only supported for ETH compounding validators (EIP-7251/Pectra) and Cosmos chains to enable partial withdrawals. For ETH compounding validators, the remaining balance must be at least 32 ETH after withdrawal. For other chains, this field is ignored and the entire available amount will be withdrawn. If not provided, the entire available amount will be withdrawn.
-     * @type {string}
-     * @memberof WithdrawRequest
      */
     'amount'?: string;
 }

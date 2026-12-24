@@ -15,42 +15,27 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { FunctionDoc } from './function-doc';
+import type { FunctionDoc } from './function-doc';
 
-/**
- * 
- * @export
- * @interface ContractDoc
- */
 export interface ContractDoc {
     /**
      * Is it devdoc or userdoc
-     * @type {string}
-     * @memberof ContractDoc
      */
     'kind': string;
     /**
      * The description of the contract functions
-     * @type {{ [key: string]: FunctionDoc; }}
-     * @memberof ContractDoc
      */
     'methods': { [key: string]: FunctionDoc; };
     /**
      * The version of the contract
-     * @type {number}
-     * @memberof ContractDoc
      */
     'version': number;
     /**
      * A description of the contract
-     * @type {string}
-     * @memberof ContractDoc
      */
     'details'?: string;
     /**
      * A description of the contract`s events
-     * @type {string}
-     * @memberof ContractDoc
      */
     'events'?: string;
 }

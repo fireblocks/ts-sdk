@@ -15,37 +15,20 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { AccountReference } from './account-reference';
+import type { AccountReference } from './account-reference';
 // May contain unused imports in some cases
 // @ts-ignore
-import { DVPSettlementType } from './dvpsettlement-type';
+import type { DVPSettlementType } from './dvpsettlement-type';
 // May contain unused imports in some cases
 // @ts-ignore
-import { SettlementSourceAccount } from './settlement-source-account';
+import type { SettlementSourceAccount } from './settlement-source-account';
 
 /**
  * Source/Destination accounts for the quote (must have for defi quotes)
- * @export
- * @interface DVPSettlement
  */
 export interface DVPSettlement {
-    /**
-     * 
-     * @type {DVPSettlementType}
-     * @memberof DVPSettlement
-     */
     'type': DVPSettlementType;
-    /**
-     * 
-     * @type {SettlementSourceAccount}
-     * @memberof DVPSettlement
-     */
     'sourceAccount': SettlementSourceAccount;
-    /**
-     * 
-     * @type {AccountReference}
-     * @memberof DVPSettlement
-     */
     'destinationAccount': AccountReference;
 }
 

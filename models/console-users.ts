@@ -15,13 +15,8 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { ConsoleUser } from './console-user';
+import type { ConsoleUser } from './console-user';
 
-/**
- * 
- * @export
- * @interface ConsoleUsers
- */
 export interface ConsoleUsers extends Array<ConsoleUser> {
 }
 

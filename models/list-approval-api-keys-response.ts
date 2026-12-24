@@ -15,24 +15,18 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { ApprovalApiKey } from './approval-api-key';
+import type { ApprovalApiKey } from './approval-api-key';
 
 /**
  * The approval API keys registered for the API user.
- * @export
- * @interface ListApprovalApiKeysResponse
  */
 export interface ListApprovalApiKeysResponse {
     /**
      * The registered approval API keys.
-     * @type {Array<ApprovalApiKey>}
-     * @memberof ListApprovalApiKeysResponse
      */
     'data': Array<ApprovalApiKey>;
     /**
      * Cursor for the next page of results. Pass it back as the `pageCursor` query param to fetch the next page. Empty or absent when this is the last page.
-     * @type {string}
-     * @memberof ListApprovalApiKeysResponse
      */
     'next'?: string;
 }

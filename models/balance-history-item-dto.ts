@@ -14,22 +14,13 @@
 
 
 
-/**
- * 
- * @export
- * @interface BalanceHistoryItemDto
- */
 export interface BalanceHistoryItemDto {
     /**
      * Timestamp of the data point
-     * @type {string}
-     * @memberof BalanceHistoryItemDto
      */
     'timestamp': string;
     /**
      * Balance at the given timestamp
-     * @type {string}
-     * @memberof BalanceHistoryItemDto
      */
     'balance': string;
 }

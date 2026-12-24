@@ -15,30 +15,22 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { ReportJob } from './report-job';
+import type { ReportJob } from './report-job';
 
 /**
  * Paginated list of report jobs. Download URLs are not included in list items — call `GET /v1/reports/{reportId}` to retrieve the download URL for a specific completed report.
- * @export
- * @interface ReportListResponse
  */
 export interface ReportListResponse {
     /**
      * Page of report jobs
-     * @type {Array<ReportJob>}
-     * @memberof ReportListResponse
      */
     'data': Array<ReportJob>;
     /**
      * Opaque cursor for the next page. Null on the last page.
-     * @type {string}
-     * @memberof ReportListResponse
      */
     'next': string | null;
     /**
      * Opaque cursor for the previous page. Null on the first page.
-     * @type {string}
-     * @memberof ReportListResponse
      */
     'prev': string | null;
 }

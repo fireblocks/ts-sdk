@@ -16,72 +16,54 @@
 
 /**
  * Interac e-Transfer payment information for Canadian dollar transfers
- * @export
- * @interface InteracPaymentInfo
  */
 export interface InteracPaymentInfo {
     /**
      * The payment rail type for Interac transfers
-     * @type {string}
-     * @memberof InteracPaymentInfo
      */
     'rail': InteracPaymentInfoRailEnum;
     /**
      * The addressing system used for Interac transfers
-     * @type {string}
-     * @memberof InteracPaymentInfo
      */
     'addressingSystem': InteracPaymentInfoAddressingSystemEnum;
     /**
      * The given name (first name) of the account holder
-     * @type {string}
-     * @memberof InteracPaymentInfo
      */
     'accountHolderGivenName': string;
     /**
      * The surname (last name) of the account holder
-     * @type {string}
-     * @memberof InteracPaymentInfo
      */
     'accountHolderSurname': string;
     /**
      * The country for the transfer (ISO 3166-1 alpha-2 code)
-     * @type {string}
-     * @memberof InteracPaymentInfo
      */
     'country': string;
     /**
      * The type of recipient handler being used
-     * @type {string}
-     * @memberof InteracPaymentInfo
      */
     'recipientHandleType': InteracPaymentInfoRecipientHandleTypeEnum;
     /**
      * Email address registered for Interac e-Transfer
-     * @type {string}
-     * @memberof InteracPaymentInfo
      */
     'recipientHandleValue': string;
     /**
      * The message to be sent to the recipient
-     * @type {string}
-     * @memberof InteracPaymentInfo
      */
     'message': string;
 }
 
 export const InteracPaymentInfoRailEnum = {
-    Interac: 'INTERAC'
+    Interac: 'INTERAC',
 } as const;
 
 export type InteracPaymentInfoRailEnum = typeof InteracPaymentInfoRailEnum[keyof typeof InteracPaymentInfoRailEnum];
 export const InteracPaymentInfoAddressingSystemEnum = {
-    Interac: 'INTERAC'
+    Interac: 'INTERAC',
 } as const;
 
 export type InteracPaymentInfoAddressingSystemEnum = typeof InteracPaymentInfoAddressingSystemEnum[keyof typeof InteracPaymentInfoAddressingSystemEnum];
 export const InteracPaymentInfoRecipientHandleTypeEnum = {
-    Email: 'EMAIL'
+    Email: 'EMAIL',
 } as const;
 
 export type InteracPaymentInfoRecipientHandleTypeEnum = typeof InteracPaymentInfoRecipientHandleTypeEnum[keyof typeof InteracPaymentInfoRecipientHandleTypeEnum];

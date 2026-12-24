@@ -15,57 +15,35 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { LeanAbiFunction } from './lean-abi-function';
+import type { LeanAbiFunction } from './lean-abi-function';
 // May contain unused imports in some cases
 // @ts-ignore
-import { Parameter } from './parameter';
+import type { Parameter } from './parameter';
 
-/**
- * 
- * @export
- * @interface ParameterWithValue
- */
 export interface ParameterWithValue {
     /**
      * The name of the parameter as it appears in the ABI
-     * @type {string}
-     * @memberof ParameterWithValue
      */
     'name': string;
     /**
      * The type of the parameter as it appears in the ABI
-     * @type {string}
-     * @memberof ParameterWithValue
      */
     'type': string;
     /**
      * A description of the parameter, fetched from the devdoc of this contract
-     * @type {string}
-     * @memberof ParameterWithValue
      */
     'description'?: string;
     /**
      * The  internal type of the parameter as it appears in the ABI
-     * @type {string}
-     * @memberof ParameterWithValue
      */
     'internalType'?: string;
-    /**
-     * 
-     * @type {Array<Parameter>}
-     * @memberof ParameterWithValue
-     */
     'components'?: Array<Parameter>;
     /**
      * The value of the parameter. The shape follows the ABI `type`: a string for `string`/`address`/`bytes*`, a number for `uint*`/`int*`, a boolean for `bool`, an array for `T[]`, and for `tuple` an array of nested ParameterWithValue objects (one per entry in `components`, in ABI order).
-     * @type {any}
-     * @memberof ParameterWithValue
      */
     'value'?: any;
     /**
      * The function value of this param (if has one). If this is set, the `value` shouldn`t be. Used for proxies
-     * @type {LeanAbiFunction}
-     * @memberof ParameterWithValue
      */
     'functionValue'?: LeanAbiFunction;
 }

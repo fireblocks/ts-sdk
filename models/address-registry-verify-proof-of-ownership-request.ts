@@ -16,32 +16,22 @@
 
 /**
  * Request body for verifying an Address Registry Proof of Ownership export.
- * @export
- * @interface AddressRegistryVerifyProofOfOwnershipRequest
  */
 export interface AddressRegistryVerifyProofOfOwnershipRequest {
     /**
      * Export id from create / the PDF.
-     * @type {string}
-     * @memberof AddressRegistryVerifyProofOfOwnershipRequest
      */
     'exportId': string;
     /**
      * Verification hash from create / the PDF (exact match required).
-     * @type {string}
-     * @memberof AddressRegistryVerifyProofOfOwnershipRequest
      */
     'verificationHash': string;
     /**
      * Address from the PDF (exact UTF-8 match to the stored export).
-     * @type {string}
-     * @memberof AddressRegistryVerifyProofOfOwnershipRequest
      */
     'address': string;
     /**
      * Optional but recommended: the PDF\'s \"Online verification available until\" date (`YYYY-MM-DD`), which speeds up the lookup. A wrong value yields `valid: false` even if the export exists — copy it exactly from the PDF, or omit it.
-     * @type {string}
-     * @memberof AddressRegistryVerifyProofOfOwnershipRequest
      */
     'expiresAt'?: string;
 }

@@ -15,20 +15,19 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { AmountConfigCurrency } from './amount-config-currency';
+import type { AmountConfigCurrency } from './amount-config-currency';
 // May contain unused imports in some cases
 // @ts-ignore
-import { AmountRange } from './amount-range';
+import type { AmountRange } from './amount-range';
 // May contain unused imports in some cases
 // @ts-ignore
-import { AmountRangeMinMax2 } from './amount-range-min-max2';
+import type { AmountRangeMinMax2 } from './amount-range-min-max2';
 // May contain unused imports in some cases
 // @ts-ignore
-import { PolicyCurrency } from './policy-currency';
+import type { PolicyCurrency } from './policy-currency';
 
 /**
  * @type AmountConfig
- * @export
  */
 export type AmountConfig = AmountConfigCurrency & AmountRange;
 

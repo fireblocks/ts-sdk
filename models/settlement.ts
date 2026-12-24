@@ -15,27 +15,26 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { AccountReference } from './account-reference';
+import type { AccountReference } from './account-reference';
 // May contain unused imports in some cases
 // @ts-ignore
-import { DVPSettlement } from './dvpsettlement';
+import type { DVPSettlement } from './dvpsettlement';
 // May contain unused imports in some cases
 // @ts-ignore
-import { PostTradeSettlement } from './post-trade-settlement';
+import type { PostTradeSettlement } from './post-trade-settlement';
 // May contain unused imports in some cases
 // @ts-ignore
-import { PostTradeSettlementType } from './post-trade-settlement-type';
+import type { PostTradeSettlementType } from './post-trade-settlement-type';
 // May contain unused imports in some cases
 // @ts-ignore
-import { PrefundedSettlement } from './prefunded-settlement';
+import type { PrefundedSettlement } from './prefunded-settlement';
 // May contain unused imports in some cases
 // @ts-ignore
-import { SettlementSourceAccount } from './settlement-source-account';
+import type { SettlementSourceAccount } from './settlement-source-account';
 
 /**
  * @type Settlement
  * Settlement configuration for the order
- * @export
  */
 export type Settlement = { type: 'DVP' } & DVPSettlement | { type: 'POST_TRADE' } & PostTradeSettlement | { type: 'PREFUNDED' } & PrefundedSettlement;
 

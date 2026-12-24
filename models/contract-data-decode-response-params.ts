@@ -15,31 +15,17 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { ParameterWithValueList } from './parameter-with-value-list';
+import type { ParameterWithValueList } from './parameter-with-value-list';
 
-/**
- * 
- * @export
- * @interface ContractDataDecodeResponseParams
- */
 export interface ContractDataDecodeResponseParams {
     /**
      * The name of the contract function.
-     * @type {string}
-     * @memberof ContractDataDecodeResponseParams
      */
     'name': string;
     /**
      * The signature of the contract function.
-     * @type {string}
-     * @memberof ContractDataDecodeResponseParams
      */
     'signature': string;
-    /**
-     * 
-     * @type {ParameterWithValueList}
-     * @memberof ContractDataDecodeResponseParams
-     */
     'args': ParameterWithValueList;
 }
 

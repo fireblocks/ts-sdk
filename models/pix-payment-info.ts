@@ -16,73 +16,53 @@
 
 /**
  * PIX payment information for Brazilian instant payments
- * @export
- * @interface PixPaymentInfo
  */
 export interface PixPaymentInfo {
     /**
      * The payment rail type for PIX transfers
-     * @type {string}
-     * @memberof PixPaymentInfo
      */
     'rail': PixPaymentInfoRailEnum;
     /**
      * The addressing system used for PIX transfers
-     * @type {string}
-     * @memberof PixPaymentInfo
      */
     'addressingSystem': PixPaymentInfoAddressingSystemEnum;
     /**
      * The given name (first name) of the account holder
-     * @type {string}
-     * @memberof PixPaymentInfo
      */
     'accountHolderGivenName': string;
     /**
      * The surname (last name) of the account holder
-     * @type {string}
-     * @memberof PixPaymentInfo
      */
     'accountHolderSurname': string;
     /**
      * The country for the transfer (ISO 3166-1 alpha-2 code)
-     * @type {string}
-     * @memberof PixPaymentInfo
      */
     'country': string;
     /**
      * The PIX key used for the transfer
-     * @type {string}
-     * @memberof PixPaymentInfo
      */
     'pixKey': string;
     /**
      * The type of PIX key being used
-     * @type {string}
-     * @memberof PixPaymentInfo
      */
     'keyType': PixPaymentInfoKeyTypeEnum;
     /**
      * The name of the bank
-     * @type {string}
-     * @memberof PixPaymentInfo
      */
     'bankName'?: string;
     /**
      * The bank code (ISPB - Identificador do Sistema de Pagamentos Brasileiros)
-     * @type {string}
-     * @memberof PixPaymentInfo
      */
     'bankCode'?: string;
 }
 
 export const PixPaymentInfoRailEnum = {
-    Pix: 'PIX'
+    Pix: 'PIX',
 } as const;
 
 export type PixPaymentInfoRailEnum = typeof PixPaymentInfoRailEnum[keyof typeof PixPaymentInfoRailEnum];
 export const PixPaymentInfoAddressingSystemEnum = {
-    Pix: 'PIX'
+    Pix: 'PIX',
 } as const;
 
 export type PixPaymentInfoAddressingSystemEnum = typeof PixPaymentInfoAddressingSystemEnum[keyof typeof PixPaymentInfoAddressingSystemEnum];
@@ -91,7 +71,7 @@ export const PixPaymentInfoKeyTypeEnum = {
     Cnpj: 'CNPJ',
     Email: 'EMAIL',
     Phone: 'PHONE',
-    Random: 'RANDOM'
+    Random: 'RANDOM',
 } as const;
 
 export type PixPaymentInfoKeyTypeEnum = typeof PixPaymentInfoKeyTypeEnum[keyof typeof PixPaymentInfoKeyTypeEnum];

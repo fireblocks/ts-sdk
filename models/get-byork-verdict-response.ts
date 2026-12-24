@@ -15,28 +15,16 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { ByorkVerdictEnum } from './byork-verdict-enum';
+import type { ByorkVerdictEnum } from './byork-verdict-enum';
 // May contain unused imports in some cases
 // @ts-ignore
-import { ByorkVerdictResponseStatusEnum } from './byork-verdict-response-status-enum';
+import type { ByorkVerdictResponseStatusEnum } from './byork-verdict-response-status-enum';
 
 /**
  * Response for GET BYORK verdict (current verdict/status for a transaction).
- * @export
- * @interface GetByorkVerdictResponse
  */
 export interface GetByorkVerdictResponse {
-    /**
-     * 
-     * @type {ByorkVerdictResponseStatusEnum}
-     * @memberof GetByorkVerdictResponse
-     */
     'status': ByorkVerdictResponseStatusEnum;
-    /**
-     * 
-     * @type {ByorkVerdictEnum}
-     * @memberof GetByorkVerdictResponse
-     */
     'verdict': ByorkVerdictEnum;
 }
 

@@ -16,13 +16,11 @@
 
 /**
  * A transfer\'s direction relative to the workspace. Set for `TRANSACTION_SCREENING` and `REGISTER_TRANSACTION`; it has no meaning for `ADDRESS_SCREENING`, which screens an address on its own.
- * @export
- * @enum {string}
  */
 
 export const TransferDirectionEnum = {
     Inbound: 'INBOUND',
-    Outbound: 'OUTBOUND'
+    Outbound: 'OUTBOUND',
 } as const;
 
 export type TransferDirectionEnum = typeof TransferDirectionEnum[keyof typeof TransferDirectionEnum];

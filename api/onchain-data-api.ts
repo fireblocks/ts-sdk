@@ -22,31 +22,30 @@ import { convertToFireblocksResponse } from "../response/fireblocksResponse";
 import { URL, URLSearchParams } from 'url';
 // Some imports not used depending on template conditions
 // @ts-ignore
-import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction } from '../common';
+import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction, replaceWithSerializableTypeIfNeeded } from '../common';
 import { assertParamExistsAndNotEmpty } from '../utils/validation_utils';
 // @ts-ignore
-import { BASE_PATH, COLLECTION_FORMATS, RequestArgs, BaseAPI, RequiredError, operationServerMap } from '../base';
+import { BASE_PATH, COLLECTION_FORMATS, type RequestArgs, BaseAPI, RequiredError, operationServerMap } from '../base';
 // @ts-ignore
-import { AccessRegistryCurrentStateResponse2 } from '../models';
+import type { AccessRegistryCurrentStateResponse2 } from '../models';
 // @ts-ignore
-import { AccessRegistrySummaryResponse } from '../models';
+import type { AccessRegistrySummaryResponse } from '../models';
 // @ts-ignore
-import { ActiveRolesResponse2 } from '../models';
+import type { ActiveRolesResponse2 } from '../models';
 // @ts-ignore
-import { AddressBalancePagedResponse2 } from '../models';
+import type { AddressBalancePagedResponse2 } from '../models';
 // @ts-ignore
-import { BalanceHistoryPagedResponse2 } from '../models';
+import type { BalanceHistoryPagedResponse2 } from '../models';
 // @ts-ignore
-import { ErrorSchema } from '../models';
+import type { ErrorSchema } from '../models';
 // @ts-ignore
-import { OnchainTransactionsPagedResponse2 } from '../models';
+import type { OnchainTransactionsPagedResponse2 } from '../models';
 // @ts-ignore
-import { TokenContractSummaryResponse } from '../models';
+import type { TokenContractSummaryResponse } from '../models';
 // @ts-ignore
-import { TotalSupplyPagedResponse2 } from '../models';
+import type { TotalSupplyPagedResponse2 } from '../models';
 /**
  * OnchainDataApi - axios parameter creator
- * @export
  */
 export const OnchainDataApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
@@ -67,8 +66,8 @@ export const OnchainDataApiAxiosParamCreator = function (configuration?: Configu
             assertParamExistsAndNotEmpty('getAccessRegistryCurrentState', 'baseAssetId', baseAssetId)
             assertParamExistsAndNotEmpty('getAccessRegistryCurrentState', 'accessRegistryAddress', accessRegistryAddress)
             const localVarPath = `/onchain_data/base_asset_id/{baseAssetId}/access_registry_address/{accessRegistryAddress}/list`
-                .replace(`{${"baseAssetId"}}`, encodeURIComponent(String(baseAssetId)))
-                .replace(`{${"accessRegistryAddress"}}`, encodeURIComponent(String(accessRegistryAddress)));
+                .replace('{baseAssetId}', encodeURIComponent(String(baseAssetId)))
+                .replace('{accessRegistryAddress}', encodeURIComponent(String(accessRegistryAddress)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -100,8 +99,8 @@ export const OnchainDataApiAxiosParamCreator = function (configuration?: Configu
                 localVarQueryParameter['order'] = order;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -124,8 +123,8 @@ export const OnchainDataApiAxiosParamCreator = function (configuration?: Configu
             assertParamExistsAndNotEmpty('getAccessRegistrySummary', 'baseAssetId', baseAssetId)
             assertParamExistsAndNotEmpty('getAccessRegistrySummary', 'accessRegistryAddress', accessRegistryAddress)
             const localVarPath = `/onchain_data/base_asset_id/{baseAssetId}/access_registry_address/{accessRegistryAddress}/summary`
-                .replace(`{${"baseAssetId"}}`, encodeURIComponent(String(baseAssetId)))
-                .replace(`{${"accessRegistryAddress"}}`, encodeURIComponent(String(accessRegistryAddress)));
+                .replace('{baseAssetId}', encodeURIComponent(String(baseAssetId)))
+                .replace('{accessRegistryAddress}', encodeURIComponent(String(accessRegistryAddress)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -141,8 +140,8 @@ export const OnchainDataApiAxiosParamCreator = function (configuration?: Configu
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -165,8 +164,8 @@ export const OnchainDataApiAxiosParamCreator = function (configuration?: Configu
             assertParamExistsAndNotEmpty('getActiveRolesForContract', 'baseAssetId', baseAssetId)
             assertParamExistsAndNotEmpty('getActiveRolesForContract', 'contractAddress', contractAddress)
             const localVarPath = `/onchain_data/base_asset_id/{baseAssetId}/contract_address/{contractAddress}/roles`
-                .replace(`{${"baseAssetId"}}`, encodeURIComponent(String(baseAssetId)))
-                .replace(`{${"contractAddress"}}`, encodeURIComponent(String(contractAddress)));
+                .replace('{baseAssetId}', encodeURIComponent(String(baseAssetId)))
+                .replace('{contractAddress}', encodeURIComponent(String(contractAddress)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -182,8 +181,8 @@ export const OnchainDataApiAxiosParamCreator = function (configuration?: Configu
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -215,9 +214,9 @@ export const OnchainDataApiAxiosParamCreator = function (configuration?: Configu
             assertParamExistsAndNotEmpty('getContractBalanceHistory', 'contractAddress', contractAddress)
             assertParamExistsAndNotEmpty('getContractBalanceHistory', 'accountAddress', accountAddress)
             const localVarPath = `/onchain_data/base_asset_id/{baseAssetId}/contract_address/{contractAddress}/account_address/{accountAddress}/balance_history`
-                .replace(`{${"baseAssetId"}}`, encodeURIComponent(String(baseAssetId)))
-                .replace(`{${"contractAddress"}}`, encodeURIComponent(String(contractAddress)))
-                .replace(`{${"accountAddress"}}`, encodeURIComponent(String(accountAddress)));
+                .replace('{baseAssetId}', encodeURIComponent(String(baseAssetId)))
+                .replace('{contractAddress}', encodeURIComponent(String(contractAddress)))
+                .replace('{accountAddress}', encodeURIComponent(String(accountAddress)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -265,8 +264,8 @@ export const OnchainDataApiAxiosParamCreator = function (configuration?: Configu
                 localVarQueryParameter['order'] = order;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -289,8 +288,8 @@ export const OnchainDataApiAxiosParamCreator = function (configuration?: Configu
             assertParamExistsAndNotEmpty('getContractBalancesSummary', 'baseAssetId', baseAssetId)
             assertParamExistsAndNotEmpty('getContractBalancesSummary', 'contractAddress', contractAddress)
             const localVarPath = `/onchain_data/base_asset_id/{baseAssetId}/contract_address/{contractAddress}/summary`
-                .replace(`{${"baseAssetId"}}`, encodeURIComponent(String(baseAssetId)))
-                .replace(`{${"contractAddress"}}`, encodeURIComponent(String(contractAddress)));
+                .replace('{baseAssetId}', encodeURIComponent(String(baseAssetId)))
+                .replace('{contractAddress}', encodeURIComponent(String(contractAddress)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -306,8 +305,8 @@ export const OnchainDataApiAxiosParamCreator = function (configuration?: Configu
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -337,8 +336,8 @@ export const OnchainDataApiAxiosParamCreator = function (configuration?: Configu
             assertParamExistsAndNotEmpty('getContractTotalSupply', 'baseAssetId', baseAssetId)
             assertParamExistsAndNotEmpty('getContractTotalSupply', 'contractAddress', contractAddress)
             const localVarPath = `/onchain_data/base_asset_id/{baseAssetId}/contract_address/{contractAddress}/total_supply`
-                .replace(`{${"baseAssetId"}}`, encodeURIComponent(String(baseAssetId)))
-                .replace(`{${"contractAddress"}}`, encodeURIComponent(String(contractAddress)));
+                .replace('{baseAssetId}', encodeURIComponent(String(baseAssetId)))
+                .replace('{contractAddress}', encodeURIComponent(String(contractAddress)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -386,8 +385,8 @@ export const OnchainDataApiAxiosParamCreator = function (configuration?: Configu
                 localVarQueryParameter['order'] = order;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -415,8 +414,8 @@ export const OnchainDataApiAxiosParamCreator = function (configuration?: Configu
             assertParamExistsAndNotEmpty('getLatestBalancesForContract', 'baseAssetId', baseAssetId)
             assertParamExistsAndNotEmpty('getLatestBalancesForContract', 'contractAddress', contractAddress)
             const localVarPath = `/onchain_data/base_asset_id/{baseAssetId}/contract_address/{contractAddress}/balances`
-                .replace(`{${"baseAssetId"}}`, encodeURIComponent(String(baseAssetId)))
-                .replace(`{${"contractAddress"}}`, encodeURIComponent(String(contractAddress)));
+                .replace('{baseAssetId}', encodeURIComponent(String(baseAssetId)))
+                .replace('{contractAddress}', encodeURIComponent(String(contractAddress)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -452,8 +451,8 @@ export const OnchainDataApiAxiosParamCreator = function (configuration?: Configu
                 localVarQueryParameter['order'] = order;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -482,8 +481,8 @@ export const OnchainDataApiAxiosParamCreator = function (configuration?: Configu
             assertParamExistsAndNotEmpty('getOnchainTransactions', 'baseAssetId', baseAssetId)
             assertParamExistsAndNotEmpty('getOnchainTransactions', 'contractAddress', contractAddress)
             const localVarPath = `/onchain_data/base_asset_id/{baseAssetId}/contract_address/{contractAddress}/transactions`
-                .replace(`{${"baseAssetId"}}`, encodeURIComponent(String(baseAssetId)))
-                .replace(`{${"contractAddress"}}`, encodeURIComponent(String(contractAddress)));
+                .replace('{baseAssetId}', encodeURIComponent(String(baseAssetId)))
+                .replace('{contractAddress}', encodeURIComponent(String(contractAddress)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -527,8 +526,8 @@ export const OnchainDataApiAxiosParamCreator = function (configuration?: Configu
                 localVarQueryParameter['order'] = order;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -543,7 +542,6 @@ export const OnchainDataApiAxiosParamCreator = function (configuration?: Configu
 
 /**
  * OnchainDataApi - functional programming interface
- * @export
  */
 export const OnchainDataApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = OnchainDataApiAxiosParamCreator(configuration)
@@ -703,7 +701,6 @@ export const OnchainDataApiFp = function(configuration?: Configuration) {
 
 /**
  * OnchainDataApi - factory interface
- * @export
  */
 export const OnchainDataApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = OnchainDataApiFp(configuration)
@@ -801,387 +798,276 @@ export const OnchainDataApiFactory = function (configuration?: Configuration, ba
 
 /**
  * Request parameters for getAccessRegistryCurrentState operation in OnchainDataApi.
- * @export
- * @interface OnchainDataApiGetAccessRegistryCurrentStateRequest
  */
 export interface OnchainDataApiGetAccessRegistryCurrentStateRequest {
     /**
      * The blockchain base assetId
-     * @type {string}
-     * @memberof OnchainDataApiGetAccessRegistryCurrentState
      */
     readonly baseAssetId: string
 
     /**
      * The access registry address
-     * @type {string}
-     * @memberof OnchainDataApiGetAccessRegistryCurrentState
      */
     readonly accessRegistryAddress: string
 
     /**
      * Page cursor to get the next page\&quot;
-     * @type {string}
-     * @memberof OnchainDataApiGetAccessRegistryCurrentState
      */
     readonly pageCursor?: string
 
     /**
      * Number of items per page (max 100), requesting more then 100 will return 100 items
-     * @type {number}
-     * @memberof OnchainDataApiGetAccessRegistryCurrentState
      */
     readonly pageSize?: number
 
     /**
      * Sorting field (enum).
-     * @type {'dateAdded' | 'address'}
-     * @memberof OnchainDataApiGetAccessRegistryCurrentState
      */
     readonly sortBy?: GetAccessRegistryCurrentStateSortByEnum
 
     /**
      * ASC / DESC ordering (default DESC)
-     * @type {'ASC' | 'DESC'}
-     * @memberof OnchainDataApiGetAccessRegistryCurrentState
      */
     readonly order?: GetAccessRegistryCurrentStateOrderEnum
 }
 
 /**
  * Request parameters for getAccessRegistrySummary operation in OnchainDataApi.
- * @export
- * @interface OnchainDataApiGetAccessRegistrySummaryRequest
  */
 export interface OnchainDataApiGetAccessRegistrySummaryRequest {
     /**
      * The blockchain base assetId
-     * @type {string}
-     * @memberof OnchainDataApiGetAccessRegistrySummary
      */
     readonly baseAssetId: string
 
     /**
      * The access registry address
-     * @type {string}
-     * @memberof OnchainDataApiGetAccessRegistrySummary
      */
     readonly accessRegistryAddress: string
 }
 
 /**
  * Request parameters for getActiveRolesForContract operation in OnchainDataApi.
- * @export
- * @interface OnchainDataApiGetActiveRolesForContractRequest
  */
 export interface OnchainDataApiGetActiveRolesForContractRequest {
     /**
      * The blockchain base assetId
-     * @type {string}
-     * @memberof OnchainDataApiGetActiveRolesForContract
      */
     readonly baseAssetId: string
 
     /**
      * The contract address
-     * @type {string}
-     * @memberof OnchainDataApiGetActiveRolesForContract
      */
     readonly contractAddress: string
 }
 
 /**
  * Request parameters for getContractBalanceHistory operation in OnchainDataApi.
- * @export
- * @interface OnchainDataApiGetContractBalanceHistoryRequest
  */
 export interface OnchainDataApiGetContractBalanceHistoryRequest {
     /**
      * The blockchain base assetId
-     * @type {string}
-     * @memberof OnchainDataApiGetContractBalanceHistory
      */
     readonly baseAssetId: string
 
     /**
      * The contract address
-     * @type {string}
-     * @memberof OnchainDataApiGetContractBalanceHistory
      */
     readonly contractAddress: string
 
     /**
      * The account address to get balance history for
-     * @type {string}
-     * @memberof OnchainDataApiGetContractBalanceHistory
      */
     readonly accountAddress: string
 
     /**
      * Start date of the time range in ISO 8601 format
-     * @type {string}
-     * @memberof OnchainDataApiGetContractBalanceHistory
      */
     readonly startDate?: string
 
     /**
      * End date of the time range in ISO 8601 format
-     * @type {string}
-     * @memberof OnchainDataApiGetContractBalanceHistory
      */
     readonly endDate?: string
 
     /**
      * Time interval for grouping data
-     * @type {'hour' | 'day' | 'week' | 'month'}
-     * @memberof OnchainDataApiGetContractBalanceHistory
      */
     readonly interval?: GetContractBalanceHistoryIntervalEnum
 
     /**
      * Page cursor to get the next page\&quot;
-     * @type {string}
-     * @memberof OnchainDataApiGetContractBalanceHistory
      */
     readonly pageCursor?: string
 
     /**
      * Number of items per page (max 100), requesting more then 100 will return 100 items
-     * @type {number}
-     * @memberof OnchainDataApiGetContractBalanceHistory
      */
     readonly pageSize?: number
 
     /**
      * Sorting field (enum). Sorting only supported by \&#39;blockTimestamp\&#39;
-     * @type {'blockTimestamp'}
-     * @memberof OnchainDataApiGetContractBalanceHistory
      */
     readonly sortBy?: GetContractBalanceHistorySortByEnum
 
     /**
      * ASC / DESC ordering (default DESC)
-     * @type {'ASC' | 'DESC'}
-     * @memberof OnchainDataApiGetContractBalanceHistory
      */
     readonly order?: GetContractBalanceHistoryOrderEnum
 }
 
 /**
  * Request parameters for getContractBalancesSummary operation in OnchainDataApi.
- * @export
- * @interface OnchainDataApiGetContractBalancesSummaryRequest
  */
 export interface OnchainDataApiGetContractBalancesSummaryRequest {
     /**
      * The blockchain base assetId
-     * @type {string}
-     * @memberof OnchainDataApiGetContractBalancesSummary
      */
     readonly baseAssetId: string
 
     /**
      * The contract address
-     * @type {string}
-     * @memberof OnchainDataApiGetContractBalancesSummary
      */
     readonly contractAddress: string
 }
 
 /**
  * Request parameters for getContractTotalSupply operation in OnchainDataApi.
- * @export
- * @interface OnchainDataApiGetContractTotalSupplyRequest
  */
 export interface OnchainDataApiGetContractTotalSupplyRequest {
     /**
      * The blockchain base assetId
-     * @type {string}
-     * @memberof OnchainDataApiGetContractTotalSupply
      */
     readonly baseAssetId: string
 
     /**
      * The contract address
-     * @type {string}
-     * @memberof OnchainDataApiGetContractTotalSupply
      */
     readonly contractAddress: string
 
     /**
      * Start date of the time range in ISO 8601 format
-     * @type {string}
-     * @memberof OnchainDataApiGetContractTotalSupply
      */
     readonly startDate?: string
 
     /**
      * End date of the time range in ISO 8601 format
-     * @type {string}
-     * @memberof OnchainDataApiGetContractTotalSupply
      */
     readonly endDate?: string
 
     /**
      * Time interval for grouping data
-     * @type {'hour' | 'day' | 'week' | 'month'}
-     * @memberof OnchainDataApiGetContractTotalSupply
      */
     readonly interval?: GetContractTotalSupplyIntervalEnum
 
     /**
      * Page cursor to get the next page\&quot;
-     * @type {string}
-     * @memberof OnchainDataApiGetContractTotalSupply
      */
     readonly pageCursor?: string
 
     /**
      * Number of items per page (max 100), requesting more then 100 will return 100 items
-     * @type {number}
-     * @memberof OnchainDataApiGetContractTotalSupply
      */
     readonly pageSize?: number
 
     /**
      * Sorting field (enum). Sorting only supported by \&#39;blockTimestamp\&#39;
-     * @type {'blockTimestamp'}
-     * @memberof OnchainDataApiGetContractTotalSupply
      */
     readonly sortBy?: GetContractTotalSupplySortByEnum
 
     /**
      * ASC / DESC ordering (default DESC)
-     * @type {'ASC' | 'DESC'}
-     * @memberof OnchainDataApiGetContractTotalSupply
      */
     readonly order?: GetContractTotalSupplyOrderEnum
 }
 
 /**
  * Request parameters for getLatestBalancesForContract operation in OnchainDataApi.
- * @export
- * @interface OnchainDataApiGetLatestBalancesForContractRequest
  */
 export interface OnchainDataApiGetLatestBalancesForContractRequest {
     /**
      * The blockchain base assetId
-     * @type {string}
-     * @memberof OnchainDataApiGetLatestBalancesForContract
      */
     readonly baseAssetId: string
 
     /**
      * The contract address
-     * @type {string}
-     * @memberof OnchainDataApiGetLatestBalancesForContract
      */
     readonly contractAddress: string
 
     /**
      * Optional filter to get balance for a specific account address
-     * @type {string}
-     * @memberof OnchainDataApiGetLatestBalancesForContract
      */
     readonly accountAddress?: string
 
     /**
      * Page cursor to get the next page\&quot;
-     * @type {string}
-     * @memberof OnchainDataApiGetLatestBalancesForContract
      */
     readonly pageCursor?: string
 
     /**
      * Number of items per page (max 100), requesting more then 100 will return 100 items
-     * @type {number}
-     * @memberof OnchainDataApiGetLatestBalancesForContract
      */
     readonly pageSize?: number
 
     /**
      * Sorting field for balances
-     * @type {'accountAddress' | 'blockTimestamp'}
-     * @memberof OnchainDataApiGetLatestBalancesForContract
      */
     readonly sortBy?: GetLatestBalancesForContractSortByEnum
 
     /**
      * ASC / DESC ordering (default DESC)
-     * @type {'ASC' | 'DESC'}
-     * @memberof OnchainDataApiGetLatestBalancesForContract
      */
     readonly order?: GetLatestBalancesForContractOrderEnum
 }
 
 /**
  * Request parameters for getOnchainTransactions operation in OnchainDataApi.
- * @export
- * @interface OnchainDataApiGetOnchainTransactionsRequest
  */
 export interface OnchainDataApiGetOnchainTransactionsRequest {
     /**
      * The blockchain base assetId
-     * @type {string}
-     * @memberof OnchainDataApiGetOnchainTransactions
      */
     readonly baseAssetId: string
 
     /**
      * The contract address
-     * @type {string}
-     * @memberof OnchainDataApiGetOnchainTransactions
      */
     readonly contractAddress: string
 
     /**
      * Start date of the time range in ISO 8601 format
-     * @type {string}
-     * @memberof OnchainDataApiGetOnchainTransactions
      */
     readonly startDate?: string
 
     /**
      * End date of the time range in ISO 8601 format
-     * @type {string}
-     * @memberof OnchainDataApiGetOnchainTransactions
      */
     readonly endDate?: string
 
     /**
      * Page cursor to get the next page\&quot;
-     * @type {string}
-     * @memberof OnchainDataApiGetOnchainTransactions
      */
     readonly pageCursor?: string
 
     /**
      * Number of items per page (max 100), requesting more then 100 will return 100 items
-     * @type {number}
-     * @memberof OnchainDataApiGetOnchainTransactions
      */
     readonly pageSize?: number
 
     /**
      * Sorting field (enum).
-     * @type {'blockTimestamp' | 'blockNumber' | 'transactionHash'}
-     * @memberof OnchainDataApiGetOnchainTransactions
      */
     readonly sortBy?: GetOnchainTransactionsSortByEnum
 
     /**
      * ASC / DESC ordering (default DESC)
-     * @type {'ASC' | 'DESC'}
-     * @memberof OnchainDataApiGetOnchainTransactions
      */
     readonly order?: GetOnchainTransactionsOrderEnum
 }
 
 /**
  * OnchainDataApi - object-oriented interface
- * @export
- * @class OnchainDataApi
- * @extends {BaseAPI}
  */
 export class OnchainDataApi extends BaseAPI {
     /**
@@ -1191,7 +1077,6 @@ export class OnchainDataApi extends BaseAPI {
      * @param {*} [options] Override http request option.
      * @deprecated
      * @throws {RequiredError}
-     * @memberof OnchainDataApi
      */
     public getAccessRegistryCurrentState(requestParameters: OnchainDataApiGetAccessRegistryCurrentStateRequest) {
         return OnchainDataApiFp(this.configuration).getAccessRegistryCurrentState(requestParameters.baseAssetId, requestParameters.accessRegistryAddress, requestParameters.pageCursor, requestParameters.pageSize, requestParameters.sortBy, requestParameters.order).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -1204,7 +1089,6 @@ export class OnchainDataApi extends BaseAPI {
      * @param {*} [options] Override http request option.
      * @deprecated
      * @throws {RequiredError}
-     * @memberof OnchainDataApi
      */
     public getAccessRegistrySummary(requestParameters: OnchainDataApiGetAccessRegistrySummaryRequest) {
         return OnchainDataApiFp(this.configuration).getAccessRegistrySummary(requestParameters.baseAssetId, requestParameters.accessRegistryAddress).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -1217,7 +1101,6 @@ export class OnchainDataApi extends BaseAPI {
      * @param {*} [options] Override http request option.
      * @deprecated
      * @throws {RequiredError}
-     * @memberof OnchainDataApi
      */
     public getActiveRolesForContract(requestParameters: OnchainDataApiGetActiveRolesForContractRequest) {
         return OnchainDataApiFp(this.configuration).getActiveRolesForContract(requestParameters.baseAssetId, requestParameters.contractAddress).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -1230,7 +1113,6 @@ export class OnchainDataApi extends BaseAPI {
      * @param {*} [options] Override http request option.
      * @deprecated
      * @throws {RequiredError}
-     * @memberof OnchainDataApi
      */
     public getContractBalanceHistory(requestParameters: OnchainDataApiGetContractBalanceHistoryRequest) {
         return OnchainDataApiFp(this.configuration).getContractBalanceHistory(requestParameters.baseAssetId, requestParameters.contractAddress, requestParameters.accountAddress, requestParameters.startDate, requestParameters.endDate, requestParameters.interval, requestParameters.pageCursor, requestParameters.pageSize, requestParameters.sortBy, requestParameters.order).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -1243,7 +1125,6 @@ export class OnchainDataApi extends BaseAPI {
      * @param {*} [options] Override http request option.
      * @deprecated
      * @throws {RequiredError}
-     * @memberof OnchainDataApi
      */
     public getContractBalancesSummary(requestParameters: OnchainDataApiGetContractBalancesSummaryRequest) {
         return OnchainDataApiFp(this.configuration).getContractBalancesSummary(requestParameters.baseAssetId, requestParameters.contractAddress).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -1256,7 +1137,6 @@ export class OnchainDataApi extends BaseAPI {
      * @param {*} [options] Override http request option.
      * @deprecated
      * @throws {RequiredError}
-     * @memberof OnchainDataApi
      */
     public getContractTotalSupply(requestParameters: OnchainDataApiGetContractTotalSupplyRequest) {
         return OnchainDataApiFp(this.configuration).getContractTotalSupply(requestParameters.baseAssetId, requestParameters.contractAddress, requestParameters.startDate, requestParameters.endDate, requestParameters.interval, requestParameters.pageCursor, requestParameters.pageSize, requestParameters.sortBy, requestParameters.order).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -1269,7 +1149,6 @@ export class OnchainDataApi extends BaseAPI {
      * @param {*} [options] Override http request option.
      * @deprecated
      * @throws {RequiredError}
-     * @memberof OnchainDataApi
      */
     public getLatestBalancesForContract(requestParameters: OnchainDataApiGetLatestBalancesForContractRequest) {
         return OnchainDataApiFp(this.configuration).getLatestBalancesForContract(requestParameters.baseAssetId, requestParameters.contractAddress, requestParameters.accountAddress, requestParameters.pageCursor, requestParameters.pageSize, requestParameters.sortBy, requestParameters.order).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -1282,109 +1161,72 @@ export class OnchainDataApi extends BaseAPI {
      * @param {*} [options] Override http request option.
      * @deprecated
      * @throws {RequiredError}
-     * @memberof OnchainDataApi
      */
     public getOnchainTransactions(requestParameters: OnchainDataApiGetOnchainTransactionsRequest) {
         return OnchainDataApiFp(this.configuration).getOnchainTransactions(requestParameters.baseAssetId, requestParameters.contractAddress, requestParameters.startDate, requestParameters.endDate, requestParameters.pageCursor, requestParameters.pageSize, requestParameters.sortBy, requestParameters.order).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
     }
 }
 
-/**
- * @export
- */
 export const GetAccessRegistryCurrentStateSortByEnum = {
     DateAdded: 'dateAdded',
-    Address: 'address'
+    Address: 'address',
 } as const;
 export type GetAccessRegistryCurrentStateSortByEnum = typeof GetAccessRegistryCurrentStateSortByEnum[keyof typeof GetAccessRegistryCurrentStateSortByEnum];
-/**
- * @export
- */
 export const GetAccessRegistryCurrentStateOrderEnum = {
     Asc: 'ASC',
-    Desc: 'DESC'
+    Desc: 'DESC',
 } as const;
 export type GetAccessRegistryCurrentStateOrderEnum = typeof GetAccessRegistryCurrentStateOrderEnum[keyof typeof GetAccessRegistryCurrentStateOrderEnum];
-/**
- * @export
- */
 export const GetContractBalanceHistoryIntervalEnum = {
     Hour: 'hour',
     Day: 'day',
     Week: 'week',
-    Month: 'month'
+    Month: 'month',
 } as const;
 export type GetContractBalanceHistoryIntervalEnum = typeof GetContractBalanceHistoryIntervalEnum[keyof typeof GetContractBalanceHistoryIntervalEnum];
-/**
- * @export
- */
 export const GetContractBalanceHistorySortByEnum = {
-    BlockTimestamp: 'blockTimestamp'
+    BlockTimestamp: 'blockTimestamp',
 } as const;
 export type GetContractBalanceHistorySortByEnum = typeof GetContractBalanceHistorySortByEnum[keyof typeof GetContractBalanceHistorySortByEnum];
-/**
- * @export
- */
 export const GetContractBalanceHistoryOrderEnum = {
     Asc: 'ASC',
-    Desc: 'DESC'
+    Desc: 'DESC',
 } as const;
 export type GetContractBalanceHistoryOrderEnum = typeof GetContractBalanceHistoryOrderEnum[keyof typeof GetContractBalanceHistoryOrderEnum];
-/**
- * @export
- */
 export const GetContractTotalSupplyIntervalEnum = {
     Hour: 'hour',
     Day: 'day',
     Week: 'week',
-    Month: 'month'
+    Month: 'month',
 } as const;
 export type GetContractTotalSupplyIntervalEnum = typeof GetContractTotalSupplyIntervalEnum[keyof typeof GetContractTotalSupplyIntervalEnum];
-/**
- * @export
- */
 export const GetContractTotalSupplySortByEnum = {
-    BlockTimestamp: 'blockTimestamp'
+    BlockTimestamp: 'blockTimestamp',
 } as const;
 export type GetContractTotalSupplySortByEnum = typeof GetContractTotalSupplySortByEnum[keyof typeof GetContractTotalSupplySortByEnum];
-/**
- * @export
- */
 export const GetContractTotalSupplyOrderEnum = {
     Asc: 'ASC',
-    Desc: 'DESC'
+    Desc: 'DESC',
 } as const;
 export type GetContractTotalSupplyOrderEnum = typeof GetContractTotalSupplyOrderEnum[keyof typeof GetContractTotalSupplyOrderEnum];
-/**
- * @export
- */
 export const GetLatestBalancesForContractSortByEnum = {
     AccountAddress: 'accountAddress',
-    BlockTimestamp: 'blockTimestamp'
+    BlockTimestamp: 'blockTimestamp',
 } as const;
 export type GetLatestBalancesForContractSortByEnum = typeof GetLatestBalancesForContractSortByEnum[keyof typeof GetLatestBalancesForContractSortByEnum];
-/**
- * @export
- */
 export const GetLatestBalancesForContractOrderEnum = {
     Asc: 'ASC',
-    Desc: 'DESC'
+    Desc: 'DESC',
 } as const;
 export type GetLatestBalancesForContractOrderEnum = typeof GetLatestBalancesForContractOrderEnum[keyof typeof GetLatestBalancesForContractOrderEnum];
-/**
- * @export
- */
 export const GetOnchainTransactionsSortByEnum = {
     BlockTimestamp: 'blockTimestamp',
     BlockNumber: 'blockNumber',
-    TransactionHash: 'transactionHash'
+    TransactionHash: 'transactionHash',
 } as const;
 export type GetOnchainTransactionsSortByEnum = typeof GetOnchainTransactionsSortByEnum[keyof typeof GetOnchainTransactionsSortByEnum];
-/**
- * @export
- */
 export const GetOnchainTransactionsOrderEnum = {
     Asc: 'ASC',
-    Desc: 'DESC'
+    Desc: 'DESC',
 } as const;
 export type GetOnchainTransactionsOrderEnum = typeof GetOnchainTransactionsOrderEnum[keyof typeof GetOnchainTransactionsOrderEnum];

@@ -15,25 +15,10 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { DisbursementOperationExecutionParamsExecutionParams } from './disbursement-operation-execution-params-execution-params';
+import type { DisbursementOperationExecutionParamsExecutionParams } from './disbursement-operation-execution-params-execution-params';
 
-/**
- * 
- * @export
- * @interface DisbursementOperationExecutionParams
- */
 export interface DisbursementOperationExecutionParams {
-    /**
-     * 
-     * @type {string}
-     * @memberof DisbursementOperationExecutionParams
-     */
     'configOperationId': string;
-    /**
-     * 
-     * @type {DisbursementOperationExecutionParamsExecutionParams}
-     * @memberof DisbursementOperationExecutionParams
-     */
     'executionParams'?: DisbursementOperationExecutionParamsExecutionParams;
 }
 

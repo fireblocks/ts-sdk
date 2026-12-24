@@ -14,16 +14,9 @@
 
 
 
-/**
- * 
- * @export
- * @interface EnableDevice
- */
 export interface EnableDevice {
     /**
      * Whether the device should be enabled or disabled
-     * @type {boolean}
-     * @memberof EnableDevice
      */
     'enabled': boolean;
 }

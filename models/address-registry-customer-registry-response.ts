@@ -16,14 +16,10 @@
 
 /**
  * Your customer\'s organization-wide address registry default. Workspaces without their own setting use this value. GET, POST (opt in), and DELETE (opt out) all return this object.
- * @export
- * @interface AddressRegistryCustomerRegistryResponse
  */
 export interface AddressRegistryCustomerRegistryResponse {
     /**
      * `NOT_SET`, `OPTED_IN`, or `OPTED_OUT`. On GET, `NOT_SET` means no default has been chosen yet. On POST or DELETE, returns `OPTED_IN` or `OPTED_OUT` after a successful change.
-     * @type {string}
-     * @memberof AddressRegistryCustomerRegistryResponse
      */
     'status': AddressRegistryCustomerRegistryResponseStatusEnum;
 }
@@ -31,7 +27,7 @@ export interface AddressRegistryCustomerRegistryResponse {
 export const AddressRegistryCustomerRegistryResponseStatusEnum = {
     NotSet: 'NOT_SET',
     OptedIn: 'OPTED_IN',
-    OptedOut: 'OPTED_OUT'
+    OptedOut: 'OPTED_OUT',
 } as const;
 
 export type AddressRegistryCustomerRegistryResponseStatusEnum = typeof AddressRegistryCustomerRegistryResponseStatusEnum[keyof typeof AddressRegistryCustomerRegistryResponseStatusEnum];

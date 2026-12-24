@@ -14,22 +14,13 @@
 
 
 
-/**
- * 
- * @export
- * @interface ScopeItem
- */
 export interface ScopeItem {
     /**
      * The ID of the provider associated with the account.
-     * @type {string}
-     * @memberof ScopeItem
      */
     'providerId': string;
     /**
      * The ID of the account associated with the provider.
-     * @type {string}
-     * @memberof ScopeItem
      */
     'accountId'?: string;
 }

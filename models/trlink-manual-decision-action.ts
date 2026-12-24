@@ -16,13 +16,11 @@
 
 /**
  * Decision action for destinations waiting for a Travel Rule message (missing TRM)
- * @export
- * @enum {string}
  */
 
 export const TRLinkManualDecisionAction = {
     Accept: 'ACCEPT',
-    Reject: 'REJECT'
+    Reject: 'REJECT',
 } as const;
 
 export type TRLinkManualDecisionAction = typeof TRLinkManualDecisionAction[keyof typeof TRLinkManualDecisionAction];

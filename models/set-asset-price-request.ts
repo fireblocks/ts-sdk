@@ -14,22 +14,13 @@
 
 
 
-/**
- * 
- * @export
- * @interface SetAssetPriceRequest
- */
 export interface SetAssetPriceRequest {
     /**
      * Currency (according to ISO 4217 currency codes)
-     * @type {string}
-     * @memberof SetAssetPriceRequest
      */
     'currency': string;
     /**
      * Price in currency
-     * @type {number}
-     * @memberof SetAssetPriceRequest
      */
     'price': number;
 }

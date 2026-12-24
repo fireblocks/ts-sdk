@@ -16,32 +16,22 @@
 
 /**
  * Rule validation result error
- * @export
- * @interface PolicyRuleError
  */
 export interface PolicyRuleError {
     /**
      * Error message
-     * @type {string}
-     * @memberof PolicyRuleError
      */
     'errorMessage': string;
     /**
      * error code
-     * @type {number}
-     * @memberof PolicyRuleError
      */
     'errorCode': number;
     /**
      * error code name
-     * @type {string}
-     * @memberof PolicyRuleError
      */
     'errorCodeName': string;
     /**
      * The field which the error relates to * operator - transaction initiator * operators - transaction initiators * authorizationGroups - transaction authorizer groups * designatedSigner - transaction signer * designatedSigners - transaction signers * contractMethods - contract methods * amountAggregation - transaction amount aggregation configuration * src - transaction source asset configuration * dst - transaction destination asset configuration 
-     * @type {string}
-     * @memberof PolicyRuleError
      */
     'errorField': PolicyRuleErrorErrorFieldEnum;
 }
@@ -55,7 +45,7 @@ export const PolicyRuleErrorErrorFieldEnum = {
     ContractMethods: 'contractMethods',
     AmountAggregation: 'amountAggregation',
     Src: 'src',
-    Dst: 'dst'
+    Dst: 'dst',
 } as const;
 
 export type PolicyRuleErrorErrorFieldEnum = typeof PolicyRuleErrorErrorFieldEnum[keyof typeof PolicyRuleErrorErrorFieldEnum];

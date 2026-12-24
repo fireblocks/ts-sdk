@@ -22,111 +22,110 @@ import { convertToFireblocksResponse } from "../response/fireblocksResponse";
 import { URL, URLSearchParams } from 'url';
 // Some imports not used depending on template conditions
 // @ts-ignore
-import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction } from '../common';
+import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction, replaceWithSerializableTypeIfNeeded } from '../common';
 import { assertParamExistsAndNotEmpty } from '../utils/validation_utils';
 // @ts-ignore
-import { BASE_PATH, COLLECTION_FORMATS, RequestArgs, BaseAPI, RequiredError, operationServerMap } from '../base';
+import { BASE_PATH, COLLECTION_FORMATS, type RequestArgs, BaseAPI, RequiredError, operationServerMap } from '../base';
 // @ts-ignore
-import { AddressReverseLookupResponse } from '../models';
+import type { AddressReverseLookupResponse } from '../models';
 // @ts-ignore
-import { AutomationSettingsRequest } from '../models';
+import type { AutomationSettingsRequest } from '../models';
 // @ts-ignore
-import { AutomationSettingsResponse } from '../models';
+import type { AutomationSettingsResponse } from '../models';
 // @ts-ignore
-import { CreateAddressRequest } from '../models';
+import type { CreateAddressRequest } from '../models';
 // @ts-ignore
-import { CreateAddressResponse } from '../models';
+import type { CreateAddressResponse } from '../models';
 // @ts-ignore
-import { CreateAssetsRequest } from '../models';
+import type { CreateAssetsRequest } from '../models';
 // @ts-ignore
-import { CreateMultipleAccountsRequest } from '../models';
+import type { CreateMultipleAccountsRequest } from '../models';
 // @ts-ignore
-import { CreateMultipleDepositAddressesJobStatus } from '../models';
+import type { CreateMultipleDepositAddressesJobStatus } from '../models';
 // @ts-ignore
-import { CreateMultipleDepositAddressesRequest } from '../models';
+import type { CreateMultipleDepositAddressesRequest } from '../models';
 // @ts-ignore
-import { CreateMultipleVaultAccountsJobStatus } from '../models';
+import type { CreateMultipleVaultAccountsJobStatus } from '../models';
 // @ts-ignore
-import { CreateOmnibusAddressesRequest } from '../models';
+import type { CreateOmnibusAddressesRequest } from '../models';
 // @ts-ignore
-import { CreateOmnibusAddressesResponse } from '../models';
+import type { CreateOmnibusAddressesResponse } from '../models';
 // @ts-ignore
-import { CreateVaultAccountRequest } from '../models';
+import type { CreateVaultAccountRequest } from '../models';
 // @ts-ignore
-import { CreateVaultAssetResponse } from '../models';
+import type { CreateVaultAssetResponse } from '../models';
 // @ts-ignore
-import { ErrorSchema } from '../models';
+import type { ErrorSchema } from '../models';
 // @ts-ignore
-import { GetAutomationSettingsResponse } from '../models';
+import type { GetAutomationSettingsResponse } from '../models';
 // @ts-ignore
-import { GetMaxBipIndexUsedResponse } from '../models';
+import type { GetMaxBipIndexUsedResponse } from '../models';
 // @ts-ignore
-import { GetMaxSpendableAmountResponse } from '../models';
+import type { GetMaxSpendableAmountResponse } from '../models';
 // @ts-ignore
-import { GetOmnibusBalancesResponse } from '../models';
+import type { GetOmnibusBalancesResponse } from '../models';
 // @ts-ignore
-import { GetUnspentInputsResponse } from '../models';
+import type { GetUnspentInputsResponse } from '../models';
 // @ts-ignore
-import { GetVaultAccountAssetAddressesResponse } from '../models';
+import type { GetVaultAccountAssetAddressesResponse } from '../models';
 // @ts-ignore
-import { GetVaultAccountsResponse } from '../models';
+import type { GetVaultAccountsResponse } from '../models';
 // @ts-ignore
-import { GetVaultAssetsResponse } from '../models';
+import type { GetVaultAssetsResponse } from '../models';
 // @ts-ignore
-import { JobCreated } from '../models';
+import type { JobCreated } from '../models';
 // @ts-ignore
-import { ListOmnibusAddressesResponse } from '../models';
+import type { ListOmnibusAddressesResponse } from '../models';
 // @ts-ignore
-import { OmnibusAddress } from '../models';
+import type { OmnibusAddress } from '../models';
 // @ts-ignore
-import { PaginatedAddressResponse } from '../models';
+import type { PaginatedAddressResponse } from '../models';
 // @ts-ignore
-import { PaginatedAssetWalletResponse } from '../models';
+import type { PaginatedAssetWalletResponse } from '../models';
 // @ts-ignore
-import { PublicKeyInformation } from '../models';
+import type { PublicKeyInformation } from '../models';
 // @ts-ignore
-import { RegisterTempoOmnibusResponse } from '../models';
+import type { RegisterTempoOmnibusResponse } from '../models';
 // @ts-ignore
-import { RenameVaultAccountResponse } from '../models';
+import type { RenameVaultAccountResponse } from '../models';
 // @ts-ignore
-import { SaveAutomationSettingsResponse } from '../models';
+import type { SaveAutomationSettingsResponse } from '../models';
 // @ts-ignore
-import { SetAutoFuelRequest } from '../models';
+import type { SetAutoFuelRequest } from '../models';
 // @ts-ignore
-import { SetCustomerRefIdForAddressRequest } from '../models';
+import type { SetCustomerRefIdForAddressRequest } from '../models';
 // @ts-ignore
-import { SetCustomerRefIdRequest } from '../models';
+import type { SetCustomerRefIdRequest } from '../models';
 // @ts-ignore
-import { TriggerOmnibusSweepRequest } from '../models';
+import type { TriggerOmnibusSweepRequest } from '../models';
 // @ts-ignore
-import { TriggerOmnibusSweepResponse } from '../models';
+import type { TriggerOmnibusSweepResponse } from '../models';
 // @ts-ignore
-import { UpdateAutomationSettingsRequest } from '../models';
+import type { UpdateAutomationSettingsRequest } from '../models';
 // @ts-ignore
-import { UpdateOmnibusAddressDescriptionRequest } from '../models';
+import type { UpdateOmnibusAddressDescriptionRequest } from '../models';
 // @ts-ignore
-import { UpdateVaultAccountAssetAddressRequest } from '../models';
+import type { UpdateVaultAccountAssetAddressRequest } from '../models';
 // @ts-ignore
-import { UpdateVaultAccountRequest } from '../models';
+import type { UpdateVaultAccountRequest } from '../models';
 // @ts-ignore
-import { UsdcGatewayWalletInfoResponse } from '../models';
+import type { UsdcGatewayWalletInfoResponse } from '../models';
 // @ts-ignore
-import { UsdcGatewayWalletStatusResponse } from '../models';
+import type { UsdcGatewayWalletStatusResponse } from '../models';
 // @ts-ignore
-import { VaultAccount } from '../models';
+import type { VaultAccount } from '../models';
 // @ts-ignore
-import { VaultAccountsPagedResponse } from '../models';
+import type { VaultAccountsPagedResponse } from '../models';
 // @ts-ignore
-import { VaultAccountsTagAttachmentOperationsRequest } from '../models';
+import type { VaultAccountsTagAttachmentOperationsRequest } from '../models';
 // @ts-ignore
-import { VaultAccountsTagAttachmentOperationsResponse } from '../models';
+import type { VaultAccountsTagAttachmentOperationsResponse } from '../models';
 // @ts-ignore
-import { VaultActionStatus } from '../models';
+import type { VaultActionStatus } from '../models';
 // @ts-ignore
-import { VaultAsset } from '../models';
+import type { VaultAsset } from '../models';
 /**
  * VaultsApi - axios parameter creator
- * @export
  */
 export const VaultsApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
@@ -144,8 +143,8 @@ export const VaultsApiAxiosParamCreator = function (configuration?: Configuratio
             assertParamExistsAndNotEmpty('activateAssetForVaultAccount', 'vaultAccountId', vaultAccountId)
             assertParamExistsAndNotEmpty('activateAssetForVaultAccount', 'assetId', assetId)
             const localVarPath = `/vault/accounts/{vaultAccountId}/{assetId}/activate`
-                .replace(`{${"vaultAccountId"}}`, encodeURIComponent(String(vaultAccountId)))
-                .replace(`{${"assetId"}}`, encodeURIComponent(String(assetId)));
+                .replace('{vaultAccountId}', encodeURIComponent(String(vaultAccountId)))
+                .replace('{assetId}', encodeURIComponent(String(assetId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -165,12 +164,11 @@ export const VaultsApiAxiosParamCreator = function (configuration?: Configuratio
                 localVarQueryParameter['blockchainWalletType'] = blockchainWalletType;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -188,10 +186,10 @@ export const VaultsApiAxiosParamCreator = function (configuration?: Configuratio
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        activateUsdcGatewayWalletBeta: async (vaultAccountId: string, idempotencyKey?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            assertParamExistsAndNotEmpty('activateUsdcGatewayWalletBeta', 'vaultAccountId', vaultAccountId)
+        activateUsdcGatewayWallet: async (vaultAccountId: string, idempotencyKey?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            assertParamExistsAndNotEmpty('activateUsdcGatewayWallet', 'vaultAccountId', vaultAccountId)
             const localVarPath = `/vault/accounts/{vaultAccountId}/usdc_gateway/activate`
-                .replace(`{${"vaultAccountId"}}`, encodeURIComponent(String(vaultAccountId)));
+                .replace('{vaultAccountId}', encodeURIComponent(String(vaultAccountId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -203,16 +201,15 @@ export const VaultsApiAxiosParamCreator = function (configuration?: Configuratio
             // Stamped onto the request config (not the headers, so it never goes on
             // the wire) so the response interceptor can name the operation in the
             // lifecycle warning. Key must match OPERATION_ID_CONFIG_KEY in utils/lifecycleWarning.
-            (localVarRequestOptions as any).fireblocksOperationId = 'activateUsdcGatewayWalletBeta';
+            (localVarRequestOptions as any).fireblocksOperationId = 'activateUsdcGatewayWallet';
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
+
+            localVarHeaderParameter['Accept'] = 'application/json';
 
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -248,14 +245,12 @@ export const VaultsApiAxiosParamCreator = function (configuration?: Configuratio
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -281,9 +276,9 @@ export const VaultsApiAxiosParamCreator = function (configuration?: Configuratio
             assertParamExistsAndNotEmpty('createLegacyAddress', 'assetId', assetId)
             assertParamExistsAndNotEmpty('createLegacyAddress', 'addressId', addressId)
             const localVarPath = `/vault/accounts/{vaultAccountId}/{assetId}/addresses/{addressId}/create_legacy`
-                .replace(`{${"vaultAccountId"}}`, encodeURIComponent(String(vaultAccountId)))
-                .replace(`{${"assetId"}}`, encodeURIComponent(String(assetId)))
-                .replace(`{${"addressId"}}`, encodeURIComponent(String(addressId)));
+                .replace('{vaultAccountId}', encodeURIComponent(String(vaultAccountId)))
+                .replace('{assetId}', encodeURIComponent(String(assetId)))
+                .replace('{addressId}', encodeURIComponent(String(addressId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -299,12 +294,11 @@ export const VaultsApiAxiosParamCreator = function (configuration?: Configuratio
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -340,14 +334,12 @@ export const VaultsApiAxiosParamCreator = function (configuration?: Configuratio
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -384,14 +376,12 @@ export const VaultsApiAxiosParamCreator = function (configuration?: Configuratio
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -419,9 +409,9 @@ export const VaultsApiAxiosParamCreator = function (configuration?: Configuratio
             assertParamExistsAndNotEmpty('createOmnibusAddresses', 'protocol', protocol)
             assertParamExistsAndNotEmpty('createOmnibusAddresses', 'assetId', assetId)
             const localVarPath = `/vault/accounts/{vaultAccountId}/omnibus/{protocol}/{assetId}/addresses/bulk`
-                .replace(`{${"vaultAccountId"}}`, encodeURIComponent(String(vaultAccountId)))
-                .replace(`{${"protocol"}}`, encodeURIComponent(String(protocol)))
-                .replace(`{${"assetId"}}`, encodeURIComponent(String(assetId)));
+                .replace('{vaultAccountId}', encodeURIComponent(String(vaultAccountId)))
+                .replace('{protocol}', encodeURIComponent(String(protocol)))
+                .replace('{assetId}', encodeURIComponent(String(assetId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -437,14 +427,12 @@ export const VaultsApiAxiosParamCreator = function (configuration?: Configuratio
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -481,14 +469,12 @@ export const VaultsApiAxiosParamCreator = function (configuration?: Configuratio
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -514,8 +500,8 @@ export const VaultsApiAxiosParamCreator = function (configuration?: Configuratio
             assertParamExistsAndNotEmpty('createVaultAccountAsset', 'vaultAccountId', vaultAccountId)
             assertParamExistsAndNotEmpty('createVaultAccountAsset', 'assetId', assetId)
             const localVarPath = `/vault/accounts/{vaultAccountId}/{assetId}`
-                .replace(`{${"vaultAccountId"}}`, encodeURIComponent(String(vaultAccountId)))
-                .replace(`{${"assetId"}}`, encodeURIComponent(String(assetId)));
+                .replace('{vaultAccountId}', encodeURIComponent(String(vaultAccountId)))
+                .replace('{assetId}', encodeURIComponent(String(assetId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -535,14 +521,12 @@ export const VaultsApiAxiosParamCreator = function (configuration?: Configuratio
                 localVarQueryParameter['blockchainWalletType'] = blockchainWalletType;
             }
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -567,8 +551,8 @@ export const VaultsApiAxiosParamCreator = function (configuration?: Configuratio
             assertParamExistsAndNotEmpty('createVaultAccountAssetAddress', 'vaultAccountId', vaultAccountId)
             assertParamExistsAndNotEmpty('createVaultAccountAssetAddress', 'assetId', assetId)
             const localVarPath = `/vault/accounts/{vaultAccountId}/{assetId}/addresses`
-                .replace(`{${"vaultAccountId"}}`, encodeURIComponent(String(vaultAccountId)))
-                .replace(`{${"assetId"}}`, encodeURIComponent(String(assetId)));
+                .replace('{vaultAccountId}', encodeURIComponent(String(vaultAccountId)))
+                .replace('{assetId}', encodeURIComponent(String(assetId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -584,14 +568,12 @@ export const VaultsApiAxiosParamCreator = function (configuration?: Configuratio
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -610,10 +592,10 @@ export const VaultsApiAxiosParamCreator = function (configuration?: Configuratio
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        deactivateUsdcGatewayWalletBeta: async (vaultAccountId: string, idempotencyKey?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            assertParamExistsAndNotEmpty('deactivateUsdcGatewayWalletBeta', 'vaultAccountId', vaultAccountId)
+        deactivateUsdcGatewayWallet: async (vaultAccountId: string, idempotencyKey?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            assertParamExistsAndNotEmpty('deactivateUsdcGatewayWallet', 'vaultAccountId', vaultAccountId)
             const localVarPath = `/vault/accounts/{vaultAccountId}/usdc_gateway/deactivate`
-                .replace(`{${"vaultAccountId"}}`, encodeURIComponent(String(vaultAccountId)));
+                .replace('{vaultAccountId}', encodeURIComponent(String(vaultAccountId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -625,16 +607,15 @@ export const VaultsApiAxiosParamCreator = function (configuration?: Configuratio
             // Stamped onto the request config (not the headers, so it never goes on
             // the wire) so the response interceptor can name the operation in the
             // lifecycle warning. Key must match OPERATION_ID_CONFIG_KEY in utils/lifecycleWarning.
-            (localVarRequestOptions as any).fireblocksOperationId = 'deactivateUsdcGatewayWalletBeta';
+            (localVarRequestOptions as any).fireblocksOperationId = 'deactivateUsdcGatewayWallet';
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
+
+            localVarHeaderParameter['Accept'] = 'application/json';
 
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -652,12 +633,12 @@ export const VaultsApiAxiosParamCreator = function (configuration?: Configuratio
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        disableUsdcGatewayDepositAutomationScheduleBeta: async (vaultAccountId: string, automationId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            assertParamExistsAndNotEmpty('disableUsdcGatewayDepositAutomationScheduleBeta', 'vaultAccountId', vaultAccountId)
-            assertParamExistsAndNotEmpty('disableUsdcGatewayDepositAutomationScheduleBeta', 'automationId', automationId)
+        disableUsdcGatewayDepositAutomationSchedule: async (vaultAccountId: string, automationId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            assertParamExistsAndNotEmpty('disableUsdcGatewayDepositAutomationSchedule', 'vaultAccountId', vaultAccountId)
+            assertParamExistsAndNotEmpty('disableUsdcGatewayDepositAutomationSchedule', 'automationId', automationId)
             const localVarPath = `/vault/accounts/{vaultAccountId}/virtual_asset_wallet/usdc_gateway/deposit_automation/{automationId}`
-                .replace(`{${"vaultAccountId"}}`, encodeURIComponent(String(vaultAccountId)))
-                .replace(`{${"automationId"}}`, encodeURIComponent(String(automationId)));
+                .replace('{vaultAccountId}', encodeURIComponent(String(vaultAccountId)))
+                .replace('{automationId}', encodeURIComponent(String(automationId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -669,12 +650,12 @@ export const VaultsApiAxiosParamCreator = function (configuration?: Configuratio
             // Stamped onto the request config (not the headers, so it never goes on
             // the wire) so the response interceptor can name the operation in the
             // lifecycle warning. Key must match OPERATION_ID_CONFIG_KEY in utils/lifecycleWarning.
-            (localVarRequestOptions as any).fireblocksOperationId = 'disableUsdcGatewayDepositAutomationScheduleBeta';
+            (localVarRequestOptions as any).fireblocksOperationId = 'disableUsdcGatewayDepositAutomationSchedule';
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -737,8 +718,8 @@ export const VaultsApiAxiosParamCreator = function (configuration?: Configuratio
                 localVarQueryParameter['limit'] = limit;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -758,7 +739,7 @@ export const VaultsApiAxiosParamCreator = function (configuration?: Configuratio
         getCreateMultipleDepositAddressesJobStatus: async (jobId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             assertParamExistsAndNotEmpty('getCreateMultipleDepositAddressesJobStatus', 'jobId', jobId)
             const localVarPath = `/vault/accounts/addresses/bulk/{jobId}`
-                .replace(`{${"jobId"}}`, encodeURIComponent(String(jobId)));
+                .replace('{jobId}', encodeURIComponent(String(jobId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -774,8 +755,8 @@ export const VaultsApiAxiosParamCreator = function (configuration?: Configuratio
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -795,7 +776,7 @@ export const VaultsApiAxiosParamCreator = function (configuration?: Configuratio
         getCreateMultipleVaultAccountsJobStatus: async (jobId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             assertParamExistsAndNotEmpty('getCreateMultipleVaultAccountsJobStatus', 'jobId', jobId)
             const localVarPath = `/vault/accounts/bulk/{jobId}`
-                .replace(`{${"jobId"}}`, encodeURIComponent(String(jobId)));
+                .replace('{jobId}', encodeURIComponent(String(jobId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -811,8 +792,8 @@ export const VaultsApiAxiosParamCreator = function (configuration?: Configuratio
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -834,8 +815,8 @@ export const VaultsApiAxiosParamCreator = function (configuration?: Configuratio
             assertParamExistsAndNotEmpty('getMaxBipIndexUsed', 'vaultAccountId', vaultAccountId)
             assertParamExistsAndNotEmpty('getMaxBipIndexUsed', 'assetId', assetId)
             const localVarPath = `/vault/accounts/{vaultAccountId}/{assetId}/max_bip44_index_used`
-                .replace(`{${"vaultAccountId"}}`, encodeURIComponent(String(vaultAccountId)))
-                .replace(`{${"assetId"}}`, encodeURIComponent(String(assetId)));
+                .replace('{vaultAccountId}', encodeURIComponent(String(vaultAccountId)))
+                .replace('{assetId}', encodeURIComponent(String(assetId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -851,8 +832,8 @@ export const VaultsApiAxiosParamCreator = function (configuration?: Configuratio
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -881,8 +862,8 @@ export const VaultsApiAxiosParamCreator = function (configuration?: Configuratio
             assertParamExistsAndNotEmpty('getMaxSpendableAmount', 'vaultAccountId', vaultAccountId)
             assertParamExistsAndNotEmpty('getMaxSpendableAmount', 'assetId', assetId)
             const localVarPath = `/vault/accounts/{vaultAccountId}/{assetId}/max_spendable_amount`
-                .replace(`{${"vaultAccountId"}}`, encodeURIComponent(String(vaultAccountId)))
-                .replace(`{${"assetId"}}`, encodeURIComponent(String(assetId)));
+                .replace('{vaultAccountId}', encodeURIComponent(String(vaultAccountId)))
+                .replace('{assetId}', encodeURIComponent(String(assetId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -926,8 +907,8 @@ export const VaultsApiAxiosParamCreator = function (configuration?: Configuratio
                 localVarQueryParameter['maxAmount'] = maxAmount;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -955,9 +936,9 @@ export const VaultsApiAxiosParamCreator = function (configuration?: Configuratio
             assertParamExistsAndNotEmpty('getOmnibusAddresses', 'protocol', protocol)
             assertParamExistsAndNotEmpty('getOmnibusAddresses', 'assetId', assetId)
             const localVarPath = `/vault/accounts/{vaultAccountId}/omnibus/{protocol}/{assetId}/addresses`
-                .replace(`{${"vaultAccountId"}}`, encodeURIComponent(String(vaultAccountId)))
-                .replace(`{${"protocol"}}`, encodeURIComponent(String(protocol)))
-                .replace(`{${"assetId"}}`, encodeURIComponent(String(assetId)));
+                .replace('{vaultAccountId}', encodeURIComponent(String(vaultAccountId)))
+                .replace('{protocol}', encodeURIComponent(String(protocol)))
+                .replace('{assetId}', encodeURIComponent(String(assetId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -989,8 +970,8 @@ export const VaultsApiAxiosParamCreator = function (configuration?: Configuratio
                 localVarQueryParameter['pageSize'] = pageSize;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -1017,8 +998,8 @@ export const VaultsApiAxiosParamCreator = function (configuration?: Configuratio
             assertParamExistsAndNotEmpty('getOmnibusBalances', 'vaultAccountId', vaultAccountId)
             assertParamExistsAndNotEmpty('getOmnibusBalances', 'assetId', assetId)
             const localVarPath = `/vault/accounts/{vaultAccountId}/omnibus/EVM/{assetId}/balances`
-                .replace(`{${"vaultAccountId"}}`, encodeURIComponent(String(vaultAccountId)))
-                .replace(`{${"assetId"}}`, encodeURIComponent(String(assetId)));
+                .replace('{vaultAccountId}', encodeURIComponent(String(vaultAccountId)))
+                .replace('{assetId}', encodeURIComponent(String(assetId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -1054,8 +1035,8 @@ export const VaultsApiAxiosParamCreator = function (configuration?: Configuratio
                 localVarQueryParameter['pageSize'] = pageSize;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -1143,8 +1124,8 @@ export const VaultsApiAxiosParamCreator = function (configuration?: Configuratio
                 localVarQueryParameter['excludeTagIds'] = excludeTagIds;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -1194,8 +1175,8 @@ export const VaultsApiAxiosParamCreator = function (configuration?: Configuratio
                 localVarQueryParameter['compressed'] = compressed;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -1222,10 +1203,10 @@ export const VaultsApiAxiosParamCreator = function (configuration?: Configuratio
             assertParamExists('getPublicKeyInfoForAddress', 'change', change)
             assertParamExists('getPublicKeyInfoForAddress', 'addressIndex', addressIndex)
             const localVarPath = `/vault/accounts/{vaultAccountId}/{assetId}/{change}/{addressIndex}/public_key_info`
-                .replace(`{${"vaultAccountId"}}`, encodeURIComponent(String(vaultAccountId)))
-                .replace(`{${"assetId"}}`, encodeURIComponent(String(assetId)))
-                .replace(`{${"change"}}`, encodeURIComponent(String(change)))
-                .replace(`{${"addressIndex"}}`, encodeURIComponent(String(addressIndex)));
+                .replace('{vaultAccountId}', encodeURIComponent(String(vaultAccountId)))
+                .replace('{assetId}', encodeURIComponent(String(assetId)))
+                .replace('{change}', encodeURIComponent(String(change)))
+                .replace('{addressIndex}', encodeURIComponent(String(addressIndex)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -1245,8 +1226,8 @@ export const VaultsApiAxiosParamCreator = function (configuration?: Configuratio
                 localVarQueryParameter['compressed'] = compressed;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -1268,8 +1249,8 @@ export const VaultsApiAxiosParamCreator = function (configuration?: Configuratio
             assertParamExistsAndNotEmpty('getUnspentInputs', 'vaultAccountId', vaultAccountId)
             assertParamExistsAndNotEmpty('getUnspentInputs', 'assetId', assetId)
             const localVarPath = `/vault/accounts/{vaultAccountId}/{assetId}/unspent_inputs`
-                .replace(`{${"vaultAccountId"}}`, encodeURIComponent(String(vaultAccountId)))
-                .replace(`{${"assetId"}}`, encodeURIComponent(String(assetId)));
+                .replace('{vaultAccountId}', encodeURIComponent(String(vaultAccountId)))
+                .replace('{assetId}', encodeURIComponent(String(assetId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -1285,8 +1266,8 @@ export const VaultsApiAxiosParamCreator = function (configuration?: Configuratio
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -1303,10 +1284,10 @@ export const VaultsApiAxiosParamCreator = function (configuration?: Configuratio
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getUsdcGatewayDepositAutomationBeta: async (vaultAccountId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            assertParamExistsAndNotEmpty('getUsdcGatewayDepositAutomationBeta', 'vaultAccountId', vaultAccountId)
+        getUsdcGatewayDepositAutomation: async (vaultAccountId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            assertParamExistsAndNotEmpty('getUsdcGatewayDepositAutomation', 'vaultAccountId', vaultAccountId)
             const localVarPath = `/vault/accounts/{vaultAccountId}/virtual_asset_wallet/usdc_gateway/deposit_automation`
-                .replace(`{${"vaultAccountId"}}`, encodeURIComponent(String(vaultAccountId)));
+                .replace('{vaultAccountId}', encodeURIComponent(String(vaultAccountId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -1318,12 +1299,12 @@ export const VaultsApiAxiosParamCreator = function (configuration?: Configuratio
             // Stamped onto the request config (not the headers, so it never goes on
             // the wire) so the response interceptor can name the operation in the
             // lifecycle warning. Key must match OPERATION_ID_CONFIG_KEY in utils/lifecycleWarning.
-            (localVarRequestOptions as any).fireblocksOperationId = 'getUsdcGatewayDepositAutomationBeta';
+            (localVarRequestOptions as any).fireblocksOperationId = 'getUsdcGatewayDepositAutomation';
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -1340,10 +1321,10 @@ export const VaultsApiAxiosParamCreator = function (configuration?: Configuratio
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getUsdcGatewayWalletInfoBeta: async (vaultAccountId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            assertParamExistsAndNotEmpty('getUsdcGatewayWalletInfoBeta', 'vaultAccountId', vaultAccountId)
+        getUsdcGatewayWalletInfo: async (vaultAccountId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            assertParamExistsAndNotEmpty('getUsdcGatewayWalletInfo', 'vaultAccountId', vaultAccountId)
             const localVarPath = `/vault/accounts/{vaultAccountId}/usdc_gateway`
-                .replace(`{${"vaultAccountId"}}`, encodeURIComponent(String(vaultAccountId)));
+                .replace('{vaultAccountId}', encodeURIComponent(String(vaultAccountId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -1355,12 +1336,12 @@ export const VaultsApiAxiosParamCreator = function (configuration?: Configuratio
             // Stamped onto the request config (not the headers, so it never goes on
             // the wire) so the response interceptor can name the operation in the
             // lifecycle warning. Key must match OPERATION_ID_CONFIG_KEY in utils/lifecycleWarning.
-            (localVarRequestOptions as any).fireblocksOperationId = 'getUsdcGatewayWalletInfoBeta';
+            (localVarRequestOptions as any).fireblocksOperationId = 'getUsdcGatewayWalletInfo';
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -1380,7 +1361,7 @@ export const VaultsApiAxiosParamCreator = function (configuration?: Configuratio
         getVaultAccount: async (vaultAccountId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             assertParamExistsAndNotEmpty('getVaultAccount', 'vaultAccountId', vaultAccountId)
             const localVarPath = `/vault/accounts/{vaultAccountId}`
-                .replace(`{${"vaultAccountId"}}`, encodeURIComponent(String(vaultAccountId)));
+                .replace('{vaultAccountId}', encodeURIComponent(String(vaultAccountId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -1396,8 +1377,8 @@ export const VaultsApiAxiosParamCreator = function (configuration?: Configuratio
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -1419,8 +1400,8 @@ export const VaultsApiAxiosParamCreator = function (configuration?: Configuratio
             assertParamExistsAndNotEmpty('getVaultAccountAsset', 'vaultAccountId', vaultAccountId)
             assertParamExistsAndNotEmpty('getVaultAccountAsset', 'assetId', assetId)
             const localVarPath = `/vault/accounts/{vaultAccountId}/{assetId}`
-                .replace(`{${"vaultAccountId"}}`, encodeURIComponent(String(vaultAccountId)))
-                .replace(`{${"assetId"}}`, encodeURIComponent(String(assetId)));
+                .replace('{vaultAccountId}', encodeURIComponent(String(vaultAccountId)))
+                .replace('{assetId}', encodeURIComponent(String(assetId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -1436,8 +1417,8 @@ export const VaultsApiAxiosParamCreator = function (configuration?: Configuratio
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -1460,8 +1441,8 @@ export const VaultsApiAxiosParamCreator = function (configuration?: Configuratio
             assertParamExistsAndNotEmpty('getVaultAccountAssetAddresses', 'vaultAccountId', vaultAccountId)
             assertParamExistsAndNotEmpty('getVaultAccountAssetAddresses', 'assetId', assetId)
             const localVarPath = `/vault/accounts/{vaultAccountId}/{assetId}/addresses`
-                .replace(`{${"vaultAccountId"}}`, encodeURIComponent(String(vaultAccountId)))
-                .replace(`{${"assetId"}}`, encodeURIComponent(String(assetId)));
+                .replace('{vaultAccountId}', encodeURIComponent(String(vaultAccountId)))
+                .replace('{assetId}', encodeURIComponent(String(assetId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -1477,8 +1458,8 @@ export const VaultsApiAxiosParamCreator = function (configuration?: Configuratio
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -1503,8 +1484,8 @@ export const VaultsApiAxiosParamCreator = function (configuration?: Configuratio
             assertParamExistsAndNotEmpty('getVaultAccountAssetAddressesPaginated', 'vaultAccountId', vaultAccountId)
             assertParamExistsAndNotEmpty('getVaultAccountAssetAddressesPaginated', 'assetId', assetId)
             const localVarPath = `/vault/accounts/{vaultAccountId}/{assetId}/addresses_paginated`
-                .replace(`{${"vaultAccountId"}}`, encodeURIComponent(String(vaultAccountId)))
-                .replace(`{${"assetId"}}`, encodeURIComponent(String(assetId)));
+                .replace('{vaultAccountId}', encodeURIComponent(String(vaultAccountId)))
+                .replace('{assetId}', encodeURIComponent(String(assetId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -1532,8 +1513,8 @@ export const VaultsApiAxiosParamCreator = function (configuration?: Configuratio
                 localVarQueryParameter['after'] = after;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -1587,8 +1568,8 @@ export const VaultsApiAxiosParamCreator = function (configuration?: Configuratio
                 localVarQueryParameter['assetId'] = assetId;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -1631,8 +1612,8 @@ export const VaultsApiAxiosParamCreator = function (configuration?: Configuratio
                 localVarQueryParameter['accountNameSuffix'] = accountNameSuffix;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -1652,7 +1633,7 @@ export const VaultsApiAxiosParamCreator = function (configuration?: Configuratio
         getVaultBalanceByAsset: async (assetId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             assertParamExistsAndNotEmpty('getVaultBalanceByAsset', 'assetId', assetId)
             const localVarPath = `/vault/assets/{assetId}`
-                .replace(`{${"assetId"}}`, encodeURIComponent(String(assetId)));
+                .replace('{assetId}', encodeURIComponent(String(assetId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -1668,8 +1649,8 @@ export const VaultsApiAxiosParamCreator = function (configuration?: Configuratio
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -1690,7 +1671,7 @@ export const VaultsApiAxiosParamCreator = function (configuration?: Configuratio
         hideVaultAccount: async (vaultAccountId: string, idempotencyKey?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             assertParamExistsAndNotEmpty('hideVaultAccount', 'vaultAccountId', vaultAccountId)
             const localVarPath = `/vault/accounts/{vaultAccountId}/hide`
-                .replace(`{${"vaultAccountId"}}`, encodeURIComponent(String(vaultAccountId)));
+                .replace('{vaultAccountId}', encodeURIComponent(String(vaultAccountId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -1706,12 +1687,11 @@ export const VaultsApiAxiosParamCreator = function (configuration?: Configuratio
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -1750,8 +1730,8 @@ export const VaultsApiAxiosParamCreator = function (configuration?: Configuratio
                 localVarQueryParameter['address'] = address;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -1774,8 +1754,8 @@ export const VaultsApiAxiosParamCreator = function (configuration?: Configuratio
             assertParamExistsAndNotEmpty('registerTempoOmnibusWallet', 'vaultAccountId', vaultAccountId)
             assertParamExistsAndNotEmpty('registerTempoOmnibusWallet', 'assetId', assetId)
             const localVarPath = `/vault/accounts/{vaultAccountId}/omnibus/TEMPO/{assetId}/register`
-                .replace(`{${"vaultAccountId"}}`, encodeURIComponent(String(vaultAccountId)))
-                .replace(`{${"assetId"}}`, encodeURIComponent(String(assetId)));
+                .replace('{vaultAccountId}', encodeURIComponent(String(vaultAccountId)))
+                .replace('{assetId}', encodeURIComponent(String(assetId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -1791,12 +1771,11 @@ export const VaultsApiAxiosParamCreator = function (configuration?: Configuratio
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -1823,9 +1802,9 @@ export const VaultsApiAxiosParamCreator = function (configuration?: Configuratio
             assertParamExistsAndNotEmpty('setCustomerRefIdForAddress', 'assetId', assetId)
             assertParamExistsAndNotEmpty('setCustomerRefIdForAddress', 'addressId', addressId)
             const localVarPath = `/vault/accounts/{vaultAccountId}/{assetId}/addresses/{addressId}/set_customer_ref_id`
-                .replace(`{${"vaultAccountId"}}`, encodeURIComponent(String(vaultAccountId)))
-                .replace(`{${"assetId"}}`, encodeURIComponent(String(assetId)))
-                .replace(`{${"addressId"}}`, encodeURIComponent(String(addressId)));
+                .replace('{vaultAccountId}', encodeURIComponent(String(vaultAccountId)))
+                .replace('{assetId}', encodeURIComponent(String(assetId)))
+                .replace('{addressId}', encodeURIComponent(String(addressId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -1841,14 +1820,12 @@ export const VaultsApiAxiosParamCreator = function (configuration?: Configuratio
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -1868,11 +1845,11 @@ export const VaultsApiAxiosParamCreator = function (configuration?: Configuratio
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        setUsdcGatewayDepositAutomationBeta: async (automationSettingsRequest: AutomationSettingsRequest, vaultAccountId: string, idempotencyKey?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            assertParamExists('setUsdcGatewayDepositAutomationBeta', 'automationSettingsRequest', automationSettingsRequest)
-            assertParamExistsAndNotEmpty('setUsdcGatewayDepositAutomationBeta', 'vaultAccountId', vaultAccountId)
+        setUsdcGatewayDepositAutomation: async (automationSettingsRequest: AutomationSettingsRequest, vaultAccountId: string, idempotencyKey?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            assertParamExists('setUsdcGatewayDepositAutomation', 'automationSettingsRequest', automationSettingsRequest)
+            assertParamExistsAndNotEmpty('setUsdcGatewayDepositAutomation', 'vaultAccountId', vaultAccountId)
             const localVarPath = `/vault/accounts/{vaultAccountId}/virtual_asset_wallet/usdc_gateway/deposit_automation`
-                .replace(`{${"vaultAccountId"}}`, encodeURIComponent(String(vaultAccountId)));
+                .replace('{vaultAccountId}', encodeURIComponent(String(vaultAccountId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -1884,18 +1861,16 @@ export const VaultsApiAxiosParamCreator = function (configuration?: Configuratio
             // Stamped onto the request config (not the headers, so it never goes on
             // the wire) so the response interceptor can name the operation in the
             // lifecycle warning. Key must match OPERATION_ID_CONFIG_KEY in utils/lifecycleWarning.
-            (localVarRequestOptions as any).fireblocksOperationId = 'setUsdcGatewayDepositAutomationBeta';
+            (localVarRequestOptions as any).fireblocksOperationId = 'setUsdcGatewayDepositAutomation';
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
+
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
 
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -1919,7 +1894,7 @@ export const VaultsApiAxiosParamCreator = function (configuration?: Configuratio
             assertParamExists('setVaultAccountAutoFuel', 'setAutoFuelRequest', setAutoFuelRequest)
             assertParamExistsAndNotEmpty('setVaultAccountAutoFuel', 'vaultAccountId', vaultAccountId)
             const localVarPath = `/vault/accounts/{vaultAccountId}/set_auto_fuel`
-                .replace(`{${"vaultAccountId"}}`, encodeURIComponent(String(vaultAccountId)));
+                .replace('{vaultAccountId}', encodeURIComponent(String(vaultAccountId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -1935,14 +1910,12 @@ export const VaultsApiAxiosParamCreator = function (configuration?: Configuratio
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -1966,7 +1939,7 @@ export const VaultsApiAxiosParamCreator = function (configuration?: Configuratio
             assertParamExists('setVaultAccountCustomerRefId', 'setCustomerRefIdRequest', setCustomerRefIdRequest)
             assertParamExistsAndNotEmpty('setVaultAccountCustomerRefId', 'vaultAccountId', vaultAccountId)
             const localVarPath = `/vault/accounts/{vaultAccountId}/set_customer_ref_id`
-                .replace(`{${"vaultAccountId"}}`, encodeURIComponent(String(vaultAccountId)));
+                .replace('{vaultAccountId}', encodeURIComponent(String(vaultAccountId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -1982,14 +1955,12 @@ export const VaultsApiAxiosParamCreator = function (configuration?: Configuratio
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -2015,8 +1986,8 @@ export const VaultsApiAxiosParamCreator = function (configuration?: Configuratio
             assertParamExistsAndNotEmpty('triggerOmnibusSweep', 'vaultAccountId', vaultAccountId)
             assertParamExistsAndNotEmpty('triggerOmnibusSweep', 'assetId', assetId)
             const localVarPath = `/vault/accounts/{vaultAccountId}/omnibus/EVM/{assetId}/sweep`
-                .replace(`{${"vaultAccountId"}}`, encodeURIComponent(String(vaultAccountId)))
-                .replace(`{${"assetId"}}`, encodeURIComponent(String(assetId)));
+                .replace('{vaultAccountId}', encodeURIComponent(String(vaultAccountId)))
+                .replace('{assetId}', encodeURIComponent(String(assetId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -2032,14 +2003,12 @@ export const VaultsApiAxiosParamCreator = function (configuration?: Configuratio
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -2061,7 +2030,7 @@ export const VaultsApiAxiosParamCreator = function (configuration?: Configuratio
         unhideVaultAccount: async (vaultAccountId: string, idempotencyKey?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             assertParamExistsAndNotEmpty('unhideVaultAccount', 'vaultAccountId', vaultAccountId)
             const localVarPath = `/vault/accounts/{vaultAccountId}/unhide`
-                .replace(`{${"vaultAccountId"}}`, encodeURIComponent(String(vaultAccountId)));
+                .replace('{vaultAccountId}', encodeURIComponent(String(vaultAccountId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -2077,12 +2046,11 @@ export const VaultsApiAxiosParamCreator = function (configuration?: Configuratio
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -2110,10 +2078,10 @@ export const VaultsApiAxiosParamCreator = function (configuration?: Configuratio
             assertParamExistsAndNotEmpty('updateOmnibusAddressDescription', 'assetId', assetId)
             assertParamExists('updateOmnibusAddressDescription', 'addressIndex', addressIndex)
             const localVarPath = `/vault/accounts/{vaultAccountId}/omnibus/{protocol}/{assetId}/addresses/{addressIndex}`
-                .replace(`{${"vaultAccountId"}}`, encodeURIComponent(String(vaultAccountId)))
-                .replace(`{${"protocol"}}`, encodeURIComponent(String(protocol)))
-                .replace(`{${"assetId"}}`, encodeURIComponent(String(assetId)))
-                .replace(`{${"addressIndex"}}`, encodeURIComponent(String(addressIndex)));
+                .replace('{vaultAccountId}', encodeURIComponent(String(vaultAccountId)))
+                .replace('{protocol}', encodeURIComponent(String(protocol)))
+                .replace('{assetId}', encodeURIComponent(String(assetId)))
+                .replace('{addressIndex}', encodeURIComponent(String(addressIndex)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -2129,9 +2097,8 @@ export const VaultsApiAxiosParamCreator = function (configuration?: Configuratio
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
-
-    
             localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
@@ -2153,13 +2120,13 @@ export const VaultsApiAxiosParamCreator = function (configuration?: Configuratio
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        updateUsdcGatewayDepositAutomationBeta: async (updateAutomationSettingsRequest: UpdateAutomationSettingsRequest, vaultAccountId: string, automationId: string, idempotencyKey?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            assertParamExists('updateUsdcGatewayDepositAutomationBeta', 'updateAutomationSettingsRequest', updateAutomationSettingsRequest)
-            assertParamExistsAndNotEmpty('updateUsdcGatewayDepositAutomationBeta', 'vaultAccountId', vaultAccountId)
-            assertParamExistsAndNotEmpty('updateUsdcGatewayDepositAutomationBeta', 'automationId', automationId)
+        updateUsdcGatewayDepositAutomation: async (updateAutomationSettingsRequest: UpdateAutomationSettingsRequest, vaultAccountId: string, automationId: string, idempotencyKey?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            assertParamExists('updateUsdcGatewayDepositAutomation', 'updateAutomationSettingsRequest', updateAutomationSettingsRequest)
+            assertParamExistsAndNotEmpty('updateUsdcGatewayDepositAutomation', 'vaultAccountId', vaultAccountId)
+            assertParamExistsAndNotEmpty('updateUsdcGatewayDepositAutomation', 'automationId', automationId)
             const localVarPath = `/vault/accounts/{vaultAccountId}/virtual_asset_wallet/usdc_gateway/deposit_automation/{automationId}`
-                .replace(`{${"vaultAccountId"}}`, encodeURIComponent(String(vaultAccountId)))
-                .replace(`{${"automationId"}}`, encodeURIComponent(String(automationId)));
+                .replace('{vaultAccountId}', encodeURIComponent(String(vaultAccountId)))
+                .replace('{automationId}', encodeURIComponent(String(automationId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -2171,18 +2138,16 @@ export const VaultsApiAxiosParamCreator = function (configuration?: Configuratio
             // Stamped onto the request config (not the headers, so it never goes on
             // the wire) so the response interceptor can name the operation in the
             // lifecycle warning. Key must match OPERATION_ID_CONFIG_KEY in utils/lifecycleWarning.
-            (localVarRequestOptions as any).fireblocksOperationId = 'updateUsdcGatewayDepositAutomationBeta';
+            (localVarRequestOptions as any).fireblocksOperationId = 'updateUsdcGatewayDepositAutomation';
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
+
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
 
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -2206,7 +2171,7 @@ export const VaultsApiAxiosParamCreator = function (configuration?: Configuratio
             assertParamExists('updateVaultAccount', 'updateVaultAccountRequest', updateVaultAccountRequest)
             assertParamExistsAndNotEmpty('updateVaultAccount', 'vaultAccountId', vaultAccountId)
             const localVarPath = `/vault/accounts/{vaultAccountId}`
-                .replace(`{${"vaultAccountId"}}`, encodeURIComponent(String(vaultAccountId)));
+                .replace('{vaultAccountId}', encodeURIComponent(String(vaultAccountId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -2222,14 +2187,12 @@ export const VaultsApiAxiosParamCreator = function (configuration?: Configuratio
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -2256,9 +2219,9 @@ export const VaultsApiAxiosParamCreator = function (configuration?: Configuratio
             assertParamExistsAndNotEmpty('updateVaultAccountAssetAddress', 'assetId', assetId)
             assertParamExistsAndNotEmpty('updateVaultAccountAssetAddress', 'addressId', addressId)
             const localVarPath = `/vault/accounts/{vaultAccountId}/{assetId}/addresses/{addressId}`
-                .replace(`{${"vaultAccountId"}}`, encodeURIComponent(String(vaultAccountId)))
-                .replace(`{${"assetId"}}`, encodeURIComponent(String(assetId)))
-                .replace(`{${"addressId"}}`, encodeURIComponent(String(addressId)));
+                .replace('{vaultAccountId}', encodeURIComponent(String(vaultAccountId)))
+                .replace('{assetId}', encodeURIComponent(String(assetId)))
+                .replace('{addressId}', encodeURIComponent(String(addressId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -2274,14 +2237,12 @@ export const VaultsApiAxiosParamCreator = function (configuration?: Configuratio
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -2305,8 +2266,8 @@ export const VaultsApiAxiosParamCreator = function (configuration?: Configuratio
             assertParamExistsAndNotEmpty('updateVaultAccountAssetBalance', 'vaultAccountId', vaultAccountId)
             assertParamExistsAndNotEmpty('updateVaultAccountAssetBalance', 'assetId', assetId)
             const localVarPath = `/vault/accounts/{vaultAccountId}/{assetId}/balance`
-                .replace(`{${"vaultAccountId"}}`, encodeURIComponent(String(vaultAccountId)))
-                .replace(`{${"assetId"}}`, encodeURIComponent(String(assetId)));
+                .replace('{vaultAccountId}', encodeURIComponent(String(vaultAccountId)))
+                .replace('{assetId}', encodeURIComponent(String(assetId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -2322,12 +2283,11 @@ export const VaultsApiAxiosParamCreator = function (configuration?: Configuratio
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -2342,7 +2302,6 @@ export const VaultsApiAxiosParamCreator = function (configuration?: Configuratio
 
 /**
  * VaultsApi - functional programming interface
- * @export
  */
 export const VaultsApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = VaultsApiAxiosParamCreator(configuration)
@@ -2371,10 +2330,10 @@ export const VaultsApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async activateUsdcGatewayWalletBeta(vaultAccountId: string, idempotencyKey?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<UsdcGatewayWalletStatusResponse>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.activateUsdcGatewayWalletBeta(vaultAccountId, idempotencyKey, options);
+        async activateUsdcGatewayWallet(vaultAccountId: string, idempotencyKey?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<UsdcGatewayWalletStatusResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.activateUsdcGatewayWallet(vaultAccountId, idempotencyKey, options);
             const index = configuration?.serverIndex ?? 0;
-            const operationBasePath = operationServerMap['VaultsApi.activateUsdcGatewayWalletBeta']?.[index]?.url;
+            const operationBasePath = operationServerMap['VaultsApi.activateUsdcGatewayWallet']?.[index]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, operationBasePath || basePath);
         },
         /**
@@ -2507,10 +2466,10 @@ export const VaultsApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async deactivateUsdcGatewayWalletBeta(vaultAccountId: string, idempotencyKey?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<UsdcGatewayWalletStatusResponse>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.deactivateUsdcGatewayWalletBeta(vaultAccountId, idempotencyKey, options);
+        async deactivateUsdcGatewayWallet(vaultAccountId: string, idempotencyKey?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<UsdcGatewayWalletStatusResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.deactivateUsdcGatewayWallet(vaultAccountId, idempotencyKey, options);
             const index = configuration?.serverIndex ?? 0;
-            const operationBasePath = operationServerMap['VaultsApi.deactivateUsdcGatewayWalletBeta']?.[index]?.url;
+            const operationBasePath = operationServerMap['VaultsApi.deactivateUsdcGatewayWallet']?.[index]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, operationBasePath || basePath);
         },
         /**
@@ -2521,10 +2480,10 @@ export const VaultsApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async disableUsdcGatewayDepositAutomationScheduleBeta(vaultAccountId: string, automationId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.disableUsdcGatewayDepositAutomationScheduleBeta(vaultAccountId, automationId, options);
+        async disableUsdcGatewayDepositAutomationSchedule(vaultAccountId: string, automationId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.disableUsdcGatewayDepositAutomationSchedule(vaultAccountId, automationId, options);
             const index = configuration?.serverIndex ?? 0;
-            const operationBasePath = operationServerMap['VaultsApi.disableUsdcGatewayDepositAutomationScheduleBeta']?.[index]?.url;
+            const operationBasePath = operationServerMap['VaultsApi.disableUsdcGatewayDepositAutomationSchedule']?.[index]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, operationBasePath || basePath);
         },
         /**
@@ -2720,10 +2679,10 @@ export const VaultsApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async getUsdcGatewayDepositAutomationBeta(vaultAccountId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<GetAutomationSettingsResponse>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.getUsdcGatewayDepositAutomationBeta(vaultAccountId, options);
+        async getUsdcGatewayDepositAutomation(vaultAccountId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<GetAutomationSettingsResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getUsdcGatewayDepositAutomation(vaultAccountId, options);
             const index = configuration?.serverIndex ?? 0;
-            const operationBasePath = operationServerMap['VaultsApi.getUsdcGatewayDepositAutomationBeta']?.[index]?.url;
+            const operationBasePath = operationServerMap['VaultsApi.getUsdcGatewayDepositAutomation']?.[index]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, operationBasePath || basePath);
         },
         /**
@@ -2733,10 +2692,10 @@ export const VaultsApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async getUsdcGatewayWalletInfoBeta(vaultAccountId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<UsdcGatewayWalletInfoResponse>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.getUsdcGatewayWalletInfoBeta(vaultAccountId, options);
+        async getUsdcGatewayWalletInfo(vaultAccountId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<UsdcGatewayWalletInfoResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getUsdcGatewayWalletInfo(vaultAccountId, options);
             const index = configuration?.serverIndex ?? 0;
-            const operationBasePath = operationServerMap['VaultsApi.getUsdcGatewayWalletInfoBeta']?.[index]?.url;
+            const operationBasePath = operationServerMap['VaultsApi.getUsdcGatewayWalletInfo']?.[index]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, operationBasePath || basePath);
         },
         /**
@@ -2910,10 +2869,10 @@ export const VaultsApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async setUsdcGatewayDepositAutomationBeta(automationSettingsRequest: AutomationSettingsRequest, vaultAccountId: string, idempotencyKey?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<SaveAutomationSettingsResponse>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.setUsdcGatewayDepositAutomationBeta(automationSettingsRequest, vaultAccountId, idempotencyKey, options);
+        async setUsdcGatewayDepositAutomation(automationSettingsRequest: AutomationSettingsRequest, vaultAccountId: string, idempotencyKey?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<SaveAutomationSettingsResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.setUsdcGatewayDepositAutomation(automationSettingsRequest, vaultAccountId, idempotencyKey, options);
             const index = configuration?.serverIndex ?? 0;
-            const operationBasePath = operationServerMap['VaultsApi.setUsdcGatewayDepositAutomationBeta']?.[index]?.url;
+            const operationBasePath = operationServerMap['VaultsApi.setUsdcGatewayDepositAutomation']?.[index]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, operationBasePath || basePath);
         },
         /**
@@ -3003,10 +2962,10 @@ export const VaultsApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async updateUsdcGatewayDepositAutomationBeta(updateAutomationSettingsRequest: UpdateAutomationSettingsRequest, vaultAccountId: string, automationId: string, idempotencyKey?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AutomationSettingsResponse>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.updateUsdcGatewayDepositAutomationBeta(updateAutomationSettingsRequest, vaultAccountId, automationId, idempotencyKey, options);
+        async updateUsdcGatewayDepositAutomation(updateAutomationSettingsRequest: UpdateAutomationSettingsRequest, vaultAccountId: string, automationId: string, idempotencyKey?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AutomationSettingsResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.updateUsdcGatewayDepositAutomation(updateAutomationSettingsRequest, vaultAccountId, automationId, idempotencyKey, options);
             const index = configuration?.serverIndex ?? 0;
-            const operationBasePath = operationServerMap['VaultsApi.updateUsdcGatewayDepositAutomationBeta']?.[index]?.url;
+            const operationBasePath = operationServerMap['VaultsApi.updateUsdcGatewayDepositAutomation']?.[index]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, operationBasePath || basePath);
         },
         /**
@@ -3061,7 +3020,6 @@ export const VaultsApiFp = function(configuration?: Configuration) {
 
 /**
  * VaultsApi - factory interface
- * @export
  */
 export const VaultsApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = VaultsApiFp(configuration)
@@ -3079,12 +3037,12 @@ export const VaultsApiFactory = function (configuration?: Configuration, basePat
         /**
          * Activates the USDC Gateway wallet associated with the given vault account. If the wallet does not yet exist it is created in an activated state. Endpoint Permission: Admin, Non-Signing Admin, Signer, Approver.
          * @summary Activate a USDC Gateway wallet
-         * @param {VaultsApiActivateUsdcGatewayWalletBetaRequest} requestParameters Request parameters.
+         * @param {VaultsApiActivateUsdcGatewayWalletRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        activateUsdcGatewayWalletBeta(requestParameters: VaultsApiActivateUsdcGatewayWalletBetaRequest, options?: RawAxiosRequestConfig): AxiosPromise<UsdcGatewayWalletStatusResponse> {
-            return localVarFp.activateUsdcGatewayWalletBeta(requestParameters.vaultAccountId, requestParameters.idempotencyKey, options).then((request) => request(axios, basePath));
+        activateUsdcGatewayWallet(requestParameters: VaultsApiActivateUsdcGatewayWalletRequest, options?: RawAxiosRequestConfig): AxiosPromise<UsdcGatewayWalletStatusResponse> {
+            return localVarFp.activateUsdcGatewayWallet(requestParameters.vaultAccountId, requestParameters.idempotencyKey, options).then((request) => request(axios, basePath));
         },
         /**
          * Attach or detach one or more tags from the requested vault accounts. Endpoint Permission: For protected tags: Owner, Admin, Non-Signing Admin, Editor. For non protected tags: Owner, Admin, Non-Signing Admin, Signer, Editor, Approver.
@@ -3169,22 +3127,22 @@ export const VaultsApiFactory = function (configuration?: Configuration, basePat
         /**
          * Deactivates the USDC Gateway wallet associated with the given vault account. Endpoint Permission: Admin, Non-Signing Admin, Signer, Approver.
          * @summary Deactivate a USDC Gateway wallet
-         * @param {VaultsApiDeactivateUsdcGatewayWalletBetaRequest} requestParameters Request parameters.
+         * @param {VaultsApiDeactivateUsdcGatewayWalletRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        deactivateUsdcGatewayWalletBeta(requestParameters: VaultsApiDeactivateUsdcGatewayWalletBetaRequest, options?: RawAxiosRequestConfig): AxiosPromise<UsdcGatewayWalletStatusResponse> {
-            return localVarFp.deactivateUsdcGatewayWalletBeta(requestParameters.vaultAccountId, requestParameters.idempotencyKey, options).then((request) => request(axios, basePath));
+        deactivateUsdcGatewayWallet(requestParameters: VaultsApiDeactivateUsdcGatewayWalletRequest, options?: RawAxiosRequestConfig): AxiosPromise<UsdcGatewayWalletStatusResponse> {
+            return localVarFp.deactivateUsdcGatewayWallet(requestParameters.vaultAccountId, requestParameters.idempotencyKey, options).then((request) => request(axios, basePath));
         },
         /**
          * Stops the schedule for an existing deposit automation. The automation itself stays configured, only its schedule stops. Turn it back on later with PATCH, without setting up the automation again from scratch. Endpoint Permission: Admin, Non-Signing Admin, Signer, Approver.
          * @summary Stop a USDC Gateway deposit automation\'s schedule
-         * @param {VaultsApiDisableUsdcGatewayDepositAutomationScheduleBetaRequest} requestParameters Request parameters.
+         * @param {VaultsApiDisableUsdcGatewayDepositAutomationScheduleRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        disableUsdcGatewayDepositAutomationScheduleBeta(requestParameters: VaultsApiDisableUsdcGatewayDepositAutomationScheduleBetaRequest, options?: RawAxiosRequestConfig): AxiosPromise<void> {
-            return localVarFp.disableUsdcGatewayDepositAutomationScheduleBeta(requestParameters.vaultAccountId, requestParameters.automationId, options).then((request) => request(axios, basePath));
+        disableUsdcGatewayDepositAutomationSchedule(requestParameters: VaultsApiDisableUsdcGatewayDepositAutomationScheduleRequest, options?: RawAxiosRequestConfig): AxiosPromise<void> {
+            return localVarFp.disableUsdcGatewayDepositAutomationSchedule(requestParameters.vaultAccountId, requestParameters.automationId, options).then((request) => request(axios, basePath));
         },
         /**
          * Get all vault wallets of the vault accounts in your workspace.  A vault wallet is an asset in a vault account.   This method allows fast traversal of all account balances. Endpoint Permission: Admin, Non-Signing Admin, Signer, Approver, Editor, Viewer.
@@ -3299,22 +3257,22 @@ export const VaultsApiFactory = function (configuration?: Configuration, basePat
         /**
          * Returns the USDC Gateway deposit automations configured for the given vault account. Endpoint Permission: Admin, Non-Signing Admin, Signer, Approver, Editor, Viewer.
          * @summary Read the USDC Gateway deposit automations for a vault account
-         * @param {VaultsApiGetUsdcGatewayDepositAutomationBetaRequest} requestParameters Request parameters.
+         * @param {VaultsApiGetUsdcGatewayDepositAutomationRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getUsdcGatewayDepositAutomationBeta(requestParameters: VaultsApiGetUsdcGatewayDepositAutomationBetaRequest, options?: RawAxiosRequestConfig): AxiosPromise<GetAutomationSettingsResponse> {
-            return localVarFp.getUsdcGatewayDepositAutomationBeta(requestParameters.vaultAccountId, options).then((request) => request(axios, basePath));
+        getUsdcGatewayDepositAutomation(requestParameters: VaultsApiGetUsdcGatewayDepositAutomationRequest, options?: RawAxiosRequestConfig): AxiosPromise<GetAutomationSettingsResponse> {
+            return localVarFp.getUsdcGatewayDepositAutomation(requestParameters.vaultAccountId, options).then((request) => request(axios, basePath));
         },
         /**
          * Returns the USDC Gateway wallet information associated with the given vault account. Endpoint Permission: Admin, Non-Signing Admin, Signer, Approver, Editor, Viewer.
          * @summary Get USDC Gateway wallet info
-         * @param {VaultsApiGetUsdcGatewayWalletInfoBetaRequest} requestParameters Request parameters.
+         * @param {VaultsApiGetUsdcGatewayWalletInfoRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getUsdcGatewayWalletInfoBeta(requestParameters: VaultsApiGetUsdcGatewayWalletInfoBetaRequest, options?: RawAxiosRequestConfig): AxiosPromise<UsdcGatewayWalletInfoResponse> {
-            return localVarFp.getUsdcGatewayWalletInfoBeta(requestParameters.vaultAccountId, options).then((request) => request(axios, basePath));
+        getUsdcGatewayWalletInfo(requestParameters: VaultsApiGetUsdcGatewayWalletInfoRequest, options?: RawAxiosRequestConfig): AxiosPromise<UsdcGatewayWalletInfoResponse> {
+            return localVarFp.getUsdcGatewayWalletInfo(requestParameters.vaultAccountId, options).then((request) => request(axios, basePath));
         },
         /**
          * Get a vault account by its unique ID. Endpoint Permission: Admin, Non-Signing Admin, Signer, Approver, Editor, Viewer.
@@ -3431,12 +3389,12 @@ export const VaultsApiFactory = function (configuration?: Configuration, basePat
         /**
          * Turns on automatic deposits into the USDC Gateway wallet for the given vault account, on the schedule you choose. Returns an error if an automation already exists for this vault account and asset. Use PATCH to change it instead. Endpoint Permission: Admin, Non-Signing Admin, Signer, Approver.
          * @summary Set up a USDC Gateway deposit automation for a vault account
-         * @param {VaultsApiSetUsdcGatewayDepositAutomationBetaRequest} requestParameters Request parameters.
+         * @param {VaultsApiSetUsdcGatewayDepositAutomationRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        setUsdcGatewayDepositAutomationBeta(requestParameters: VaultsApiSetUsdcGatewayDepositAutomationBetaRequest, options?: RawAxiosRequestConfig): AxiosPromise<SaveAutomationSettingsResponse> {
-            return localVarFp.setUsdcGatewayDepositAutomationBeta(requestParameters.automationSettingsRequest, requestParameters.vaultAccountId, requestParameters.idempotencyKey, options).then((request) => request(axios, basePath));
+        setUsdcGatewayDepositAutomation(requestParameters: VaultsApiSetUsdcGatewayDepositAutomationRequest, options?: RawAxiosRequestConfig): AxiosPromise<SaveAutomationSettingsResponse> {
+            return localVarFp.setUsdcGatewayDepositAutomation(requestParameters.automationSettingsRequest, requestParameters.vaultAccountId, requestParameters.idempotencyKey, options).then((request) => request(axios, basePath));
         },
         /**
          * Toggles the auto fueling property of the vault account to enabled or disabled. Vault Accounts with \'autoFuel=true\' are monitored and auto fueled by the Fireblocks Gas Station. Learn more about the Fireblocks Gas Station in the following [guide](https://developers.fireblocks.com/docs/work-with-gas-station). Endpoint Permission: Admin, Non-Signing Admin, Signer, Approver, Editor.
@@ -3491,12 +3449,12 @@ export const VaultsApiFactory = function (configuration?: Configuration, basePat
         /**
          * Changes an existing USDC Gateway deposit automation for a vault account. Endpoint Permission: Admin, Non-Signing Admin, Signer, Approver.
          * @summary Change a USDC Gateway deposit automation
-         * @param {VaultsApiUpdateUsdcGatewayDepositAutomationBetaRequest} requestParameters Request parameters.
+         * @param {VaultsApiUpdateUsdcGatewayDepositAutomationRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        updateUsdcGatewayDepositAutomationBeta(requestParameters: VaultsApiUpdateUsdcGatewayDepositAutomationBetaRequest, options?: RawAxiosRequestConfig): AxiosPromise<AutomationSettingsResponse> {
-            return localVarFp.updateUsdcGatewayDepositAutomationBeta(requestParameters.updateAutomationSettingsRequest, requestParameters.vaultAccountId, requestParameters.automationId, requestParameters.idempotencyKey, options).then((request) => request(axios, basePath));
+        updateUsdcGatewayDepositAutomation(requestParameters: VaultsApiUpdateUsdcGatewayDepositAutomationRequest, options?: RawAxiosRequestConfig): AxiosPromise<AutomationSettingsResponse> {
+            return localVarFp.updateUsdcGatewayDepositAutomation(requestParameters.updateAutomationSettingsRequest, requestParameters.vaultAccountId, requestParameters.automationId, requestParameters.idempotencyKey, options).then((request) => request(axios, basePath));
         },
         /**
          * Renames the requested vault account. Endpoint Permission: Admin, Non-Signing Admin, Signer, Approver.
@@ -3533,1416 +3491,885 @@ export const VaultsApiFactory = function (configuration?: Configuration, basePat
 
 /**
  * Request parameters for activateAssetForVaultAccount operation in VaultsApi.
- * @export
- * @interface VaultsApiActivateAssetForVaultAccountRequest
  */
 export interface VaultsApiActivateAssetForVaultAccountRequest {
     /**
      * The ID of the vault account to return, or \&#39;default\&#39; for the default vault account
-     * @type {string}
-     * @memberof VaultsApiActivateAssetForVaultAccount
      */
     readonly vaultAccountId: string
 
     /**
      * The ID of the asset
-     * @type {string}
-     * @memberof VaultsApiActivateAssetForVaultAccount
      */
     readonly assetId: string
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof VaultsApiActivateAssetForVaultAccount
      */
     readonly idempotencyKey?: string
 
     /**
      * Optional immutable blockchain wallet type to store per tenant+vault
-     * @type {string}
-     * @memberof VaultsApiActivateAssetForVaultAccount
      */
     readonly blockchainWalletType?: string
 }
 
 /**
- * Request parameters for activateUsdcGatewayWalletBeta operation in VaultsApi.
- * @export
- * @interface VaultsApiActivateUsdcGatewayWalletBetaRequest
+ * Request parameters for activateUsdcGatewayWallet operation in VaultsApi.
  */
-export interface VaultsApiActivateUsdcGatewayWalletBetaRequest {
+export interface VaultsApiActivateUsdcGatewayWalletRequest {
     /**
      * The ID of the vault account
-     * @type {string}
-     * @memberof VaultsApiActivateUsdcGatewayWalletBeta
      */
     readonly vaultAccountId: string
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof VaultsApiActivateUsdcGatewayWalletBeta
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for attachOrDetachTagsFromVaultAccounts operation in VaultsApi.
- * @export
- * @interface VaultsApiAttachOrDetachTagsFromVaultAccountsRequest
  */
 export interface VaultsApiAttachOrDetachTagsFromVaultAccountsRequest {
-    /**
-     * 
-     * @type {VaultAccountsTagAttachmentOperationsRequest}
-     * @memberof VaultsApiAttachOrDetachTagsFromVaultAccounts
-     */
     readonly vaultAccountsTagAttachmentOperationsRequest: VaultAccountsTagAttachmentOperationsRequest
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof VaultsApiAttachOrDetachTagsFromVaultAccounts
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for createLegacyAddress operation in VaultsApi.
- * @export
- * @interface VaultsApiCreateLegacyAddressRequest
  */
 export interface VaultsApiCreateLegacyAddressRequest {
     /**
      * The ID of the vault account
-     * @type {string}
-     * @memberof VaultsApiCreateLegacyAddress
      */
     readonly vaultAccountId: string
 
     /**
      * The ID of the asset
-     * @type {string}
-     * @memberof VaultsApiCreateLegacyAddress
      */
     readonly assetId: string
 
     /**
      * The segwit address to translate
-     * @type {string}
-     * @memberof VaultsApiCreateLegacyAddress
      */
     readonly addressId: string
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof VaultsApiCreateLegacyAddress
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for createMultipleAccounts operation in VaultsApi.
- * @export
- * @interface VaultsApiCreateMultipleAccountsRequest
  */
 export interface VaultsApiCreateMultipleAccountsRequest {
-    /**
-     * 
-     * @type {CreateMultipleAccountsRequest}
-     * @memberof VaultsApiCreateMultipleAccounts
-     */
     readonly createMultipleAccountsRequest: CreateMultipleAccountsRequest
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof VaultsApiCreateMultipleAccounts
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for createMultipleDepositAddresses operation in VaultsApi.
- * @export
- * @interface VaultsApiCreateMultipleDepositAddressesRequest
  */
 export interface VaultsApiCreateMultipleDepositAddressesRequest {
-    /**
-     * 
-     * @type {CreateMultipleDepositAddressesRequest}
-     * @memberof VaultsApiCreateMultipleDepositAddresses
-     */
     readonly createMultipleDepositAddressesRequest: CreateMultipleDepositAddressesRequest
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof VaultsApiCreateMultipleDepositAddresses
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for createOmnibusAddresses operation in VaultsApi.
- * @export
- * @interface VaultsApiCreateOmnibusAddressesRequest
  */
 export interface VaultsApiCreateOmnibusAddressesRequest {
-    /**
-     * 
-     * @type {CreateOmnibusAddressesRequest}
-     * @memberof VaultsApiCreateOmnibusAddresses
-     */
     readonly createOmnibusAddressesRequest: CreateOmnibusAddressesRequest
 
     /**
      * The ID of the omnibus vault account
-     * @type {string}
-     * @memberof VaultsApiCreateOmnibusAddresses
      */
     readonly vaultAccountId: string
 
     /**
      * The omnibus protocol
-     * @type {'EVM' | 'TEMPO'}
-     * @memberof VaultsApiCreateOmnibusAddresses
      */
     readonly protocol: CreateOmnibusAddressesProtocolEnum
 
     /**
      * The ID of the asset
-     * @type {string}
-     * @memberof VaultsApiCreateOmnibusAddresses
      */
     readonly assetId: string
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof VaultsApiCreateOmnibusAddresses
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for createVaultAccount operation in VaultsApi.
- * @export
- * @interface VaultsApiCreateVaultAccountRequest
  */
 export interface VaultsApiCreateVaultAccountRequest {
-    /**
-     * 
-     * @type {CreateVaultAccountRequest}
-     * @memberof VaultsApiCreateVaultAccount
-     */
     readonly createVaultAccountRequest: CreateVaultAccountRequest
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof VaultsApiCreateVaultAccount
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for createVaultAccountAsset operation in VaultsApi.
- * @export
- * @interface VaultsApiCreateVaultAccountAssetRequest
  */
 export interface VaultsApiCreateVaultAccountAssetRequest {
     /**
      * The ID of the vault account to return, or \&#39;default\&#39; for the default vault account
-     * @type {string}
-     * @memberof VaultsApiCreateVaultAccountAsset
      */
     readonly vaultAccountId: string
 
     /**
      * The ID of the asset
-     * @type {string}
-     * @memberof VaultsApiCreateVaultAccountAsset
      */
     readonly assetId: string
 
-    /**
-     * 
-     * @type {CreateAssetsRequest}
-     * @memberof VaultsApiCreateVaultAccountAsset
-     */
     readonly createAssetsRequest?: CreateAssetsRequest
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof VaultsApiCreateVaultAccountAsset
      */
     readonly idempotencyKey?: string
 
     /**
      * Optional immutable blockchain wallet type to store per tenant+vault
-     * @type {string}
-     * @memberof VaultsApiCreateVaultAccountAsset
      */
     readonly blockchainWalletType?: string
 }
 
 /**
  * Request parameters for createVaultAccountAssetAddress operation in VaultsApi.
- * @export
- * @interface VaultsApiCreateVaultAccountAssetAddressRequest
  */
 export interface VaultsApiCreateVaultAccountAssetAddressRequest {
     /**
      * The ID of the vault account to return
-     * @type {string}
-     * @memberof VaultsApiCreateVaultAccountAssetAddress
      */
     readonly vaultAccountId: string
 
     /**
      * The ID of the asset
-     * @type {string}
-     * @memberof VaultsApiCreateVaultAccountAssetAddress
      */
     readonly assetId: string
 
-    /**
-     * 
-     * @type {CreateAddressRequest}
-     * @memberof VaultsApiCreateVaultAccountAssetAddress
-     */
     readonly createAddressRequest?: CreateAddressRequest
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof VaultsApiCreateVaultAccountAssetAddress
      */
     readonly idempotencyKey?: string
 }
 
 /**
- * Request parameters for deactivateUsdcGatewayWalletBeta operation in VaultsApi.
- * @export
- * @interface VaultsApiDeactivateUsdcGatewayWalletBetaRequest
+ * Request parameters for deactivateUsdcGatewayWallet operation in VaultsApi.
  */
-export interface VaultsApiDeactivateUsdcGatewayWalletBetaRequest {
+export interface VaultsApiDeactivateUsdcGatewayWalletRequest {
     /**
      * The ID of the vault account
-     * @type {string}
-     * @memberof VaultsApiDeactivateUsdcGatewayWalletBeta
      */
     readonly vaultAccountId: string
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof VaultsApiDeactivateUsdcGatewayWalletBeta
      */
     readonly idempotencyKey?: string
 }
 
 /**
- * Request parameters for disableUsdcGatewayDepositAutomationScheduleBeta operation in VaultsApi.
- * @export
- * @interface VaultsApiDisableUsdcGatewayDepositAutomationScheduleBetaRequest
+ * Request parameters for disableUsdcGatewayDepositAutomationSchedule operation in VaultsApi.
  */
-export interface VaultsApiDisableUsdcGatewayDepositAutomationScheduleBetaRequest {
+export interface VaultsApiDisableUsdcGatewayDepositAutomationScheduleRequest {
     /**
      * The ID of the vault account
-     * @type {string}
-     * @memberof VaultsApiDisableUsdcGatewayDepositAutomationScheduleBeta
      */
     readonly vaultAccountId: string
 
     /**
      * The ID of the deposit automation, returned when it was created or read
-     * @type {string}
-     * @memberof VaultsApiDisableUsdcGatewayDepositAutomationScheduleBeta
      */
     readonly automationId: string
 }
 
 /**
  * Request parameters for getAssetWallets operation in VaultsApi.
- * @export
- * @interface VaultsApiGetAssetWalletsRequest
  */
 export interface VaultsApiGetAssetWalletsRequest {
     /**
      * When specified, only vault wallets with total balance greater than this amount are returned.
-     * @type {number}
-     * @memberof VaultsApiGetAssetWallets
      */
     readonly totalAmountLargerThan?: number
 
     /**
      * When specified, only vault wallets with the specified ID are returned.
-     * @type {string}
-     * @memberof VaultsApiGetAssetWallets
      */
     readonly assetId?: string
 
-    /**
-     * 
-     * @type {'ASC' | 'DESC'}
-     * @memberof VaultsApiGetAssetWallets
-     */
     readonly orderBy?: GetAssetWalletsOrderByEnum
 
     /**
      * Fetches the next paginated response before this element.  This element is a cursor and is returned at the response of the previous page. 
-     * @type {string}
-     * @memberof VaultsApiGetAssetWallets
      */
     readonly before?: string
 
     /**
      * Fetches the next paginated response after this element. This element is a cursor and is returned at the response of the previous page.
-     * @type {string}
-     * @memberof VaultsApiGetAssetWallets
      */
     readonly after?: string
 
     /**
      * The maximum number of vault wallets in a single response.   The default is 200 and the maximum is 1000. 
-     * @type {number}
-     * @memberof VaultsApiGetAssetWallets
      */
     readonly limit?: number
 }
 
 /**
  * Request parameters for getCreateMultipleDepositAddressesJobStatus operation in VaultsApi.
- * @export
- * @interface VaultsApiGetCreateMultipleDepositAddressesJobStatusRequest
  */
 export interface VaultsApiGetCreateMultipleDepositAddressesJobStatusRequest {
     /**
      * The ID of the job to create addresses
-     * @type {string}
-     * @memberof VaultsApiGetCreateMultipleDepositAddressesJobStatus
      */
     readonly jobId: string
 }
 
 /**
  * Request parameters for getCreateMultipleVaultAccountsJobStatus operation in VaultsApi.
- * @export
- * @interface VaultsApiGetCreateMultipleVaultAccountsJobStatusRequest
  */
 export interface VaultsApiGetCreateMultipleVaultAccountsJobStatusRequest {
     /**
      * The ID of the job to create addresses
-     * @type {string}
-     * @memberof VaultsApiGetCreateMultipleVaultAccountsJobStatus
      */
     readonly jobId: string
 }
 
 /**
  * Request parameters for getMaxBipIndexUsed operation in VaultsApi.
- * @export
- * @interface VaultsApiGetMaxBipIndexUsedRequest
  */
 export interface VaultsApiGetMaxBipIndexUsedRequest {
     /**
      * The ID of the vault account
-     * @type {string}
-     * @memberof VaultsApiGetMaxBipIndexUsed
      */
     readonly vaultAccountId: string
 
     /**
      * The ID of the asset
-     * @type {string}
-     * @memberof VaultsApiGetMaxBipIndexUsed
      */
     readonly assetId: string
 }
 
 /**
  * Request parameters for getMaxSpendableAmount operation in VaultsApi.
- * @export
- * @interface VaultsApiGetMaxSpendableAmountRequest
  */
 export interface VaultsApiGetMaxSpendableAmountRequest {
     /**
      * The ID of the vault account
-     * @type {string}
-     * @memberof VaultsApiGetMaxSpendableAmount
      */
     readonly vaultAccountId: string
 
     /**
      * The ID of the asset
-     * @type {string}
-     * @memberof VaultsApiGetMaxSpendableAmount
      */
     readonly assetId: string
 
     /**
      * False by default. The maximum number of inputs depends if the transaction will be signed by an automated co-signer server or on a mobile device.
-     * @type {boolean}
-     * @memberof VaultsApiGetMaxSpendableAmount
      */
     readonly manualSignging?: boolean
 
     /**
      * Only include UTXOs that have ALL of these labels (AND logic). Requires the UTXO Manager.
-     * @type {Array<string>}
-     * @memberof VaultsApiGetMaxSpendableAmount
      */
     readonly includeAllLabels?: Array<string>
 
     /**
      * Only include UTXOs that have ANY of these labels (OR logic). Requires the UTXO Manager.
-     * @type {Array<string>}
-     * @memberof VaultsApiGetMaxSpendableAmount
      */
     readonly includeAnyLabels?: Array<string>
 
     /**
      * Exclude UTXOs that have ANY of these labels. Requires the UTXO Manager.
-     * @type {Array<string>}
-     * @memberof VaultsApiGetMaxSpendableAmount
      */
     readonly excludeAnyLabels?: Array<string>
 
     /**
      * Only include UTXOs from this specific address. Requires the UTXO Manager.
-     * @type {string}
-     * @memberof VaultsApiGetMaxSpendableAmount
      */
     readonly address?: string
 
     /**
      * Minimum UTXO amount in the asset\&#39;s base unit. Requires the UTXO Manager.
-     * @type {string}
-     * @memberof VaultsApiGetMaxSpendableAmount
      */
     readonly minAmount?: string
 
     /**
      * Maximum UTXO amount in the asset\&#39;s base unit. Requires the UTXO Manager.
-     * @type {string}
-     * @memberof VaultsApiGetMaxSpendableAmount
      */
     readonly maxAmount?: string
 }
 
 /**
  * Request parameters for getOmnibusAddresses operation in VaultsApi.
- * @export
- * @interface VaultsApiGetOmnibusAddressesRequest
  */
 export interface VaultsApiGetOmnibusAddressesRequest {
     /**
      * The ID of the omnibus vault account
-     * @type {string}
-     * @memberof VaultsApiGetOmnibusAddresses
      */
     readonly vaultAccountId: string
 
     /**
      * The omnibus protocol
-     * @type {'EVM' | 'TEMPO'}
-     * @memberof VaultsApiGetOmnibusAddresses
      */
     readonly protocol: GetOmnibusAddressesProtocolEnum
 
     /**
      * The ID of the asset
-     * @type {string}
-     * @memberof VaultsApiGetOmnibusAddresses
      */
     readonly assetId: string
 
     /**
      * Return only addresses with an index greater than or equal to this value.
-     * @type {number}
-     * @memberof VaultsApiGetOmnibusAddresses
      */
     readonly fromIndex?: number
 
     /**
      * Return only addresses that start with this value (case-insensitive). Surrounding whitespace is ignored.
-     * @type {string}
-     * @memberof VaultsApiGetOmnibusAddresses
      */
     readonly search?: string
 
     /**
      * The cursor returned in &#x60;next&#x60; of the previous page. Omit for the first page.
-     * @type {string}
-     * @memberof VaultsApiGetOmnibusAddresses
      */
     readonly pageCursor?: string
 
     /**
      * The number of addresses per page.
-     * @type {number}
-     * @memberof VaultsApiGetOmnibusAddresses
      */
     readonly pageSize?: number
 }
 
 /**
  * Request parameters for getOmnibusBalances operation in VaultsApi.
- * @export
- * @interface VaultsApiGetOmnibusBalancesRequest
  */
 export interface VaultsApiGetOmnibusBalancesRequest {
     /**
      * The ID of the omnibus vault account
-     * @type {string}
-     * @memberof VaultsApiGetOmnibusBalances
      */
     readonly vaultAccountId: string
 
     /**
      * The ID of the asset
-     * @type {string}
-     * @memberof VaultsApiGetOmnibusBalances
      */
     readonly assetId: string
 
     /**
      * Return only addresses that start with this value (case-insensitive). Surrounding whitespace is ignored. Without &#x60;sortBy&#x60; and &#x60;excludeZeroBalances&#x60;, pages line up with the deposit addresses list: the same &#x60;search&#x60;, &#x60;pageSize&#x60; and &#x60;pageCursor&#x60; return the balances of the addresses on that list\&#39;s page.
-     * @type {string}
-     * @memberof VaultsApiGetOmnibusBalances
      */
     readonly search?: string
 
     /**
      * Omit addresses whose available balance is 0. Pages are still filled up to &#x60;pageSize&#x60;; a page comes back short only on the last page or when a request reaches its scan limit, in which case &#x60;next&#x60; resumes the scan.
-     * @type {boolean}
-     * @memberof VaultsApiGetOmnibusBalances
      */
     readonly excludeZeroBalances?: boolean
 
     /**
      * Sort descending only: &#x60;LAST_DEPOSIT_AT&#x60; puts the newest deposit first, &#x60;AVAILABLE_BALANCE&#x60; the highest available balance first. Every other address follows by index, highest first. With &#x60;excludeZeroBalances&#x60;, only addresses with an available balance are listed; without it, &#x60;LAST_DEPOSIT_AT&#x60; lists every address with a recorded deposit first, whatever its balance. When omitted, &#x60;excludeZeroBalances&#x60; orders by newest deposit first. A &#x60;pageCursor&#x60; is valid only with the same &#x60;sortBy&#x60; and &#x60;excludeZeroBalances&#x60; it was returned for.
-     * @type {'LAST_DEPOSIT_AT' | 'AVAILABLE_BALANCE'}
-     * @memberof VaultsApiGetOmnibusBalances
      */
     readonly sortBy?: GetOmnibusBalancesSortByEnum
 
     /**
      * The cursor returned in &#x60;next&#x60; of the previous page. Omit for the first page.
-     * @type {string}
-     * @memberof VaultsApiGetOmnibusBalances
      */
     readonly pageCursor?: string
 
     /**
      * The number of addresses per page.
-     * @type {number}
-     * @memberof VaultsApiGetOmnibusBalances
      */
     readonly pageSize?: number
 }
 
 /**
  * Request parameters for getPagedVaultAccounts operation in VaultsApi.
- * @export
- * @interface VaultsApiGetPagedVaultAccountsRequest
  */
 export interface VaultsApiGetPagedVaultAccountsRequest {
-    /**
-     * 
-     * @type {string}
-     * @memberof VaultsApiGetPagedVaultAccounts
-     */
     readonly namePrefix?: string
 
-    /**
-     * 
-     * @type {string}
-     * @memberof VaultsApiGetPagedVaultAccounts
-     */
     readonly nameSuffix?: string
 
     /**
      * Specifying minAmountThreshold will filter accounts whose total balance is greater than this value; otherwise, it returns all accounts. The amount set in this parameter represents the native asset amount, not its USD value.
-     * @type {number}
-     * @memberof VaultsApiGetPagedVaultAccounts
      */
     readonly minAmountThreshold?: number
 
-    /**
-     * 
-     * @type {string}
-     * @memberof VaultsApiGetPagedVaultAccounts
-     */
     readonly assetId?: string
 
-    /**
-     * 
-     * @type {'ASC' | 'DESC'}
-     * @memberof VaultsApiGetPagedVaultAccounts
-     */
     readonly orderBy?: GetPagedVaultAccountsOrderByEnum
 
-    /**
-     * 
-     * @type {string}
-     * @memberof VaultsApiGetPagedVaultAccounts
-     */
     readonly before?: string
 
-    /**
-     * 
-     * @type {string}
-     * @memberof VaultsApiGetPagedVaultAccounts
-     */
     readonly after?: string
 
-    /**
-     * 
-     * @type {number}
-     * @memberof VaultsApiGetPagedVaultAccounts
-     */
     readonly limit?: number
 
     /**
      * DEPRECATED - use includeTagIds instead
-     * @type {Array<string>}
-     * @memberof VaultsApiGetPagedVaultAccounts
      */
     readonly tagIds?: Array<string>
 
     /**
      * List of tag IDs to include. Vault accounts with any of these tags will be included
-     * @type {Array<string>}
-     * @memberof VaultsApiGetPagedVaultAccounts
      */
     readonly includeTagIds?: Array<string>
 
     /**
      * List of tag IDs to exclude. Vault accounts with any of these tags will be filtered out
-     * @type {Array<string>}
-     * @memberof VaultsApiGetPagedVaultAccounts
      */
     readonly excludeTagIds?: Array<string>
 }
 
 /**
  * Request parameters for getPublicKeyInfo operation in VaultsApi.
- * @export
- * @interface VaultsApiGetPublicKeyInfoRequest
  */
 export interface VaultsApiGetPublicKeyInfoRequest {
-    /**
-     * 
-     * @type {string}
-     * @memberof VaultsApiGetPublicKeyInfo
-     */
     readonly derivationPath: string
 
-    /**
-     * 
-     * @type {string}
-     * @memberof VaultsApiGetPublicKeyInfo
-     */
     readonly algorithm: string
 
-    /**
-     * 
-     * @type {boolean}
-     * @memberof VaultsApiGetPublicKeyInfo
-     */
     readonly compressed?: boolean
 }
 
 /**
  * Request parameters for getPublicKeyInfoForAddress operation in VaultsApi.
- * @export
- * @interface VaultsApiGetPublicKeyInfoForAddressRequest
  */
 export interface VaultsApiGetPublicKeyInfoForAddressRequest {
-    /**
-     * 
-     * @type {string}
-     * @memberof VaultsApiGetPublicKeyInfoForAddress
-     */
     readonly vaultAccountId: string
 
-    /**
-     * 
-     * @type {string}
-     * @memberof VaultsApiGetPublicKeyInfoForAddress
-     */
     readonly assetId: string
 
-    /**
-     * 
-     * @type {number}
-     * @memberof VaultsApiGetPublicKeyInfoForAddress
-     */
     readonly change: number
 
-    /**
-     * 
-     * @type {number}
-     * @memberof VaultsApiGetPublicKeyInfoForAddress
-     */
     readonly addressIndex: number
 
-    /**
-     * 
-     * @type {boolean}
-     * @memberof VaultsApiGetPublicKeyInfoForAddress
-     */
     readonly compressed?: boolean
 }
 
 /**
  * Request parameters for getUnspentInputs operation in VaultsApi.
- * @export
- * @interface VaultsApiGetUnspentInputsRequest
  */
 export interface VaultsApiGetUnspentInputsRequest {
     /**
      * The ID of the vault account
-     * @type {string}
-     * @memberof VaultsApiGetUnspentInputs
      */
     readonly vaultAccountId: string
 
     /**
      * The ID of the asset
-     * @type {string}
-     * @memberof VaultsApiGetUnspentInputs
      */
     readonly assetId: string
 }
 
 /**
- * Request parameters for getUsdcGatewayDepositAutomationBeta operation in VaultsApi.
- * @export
- * @interface VaultsApiGetUsdcGatewayDepositAutomationBetaRequest
+ * Request parameters for getUsdcGatewayDepositAutomation operation in VaultsApi.
  */
-export interface VaultsApiGetUsdcGatewayDepositAutomationBetaRequest {
+export interface VaultsApiGetUsdcGatewayDepositAutomationRequest {
     /**
      * The ID of the vault account
-     * @type {string}
-     * @memberof VaultsApiGetUsdcGatewayDepositAutomationBeta
      */
     readonly vaultAccountId: string
 }
 
 /**
- * Request parameters for getUsdcGatewayWalletInfoBeta operation in VaultsApi.
- * @export
- * @interface VaultsApiGetUsdcGatewayWalletInfoBetaRequest
+ * Request parameters for getUsdcGatewayWalletInfo operation in VaultsApi.
  */
-export interface VaultsApiGetUsdcGatewayWalletInfoBetaRequest {
+export interface VaultsApiGetUsdcGatewayWalletInfoRequest {
     /**
      * The ID of the vault account
-     * @type {string}
-     * @memberof VaultsApiGetUsdcGatewayWalletInfoBeta
      */
     readonly vaultAccountId: string
 }
 
 /**
  * Request parameters for getVaultAccount operation in VaultsApi.
- * @export
- * @interface VaultsApiGetVaultAccountRequest
  */
 export interface VaultsApiGetVaultAccountRequest {
     /**
      * The ID of the vault account
-     * @type {string}
-     * @memberof VaultsApiGetVaultAccount
      */
     readonly vaultAccountId: string
 }
 
 /**
  * Request parameters for getVaultAccountAsset operation in VaultsApi.
- * @export
- * @interface VaultsApiGetVaultAccountAssetRequest
  */
 export interface VaultsApiGetVaultAccountAssetRequest {
     /**
      * The ID of the vault account to return
-     * @type {string}
-     * @memberof VaultsApiGetVaultAccountAsset
      */
     readonly vaultAccountId: string
 
     /**
      * The ID of the asset
-     * @type {string}
-     * @memberof VaultsApiGetVaultAccountAsset
      */
     readonly assetId: string
 }
 
 /**
  * Request parameters for getVaultAccountAssetAddresses operation in VaultsApi.
- * @export
- * @interface VaultsApiGetVaultAccountAssetAddressesRequest
  */
 export interface VaultsApiGetVaultAccountAssetAddressesRequest {
     /**
      * The ID of the vault account to return
-     * @type {string}
-     * @memberof VaultsApiGetVaultAccountAssetAddresses
      */
     readonly vaultAccountId: string
 
     /**
      * The ID of the asset
-     * @type {string}
-     * @memberof VaultsApiGetVaultAccountAssetAddresses
      */
     readonly assetId: string
 }
 
 /**
  * Request parameters for getVaultAccountAssetAddressesPaginated operation in VaultsApi.
- * @export
- * @interface VaultsApiGetVaultAccountAssetAddressesPaginatedRequest
  */
 export interface VaultsApiGetVaultAccountAssetAddressesPaginatedRequest {
     /**
      * The ID of the vault account to return
-     * @type {string}
-     * @memberof VaultsApiGetVaultAccountAssetAddressesPaginated
      */
     readonly vaultAccountId: string
 
     /**
      * The ID of the asset
-     * @type {string}
-     * @memberof VaultsApiGetVaultAccountAssetAddressesPaginated
      */
     readonly assetId: string
 
-    /**
-     * 
-     * @type {number}
-     * @memberof VaultsApiGetVaultAccountAssetAddressesPaginated
-     */
     readonly limit?: number
 
-    /**
-     * 
-     * @type {string}
-     * @memberof VaultsApiGetVaultAccountAssetAddressesPaginated
-     */
     readonly before?: string
 
-    /**
-     * 
-     * @type {string}
-     * @memberof VaultsApiGetVaultAccountAssetAddressesPaginated
-     */
     readonly after?: string
 }
 
 /**
  * Request parameters for getVaultAccounts operation in VaultsApi.
- * @export
- * @interface VaultsApiGetVaultAccountsRequest
  */
 export interface VaultsApiGetVaultAccountsRequest {
-    /**
-     * 
-     * @type {string}
-     * @memberof VaultsApiGetVaultAccounts
-     */
     readonly namePrefix?: string
 
-    /**
-     * 
-     * @type {string}
-     * @memberof VaultsApiGetVaultAccounts
-     */
     readonly nameSuffix?: string
 
-    /**
-     * 
-     * @type {number}
-     * @memberof VaultsApiGetVaultAccounts
-     */
     readonly minAmountThreshold?: number
 
-    /**
-     * 
-     * @type {string}
-     * @memberof VaultsApiGetVaultAccounts
-     */
     readonly assetId?: string
 }
 
 /**
  * Request parameters for getVaultAssets operation in VaultsApi.
- * @export
- * @interface VaultsApiGetVaultAssetsRequest
  */
 export interface VaultsApiGetVaultAssetsRequest {
-    /**
-     * 
-     * @type {string}
-     * @memberof VaultsApiGetVaultAssets
-     */
     readonly accountNamePrefix?: string
 
-    /**
-     * 
-     * @type {string}
-     * @memberof VaultsApiGetVaultAssets
-     */
     readonly accountNameSuffix?: string
 }
 
 /**
  * Request parameters for getVaultBalanceByAsset operation in VaultsApi.
- * @export
- * @interface VaultsApiGetVaultBalanceByAssetRequest
  */
 export interface VaultsApiGetVaultBalanceByAssetRequest {
-    /**
-     * 
-     * @type {string}
-     * @memberof VaultsApiGetVaultBalanceByAsset
-     */
     readonly assetId: string
 }
 
 /**
  * Request parameters for hideVaultAccount operation in VaultsApi.
- * @export
- * @interface VaultsApiHideVaultAccountRequest
  */
 export interface VaultsApiHideVaultAccountRequest {
     /**
      * The vault account to hide
-     * @type {string}
-     * @memberof VaultsApiHideVaultAccount
      */
     readonly vaultAccountId: string
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof VaultsApiHideVaultAccount
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for lookupVaultByAddress operation in VaultsApi.
- * @export
- * @interface VaultsApiLookupVaultByAddressRequest
  */
 export interface VaultsApiLookupVaultByAddressRequest {
     /**
      * The blockchain address to resolve.
-     * @type {string}
-     * @memberof VaultsApiLookupVaultByAddress
      */
     readonly address: string
 }
 
 /**
  * Request parameters for registerTempoOmnibusWallet operation in VaultsApi.
- * @export
- * @interface VaultsApiRegisterTempoOmnibusWalletRequest
  */
 export interface VaultsApiRegisterTempoOmnibusWalletRequest {
     /**
      * The ID of the omnibus vault account
-     * @type {string}
-     * @memberof VaultsApiRegisterTempoOmnibusWallet
      */
     readonly vaultAccountId: string
 
     /**
      * The Tempo network asset to register for the vault account.
-     * @type {string}
-     * @memberof VaultsApiRegisterTempoOmnibusWallet
      */
     readonly assetId: string
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof VaultsApiRegisterTempoOmnibusWallet
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for setCustomerRefIdForAddress operation in VaultsApi.
- * @export
- * @interface VaultsApiSetCustomerRefIdForAddressRequest
  */
 export interface VaultsApiSetCustomerRefIdForAddressRequest {
-    /**
-     * 
-     * @type {SetCustomerRefIdForAddressRequest}
-     * @memberof VaultsApiSetCustomerRefIdForAddress
-     */
     readonly setCustomerRefIdForAddressRequest: SetCustomerRefIdForAddressRequest
 
     /**
      * The ID of the vault account
-     * @type {string}
-     * @memberof VaultsApiSetCustomerRefIdForAddress
      */
     readonly vaultAccountId: string
 
     /**
      * The ID of the asset
-     * @type {string}
-     * @memberof VaultsApiSetCustomerRefIdForAddress
      */
     readonly assetId: string
 
     /**
      * The address for which to add a description. For XRP, use &lt;address&gt;:&lt;tag&gt;, for all other assets, use only the address
-     * @type {string}
-     * @memberof VaultsApiSetCustomerRefIdForAddress
      */
     readonly addressId: string
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof VaultsApiSetCustomerRefIdForAddress
      */
     readonly idempotencyKey?: string
 }
 
 /**
- * Request parameters for setUsdcGatewayDepositAutomationBeta operation in VaultsApi.
- * @export
- * @interface VaultsApiSetUsdcGatewayDepositAutomationBetaRequest
+ * Request parameters for setUsdcGatewayDepositAutomation operation in VaultsApi.
  */
-export interface VaultsApiSetUsdcGatewayDepositAutomationBetaRequest {
-    /**
-     * 
-     * @type {AutomationSettingsRequest}
-     * @memberof VaultsApiSetUsdcGatewayDepositAutomationBeta
-     */
+export interface VaultsApiSetUsdcGatewayDepositAutomationRequest {
     readonly automationSettingsRequest: AutomationSettingsRequest
 
     /**
      * The ID of the vault account
-     * @type {string}
-     * @memberof VaultsApiSetUsdcGatewayDepositAutomationBeta
      */
     readonly vaultAccountId: string
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof VaultsApiSetUsdcGatewayDepositAutomationBeta
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for setVaultAccountAutoFuel operation in VaultsApi.
- * @export
- * @interface VaultsApiSetVaultAccountAutoFuelRequest
  */
 export interface VaultsApiSetVaultAccountAutoFuelRequest {
-    /**
-     * 
-     * @type {SetAutoFuelRequest}
-     * @memberof VaultsApiSetVaultAccountAutoFuel
-     */
     readonly setAutoFuelRequest: SetAutoFuelRequest
 
     /**
      * The vault account ID
-     * @type {string}
-     * @memberof VaultsApiSetVaultAccountAutoFuel
      */
     readonly vaultAccountId: string
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof VaultsApiSetVaultAccountAutoFuel
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for setVaultAccountCustomerRefId operation in VaultsApi.
- * @export
- * @interface VaultsApiSetVaultAccountCustomerRefIdRequest
  */
 export interface VaultsApiSetVaultAccountCustomerRefIdRequest {
-    /**
-     * 
-     * @type {SetCustomerRefIdRequest}
-     * @memberof VaultsApiSetVaultAccountCustomerRefId
-     */
     readonly setCustomerRefIdRequest: SetCustomerRefIdRequest
 
     /**
      * The vault account ID
-     * @type {string}
-     * @memberof VaultsApiSetVaultAccountCustomerRefId
      */
     readonly vaultAccountId: string
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof VaultsApiSetVaultAccountCustomerRefId
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for triggerOmnibusSweep operation in VaultsApi.
- * @export
- * @interface VaultsApiTriggerOmnibusSweepRequest
  */
 export interface VaultsApiTriggerOmnibusSweepRequest {
-    /**
-     * 
-     * @type {TriggerOmnibusSweepRequest}
-     * @memberof VaultsApiTriggerOmnibusSweep
-     */
     readonly triggerOmnibusSweepRequest: TriggerOmnibusSweepRequest
 
     /**
      * The ID of the omnibus vault account
-     * @type {string}
-     * @memberof VaultsApiTriggerOmnibusSweep
      */
     readonly vaultAccountId: string
 
     /**
      * The ID of the asset
-     * @type {string}
-     * @memberof VaultsApiTriggerOmnibusSweep
      */
     readonly assetId: string
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof VaultsApiTriggerOmnibusSweep
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for unhideVaultAccount operation in VaultsApi.
- * @export
- * @interface VaultsApiUnhideVaultAccountRequest
  */
 export interface VaultsApiUnhideVaultAccountRequest {
     /**
      * The vault account to unhide
-     * @type {string}
-     * @memberof VaultsApiUnhideVaultAccount
      */
     readonly vaultAccountId: string
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof VaultsApiUnhideVaultAccount
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for updateOmnibusAddressDescription operation in VaultsApi.
- * @export
- * @interface VaultsApiUpdateOmnibusAddressDescriptionRequest
  */
 export interface VaultsApiUpdateOmnibusAddressDescriptionRequest {
-    /**
-     * 
-     * @type {UpdateOmnibusAddressDescriptionRequest}
-     * @memberof VaultsApiUpdateOmnibusAddressDescription
-     */
     readonly updateOmnibusAddressDescriptionRequest: UpdateOmnibusAddressDescriptionRequest
 
     /**
      * The ID of the omnibus vault account
-     * @type {string}
-     * @memberof VaultsApiUpdateOmnibusAddressDescription
      */
     readonly vaultAccountId: string
 
     /**
      * The omnibus protocol
-     * @type {'EVM' | 'TEMPO'}
-     * @memberof VaultsApiUpdateOmnibusAddressDescription
      */
     readonly protocol: UpdateOmnibusAddressDescriptionProtocolEnum
 
     /**
      * The ID of the asset
-     * @type {string}
-     * @memberof VaultsApiUpdateOmnibusAddressDescription
      */
     readonly assetId: string
 
     /**
      * The index of the deposit address within the omnibus account
-     * @type {number}
-     * @memberof VaultsApiUpdateOmnibusAddressDescription
      */
     readonly addressIndex: number
 }
 
 /**
- * Request parameters for updateUsdcGatewayDepositAutomationBeta operation in VaultsApi.
- * @export
- * @interface VaultsApiUpdateUsdcGatewayDepositAutomationBetaRequest
+ * Request parameters for updateUsdcGatewayDepositAutomation operation in VaultsApi.
  */
-export interface VaultsApiUpdateUsdcGatewayDepositAutomationBetaRequest {
-    /**
-     * 
-     * @type {UpdateAutomationSettingsRequest}
-     * @memberof VaultsApiUpdateUsdcGatewayDepositAutomationBeta
-     */
+export interface VaultsApiUpdateUsdcGatewayDepositAutomationRequest {
     readonly updateAutomationSettingsRequest: UpdateAutomationSettingsRequest
 
     /**
      * The ID of the vault account
-     * @type {string}
-     * @memberof VaultsApiUpdateUsdcGatewayDepositAutomationBeta
      */
     readonly vaultAccountId: string
 
     /**
      * The ID of the deposit automation, returned when it was created or read
-     * @type {string}
-     * @memberof VaultsApiUpdateUsdcGatewayDepositAutomationBeta
      */
     readonly automationId: string
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof VaultsApiUpdateUsdcGatewayDepositAutomationBeta
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for updateVaultAccount operation in VaultsApi.
- * @export
- * @interface VaultsApiUpdateVaultAccountRequest
  */
 export interface VaultsApiUpdateVaultAccountRequest {
-    /**
-     * 
-     * @type {UpdateVaultAccountRequest}
-     * @memberof VaultsApiUpdateVaultAccount
-     */
     readonly updateVaultAccountRequest: UpdateVaultAccountRequest
 
     /**
      * The ID of the vault account to edit
-     * @type {string}
-     * @memberof VaultsApiUpdateVaultAccount
      */
     readonly vaultAccountId: string
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof VaultsApiUpdateVaultAccount
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for updateVaultAccountAssetAddress operation in VaultsApi.
- * @export
- * @interface VaultsApiUpdateVaultAccountAssetAddressRequest
  */
 export interface VaultsApiUpdateVaultAccountAssetAddressRequest {
     /**
      * The ID of the vault account
-     * @type {string}
-     * @memberof VaultsApiUpdateVaultAccountAssetAddress
      */
     readonly vaultAccountId: string
 
     /**
      * The ID of the asset
-     * @type {string}
-     * @memberof VaultsApiUpdateVaultAccountAssetAddress
      */
     readonly assetId: string
 
     /**
      * The address for which to add a description. For XRP, use &lt;address&gt;:&lt;tag&gt;, for all other assets, use only the address
-     * @type {string}
-     * @memberof VaultsApiUpdateVaultAccountAssetAddress
      */
     readonly addressId: string
 
-    /**
-     * 
-     * @type {UpdateVaultAccountAssetAddressRequest}
-     * @memberof VaultsApiUpdateVaultAccountAssetAddress
-     */
     readonly updateVaultAccountAssetAddressRequest?: UpdateVaultAccountAssetAddressRequest
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof VaultsApiUpdateVaultAccountAssetAddress
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for updateVaultAccountAssetBalance operation in VaultsApi.
- * @export
- * @interface VaultsApiUpdateVaultAccountAssetBalanceRequest
  */
 export interface VaultsApiUpdateVaultAccountAssetBalanceRequest {
     /**
      * The ID of the vault account to return
-     * @type {string}
-     * @memberof VaultsApiUpdateVaultAccountAssetBalance
      */
     readonly vaultAccountId: string
 
     /**
      * The ID of the asset
-     * @type {string}
-     * @memberof VaultsApiUpdateVaultAccountAssetBalance
      */
     readonly assetId: string
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof VaultsApiUpdateVaultAccountAssetBalance
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * VaultsApi - object-oriented interface
- * @export
- * @class VaultsApi
- * @extends {BaseAPI}
  */
 export class VaultsApi extends BaseAPI {
     /**
@@ -4951,7 +4378,6 @@ export class VaultsApi extends BaseAPI {
      * @param {VaultsApiActivateAssetForVaultAccountRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof VaultsApi
      */
     public activateAssetForVaultAccount(requestParameters: VaultsApiActivateAssetForVaultAccountRequest) {
         return VaultsApiFp(this.configuration).activateAssetForVaultAccount(requestParameters.vaultAccountId, requestParameters.assetId, requestParameters.idempotencyKey, requestParameters.blockchainWalletType).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -4960,13 +4386,12 @@ export class VaultsApi extends BaseAPI {
     /**
      * Activates the USDC Gateway wallet associated with the given vault account. If the wallet does not yet exist it is created in an activated state. Endpoint Permission: Admin, Non-Signing Admin, Signer, Approver.
      * @summary Activate a USDC Gateway wallet
-     * @param {VaultsApiActivateUsdcGatewayWalletBetaRequest} requestParameters Request parameters.
+     * @param {VaultsApiActivateUsdcGatewayWalletRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof VaultsApi
      */
-    public activateUsdcGatewayWalletBeta(requestParameters: VaultsApiActivateUsdcGatewayWalletBetaRequest) {
-        return VaultsApiFp(this.configuration).activateUsdcGatewayWalletBeta(requestParameters.vaultAccountId, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
+    public activateUsdcGatewayWallet(requestParameters: VaultsApiActivateUsdcGatewayWalletRequest) {
+        return VaultsApiFp(this.configuration).activateUsdcGatewayWallet(requestParameters.vaultAccountId, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
     }
 
     /**
@@ -4975,7 +4400,6 @@ export class VaultsApi extends BaseAPI {
      * @param {VaultsApiAttachOrDetachTagsFromVaultAccountsRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof VaultsApi
      */
     public attachOrDetachTagsFromVaultAccounts(requestParameters: VaultsApiAttachOrDetachTagsFromVaultAccountsRequest) {
         return VaultsApiFp(this.configuration).attachOrDetachTagsFromVaultAccounts(requestParameters.vaultAccountsTagAttachmentOperationsRequest, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -4987,7 +4411,6 @@ export class VaultsApi extends BaseAPI {
      * @param {VaultsApiCreateLegacyAddressRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof VaultsApi
      */
     public createLegacyAddress(requestParameters: VaultsApiCreateLegacyAddressRequest) {
         return VaultsApiFp(this.configuration).createLegacyAddress(requestParameters.vaultAccountId, requestParameters.assetId, requestParameters.addressId, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -4999,7 +4422,6 @@ export class VaultsApi extends BaseAPI {
      * @param {VaultsApiCreateMultipleAccountsRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof VaultsApi
      */
     public createMultipleAccounts(requestParameters: VaultsApiCreateMultipleAccountsRequest) {
         return VaultsApiFp(this.configuration).createMultipleAccounts(requestParameters.createMultipleAccountsRequest, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -5011,7 +4433,6 @@ export class VaultsApi extends BaseAPI {
      * @param {VaultsApiCreateMultipleDepositAddressesRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof VaultsApi
      */
     public createMultipleDepositAddresses(requestParameters: VaultsApiCreateMultipleDepositAddressesRequest) {
         return VaultsApiFp(this.configuration).createMultipleDepositAddresses(requestParameters.createMultipleDepositAddressesRequest, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -5023,7 +4444,6 @@ export class VaultsApi extends BaseAPI {
      * @param {VaultsApiCreateOmnibusAddressesRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof VaultsApi
      */
     public createOmnibusAddresses(requestParameters: VaultsApiCreateOmnibusAddressesRequest) {
         return VaultsApiFp(this.configuration).createOmnibusAddresses(requestParameters.createOmnibusAddressesRequest, requestParameters.vaultAccountId, requestParameters.protocol, requestParameters.assetId, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -5035,7 +4455,6 @@ export class VaultsApi extends BaseAPI {
      * @param {VaultsApiCreateVaultAccountRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof VaultsApi
      */
     public createVaultAccount(requestParameters: VaultsApiCreateVaultAccountRequest) {
         return VaultsApiFp(this.configuration).createVaultAccount(requestParameters.createVaultAccountRequest, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -5047,7 +4466,6 @@ export class VaultsApi extends BaseAPI {
      * @param {VaultsApiCreateVaultAccountAssetRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof VaultsApi
      */
     public createVaultAccountAsset(requestParameters: VaultsApiCreateVaultAccountAssetRequest) {
         return VaultsApiFp(this.configuration).createVaultAccountAsset(requestParameters.vaultAccountId, requestParameters.assetId, requestParameters.createAssetsRequest, requestParameters.idempotencyKey, requestParameters.blockchainWalletType).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -5059,7 +4477,6 @@ export class VaultsApi extends BaseAPI {
      * @param {VaultsApiCreateVaultAccountAssetAddressRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof VaultsApi
      */
     public createVaultAccountAssetAddress(requestParameters: VaultsApiCreateVaultAccountAssetAddressRequest) {
         return VaultsApiFp(this.configuration).createVaultAccountAssetAddress(requestParameters.vaultAccountId, requestParameters.assetId, requestParameters.createAddressRequest, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -5068,25 +4485,23 @@ export class VaultsApi extends BaseAPI {
     /**
      * Deactivates the USDC Gateway wallet associated with the given vault account. Endpoint Permission: Admin, Non-Signing Admin, Signer, Approver.
      * @summary Deactivate a USDC Gateway wallet
-     * @param {VaultsApiDeactivateUsdcGatewayWalletBetaRequest} requestParameters Request parameters.
+     * @param {VaultsApiDeactivateUsdcGatewayWalletRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof VaultsApi
      */
-    public deactivateUsdcGatewayWalletBeta(requestParameters: VaultsApiDeactivateUsdcGatewayWalletBetaRequest) {
-        return VaultsApiFp(this.configuration).deactivateUsdcGatewayWalletBeta(requestParameters.vaultAccountId, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
+    public deactivateUsdcGatewayWallet(requestParameters: VaultsApiDeactivateUsdcGatewayWalletRequest) {
+        return VaultsApiFp(this.configuration).deactivateUsdcGatewayWallet(requestParameters.vaultAccountId, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
     }
 
     /**
      * Stops the schedule for an existing deposit automation. The automation itself stays configured, only its schedule stops. Turn it back on later with PATCH, without setting up the automation again from scratch. Endpoint Permission: Admin, Non-Signing Admin, Signer, Approver.
      * @summary Stop a USDC Gateway deposit automation\'s schedule
-     * @param {VaultsApiDisableUsdcGatewayDepositAutomationScheduleBetaRequest} requestParameters Request parameters.
+     * @param {VaultsApiDisableUsdcGatewayDepositAutomationScheduleRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof VaultsApi
      */
-    public disableUsdcGatewayDepositAutomationScheduleBeta(requestParameters: VaultsApiDisableUsdcGatewayDepositAutomationScheduleBetaRequest) {
-        return VaultsApiFp(this.configuration).disableUsdcGatewayDepositAutomationScheduleBeta(requestParameters.vaultAccountId, requestParameters.automationId).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
+    public disableUsdcGatewayDepositAutomationSchedule(requestParameters: VaultsApiDisableUsdcGatewayDepositAutomationScheduleRequest) {
+        return VaultsApiFp(this.configuration).disableUsdcGatewayDepositAutomationSchedule(requestParameters.vaultAccountId, requestParameters.automationId).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
     }
 
     /**
@@ -5095,7 +4510,6 @@ export class VaultsApi extends BaseAPI {
      * @param {VaultsApiGetAssetWalletsRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof VaultsApi
      */
     public getAssetWallets(requestParameters: VaultsApiGetAssetWalletsRequest = {}) {
         return VaultsApiFp(this.configuration).getAssetWallets(requestParameters.totalAmountLargerThan, requestParameters.assetId, requestParameters.orderBy, requestParameters.before, requestParameters.after, requestParameters.limit).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -5107,7 +4521,6 @@ export class VaultsApi extends BaseAPI {
      * @param {VaultsApiGetCreateMultipleDepositAddressesJobStatusRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof VaultsApi
      */
     public getCreateMultipleDepositAddressesJobStatus(requestParameters: VaultsApiGetCreateMultipleDepositAddressesJobStatusRequest) {
         return VaultsApiFp(this.configuration).getCreateMultipleDepositAddressesJobStatus(requestParameters.jobId).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -5119,7 +4532,6 @@ export class VaultsApi extends BaseAPI {
      * @param {VaultsApiGetCreateMultipleVaultAccountsJobStatusRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof VaultsApi
      */
     public getCreateMultipleVaultAccountsJobStatus(requestParameters: VaultsApiGetCreateMultipleVaultAccountsJobStatusRequest) {
         return VaultsApiFp(this.configuration).getCreateMultipleVaultAccountsJobStatus(requestParameters.jobId).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -5131,7 +4543,6 @@ export class VaultsApi extends BaseAPI {
      * @param {VaultsApiGetMaxBipIndexUsedRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof VaultsApi
      */
     public getMaxBipIndexUsed(requestParameters: VaultsApiGetMaxBipIndexUsedRequest) {
         return VaultsApiFp(this.configuration).getMaxBipIndexUsed(requestParameters.vaultAccountId, requestParameters.assetId).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -5143,7 +4554,6 @@ export class VaultsApi extends BaseAPI {
      * @param {VaultsApiGetMaxSpendableAmountRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof VaultsApi
      */
     public getMaxSpendableAmount(requestParameters: VaultsApiGetMaxSpendableAmountRequest) {
         return VaultsApiFp(this.configuration).getMaxSpendableAmount(requestParameters.vaultAccountId, requestParameters.assetId, requestParameters.manualSignging, requestParameters.includeAllLabels, requestParameters.includeAnyLabels, requestParameters.excludeAnyLabels, requestParameters.address, requestParameters.minAmount, requestParameters.maxAmount).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -5155,7 +4565,6 @@ export class VaultsApi extends BaseAPI {
      * @param {VaultsApiGetOmnibusAddressesRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof VaultsApi
      */
     public getOmnibusAddresses(requestParameters: VaultsApiGetOmnibusAddressesRequest) {
         return VaultsApiFp(this.configuration).getOmnibusAddresses(requestParameters.vaultAccountId, requestParameters.protocol, requestParameters.assetId, requestParameters.fromIndex, requestParameters.search, requestParameters.pageCursor, requestParameters.pageSize).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -5167,7 +4576,6 @@ export class VaultsApi extends BaseAPI {
      * @param {VaultsApiGetOmnibusBalancesRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof VaultsApi
      */
     public getOmnibusBalances(requestParameters: VaultsApiGetOmnibusBalancesRequest) {
         return VaultsApiFp(this.configuration).getOmnibusBalances(requestParameters.vaultAccountId, requestParameters.assetId, requestParameters.search, requestParameters.excludeZeroBalances, requestParameters.sortBy, requestParameters.pageCursor, requestParameters.pageSize).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -5179,7 +4587,6 @@ export class VaultsApi extends BaseAPI {
      * @param {VaultsApiGetPagedVaultAccountsRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof VaultsApi
      */
     public getPagedVaultAccounts(requestParameters: VaultsApiGetPagedVaultAccountsRequest = {}) {
         return VaultsApiFp(this.configuration).getPagedVaultAccounts(requestParameters.namePrefix, requestParameters.nameSuffix, requestParameters.minAmountThreshold, requestParameters.assetId, requestParameters.orderBy, requestParameters.before, requestParameters.after, requestParameters.limit, requestParameters.tagIds, requestParameters.includeTagIds, requestParameters.excludeTagIds).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -5191,7 +4598,6 @@ export class VaultsApi extends BaseAPI {
      * @param {VaultsApiGetPublicKeyInfoRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof VaultsApi
      */
     public getPublicKeyInfo(requestParameters: VaultsApiGetPublicKeyInfoRequest) {
         return VaultsApiFp(this.configuration).getPublicKeyInfo(requestParameters.derivationPath, requestParameters.algorithm, requestParameters.compressed).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -5203,7 +4609,6 @@ export class VaultsApi extends BaseAPI {
      * @param {VaultsApiGetPublicKeyInfoForAddressRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof VaultsApi
      */
     public getPublicKeyInfoForAddress(requestParameters: VaultsApiGetPublicKeyInfoForAddressRequest) {
         return VaultsApiFp(this.configuration).getPublicKeyInfoForAddress(requestParameters.vaultAccountId, requestParameters.assetId, requestParameters.change, requestParameters.addressIndex, requestParameters.compressed).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -5215,7 +4620,6 @@ export class VaultsApi extends BaseAPI {
      * @param {VaultsApiGetUnspentInputsRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof VaultsApi
      */
     public getUnspentInputs(requestParameters: VaultsApiGetUnspentInputsRequest) {
         return VaultsApiFp(this.configuration).getUnspentInputs(requestParameters.vaultAccountId, requestParameters.assetId).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -5224,25 +4628,23 @@ export class VaultsApi extends BaseAPI {
     /**
      * Returns the USDC Gateway deposit automations configured for the given vault account. Endpoint Permission: Admin, Non-Signing Admin, Signer, Approver, Editor, Viewer.
      * @summary Read the USDC Gateway deposit automations for a vault account
-     * @param {VaultsApiGetUsdcGatewayDepositAutomationBetaRequest} requestParameters Request parameters.
+     * @param {VaultsApiGetUsdcGatewayDepositAutomationRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof VaultsApi
      */
-    public getUsdcGatewayDepositAutomationBeta(requestParameters: VaultsApiGetUsdcGatewayDepositAutomationBetaRequest) {
-        return VaultsApiFp(this.configuration).getUsdcGatewayDepositAutomationBeta(requestParameters.vaultAccountId).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
+    public getUsdcGatewayDepositAutomation(requestParameters: VaultsApiGetUsdcGatewayDepositAutomationRequest) {
+        return VaultsApiFp(this.configuration).getUsdcGatewayDepositAutomation(requestParameters.vaultAccountId).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
     }
 
     /**
      * Returns the USDC Gateway wallet information associated with the given vault account. Endpoint Permission: Admin, Non-Signing Admin, Signer, Approver, Editor, Viewer.
      * @summary Get USDC Gateway wallet info
-     * @param {VaultsApiGetUsdcGatewayWalletInfoBetaRequest} requestParameters Request parameters.
+     * @param {VaultsApiGetUsdcGatewayWalletInfoRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof VaultsApi
      */
-    public getUsdcGatewayWalletInfoBeta(requestParameters: VaultsApiGetUsdcGatewayWalletInfoBetaRequest) {
-        return VaultsApiFp(this.configuration).getUsdcGatewayWalletInfoBeta(requestParameters.vaultAccountId).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
+    public getUsdcGatewayWalletInfo(requestParameters: VaultsApiGetUsdcGatewayWalletInfoRequest) {
+        return VaultsApiFp(this.configuration).getUsdcGatewayWalletInfo(requestParameters.vaultAccountId).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
     }
 
     /**
@@ -5251,7 +4653,6 @@ export class VaultsApi extends BaseAPI {
      * @param {VaultsApiGetVaultAccountRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof VaultsApi
      */
     public getVaultAccount(requestParameters: VaultsApiGetVaultAccountRequest) {
         return VaultsApiFp(this.configuration).getVaultAccount(requestParameters.vaultAccountId).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -5263,7 +4664,6 @@ export class VaultsApi extends BaseAPI {
      * @param {VaultsApiGetVaultAccountAssetRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof VaultsApi
      */
     public getVaultAccountAsset(requestParameters: VaultsApiGetVaultAccountAssetRequest) {
         return VaultsApiFp(this.configuration).getVaultAccountAsset(requestParameters.vaultAccountId, requestParameters.assetId).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -5276,7 +4676,6 @@ export class VaultsApi extends BaseAPI {
      * @param {*} [options] Override http request option.
      * @deprecated
      * @throws {RequiredError}
-     * @memberof VaultsApi
      */
     public getVaultAccountAssetAddresses(requestParameters: VaultsApiGetVaultAccountAssetAddressesRequest) {
         return VaultsApiFp(this.configuration).getVaultAccountAssetAddresses(requestParameters.vaultAccountId, requestParameters.assetId).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -5288,7 +4687,6 @@ export class VaultsApi extends BaseAPI {
      * @param {VaultsApiGetVaultAccountAssetAddressesPaginatedRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof VaultsApi
      */
     public getVaultAccountAssetAddressesPaginated(requestParameters: VaultsApiGetVaultAccountAssetAddressesPaginatedRequest) {
         return VaultsApiFp(this.configuration).getVaultAccountAssetAddressesPaginated(requestParameters.vaultAccountId, requestParameters.assetId, requestParameters.limit, requestParameters.before, requestParameters.after).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -5301,7 +4699,6 @@ export class VaultsApi extends BaseAPI {
      * @param {*} [options] Override http request option.
      * @deprecated
      * @throws {RequiredError}
-     * @memberof VaultsApi
      */
     public getVaultAccounts(requestParameters: VaultsApiGetVaultAccountsRequest = {}) {
         return VaultsApiFp(this.configuration).getVaultAccounts(requestParameters.namePrefix, requestParameters.nameSuffix, requestParameters.minAmountThreshold, requestParameters.assetId).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -5313,7 +4710,6 @@ export class VaultsApi extends BaseAPI {
      * @param {VaultsApiGetVaultAssetsRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof VaultsApi
      */
     public getVaultAssets(requestParameters: VaultsApiGetVaultAssetsRequest = {}) {
         return VaultsApiFp(this.configuration).getVaultAssets(requestParameters.accountNamePrefix, requestParameters.accountNameSuffix).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -5325,7 +4721,6 @@ export class VaultsApi extends BaseAPI {
      * @param {VaultsApiGetVaultBalanceByAssetRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof VaultsApi
      */
     public getVaultBalanceByAsset(requestParameters: VaultsApiGetVaultBalanceByAssetRequest) {
         return VaultsApiFp(this.configuration).getVaultBalanceByAsset(requestParameters.assetId).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -5337,7 +4732,6 @@ export class VaultsApi extends BaseAPI {
      * @param {VaultsApiHideVaultAccountRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof VaultsApi
      */
     public hideVaultAccount(requestParameters: VaultsApiHideVaultAccountRequest) {
         return VaultsApiFp(this.configuration).hideVaultAccount(requestParameters.vaultAccountId, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -5349,7 +4743,6 @@ export class VaultsApi extends BaseAPI {
      * @param {VaultsApiLookupVaultByAddressRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof VaultsApi
      */
     public lookupVaultByAddress(requestParameters: VaultsApiLookupVaultByAddressRequest) {
         return VaultsApiFp(this.configuration).lookupVaultByAddress(requestParameters.address).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -5361,7 +4754,6 @@ export class VaultsApi extends BaseAPI {
      * @param {VaultsApiRegisterTempoOmnibusWalletRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof VaultsApi
      */
     public registerTempoOmnibusWallet(requestParameters: VaultsApiRegisterTempoOmnibusWalletRequest) {
         return VaultsApiFp(this.configuration).registerTempoOmnibusWallet(requestParameters.vaultAccountId, requestParameters.assetId, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -5373,7 +4765,6 @@ export class VaultsApi extends BaseAPI {
      * @param {VaultsApiSetCustomerRefIdForAddressRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof VaultsApi
      */
     public setCustomerRefIdForAddress(requestParameters: VaultsApiSetCustomerRefIdForAddressRequest) {
         return VaultsApiFp(this.configuration).setCustomerRefIdForAddress(requestParameters.setCustomerRefIdForAddressRequest, requestParameters.vaultAccountId, requestParameters.assetId, requestParameters.addressId, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -5382,13 +4773,12 @@ export class VaultsApi extends BaseAPI {
     /**
      * Turns on automatic deposits into the USDC Gateway wallet for the given vault account, on the schedule you choose. Returns an error if an automation already exists for this vault account and asset. Use PATCH to change it instead. Endpoint Permission: Admin, Non-Signing Admin, Signer, Approver.
      * @summary Set up a USDC Gateway deposit automation for a vault account
-     * @param {VaultsApiSetUsdcGatewayDepositAutomationBetaRequest} requestParameters Request parameters.
+     * @param {VaultsApiSetUsdcGatewayDepositAutomationRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof VaultsApi
      */
-    public setUsdcGatewayDepositAutomationBeta(requestParameters: VaultsApiSetUsdcGatewayDepositAutomationBetaRequest) {
-        return VaultsApiFp(this.configuration).setUsdcGatewayDepositAutomationBeta(requestParameters.automationSettingsRequest, requestParameters.vaultAccountId, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
+    public setUsdcGatewayDepositAutomation(requestParameters: VaultsApiSetUsdcGatewayDepositAutomationRequest) {
+        return VaultsApiFp(this.configuration).setUsdcGatewayDepositAutomation(requestParameters.automationSettingsRequest, requestParameters.vaultAccountId, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
     }
 
     /**
@@ -5397,7 +4787,6 @@ export class VaultsApi extends BaseAPI {
      * @param {VaultsApiSetVaultAccountAutoFuelRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof VaultsApi
      */
     public setVaultAccountAutoFuel(requestParameters: VaultsApiSetVaultAccountAutoFuelRequest) {
         return VaultsApiFp(this.configuration).setVaultAccountAutoFuel(requestParameters.setAutoFuelRequest, requestParameters.vaultAccountId, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -5409,7 +4798,6 @@ export class VaultsApi extends BaseAPI {
      * @param {VaultsApiSetVaultAccountCustomerRefIdRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof VaultsApi
      */
     public setVaultAccountCustomerRefId(requestParameters: VaultsApiSetVaultAccountCustomerRefIdRequest) {
         return VaultsApiFp(this.configuration).setVaultAccountCustomerRefId(requestParameters.setCustomerRefIdRequest, requestParameters.vaultAccountId, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -5421,7 +4809,6 @@ export class VaultsApi extends BaseAPI {
      * @param {VaultsApiTriggerOmnibusSweepRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof VaultsApi
      */
     public triggerOmnibusSweep(requestParameters: VaultsApiTriggerOmnibusSweepRequest) {
         return VaultsApiFp(this.configuration).triggerOmnibusSweep(requestParameters.triggerOmnibusSweepRequest, requestParameters.vaultAccountId, requestParameters.assetId, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -5433,7 +4820,6 @@ export class VaultsApi extends BaseAPI {
      * @param {VaultsApiUnhideVaultAccountRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof VaultsApi
      */
     public unhideVaultAccount(requestParameters: VaultsApiUnhideVaultAccountRequest) {
         return VaultsApiFp(this.configuration).unhideVaultAccount(requestParameters.vaultAccountId, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -5445,7 +4831,6 @@ export class VaultsApi extends BaseAPI {
      * @param {VaultsApiUpdateOmnibusAddressDescriptionRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof VaultsApi
      */
     public updateOmnibusAddressDescription(requestParameters: VaultsApiUpdateOmnibusAddressDescriptionRequest) {
         return VaultsApiFp(this.configuration).updateOmnibusAddressDescription(requestParameters.updateOmnibusAddressDescriptionRequest, requestParameters.vaultAccountId, requestParameters.protocol, requestParameters.assetId, requestParameters.addressIndex).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -5454,13 +4839,12 @@ export class VaultsApi extends BaseAPI {
     /**
      * Changes an existing USDC Gateway deposit automation for a vault account. Endpoint Permission: Admin, Non-Signing Admin, Signer, Approver.
      * @summary Change a USDC Gateway deposit automation
-     * @param {VaultsApiUpdateUsdcGatewayDepositAutomationBetaRequest} requestParameters Request parameters.
+     * @param {VaultsApiUpdateUsdcGatewayDepositAutomationRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof VaultsApi
      */
-    public updateUsdcGatewayDepositAutomationBeta(requestParameters: VaultsApiUpdateUsdcGatewayDepositAutomationBetaRequest) {
-        return VaultsApiFp(this.configuration).updateUsdcGatewayDepositAutomationBeta(requestParameters.updateAutomationSettingsRequest, requestParameters.vaultAccountId, requestParameters.automationId, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
+    public updateUsdcGatewayDepositAutomation(requestParameters: VaultsApiUpdateUsdcGatewayDepositAutomationRequest) {
+        return VaultsApiFp(this.configuration).updateUsdcGatewayDepositAutomation(requestParameters.updateAutomationSettingsRequest, requestParameters.vaultAccountId, requestParameters.automationId, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
     }
 
     /**
@@ -5469,7 +4853,6 @@ export class VaultsApi extends BaseAPI {
      * @param {VaultsApiUpdateVaultAccountRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof VaultsApi
      */
     public updateVaultAccount(requestParameters: VaultsApiUpdateVaultAccountRequest) {
         return VaultsApiFp(this.configuration).updateVaultAccount(requestParameters.updateVaultAccountRequest, requestParameters.vaultAccountId, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -5481,7 +4864,6 @@ export class VaultsApi extends BaseAPI {
      * @param {VaultsApiUpdateVaultAccountAssetAddressRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof VaultsApi
      */
     public updateVaultAccountAssetAddress(requestParameters: VaultsApiUpdateVaultAccountAssetAddressRequest) {
         return VaultsApiFp(this.configuration).updateVaultAccountAssetAddress(requestParameters.vaultAccountId, requestParameters.assetId, requestParameters.addressId, requestParameters.updateVaultAccountAssetAddressRequest, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -5493,58 +4875,39 @@ export class VaultsApi extends BaseAPI {
      * @param {VaultsApiUpdateVaultAccountAssetBalanceRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof VaultsApi
      */
     public updateVaultAccountAssetBalance(requestParameters: VaultsApiUpdateVaultAccountAssetBalanceRequest) {
         return VaultsApiFp(this.configuration).updateVaultAccountAssetBalance(requestParameters.vaultAccountId, requestParameters.assetId, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
     }
 }
 
-/**
- * @export
- */
 export const CreateOmnibusAddressesProtocolEnum = {
     Evm: 'EVM',
-    Tempo: 'TEMPO'
+    Tempo: 'TEMPO',
 } as const;
 export type CreateOmnibusAddressesProtocolEnum = typeof CreateOmnibusAddressesProtocolEnum[keyof typeof CreateOmnibusAddressesProtocolEnum];
-/**
- * @export
- */
 export const GetAssetWalletsOrderByEnum = {
     Asc: 'ASC',
-    Desc: 'DESC'
+    Desc: 'DESC',
 } as const;
 export type GetAssetWalletsOrderByEnum = typeof GetAssetWalletsOrderByEnum[keyof typeof GetAssetWalletsOrderByEnum];
-/**
- * @export
- */
 export const GetOmnibusAddressesProtocolEnum = {
     Evm: 'EVM',
-    Tempo: 'TEMPO'
+    Tempo: 'TEMPO',
 } as const;
 export type GetOmnibusAddressesProtocolEnum = typeof GetOmnibusAddressesProtocolEnum[keyof typeof GetOmnibusAddressesProtocolEnum];
-/**
- * @export
- */
 export const GetOmnibusBalancesSortByEnum = {
     LastDepositAt: 'LAST_DEPOSIT_AT',
-    AvailableBalance: 'AVAILABLE_BALANCE'
+    AvailableBalance: 'AVAILABLE_BALANCE',
 } as const;
 export type GetOmnibusBalancesSortByEnum = typeof GetOmnibusBalancesSortByEnum[keyof typeof GetOmnibusBalancesSortByEnum];
-/**
- * @export
- */
 export const GetPagedVaultAccountsOrderByEnum = {
     Asc: 'ASC',
-    Desc: 'DESC'
+    Desc: 'DESC',
 } as const;
 export type GetPagedVaultAccountsOrderByEnum = typeof GetPagedVaultAccountsOrderByEnum[keyof typeof GetPagedVaultAccountsOrderByEnum];
-/**
- * @export
- */
 export const UpdateOmnibusAddressDescriptionProtocolEnum = {
     Evm: 'EVM',
-    Tempo: 'TEMPO'
+    Tempo: 'TEMPO',
 } as const;
 export type UpdateOmnibusAddressDescriptionProtocolEnum = typeof UpdateOmnibusAddressDescriptionProtocolEnum[keyof typeof UpdateOmnibusAddressDescriptionProtocolEnum];

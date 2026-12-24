@@ -14,22 +14,13 @@
 
 
 
-/**
- * 
- * @export
- * @interface EmbeddedWalletAccount
- */
 export interface EmbeddedWalletAccount {
     /**
      * The ID of the account
-     * @type {string}
-     * @memberof EmbeddedWalletAccount
      */
     'accountId': string;
     /**
      * Unique identifier of the Non-Custodial Wallet (UUID)
-     * @type {string}
-     * @memberof EmbeddedWalletAccount
      */
     'walletId': string;
 }

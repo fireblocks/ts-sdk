@@ -22,17 +22,16 @@ import { convertToFireblocksResponse } from "../response/fireblocksResponse";
 import { URL, URLSearchParams } from 'url';
 // Some imports not used depending on template conditions
 // @ts-ignore
-import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction } from '../common';
+import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction, replaceWithSerializableTypeIfNeeded } from '../common';
 import { assertParamExistsAndNotEmpty } from '../utils/validation_utils';
 // @ts-ignore
-import { BASE_PATH, COLLECTION_FORMATS, RequestArgs, BaseAPI, RequiredError, operationServerMap } from '../base';
+import { BASE_PATH, COLLECTION_FORMATS, type RequestArgs, BaseAPI, RequiredError, operationServerMap } from '../base';
 // @ts-ignore
-import { ErrorSchema } from '../models';
+import type { ErrorSchema } from '../models';
 // @ts-ignore
-import { GetAuditLogsResponse } from '../models';
+import type { GetAuditLogsResponse } from '../models';
 /**
  * AuditLogsApi - axios parameter creator
- * @export
  */
 export const AuditLogsApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
@@ -119,8 +118,8 @@ export const AuditLogsApiAxiosParamCreator = function (configuration?: Configura
                 localVarQueryParameter['cursor'] = cursor;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -135,7 +134,6 @@ export const AuditLogsApiAxiosParamCreator = function (configuration?: Configura
 
 /**
  * AuditLogsApi - functional programming interface
- * @export
  */
 export const AuditLogsApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = AuditLogsApiAxiosParamCreator(configuration)
@@ -169,7 +167,6 @@ export const AuditLogsApiFp = function(configuration?: Configuration) {
 
 /**
  * AuditLogsApi - factory interface
- * @export
  */
 export const AuditLogsApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = AuditLogsApiFp(configuration)
@@ -189,100 +186,71 @@ export const AuditLogsApiFactory = function (configuration?: Configuration, base
 
 /**
  * Request parameters for getAuditLogs operation in AuditLogsApi.
- * @export
- * @interface AuditLogsApiGetAuditLogsRequest
  */
 export interface AuditLogsApiGetAuditLogsRequest {
     /**
      * Start of date range as epoch time in milliseconds. Takes precedence over timePeriod when provided. Must be no more than 1 year before the current time.
-     * @type {number}
-     * @memberof AuditLogsApiGetAuditLogs
      */
     readonly startTime?: number
 
     /**
      * End of date range as epoch time in milliseconds. Must be after startTime. Defaults to now when omitted.
-     * @type {number}
-     * @memberof AuditLogsApiGetAuditLogs
      */
     readonly endTime?: number
 
     /**
      * Deprecated. Use startTime/endTime instead. Ignored when startTime is provided. Defaults to DAY when neither timePeriod nor startTime is supplied.
-     * @type {'DAY' | 'WEEK'}
-     * @memberof AuditLogsApiGetAuditLogs
      */
     readonly timePeriod?: GetAuditLogsTimePeriodEnum
 
     /**
      * Filter by event category. Repeat the parameter for multiple values (OR logic within field).
-     * @type {Array<string>}
-     * @memberof AuditLogsApiGetAuditLogs
      */
     readonly category?: Array<string>
 
     /**
      * Filter by event subject. Repeat the parameter for multiple values.
-     * @type {Array<string>}
-     * @memberof AuditLogsApiGetAuditLogs
      */
     readonly subject?: Array<string>
 
     /**
      * Filter by event type. Repeat the parameter for multiple values.
-     * @type {Array<string>}
-     * @memberof AuditLogsApiGetAuditLogs
      */
     readonly event?: Array<string>
 
     /**
      * Filter by user name. Repeat the parameter for multiple values.
-     * @type {Array<string>}
-     * @memberof AuditLogsApiGetAuditLogs
      */
     readonly user?: Array<string>
 
     /**
      * Filter by user ID. Repeat the parameter for multiple values.
-     * @type {Array<string>}
-     * @memberof AuditLogsApiGetAuditLogs
      */
     readonly userId?: Array<string>
 
     /**
      * Sort direction. Defaults to DESC.
-     * @type {'ASC' | 'DESC'}
-     * @memberof AuditLogsApiGetAuditLogs
      */
     readonly order?: GetAuditLogsOrderEnum
 
     /**
      * Number of results per page. Maximum 500. Defaults to 200.
-     * @type {number}
-     * @memberof AuditLogsApiGetAuditLogs
      */
     readonly pageSize?: number
 
     /**
      * Cursor returned from the previous response to fetch the next page.
-     * @type {string}
-     * @memberof AuditLogsApiGetAuditLogs
      */
     readonly pageCursor?: string
 
     /**
      * Deprecated. Use pageCursor instead.
-     * @type {string}
-     * @memberof AuditLogsApiGetAuditLogs
      */
     readonly cursor?: string
 }
 
 /**
  * AuditLogsApi - object-oriented interface
- * @export
- * @class AuditLogsApi
- * @extends {BaseAPI}
  */
 export class AuditLogsApi extends BaseAPI {
     /**
@@ -291,26 +259,19 @@ export class AuditLogsApi extends BaseAPI {
      * @param {AuditLogsApiGetAuditLogsRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof AuditLogsApi
      */
     public getAuditLogs(requestParameters: AuditLogsApiGetAuditLogsRequest = {}) {
         return AuditLogsApiFp(this.configuration).getAuditLogs(requestParameters.startTime, requestParameters.endTime, requestParameters.timePeriod, requestParameters.category, requestParameters.subject, requestParameters.event, requestParameters.user, requestParameters.userId, requestParameters.order, requestParameters.pageSize, requestParameters.pageCursor, requestParameters.cursor).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
     }
 }
 
-/**
- * @export
- */
 export const GetAuditLogsTimePeriodEnum = {
     Day: 'DAY',
-    Week: 'WEEK'
+    Week: 'WEEK',
 } as const;
 export type GetAuditLogsTimePeriodEnum = typeof GetAuditLogsTimePeriodEnum[keyof typeof GetAuditLogsTimePeriodEnum];
-/**
- * @export
- */
 export const GetAuditLogsOrderEnum = {
     Asc: 'ASC',
-    Desc: 'DESC'
+    Desc: 'DESC',
 } as const;
 export type GetAuditLogsOrderEnum = typeof GetAuditLogsOrderEnum[keyof typeof GetAuditLogsOrderEnum];

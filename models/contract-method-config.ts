@@ -16,33 +16,22 @@
 
 /**
  * Contract method configuration
- * @export
- * @interface ContractMethodConfig
  */
 export interface ContractMethodConfig {
-    /**
-     * 
-     * @type {Array<string>}
-     * @memberof ContractMethodConfig
-     */
     'methodCalls': Array<string>;
     /**
      * Operator for method calls
-     * @type {string}
-     * @memberof ContractMethodConfig
      */
     'operator': ContractMethodConfigOperatorEnum;
     /**
      * Payload suffix for method calls
-     * @type {string}
-     * @memberof ContractMethodConfig
      */
     'payloadSuffix'?: string;
 }
 
 export const ContractMethodConfigOperatorEnum = {
     Either: 'EITHER',
-    Exact: 'EXACT'
+    Exact: 'EXACT',
 } as const;
 
 export type ContractMethodConfigOperatorEnum = typeof ContractMethodConfigOperatorEnum[keyof typeof ContractMethodConfigOperatorEnum];

@@ -16,13 +16,11 @@
 
 /**
  * The type of the user
- * @export
- * @enum {string}
  */
 
 export const UserType = {
     Api: 'API',
-    Console: 'CONSOLE'
+    Console: 'CONSOLE',
 } as const;
 
 export type UserType = typeof UserType[keyof typeof UserType];

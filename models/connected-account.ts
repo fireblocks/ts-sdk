@@ -15,81 +15,44 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { ConnectedAccountApprovalStatus } from './connected-account-approval-status';
+import type { ConnectedAccountApprovalStatus } from './connected-account-approval-status';
 // May contain unused imports in some cases
 // @ts-ignore
-import { ConnectedAccountManifest } from './connected-account-manifest';
+import type { ConnectedAccountManifest } from './connected-account-manifest';
 // May contain unused imports in some cases
 // @ts-ignore
-import { ConnectedAccountTotalBalance } from './connected-account-total-balance';
+import type { ConnectedAccountTotalBalance } from './connected-account-total-balance';
 // May contain unused imports in some cases
 // @ts-ignore
-import { ConnectedAccountType } from './connected-account-type';
+import type { ConnectedAccountType } from './connected-account-type';
 
-/**
- * 
- * @export
- * @interface ConnectedAccount
- */
 export interface ConnectedAccount {
     /**
      * Unique identifier of the connected account.
-     * @type {string}
-     * @memberof ConnectedAccount
      */
     'id': string;
     /**
      * Human-readable name of the connected account.
-     * @type {string}
-     * @memberof ConnectedAccount
      */
     'name': string;
     /**
      * The ID of the venue the account belongs to.
-     * @type {string}
-     * @memberof ConnectedAccount
      */
     'providerId': string;
-    /**
-     * 
-     * @type {ConnectedAccountApprovalStatus}
-     * @memberof ConnectedAccount
-     */
     'status': ConnectedAccountApprovalStatus;
-    /**
-     * 
-     * @type {ConnectedAccountTotalBalance}
-     * @memberof ConnectedAccount
-     */
     'totalBalance': ConnectedAccountTotalBalance;
-    /**
-     * 
-     * @type {ConnectedAccountManifest}
-     * @memberof ConnectedAccount
-     */
     'manifest': ConnectedAccountManifest;
-    /**
-     * 
-     * @type {ConnectedAccountType}
-     * @memberof ConnectedAccount
-     */
     'accountType': ConnectedAccountType;
     /**
      * The ID of the parent main account, if this is a sub account.
-     * @type {string}
-     * @memberof ConnectedAccount
      */
     'parentId'?: string;
     /**
      * The API key identifier used to connect this account.
-     * @type {string}
-     * @memberof ConnectedAccount
      */
     'apiKey'?: string;
     /**
      * The account name provided by the provider.
-     * @type {string}
-     * @memberof ConnectedAccount
      */
     'providerAccountName'?: string;
 }

@@ -15,19 +15,9 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { MarketTypeEnum } from './market-type-enum';
+import type { MarketTypeEnum } from './market-type-enum';
 
-/**
- * 
- * @export
- * @interface MarketTypeDetails
- */
 export interface MarketTypeDetails {
-    /**
-     * 
-     * @type {MarketTypeEnum}
-     * @memberof MarketTypeDetails
-     */
     'type': MarketTypeEnum;
 }
 

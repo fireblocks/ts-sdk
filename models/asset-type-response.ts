@@ -14,47 +14,12 @@
 
 
 
-/**
- * 
- * @export
- * @interface AssetTypeResponse
- */
 export interface AssetTypeResponse {
-    /**
-     * 
-     * @type {string}
-     * @memberof AssetTypeResponse
-     */
     'id': string;
-    /**
-     * 
-     * @type {string}
-     * @memberof AssetTypeResponse
-     */
     'name': string;
-    /**
-     * 
-     * @type {string}
-     * @memberof AssetTypeResponse
-     */
     'type': string;
-    /**
-     * 
-     * @type {string}
-     * @memberof AssetTypeResponse
-     */
     'contractAddress'?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof AssetTypeResponse
-     */
     'nativeAsset'?: string;
-    /**
-     * 
-     * @type {number}
-     * @memberof AssetTypeResponse
-     */
     'decimals'?: number;
 }
 

@@ -16,21 +16,9 @@
 
 /**
  * Allowed range for timeout values (seconds). Use when calling PUT config/timeouts.
- * @export
- * @interface ByorkTimeoutRange
  */
 export interface ByorkTimeoutRange {
-    /**
-     * 
-     * @type {number}
-     * @memberof ByorkTimeoutRange
-     */
     'minSeconds'?: number;
-    /**
-     * 
-     * @type {number}
-     * @memberof ByorkTimeoutRange
-     */
     'maxSeconds'?: number;
 }
 

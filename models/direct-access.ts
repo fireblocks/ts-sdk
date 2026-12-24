@@ -14,28 +14,19 @@
 
 
 
-/**
- * 
- * @export
- * @interface DirectAccess
- */
 export interface DirectAccess {
     /**
      * Indicates this uses direct provider access
-     * @type {string}
-     * @memberof DirectAccess
      */
     'type': DirectAccessTypeEnum;
     /**
      * The ID of the provider
-     * @type {string}
-     * @memberof DirectAccess
      */
     'providerId': string;
 }
 
 export const DirectAccessTypeEnum = {
-    Provider: 'PROVIDER'
+    Provider: 'PROVIDER',
 } as const;
 
 export type DirectAccessTypeEnum = typeof DirectAccessTypeEnum[keyof typeof DirectAccessTypeEnum];

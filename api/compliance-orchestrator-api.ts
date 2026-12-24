@@ -22,27 +22,26 @@ import { convertToFireblocksResponse } from "../response/fireblocksResponse";
 import { URL, URLSearchParams } from 'url';
 // Some imports not used depending on template conditions
 // @ts-ignore
-import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction } from '../common';
+import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction, replaceWithSerializableTypeIfNeeded } from '../common';
 import { assertParamExistsAndNotEmpty } from '../utils/validation_utils';
 // @ts-ignore
-import { BASE_PATH, COLLECTION_FORMATS, RequestArgs, BaseAPI, RequiredError, operationServerMap } from '../base';
+import { BASE_PATH, COLLECTION_FORMATS, type RequestArgs, BaseAPI, RequiredError, operationServerMap } from '../base';
 // @ts-ignore
-import { ErrorSchema } from '../models';
+import type { ErrorSchema } from '../models';
 // @ts-ignore
-import { GetScreeningResultResponse } from '../models';
+import type { GetScreeningResultResponse } from '../models';
 // @ts-ignore
-import { GetWorkflowResponse } from '../models';
+import type { GetWorkflowResponse } from '../models';
 // @ts-ignore
-import { TriggerScreeningRequest } from '../models';
+import type { TriggerScreeningRequest } from '../models';
 // @ts-ignore
-import { TriggerScreeningResponse } from '../models';
+import type { TriggerScreeningResponse } from '../models';
 // @ts-ignore
-import { UpdateWorkflowStatusRequest } from '../models';
+import type { UpdateWorkflowStatusRequest } from '../models';
 // @ts-ignore
-import { UpdateWorkflowStatusResponse } from '../models';
+import type { UpdateWorkflowStatusResponse } from '../models';
 /**
  * ComplianceOrchestratorApi - axios parameter creator
- * @export
  */
 export const ComplianceOrchestratorApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
@@ -56,7 +55,7 @@ export const ComplianceOrchestratorApiAxiosParamCreator = function (configuratio
         getScreeningResult: async (screeningId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             assertParamExistsAndNotEmpty('getScreeningResult', 'screeningId', screeningId)
             const localVarPath = `/compliance/orchestrator/screenings/{screeningId}`
-                .replace(`{${"screeningId"}}`, encodeURIComponent(String(screeningId)));
+                .replace('{screeningId}', encodeURIComponent(String(screeningId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -72,8 +71,8 @@ export const ComplianceOrchestratorApiAxiosParamCreator = function (configuratio
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -93,7 +92,7 @@ export const ComplianceOrchestratorApiAxiosParamCreator = function (configuratio
         getWorkflow: async (workflowId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             assertParamExistsAndNotEmpty('getWorkflow', 'workflowId', workflowId)
             const localVarPath = `/compliance/orchestrator/workflows/{workflowId}`
-                .replace(`{${"workflowId"}}`, encodeURIComponent(String(workflowId)));
+                .replace('{workflowId}', encodeURIComponent(String(workflowId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -109,8 +108,8 @@ export const ComplianceOrchestratorApiAxiosParamCreator = function (configuratio
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -146,14 +145,12 @@ export const ComplianceOrchestratorApiAxiosParamCreator = function (configuratio
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -177,7 +174,7 @@ export const ComplianceOrchestratorApiAxiosParamCreator = function (configuratio
             assertParamExists('updateWorkflowStatus', 'updateWorkflowStatusRequest', updateWorkflowStatusRequest)
             assertParamExistsAndNotEmpty('updateWorkflowStatus', 'workflowId', workflowId)
             const localVarPath = `/compliance/orchestrator/workflows/{workflowId}/status`
-                .replace(`{${"workflowId"}}`, encodeURIComponent(String(workflowId)));
+                .replace('{workflowId}', encodeURIComponent(String(workflowId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -193,14 +190,12 @@ export const ComplianceOrchestratorApiAxiosParamCreator = function (configuratio
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -216,7 +211,6 @@ export const ComplianceOrchestratorApiAxiosParamCreator = function (configuratio
 
 /**
  * ComplianceOrchestratorApi - functional programming interface
- * @export
  */
 export const ComplianceOrchestratorApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = ComplianceOrchestratorApiAxiosParamCreator(configuration)
@@ -281,7 +275,6 @@ export const ComplianceOrchestratorApiFp = function(configuration?: Configuratio
 
 /**
  * ComplianceOrchestratorApi - factory interface
- * @export
  */
 export const ComplianceOrchestratorApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = ComplianceOrchestratorApiFp(configuration)
@@ -331,86 +324,55 @@ export const ComplianceOrchestratorApiFactory = function (configuration?: Config
 
 /**
  * Request parameters for getScreeningResult operation in ComplianceOrchestratorApi.
- * @export
- * @interface ComplianceOrchestratorApiGetScreeningResultRequest
  */
 export interface ComplianceOrchestratorApiGetScreeningResultRequest {
     /**
      * The screening\&#39;s identifier, returned by &#x60;POST /v1/compliance/orchestrator/screenings&#x60;.
-     * @type {string}
-     * @memberof ComplianceOrchestratorApiGetScreeningResult
      */
     readonly screeningId: string
 }
 
 /**
  * Request parameters for getWorkflow operation in ComplianceOrchestratorApi.
- * @export
- * @interface ComplianceOrchestratorApiGetWorkflowRequest
  */
 export interface ComplianceOrchestratorApiGetWorkflowRequest {
     /**
      * The workflow\&#39;s identifier.
-     * @type {string}
-     * @memberof ComplianceOrchestratorApiGetWorkflow
      */
     readonly workflowId: string
 }
 
 /**
  * Request parameters for triggerScreening operation in ComplianceOrchestratorApi.
- * @export
- * @interface ComplianceOrchestratorApiTriggerScreeningRequest
  */
 export interface ComplianceOrchestratorApiTriggerScreeningRequest {
-    /**
-     * 
-     * @type {TriggerScreeningRequest}
-     * @memberof ComplianceOrchestratorApiTriggerScreening
-     */
     readonly triggerScreeningRequest: TriggerScreeningRequest
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof ComplianceOrchestratorApiTriggerScreening
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for updateWorkflowStatus operation in ComplianceOrchestratorApi.
- * @export
- * @interface ComplianceOrchestratorApiUpdateWorkflowStatusRequest
  */
 export interface ComplianceOrchestratorApiUpdateWorkflowStatusRequest {
-    /**
-     * 
-     * @type {UpdateWorkflowStatusRequest}
-     * @memberof ComplianceOrchestratorApiUpdateWorkflowStatus
-     */
     readonly updateWorkflowStatusRequest: UpdateWorkflowStatusRequest
 
     /**
      * The workflow\&#39;s identifier.
-     * @type {string}
-     * @memberof ComplianceOrchestratorApiUpdateWorkflowStatus
      */
     readonly workflowId: string
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof ComplianceOrchestratorApiUpdateWorkflowStatus
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * ComplianceOrchestratorApi - object-oriented interface
- * @export
- * @class ComplianceOrchestratorApi
- * @extends {BaseAPI}
  */
 export class ComplianceOrchestratorApi extends BaseAPI {
     /**
@@ -419,7 +381,6 @@ export class ComplianceOrchestratorApi extends BaseAPI {
      * @param {ComplianceOrchestratorApiGetScreeningResultRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof ComplianceOrchestratorApi
      */
     public getScreeningResult(requestParameters: ComplianceOrchestratorApiGetScreeningResultRequest) {
         return ComplianceOrchestratorApiFp(this.configuration).getScreeningResult(requestParameters.screeningId).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -431,7 +392,6 @@ export class ComplianceOrchestratorApi extends BaseAPI {
      * @param {ComplianceOrchestratorApiGetWorkflowRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof ComplianceOrchestratorApi
      */
     public getWorkflow(requestParameters: ComplianceOrchestratorApiGetWorkflowRequest) {
         return ComplianceOrchestratorApiFp(this.configuration).getWorkflow(requestParameters.workflowId).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -443,7 +403,6 @@ export class ComplianceOrchestratorApi extends BaseAPI {
      * @param {ComplianceOrchestratorApiTriggerScreeningRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof ComplianceOrchestratorApi
      */
     public triggerScreening(requestParameters: ComplianceOrchestratorApiTriggerScreeningRequest) {
         return ComplianceOrchestratorApiFp(this.configuration).triggerScreening(requestParameters.triggerScreeningRequest, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -455,7 +414,6 @@ export class ComplianceOrchestratorApi extends BaseAPI {
      * @param {ComplianceOrchestratorApiUpdateWorkflowStatusRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof ComplianceOrchestratorApi
      */
     public updateWorkflowStatus(requestParameters: ComplianceOrchestratorApiUpdateWorkflowStatusRequest) {
         return ComplianceOrchestratorApiFp(this.configuration).updateWorkflowStatus(requestParameters.updateWorkflowStatusRequest, requestParameters.workflowId, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);

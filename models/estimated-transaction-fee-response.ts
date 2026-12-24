@@ -15,40 +15,15 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { EstimatedFeeDetails } from './estimated-fee-details';
+import type { EstimatedFeeDetails } from './estimated-fee-details';
 // May contain unused imports in some cases
 // @ts-ignore
-import { TransactionFee } from './transaction-fee';
+import type { TransactionFee } from './transaction-fee';
 
-/**
- * 
- * @export
- * @interface EstimatedTransactionFeeResponse
- */
 export interface EstimatedTransactionFeeResponse {
-    /**
-     * 
-     * @type {TransactionFee}
-     * @memberof EstimatedTransactionFeeResponse
-     */
     'low': TransactionFee;
-    /**
-     * 
-     * @type {TransactionFee}
-     * @memberof EstimatedTransactionFeeResponse
-     */
     'medium': TransactionFee;
-    /**
-     * 
-     * @type {TransactionFee}
-     * @memberof EstimatedTransactionFeeResponse
-     */
     'high': TransactionFee;
-    /**
-     * 
-     * @type {EstimatedFeeDetails}
-     * @memberof EstimatedTransactionFeeResponse
-     */
     'feeDetails'?: EstimatedFeeDetails;
 }
 

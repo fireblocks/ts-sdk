@@ -16,67 +16,49 @@
 
 /**
  * FPS HK payment information for Hong Kong Faster Payment System transfers (HKD)
- * @export
- * @interface FpsHkPaymentInfo
  */
 export interface FpsHkPaymentInfo {
     /**
      * The payment rail type for Hong Kong FPS transfers
-     * @type {string}
-     * @memberof FpsHkPaymentInfo
      */
     'rail': FpsHkPaymentInfoRailEnum;
     /**
      * The addressing system used for Hong Kong FPS transfers
-     * @type {string}
-     * @memberof FpsHkPaymentInfo
      */
     'addressingSystem': FpsHkPaymentInfoAddressingSystemEnum;
     /**
      * Full legal name of the recipient
-     * @type {string}
-     * @memberof FpsHkPaymentInfo
      */
     'recipientLegalName'?: string;
     /**
      * Recipient bank account number
-     * @type {string}
-     * @memberof FpsHkPaymentInfo
      */
     'accountNumber'?: string;
     /**
      * Hong Kong bank code
-     * @type {string}
-     * @memberof FpsHkPaymentInfo
      */
     'bankCode'?: string;
     /**
      * Recipient phone number in E.164 format
-     * @type {string}
-     * @memberof FpsHkPaymentInfo
      */
     'phone'?: string;
     /**
      * Recipient email address
-     * @type {string}
-     * @memberof FpsHkPaymentInfo
      */
     'email'?: string;
     /**
      * Hong Kong FPS identifier
-     * @type {string}
-     * @memberof FpsHkPaymentInfo
      */
     'fpsId'?: string;
 }
 
 export const FpsHkPaymentInfoRailEnum = {
-    FpsHk: 'FPS_HK'
+    FpsHk: 'FPS_HK',
 } as const;
 
 export type FpsHkPaymentInfoRailEnum = typeof FpsHkPaymentInfoRailEnum[keyof typeof FpsHkPaymentInfoRailEnum];
 export const FpsHkPaymentInfoAddressingSystemEnum = {
-    FpsHk: 'FPS_HK'
+    FpsHk: 'FPS_HK',
 } as const;
 
 export type FpsHkPaymentInfoAddressingSystemEnum = typeof FpsHkPaymentInfoAddressingSystemEnum[keyof typeof FpsHkPaymentInfoAddressingSystemEnum];

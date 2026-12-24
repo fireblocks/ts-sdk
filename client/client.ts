@@ -37,6 +37,7 @@ import { ApiUserApi,
          GasStationsApi, 
          GenieApi, 
          InternalWalletsApi, 
+         InvestApi, 
          KeyLinkApi, 
          KeysApi, 
          NFTsApi, 
@@ -100,6 +101,7 @@ export class Fireblocks {
     private _gasStations?: GasStationsApi;
     private _genie?: GenieApi;
     private _internalWallets?: InternalWalletsApi;
+    private _invest?: InvestApi;
     private _keyLink?: KeyLinkApi;
     private _keys?: KeysApi;
     private _nfts?: NFTsApi;
@@ -234,6 +236,9 @@ export class Fireblocks {
     }
     get internalWallets(): InternalWalletsApi {
         return this._internalWallets ?? new InternalWalletsApi(this.config, undefined, this.axiosManager.axios);
+    }
+    get invest(): InvestApi {
+        return this._invest ?? new InvestApi(this.config, undefined, this.axiosManager.axios);
     }
     get keyLink(): KeyLinkApi {
         return this._keyLink ?? new KeyLinkApi(this.config, undefined, this.axiosManager.axios);

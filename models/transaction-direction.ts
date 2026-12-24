@@ -16,13 +16,11 @@
 
 /**
  * Transaction direction
- * @export
- * @enum {string}
  */
 
 export const TransactionDirection = {
     Inbound: 'INBOUND',
-    Outbound: 'OUTBOUND'
+    Outbound: 'OUTBOUND',
 } as const;
 
 export type TransactionDirection = typeof TransactionDirection[keyof typeof TransactionDirection];

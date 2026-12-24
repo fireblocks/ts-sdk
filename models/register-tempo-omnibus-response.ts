@@ -14,22 +14,13 @@
 
 
 
-/**
- * 
- * @export
- * @interface RegisterTempoOmnibusResponse
- */
 export interface RegisterTempoOmnibusResponse {
     /**
      * The status of the Tempo omnibus wallet. `READY` is returned with 200; `PROCESSING` and `PENDING_ACTIVATION` are returned with 202. A failed activation is returned as an error.
-     * @type {string}
-     * @memberof RegisterTempoOmnibusResponse
      */
     'status': RegisterTempoOmnibusResponseStatusEnum;
     /**
      * The ID of the wallet activation transaction. Absent when no activation transaction was submitted.
-     * @type {string}
-     * @memberof RegisterTempoOmnibusResponse
      */
     'txId'?: string;
 }
@@ -37,7 +28,7 @@ export interface RegisterTempoOmnibusResponse {
 export const RegisterTempoOmnibusResponseStatusEnum = {
     Processing: 'PROCESSING',
     PendingActivation: 'PENDING_ACTIVATION',
-    Ready: 'READY'
+    Ready: 'READY',
 } as const;
 
 export type RegisterTempoOmnibusResponseStatusEnum = typeof RegisterTempoOmnibusResponseStatusEnum[keyof typeof RegisterTempoOmnibusResponseStatusEnum];

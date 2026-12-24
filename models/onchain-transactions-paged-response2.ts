@@ -15,36 +15,23 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { OnchainTransaction2 } from './onchain-transaction2';
+import type { OnchainTransaction2 } from './onchain-transaction2';
 
-/**
- * 
- * @export
- * @interface OnchainTransactionsPagedResponse2
- */
 export interface OnchainTransactionsPagedResponse2 {
     /**
      * Array of onchain transactions
-     * @type {Array<OnchainTransaction2>}
-     * @memberof OnchainTransactionsPagedResponse2
      */
     'data': Array<OnchainTransaction2>;
     /**
      * Cursor for next page
-     * @type {string}
-     * @memberof OnchainTransactionsPagedResponse2
      */
     'next'?: string;
     /**
      * Cursor for previous page
-     * @type {string}
-     * @memberof OnchainTransactionsPagedResponse2
      */
     'prev'?: string;
     /**
      * Total count of items
-     * @type {number}
-     * @memberof OnchainTransactionsPagedResponse2
      */
     'total'?: number;
 }

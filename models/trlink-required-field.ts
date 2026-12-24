@@ -16,20 +16,14 @@
 
 /**
  * An IVMS101 field requirement with its type and path
- * @export
- * @interface TRLinkRequiredField
  */
 export interface TRLinkRequiredField {
     /**
      * The person type for this field
-     * @type {string}
-     * @memberof TRLinkRequiredField
      */
     'type': string;
     /**
      * IVMS101 field path
-     * @type {string}
-     * @memberof TRLinkRequiredField
      */
     'path': string;
 }

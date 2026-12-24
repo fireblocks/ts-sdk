@@ -15,60 +15,24 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { AccountHolderDetails } from './account-holder-details';
+import type { AccountHolderDetails } from './account-holder-details';
 
-/**
- * 
- * @export
- * @interface SEPAAddress
- */
 export interface SEPAAddress {
-    /**
-     * 
-     * @type {AccountHolderDetails}
-     * @memberof SEPAAddress
-     */
     'accountHolder': AccountHolderDetails;
-    /**
-     * 
-     * @type {string}
-     * @memberof SEPAAddress
-     */
     'iban': string;
     /**
      * Bank Identifier Code (SWIFT/BIC)
-     * @type {string}
-     * @memberof SEPAAddress
      */
     'bic'?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof SEPAAddress
-     */
     'bankName'?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof SEPAAddress
-     */
     'bankBranch'?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof SEPAAddress
-     */
     'bankAddress'?: string;
     /**
      * ISO purpose code for the transfer
-     * @type {string}
-     * @memberof SEPAAddress
      */
     'purposeCode'?: string;
     /**
      * Beneficiary tax identification number
-     * @type {string}
-     * @memberof SEPAAddress
      */
     'taxId'?: string;
 }

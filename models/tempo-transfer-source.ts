@@ -16,33 +16,25 @@
 
 /**
  * The transfer\'s source.
- * @export
- * @interface TempoTransferSource
  */
 export interface TempoTransferSource {
     /**
      * The kind of source.
-     * @type {string}
-     * @memberof TempoTransferSource
      */
     'type': TempoTransferSourceTypeEnum;
     /**
      * Required when type is VAULT_ACCOUNT — the vault account ID.
-     * @type {string}
-     * @memberof TempoTransferSource
      */
     'id'?: string;
     /**
      * Required when type is EMBEDDED_WALLET.
-     * @type {string}
-     * @memberof TempoTransferSource
      */
     'walletId'?: string;
 }
 
 export const TempoTransferSourceTypeEnum = {
     VaultAccount: 'VAULT_ACCOUNT',
-    EmbeddedWallet: 'EMBEDDED_WALLET'
+    EmbeddedWallet: 'EMBEDDED_WALLET',
 } as const;
 
 export type TempoTransferSourceTypeEnum = typeof TempoTransferSourceTypeEnum[keyof typeof TempoTransferSourceTypeEnum];

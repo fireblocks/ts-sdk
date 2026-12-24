@@ -22,21 +22,20 @@ import { convertToFireblocksResponse } from "../response/fireblocksResponse";
 import { URL, URLSearchParams } from 'url';
 // Some imports not used depending on template conditions
 // @ts-ignore
-import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction } from '../common';
+import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction, replaceWithSerializableTypeIfNeeded } from '../common';
 import { assertParamExistsAndNotEmpty } from '../utils/validation_utils';
 // @ts-ignore
-import { BASE_PATH, COLLECTION_FORMATS, RequestArgs, BaseAPI, RequiredError, operationServerMap } from '../base';
+import { BASE_PATH, COLLECTION_FORMATS, type RequestArgs, BaseAPI, RequiredError, operationServerMap } from '../base';
 // @ts-ignore
-import { ErrorSchema } from '../models';
+import type { ErrorSchema } from '../models';
 // @ts-ignore
-import { ResendTransactionWebhooksRequest } from '../models';
+import type { ResendTransactionWebhooksRequest } from '../models';
 // @ts-ignore
-import { ResendWebhooksByTransactionIdResponse } from '../models';
+import type { ResendWebhooksByTransactionIdResponse } from '../models';
 // @ts-ignore
-import { ResendWebhooksResponse } from '../models';
+import type { ResendWebhooksResponse } from '../models';
 /**
  * WebhooksApi - axios parameter creator
- * @export
  */
 export const WebhooksApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
@@ -53,7 +52,7 @@ export const WebhooksApiAxiosParamCreator = function (configuration?: Configurat
             assertParamExists('resendTransactionWebhooks', 'resendTransactionWebhooksRequest', resendTransactionWebhooksRequest)
             assertParamExistsAndNotEmpty('resendTransactionWebhooks', 'txId', txId)
             const localVarPath = `/webhooks/resend/{txId}`
-                .replace(`{${"txId"}}`, encodeURIComponent(String(txId)));
+                .replace('{txId}', encodeURIComponent(String(txId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -69,14 +68,12 @@ export const WebhooksApiAxiosParamCreator = function (configuration?: Configurat
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -111,12 +108,11 @@ export const WebhooksApiAxiosParamCreator = function (configuration?: Configurat
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -131,7 +127,6 @@ export const WebhooksApiAxiosParamCreator = function (configuration?: Configurat
 
 /**
  * WebhooksApi - functional programming interface
- * @export
  */
 export const WebhooksApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = WebhooksApiAxiosParamCreator(configuration)
@@ -169,7 +164,6 @@ export const WebhooksApiFp = function(configuration?: Configuration) {
 
 /**
  * WebhooksApi - factory interface
- * @export
  */
 export const WebhooksApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = WebhooksApiFp(configuration)
@@ -199,51 +193,33 @@ export const WebhooksApiFactory = function (configuration?: Configuration, baseP
 
 /**
  * Request parameters for resendTransactionWebhooks operation in WebhooksApi.
- * @export
- * @interface WebhooksApiResendTransactionWebhooksRequest
  */
 export interface WebhooksApiResendTransactionWebhooksRequest {
-    /**
-     * 
-     * @type {ResendTransactionWebhooksRequest}
-     * @memberof WebhooksApiResendTransactionWebhooks
-     */
     readonly resendTransactionWebhooksRequest: ResendTransactionWebhooksRequest
 
     /**
      * The ID of the transaction for webhooks
-     * @type {string}
-     * @memberof WebhooksApiResendTransactionWebhooks
      */
     readonly txId: string
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof WebhooksApiResendTransactionWebhooks
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for resendWebhooks operation in WebhooksApi.
- * @export
- * @interface WebhooksApiResendWebhooksRequest
  */
 export interface WebhooksApiResendWebhooksRequest {
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof WebhooksApiResendWebhooks
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * WebhooksApi - object-oriented interface
- * @export
- * @class WebhooksApi
- * @extends {BaseAPI}
  */
 export class WebhooksApi extends BaseAPI {
     /**
@@ -252,7 +228,6 @@ export class WebhooksApi extends BaseAPI {
      * @param {WebhooksApiResendTransactionWebhooksRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof WebhooksApi
      */
     public resendTransactionWebhooks(requestParameters: WebhooksApiResendTransactionWebhooksRequest) {
         return WebhooksApiFp(this.configuration).resendTransactionWebhooks(requestParameters.resendTransactionWebhooksRequest, requestParameters.txId, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -264,7 +239,6 @@ export class WebhooksApi extends BaseAPI {
      * @param {WebhooksApiResendWebhooksRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof WebhooksApi
      */
     public resendWebhooks(requestParameters: WebhooksApiResendWebhooksRequest = {}) {
         return WebhooksApiFp(this.configuration).resendWebhooks(requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);

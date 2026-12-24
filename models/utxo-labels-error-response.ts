@@ -15,24 +15,18 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { UtxoLabelFailure } from './utxo-label-failure';
+import type { UtxoLabelFailure } from './utxo-label-failure';
 
 /**
  * Returned when a label request is rejected. The request is all-or-nothing, so no UTXO was labelled.
- * @export
- * @interface UtxoLabelsErrorResponse
  */
 export interface UtxoLabelsErrorResponse {
     /**
      * Summary of the rejection. When `failures` is present, it names the identifiers that blocked the request.
-     * @type {string}
-     * @memberof UtxoLabelsErrorResponse
      */
     'message': string;
     /**
      * Every identifier that blocked the request, each with its own reason. Identifiers not listed were valid; resend them without the failed ones. Absent when the request itself was invalid (e.g. a malformed label).
-     * @type {Array<UtxoLabelFailure>}
-     * @memberof UtxoLabelsErrorResponse
      */
     'failures'?: Array<UtxoLabelFailure>;
 }

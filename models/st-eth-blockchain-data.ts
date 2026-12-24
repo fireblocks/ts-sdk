@@ -16,20 +16,14 @@
 
 /**
  * Additional fields per blockchain for Staked Ethereum (STETH_ETH) - can be empty or missing if not initialized or no additional info exists.
- * @export
- * @interface StEthBlockchainData
  */
 export interface StEthBlockchainData {
     /**
      * The total amount available for withdrawal.
-     * @type {string}
-     * @memberof StEthBlockchainData
      */
     'totalWithdrawableAmount': string;
     /**
      * The total inactive amount.
-     * @type {string}
-     * @memberof StEthBlockchainData
      */
     'totalInactiveAmount': string;
 }

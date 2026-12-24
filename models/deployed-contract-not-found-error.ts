@@ -14,22 +14,13 @@
 
 
 
-/**
- * 
- * @export
- * @interface DeployedContractNotFoundError
- */
 export interface DeployedContractNotFoundError {
     /**
      * Not Found error message
-     * @type {string}
-     * @memberof DeployedContractNotFoundError
      */
     'message': string;
     /**
      * Error code
-     * @type {number}
-     * @memberof DeployedContractNotFoundError
      */
     'code': number;
 }

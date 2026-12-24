@@ -15,39 +15,23 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { SmartTransferStatisticInflow } from './smart-transfer-statistic-inflow';
+import type { SmartTransferStatisticInflow } from './smart-transfer-statistic-inflow';
 // May contain unused imports in some cases
 // @ts-ignore
-import { SmartTransferStatisticOutflow } from './smart-transfer-statistic-outflow';
+import type { SmartTransferStatisticOutflow } from './smart-transfer-statistic-outflow';
 
 /**
  * Smart transfers statistic
- * @export
- * @interface SmartTransferStatistic
  */
 export interface SmartTransferStatistic {
-    /**
-     * 
-     * @type {SmartTransferStatisticInflow}
-     * @memberof SmartTransferStatistic
-     */
     'inflow': SmartTransferStatisticInflow;
-    /**
-     * 
-     * @type {SmartTransferStatisticOutflow}
-     * @memberof SmartTransferStatistic
-     */
     'outflow': SmartTransferStatisticOutflow;
     /**
      * Number of total active tickets
-     * @type {number}
-     * @memberof SmartTransferStatistic
      */
     'totalActiveTickets': number;
     /**
      * Number of total inactive tickets (expired, canceled, completed)
-     * @type {number}
-     * @memberof SmartTransferStatistic
      */
     'totalInactiveTickets': number;
 }

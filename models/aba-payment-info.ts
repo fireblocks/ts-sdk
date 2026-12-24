@@ -16,74 +16,50 @@
 
 /**
  * ABA payment information for US bank transfers
- * @export
- * @interface AbaPaymentInfo
  */
 export interface AbaPaymentInfo {
     /**
      * The given name (first name) of the account holder
-     * @type {string}
-     * @memberof AbaPaymentInfo
      */
     'accountHolderGivenName': string;
     /**
      * The city where the account holder resides
-     * @type {string}
-     * @memberof AbaPaymentInfo
      */
     'accountHolderCity': string;
     /**
      * The country where the account holder resides (ISO 3166-1 alpha-2 code)
-     * @type {string}
-     * @memberof AbaPaymentInfo
      */
     'accountHolderCountry': string;
     /**
      * The primary address line of the account holder
-     * @type {string}
-     * @memberof AbaPaymentInfo
      */
     'accountHolderAddress1': string;
     /**
      * The postal code of the account holder\'s address
-     * @type {string}
-     * @memberof AbaPaymentInfo
      */
     'accountHolderPostalCode': string;
     /**
      * The ABA routing number for the bank
-     * @type {string}
-     * @memberof AbaPaymentInfo
      */
     'abaRoutingNumber': string;
     /**
      * The account number at the bank
-     * @type {string}
-     * @memberof AbaPaymentInfo
      */
     'abaAccountNumber': string;
     /**
      * The country for the ABA transfer (ISO 3166-1 alpha-2 code)
-     * @type {string}
-     * @memberof AbaPaymentInfo
      */
     'abaCountry': string;
     /**
      * The surname (last name) of the account holder
-     * @type {string}
-     * @memberof AbaPaymentInfo
      */
     'accountHolderSurname'?: string;
     /**
      * The secondary address line of the account holder (optional)
-     * @type {string}
-     * @memberof AbaPaymentInfo
      */
     'accountHolderAddress2'?: string;
     /**
      * The district or region where the account holder resides
-     * @type {string}
-     * @memberof AbaPaymentInfo
      */
     'accountHolderDistrict'?: string;
 }

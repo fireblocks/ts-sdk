@@ -14,22 +14,13 @@
 
 
 
-/**
- * 
- * @export
- * @interface GetExchangeAccountsCredentialsPublicKeyResponse
- */
 export interface GetExchangeAccountsCredentialsPublicKeyResponse {
     /**
      * Public key string
-     * @type {string}
-     * @memberof GetExchangeAccountsCredentialsPublicKeyResponse
      */
     'publicKey': string;
     /**
      * Tenant identifier
-     * @type {string}
-     * @memberof GetExchangeAccountsCredentialsPublicKeyResponse
      */
     'tenantId': string;
 }

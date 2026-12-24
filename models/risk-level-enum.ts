@@ -16,8 +16,6 @@
 
 /**
  * The provider\'s risk assessment for a step, normalised across connectors. `null` on a step that did not reach the provider — the absence of a risk level is not the same as low risk.
- * @export
- * @enum {string}
  */
 
 export const RiskLevelEnum = {
@@ -25,7 +23,7 @@ export const RiskLevelEnum = {
     High: 'HIGH',
     Medium: 'MEDIUM',
     Low: 'LOW',
-    Unknown: 'UNKNOWN'
+    Unknown: 'UNKNOWN',
 } as const;
 
 export type RiskLevelEnum = typeof RiskLevelEnum[keyof typeof RiskLevelEnum];

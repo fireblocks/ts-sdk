@@ -15,13 +15,8 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { FiatAccount } from './fiat-account';
+import type { FiatAccount } from './fiat-account';
 
-/**
- * 
- * @export
- * @interface GetFiatAccountsResponse
- */
 export interface GetFiatAccountsResponse extends Array<FiatAccount> {
 }
 

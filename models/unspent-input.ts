@@ -14,23 +14,8 @@
 
 
 
-/**
- * 
- * @export
- * @interface UnspentInput
- */
 export interface UnspentInput {
-    /**
-     * 
-     * @type {string}
-     * @memberof UnspentInput
-     */
     'txHash'?: string;
-    /**
-     * 
-     * @type {number}
-     * @memberof UnspentInput
-     */
     'index'?: number;
 }
 

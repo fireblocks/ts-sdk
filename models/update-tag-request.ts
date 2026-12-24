@@ -14,28 +14,17 @@
 
 
 
-/**
- * 
- * @export
- * @interface UpdateTagRequest
- */
 export interface UpdateTagRequest {
     /**
      * The tag label
-     * @type {string}
-     * @memberof UpdateTagRequest
      */
     'label'?: string;
     /**
      * Description for the tag
-     * @type {string}
-     * @memberof UpdateTagRequest
      */
     'description'?: string;
     /**
      * The tag color in hex format
-     * @type {string}
-     * @memberof UpdateTagRequest
      */
     'color'?: string;
 }

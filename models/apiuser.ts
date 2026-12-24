@@ -15,55 +15,29 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { UserRole } from './user-role';
+import type { UserRole } from './user-role';
 // May contain unused imports in some cases
 // @ts-ignore
-import { UserStatus } from './user-status';
+import type { UserStatus } from './user-status';
 // May contain unused imports in some cases
 // @ts-ignore
-import { UserType } from './user-type';
+import type { UserType } from './user-type';
 
-/**
- * 
- * @export
- * @interface APIUser
- */
 export interface APIUser {
     /**
      * The unique identifier of the user
-     * @type {string}
-     * @memberof APIUser
      */
     'id'?: string;
     /**
      * The name of the user
-     * @type {string}
-     * @memberof APIUser
      */
     'name'?: string;
-    /**
-     * 
-     * @type {UserRole}
-     * @memberof APIUser
-     */
     'role'?: UserRole;
     /**
      * Whether the user is enabled
-     * @type {boolean}
-     * @memberof APIUser
      */
     'enabled'?: boolean;
-    /**
-     * 
-     * @type {UserStatus}
-     * @memberof APIUser
-     */
     'status'?: UserStatus;
-    /**
-     * 
-     * @type {UserType}
-     * @memberof APIUser
-     */
     'userType'?: UserType;
 }
 

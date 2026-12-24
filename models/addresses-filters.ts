@@ -16,20 +16,14 @@
 
 /**
  * Filter options for the `addresses` report type.
- * @export
- * @interface AddressesFilters
  */
 export interface AddressesFilters {
     /**
      * Restrict to the listed vault account IDs. Max 1000 items. Pass a single ID as a one-element array.
-     * @type {Array<string>}
-     * @memberof AddressesFilters
      */
     'vaultAccountIds'?: Array<string>;
     /**
      * Filter by asset symbol (e.g., BTC, ETH). Max 1000 items. Pass a single symbol as a one-element array.
-     * @type {Array<string>}
-     * @memberof AddressesFilters
      */
     'assets'?: Array<string>;
 }

@@ -14,17 +14,7 @@
 
 
 
-/**
- * 
- * @export
- * @interface SmartTransferSetUserGroups
- */
 export interface SmartTransferSetUserGroups {
-    /**
-     * 
-     * @type {Array<string>}
-     * @memberof SmartTransferSetUserGroups
-     */
     'userGroupIds': Array<string>;
 }
 

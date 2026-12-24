@@ -16,20 +16,14 @@
 
 /**
  * Basic SPEI payment information for Mexican bank transfers
- * @export
- * @interface SpeiBasicPaymentInfo
  */
 export interface SpeiBasicPaymentInfo {
     /**
      * The CLABE (Clave Bancaria Estandarizada) number for SPEI transfers
-     * @type {string}
-     * @memberof SpeiBasicPaymentInfo
      */
     'speiClabe': string;
     /**
      * The name associated with the SPEI account
-     * @type {string}
-     * @memberof SpeiBasicPaymentInfo
      */
     'speiName'?: string;
 }

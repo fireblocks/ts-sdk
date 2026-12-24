@@ -15,61 +15,16 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { AccountHolderDetails } from './account-holder-details';
+import type { AccountHolderDetails } from './account-holder-details';
 
-/**
- * 
- * @export
- * @interface EuropeanSEPAAddress
- */
 export interface EuropeanSEPAAddress {
-    /**
-     * 
-     * @type {AccountHolderDetails}
-     * @memberof EuropeanSEPAAddress
-     */
     'accountHolder': AccountHolderDetails;
-    /**
-     * 
-     * @type {string}
-     * @memberof EuropeanSEPAAddress
-     */
     'iban': string;
-    /**
-     * 
-     * @type {string}
-     * @memberof EuropeanSEPAAddress
-     */
     'bic'?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof EuropeanSEPAAddress
-     */
     'bankName'?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof EuropeanSEPAAddress
-     */
     'bankBranch'?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof EuropeanSEPAAddress
-     */
     'bankAddress'?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof EuropeanSEPAAddress
-     */
     'purposeCode'?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof EuropeanSEPAAddress
-     */
     'taxId'?: string;
 }
 

@@ -16,44 +16,30 @@
 
 /**
  * A single FSPM finding
- * @export
- * @interface SecurityFinding
  */
 export interface SecurityFinding {
     /**
      * Unique identifier of the finding
-     * @type {string}
-     * @memberof SecurityFinding
      */
     'id'?: string;
     /**
      * Current status of the finding
-     * @type {string}
-     * @memberof SecurityFinding
      */
     'status'?: SecurityFindingStatusEnum;
     /**
      * Severity level of the finding
-     * @type {string}
-     * @memberof SecurityFinding
      */
     'severity'?: SecurityFindingSeverityEnum;
     /**
      * Category of the finding
-     * @type {string}
-     * @memberof SecurityFinding
      */
     'category'?: SecurityFindingCategoryEnum;
     /**
      * When the finding was first detected
-     * @type {string}
-     * @memberof SecurityFinding
      */
     'createdAt'?: string;
     /**
      * Human-readable title of the finding
-     * @type {string}
-     * @memberof SecurityFinding
      */
     'title'?: string;
 }
@@ -61,7 +47,7 @@ export interface SecurityFinding {
 export const SecurityFindingStatusEnum = {
     Open: 'OPEN',
     Accepted: 'ACCEPTED',
-    Resolved: 'RESOLVED'
+    Resolved: 'RESOLVED',
 } as const;
 
 export type SecurityFindingStatusEnum = typeof SecurityFindingStatusEnum[keyof typeof SecurityFindingStatusEnum];
@@ -69,7 +55,7 @@ export const SecurityFindingSeverityEnum = {
     Info: 'INFO',
     Low: 'LOW',
     Medium: 'MEDIUM',
-    High: 'HIGH'
+    High: 'HIGH',
 } as const;
 
 export type SecurityFindingSeverityEnum = typeof SecurityFindingSeverityEnum[keyof typeof SecurityFindingSeverityEnum];
@@ -79,7 +65,7 @@ export const SecurityFindingCategoryEnum = {
     PolicyEngineUtilization: 'POLICY_ENGINE_UTILIZATION',
     WorkspaceConfiguration: 'WORKSPACE_CONFIGURATION',
     DefiAccess: 'DEFI_ACCESS',
-    FleetManagement: 'FLEET_MANAGEMENT'
+    FleetManagement: 'FLEET_MANAGEMENT',
 } as const;
 
 export type SecurityFindingCategoryEnum = typeof SecurityFindingCategoryEnum[keyof typeof SecurityFindingCategoryEnum];

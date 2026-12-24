@@ -22,19 +22,18 @@ import { convertToFireblocksResponse } from "../response/fireblocksResponse";
 import { URL, URLSearchParams } from 'url';
 // Some imports not used depending on template conditions
 // @ts-ignore
-import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction } from '../common';
+import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction, replaceWithSerializableTypeIfNeeded } from '../common';
 import { assertParamExistsAndNotEmpty } from '../utils/validation_utils';
 // @ts-ignore
-import { BASE_PATH, COLLECTION_FORMATS, RequestArgs, BaseAPI, RequiredError, operationServerMap } from '../base';
+import { BASE_PATH, COLLECTION_FORMATS, type RequestArgs, BaseAPI, RequiredError, operationServerMap } from '../base';
 // @ts-ignore
-import { ErrorResponse } from '../models';
+import type { ErrorResponse } from '../models';
 // @ts-ignore
-import { ErrorSchema } from '../models';
+import type { ErrorSchema } from '../models';
 // @ts-ignore
-import { GetWhitelistIpAddressesResponse } from '../models';
+import type { GetWhitelistIpAddressesResponse } from '../models';
 /**
  * WhitelistIpAddressesApi - axios parameter creator
- * @export
  */
 export const WhitelistIpAddressesApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
@@ -48,7 +47,7 @@ export const WhitelistIpAddressesApiAxiosParamCreator = function (configuration?
         getWhitelistIpAddresses: async (userId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             assertParamExistsAndNotEmpty('getWhitelistIpAddresses', 'userId', userId)
             const localVarPath = `/management/api_users/{userId}/whitelist_ip_addresses`
-                .replace(`{${"userId"}}`, encodeURIComponent(String(userId)));
+                .replace('{userId}', encodeURIComponent(String(userId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -64,8 +63,8 @@ export const WhitelistIpAddressesApiAxiosParamCreator = function (configuration?
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -80,7 +79,6 @@ export const WhitelistIpAddressesApiAxiosParamCreator = function (configuration?
 
 /**
  * WhitelistIpAddressesApi - functional programming interface
- * @export
  */
 export const WhitelistIpAddressesApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = WhitelistIpAddressesApiAxiosParamCreator(configuration)
@@ -103,7 +101,6 @@ export const WhitelistIpAddressesApiFp = function(configuration?: Configuration)
 
 /**
  * WhitelistIpAddressesApi - factory interface
- * @export
  */
 export const WhitelistIpAddressesApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = WhitelistIpAddressesApiFp(configuration)
@@ -123,23 +120,16 @@ export const WhitelistIpAddressesApiFactory = function (configuration?: Configur
 
 /**
  * Request parameters for getWhitelistIpAddresses operation in WhitelistIpAddressesApi.
- * @export
- * @interface WhitelistIpAddressesApiGetWhitelistIpAddressesRequest
  */
 export interface WhitelistIpAddressesApiGetWhitelistIpAddressesRequest {
     /**
      * The ID of the api user
-     * @type {string}
-     * @memberof WhitelistIpAddressesApiGetWhitelistIpAddresses
      */
     readonly userId: string
 }
 
 /**
  * WhitelistIpAddressesApi - object-oriented interface
- * @export
- * @class WhitelistIpAddressesApi
- * @extends {BaseAPI}
  */
 export class WhitelistIpAddressesApi extends BaseAPI {
     /**
@@ -148,7 +138,6 @@ export class WhitelistIpAddressesApi extends BaseAPI {
      * @param {WhitelistIpAddressesApiGetWhitelistIpAddressesRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof WhitelistIpAddressesApi
      */
     public getWhitelistIpAddresses(requestParameters: WhitelistIpAddressesApiGetWhitelistIpAddressesRequest) {
         return WhitelistIpAddressesApiFp(this.configuration).getWhitelistIpAddresses(requestParameters.userId).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);

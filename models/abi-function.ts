@@ -15,48 +15,31 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { Parameter } from './parameter';
+import type { Parameter } from './parameter';
 
-/**
- * 
- * @export
- * @interface AbiFunction
- */
 export interface AbiFunction {
     /**
      * The type of the function
-     * @type {string}
-     * @memberof AbiFunction
      */
     'type': AbiFunctionTypeEnum;
     /**
      * The name of the contract function as it appears in the ABI
-     * @type {string}
-     * @memberof AbiFunction
      */
     'name'?: string;
     /**
      * The state mutability of the contract function as it appears in the ABI
-     * @type {string}
-     * @memberof AbiFunction
      */
     'stateMutability'?: AbiFunctionStateMutabilityEnum;
     /**
      * The parameters that this function/constructor posses
-     * @type {Array<Parameter>}
-     * @memberof AbiFunction
      */
     'inputs'?: Array<Parameter>;
     /**
      * The parameters that this \'read\' function returns
-     * @type {Array<Parameter>}
-     * @memberof AbiFunction
      */
     'outputs'?: Array<Parameter>;
     /**
      * The documentation of this function (if has any)
-     * @type {string}
-     * @memberof AbiFunction
      */
     'description'?: string;
 }
@@ -67,7 +50,7 @@ export const AbiFunctionTypeEnum = {
     Error: 'error',
     Event: 'event',
     Receive: 'receive',
-    Fallback: 'fallback'
+    Fallback: 'fallback',
 } as const;
 
 export type AbiFunctionTypeEnum = typeof AbiFunctionTypeEnum[keyof typeof AbiFunctionTypeEnum];
@@ -75,7 +58,7 @@ export const AbiFunctionStateMutabilityEnum = {
     Pure: 'pure',
     View: 'view',
     Nonpayable: 'nonpayable',
-    Payable: 'payable'
+    Payable: 'payable',
 } as const;
 
 export type AbiFunctionStateMutabilityEnum = typeof AbiFunctionStateMutabilityEnum[keyof typeof AbiFunctionStateMutabilityEnum];

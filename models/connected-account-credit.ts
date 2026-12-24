@@ -14,22 +14,13 @@
 
 
 
-/**
- * 
- * @export
- * @interface ConnectedAccountCredit
- */
 export interface ConnectedAccountCredit {
     /**
      * The credit amount, as a decimal number string.
-     * @type {string}
-     * @memberof ConnectedAccountCredit
      */
     'amount': string;
     /**
      * The asset ID the credit amount is denominated in. Omitted when the denomination asset ID is unavailable; the amount is still returned, but its denomination is unknown. Do not assume it matches the asset used for totalBalance.
-     * @type {string}
-     * @memberof ConnectedAccountCredit
      */
     'denominatedAssetId'?: string;
 }

@@ -15,28 +15,13 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { ExecutionStepType } from './execution-step-type';
+import type { ExecutionStepType } from './execution-step-type';
 // May contain unused imports in some cases
 // @ts-ignore
-import { Fee } from './fee';
+import type { Fee } from './fee';
 
-/**
- * 
- * @export
- * @interface QuoteExecutionStep
- */
 export interface QuoteExecutionStep {
-    /**
-     * 
-     * @type {ExecutionStepType}
-     * @memberof QuoteExecutionStep
-     */
     'type': ExecutionStepType;
-    /**
-     * 
-     * @type {Fee}
-     * @memberof QuoteExecutionStep
-     */
     'fee'?: Fee;
 }
 

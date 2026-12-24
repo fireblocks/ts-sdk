@@ -14,28 +14,17 @@
 
 
 
-/**
- * 
- * @export
- * @interface VaultAccountsTagAttachmentOperationsRequest
- */
 export interface VaultAccountsTagAttachmentOperationsRequest {
     /**
      * The IDs of the vault accounts to attach tags to
-     * @type {Array<string>}
-     * @memberof VaultAccountsTagAttachmentOperationsRequest
      */
     'vaultAccountIds': Array<string>;
     /**
      * The IDs of the tags to attach
-     * @type {Array<string>}
-     * @memberof VaultAccountsTagAttachmentOperationsRequest
      */
     'tagIdsToAttach'?: Array<string>;
     /**
      * The IDs of the tags to detach
-     * @type {Array<string>}
-     * @memberof VaultAccountsTagAttachmentOperationsRequest
      */
     'tagIdsToDetach'?: Array<string>;
 }

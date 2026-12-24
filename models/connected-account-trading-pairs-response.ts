@@ -15,30 +15,16 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { ConnectedAccountTradingPair } from './connected-account-trading-pair';
+import type { ConnectedAccountTradingPair } from './connected-account-trading-pair';
 
-/**
- * 
- * @export
- * @interface ConnectedAccountTradingPairsResponse
- */
 export interface ConnectedAccountTradingPairsResponse {
-    /**
-     * 
-     * @type {Array<ConnectedAccountTradingPair>}
-     * @memberof ConnectedAccountTradingPairsResponse
-     */
     'data': Array<ConnectedAccountTradingPair>;
     /**
      * Total number of asset pairs matching the query.
-     * @type {number}
-     * @memberof ConnectedAccountTradingPairsResponse
      */
     'total'?: number;
     /**
      * A cursor for the next page of results, if available.
-     * @type {string}
-     * @memberof ConnectedAccountTradingPairsResponse
      */
     'next'?: string | null;
 }

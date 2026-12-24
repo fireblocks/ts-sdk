@@ -22,25 +22,24 @@ import { convertToFireblocksResponse } from "../response/fireblocksResponse";
 import { URL, URLSearchParams } from 'url';
 // Some imports not used depending on template conditions
 // @ts-ignore
-import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction } from '../common';
+import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction, replaceWithSerializableTypeIfNeeded } from '../common';
 import { assertParamExistsAndNotEmpty } from '../utils/validation_utils';
 // @ts-ignore
-import { BASE_PATH, COLLECTION_FORMATS, RequestArgs, BaseAPI, RequiredError, operationServerMap } from '../base';
+import { BASE_PATH, COLLECTION_FORMATS, type RequestArgs, BaseAPI, RequiredError, operationServerMap } from '../base';
 // @ts-ignore
-import { AddContractAssetRequest } from '../models';
+import type { AddContractAssetRequest } from '../models';
 // @ts-ignore
-import { CreateContractRequest } from '../models';
+import type { CreateContractRequest } from '../models';
 // @ts-ignore
-import { ErrorSchema } from '../models';
+import type { ErrorSchema } from '../models';
 // @ts-ignore
-import { ExternalWalletAsset } from '../models';
+import type { ExternalWalletAsset } from '../models';
 // @ts-ignore
-import { GetContractsResponse } from '../models';
+import type { GetContractsResponse } from '../models';
 // @ts-ignore
-import { UnmanagedWallet } from '../models';
+import type { UnmanagedWallet } from '../models';
 /**
  * ContractsApi - axios parameter creator
- * @export
  */
 export const ContractsApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
@@ -58,8 +57,8 @@ export const ContractsApiAxiosParamCreator = function (configuration?: Configura
             assertParamExistsAndNotEmpty('addContractAsset', 'contractId', contractId)
             assertParamExistsAndNotEmpty('addContractAsset', 'assetId', assetId)
             const localVarPath = `/contracts/{contractId}/{assetId}`
-                .replace(`{${"contractId"}}`, encodeURIComponent(String(contractId)))
-                .replace(`{${"assetId"}}`, encodeURIComponent(String(assetId)));
+                .replace('{contractId}', encodeURIComponent(String(contractId)))
+                .replace('{assetId}', encodeURIComponent(String(assetId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -75,14 +74,12 @@ export const ContractsApiAxiosParamCreator = function (configuration?: Configura
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -118,14 +115,12 @@ export const ContractsApiAxiosParamCreator = function (configuration?: Configura
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -146,7 +141,7 @@ export const ContractsApiAxiosParamCreator = function (configuration?: Configura
         deleteContract: async (contractId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             assertParamExistsAndNotEmpty('deleteContract', 'contractId', contractId)
             const localVarPath = `/contracts/{contractId}`
-                .replace(`{${"contractId"}}`, encodeURIComponent(String(contractId)));
+                .replace('{contractId}', encodeURIComponent(String(contractId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -162,8 +157,8 @@ export const ContractsApiAxiosParamCreator = function (configuration?: Configura
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -185,8 +180,8 @@ export const ContractsApiAxiosParamCreator = function (configuration?: Configura
             assertParamExistsAndNotEmpty('deleteContractAsset', 'contractId', contractId)
             assertParamExistsAndNotEmpty('deleteContractAsset', 'assetId', assetId)
             const localVarPath = `/contracts/{contractId}/{assetId}`
-                .replace(`{${"contractId"}}`, encodeURIComponent(String(contractId)))
-                .replace(`{${"assetId"}}`, encodeURIComponent(String(assetId)));
+                .replace('{contractId}', encodeURIComponent(String(contractId)))
+                .replace('{assetId}', encodeURIComponent(String(assetId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -202,8 +197,8 @@ export const ContractsApiAxiosParamCreator = function (configuration?: Configura
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -223,7 +218,7 @@ export const ContractsApiAxiosParamCreator = function (configuration?: Configura
         getContract: async (contractId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             assertParamExistsAndNotEmpty('getContract', 'contractId', contractId)
             const localVarPath = `/contracts/{contractId}`
-                .replace(`{${"contractId"}}`, encodeURIComponent(String(contractId)));
+                .replace('{contractId}', encodeURIComponent(String(contractId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -239,8 +234,8 @@ export const ContractsApiAxiosParamCreator = function (configuration?: Configura
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -262,8 +257,8 @@ export const ContractsApiAxiosParamCreator = function (configuration?: Configura
             assertParamExistsAndNotEmpty('getContractAsset', 'contractId', contractId)
             assertParamExistsAndNotEmpty('getContractAsset', 'assetId', assetId)
             const localVarPath = `/contracts/{contractId}/{assetId}`
-                .replace(`{${"contractId"}}`, encodeURIComponent(String(contractId)))
-                .replace(`{${"assetId"}}`, encodeURIComponent(String(assetId)));
+                .replace('{contractId}', encodeURIComponent(String(contractId)))
+                .replace('{assetId}', encodeURIComponent(String(assetId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -279,8 +274,8 @@ export const ContractsApiAxiosParamCreator = function (configuration?: Configura
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -313,8 +308,8 @@ export const ContractsApiAxiosParamCreator = function (configuration?: Configura
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -329,7 +324,6 @@ export const ContractsApiAxiosParamCreator = function (configuration?: Configura
 
 /**
  * ContractsApi - functional programming interface
- * @export
  */
 export const ContractsApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = ContractsApiAxiosParamCreator(configuration)
@@ -435,7 +429,6 @@ export const ContractsApiFp = function(configuration?: Configuration) {
 
 /**
  * ContractsApi - factory interface
- * @export
  */
 export const ContractsApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = ContractsApiFp(configuration)
@@ -514,135 +507,90 @@ export const ContractsApiFactory = function (configuration?: Configuration, base
 
 /**
  * Request parameters for addContractAsset operation in ContractsApi.
- * @export
- * @interface ContractsApiAddContractAssetRequest
  */
 export interface ContractsApiAddContractAssetRequest {
     /**
      * The ID of the contract
-     * @type {string}
-     * @memberof ContractsApiAddContractAsset
      */
     readonly contractId: string
 
     /**
      * The ID of the asset to add
-     * @type {string}
-     * @memberof ContractsApiAddContractAsset
      */
     readonly assetId: string
 
-    /**
-     * 
-     * @type {AddContractAssetRequest}
-     * @memberof ContractsApiAddContractAsset
-     */
     readonly addContractAssetRequest?: AddContractAssetRequest
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof ContractsApiAddContractAsset
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for createContract operation in ContractsApi.
- * @export
- * @interface ContractsApiCreateContractRequest
  */
 export interface ContractsApiCreateContractRequest {
-    /**
-     * 
-     * @type {CreateContractRequest}
-     * @memberof ContractsApiCreateContract
-     */
     readonly createContractRequest?: CreateContractRequest
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof ContractsApiCreateContract
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for deleteContract operation in ContractsApi.
- * @export
- * @interface ContractsApiDeleteContractRequest
  */
 export interface ContractsApiDeleteContractRequest {
     /**
      * The ID of the contract to delete
-     * @type {string}
-     * @memberof ContractsApiDeleteContract
      */
     readonly contractId: string
 }
 
 /**
  * Request parameters for deleteContractAsset operation in ContractsApi.
- * @export
- * @interface ContractsApiDeleteContractAssetRequest
  */
 export interface ContractsApiDeleteContractAssetRequest {
     /**
      * The ID of the contract
-     * @type {string}
-     * @memberof ContractsApiDeleteContractAsset
      */
     readonly contractId: string
 
     /**
      * The ID of the asset to delete
-     * @type {string}
-     * @memberof ContractsApiDeleteContractAsset
      */
     readonly assetId: string
 }
 
 /**
  * Request parameters for getContract operation in ContractsApi.
- * @export
- * @interface ContractsApiGetContractRequest
  */
 export interface ContractsApiGetContractRequest {
     /**
      * The ID of the contract to return
-     * @type {string}
-     * @memberof ContractsApiGetContract
      */
     readonly contractId: string
 }
 
 /**
  * Request parameters for getContractAsset operation in ContractsApi.
- * @export
- * @interface ContractsApiGetContractAssetRequest
  */
 export interface ContractsApiGetContractAssetRequest {
     /**
      * The ID of the contract
-     * @type {string}
-     * @memberof ContractsApiGetContractAsset
      */
     readonly contractId: string
 
     /**
      * The ID of the asset to return
-     * @type {string}
-     * @memberof ContractsApiGetContractAsset
      */
     readonly assetId: string
 }
 
 /**
  * ContractsApi - object-oriented interface
- * @export
- * @class ContractsApi
- * @extends {BaseAPI}
  */
 export class ContractsApi extends BaseAPI {
     /**
@@ -651,7 +599,6 @@ export class ContractsApi extends BaseAPI {
      * @param {ContractsApiAddContractAssetRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof ContractsApi
      */
     public addContractAsset(requestParameters: ContractsApiAddContractAssetRequest) {
         return ContractsApiFp(this.configuration).addContractAsset(requestParameters.contractId, requestParameters.assetId, requestParameters.addContractAssetRequest, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -663,7 +610,6 @@ export class ContractsApi extends BaseAPI {
      * @param {ContractsApiCreateContractRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof ContractsApi
      */
     public createContract(requestParameters: ContractsApiCreateContractRequest = {}) {
         return ContractsApiFp(this.configuration).createContract(requestParameters.createContractRequest, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -675,7 +621,6 @@ export class ContractsApi extends BaseAPI {
      * @param {ContractsApiDeleteContractRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof ContractsApi
      */
     public deleteContract(requestParameters: ContractsApiDeleteContractRequest) {
         return ContractsApiFp(this.configuration).deleteContract(requestParameters.contractId).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -687,7 +632,6 @@ export class ContractsApi extends BaseAPI {
      * @param {ContractsApiDeleteContractAssetRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof ContractsApi
      */
     public deleteContractAsset(requestParameters: ContractsApiDeleteContractAssetRequest) {
         return ContractsApiFp(this.configuration).deleteContractAsset(requestParameters.contractId, requestParameters.assetId).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -699,7 +643,6 @@ export class ContractsApi extends BaseAPI {
      * @param {ContractsApiGetContractRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof ContractsApi
      */
     public getContract(requestParameters: ContractsApiGetContractRequest) {
         return ContractsApiFp(this.configuration).getContract(requestParameters.contractId).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -711,7 +654,6 @@ export class ContractsApi extends BaseAPI {
      * @param {ContractsApiGetContractAssetRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof ContractsApi
      */
     public getContractAsset(requestParameters: ContractsApiGetContractAssetRequest) {
         return ContractsApiFp(this.configuration).getContractAsset(requestParameters.contractId, requestParameters.assetId).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -722,7 +664,6 @@ export class ContractsApi extends BaseAPI {
      * @summary List Whitelisted Contracts
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof ContractsApi
      */
     public getContracts() {
         return ContractsApiFp(this.configuration).getContracts().then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);

@@ -16,14 +16,12 @@
 
 /**
  * Settlement type supported by the provider
- * @export
- * @enum {string}
  */
 
 export const SettlementTypeEnum = {
     Dvp: 'DVP',
     Prefunded: 'PREFUNDED',
-    PostTrade: 'POST_TRADE'
+    PostTrade: 'POST_TRADE',
 } as const;
 
 export type SettlementTypeEnum = typeof SettlementTypeEnum[keyof typeof SettlementTypeEnum];

@@ -16,20 +16,16 @@
 
 /**
  * Accept an inbound 2-step transfer offer. Carries no arguments.
- * @export
- * @interface OfferResponseTransferAccept
  */
 export interface OfferResponseTransferAccept {
     /**
      * How you are answering the offer — one of the offer transaction\'s `cantonDetails.offerResponse.availableResponses`. That list does not change after the offer arrives; check `expiresAt` and the transaction status to see whether it is still answerable.
-     * @type {string}
-     * @memberof OfferResponseTransferAccept
      */
     'responseType': OfferResponseTransferAcceptResponseTypeEnum;
 }
 
 export const OfferResponseTransferAcceptResponseTypeEnum = {
-    TransferAccept: 'TRANSFER_ACCEPT'
+    TransferAccept: 'TRANSFER_ACCEPT',
 } as const;
 
 export type OfferResponseTransferAcceptResponseTypeEnum = typeof OfferResponseTransferAcceptResponseTypeEnum[keyof typeof OfferResponseTransferAcceptResponseTypeEnum];

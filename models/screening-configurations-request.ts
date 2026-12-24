@@ -14,28 +14,17 @@
 
 
 
-/**
- * 
- * @export
- * @interface ScreeningConfigurationsRequest
- */
 export interface ScreeningConfigurationsRequest {
     /**
      * Flag to enable or disable bypass screening during service outages.
-     * @type {boolean}
-     * @memberof ScreeningConfigurationsRequest
      */
     'bypassScreeningDuringServiceOutages'?: boolean;
     /**
      * Inbound transaction delay in seconds.
-     * @type {number}
-     * @memberof ScreeningConfigurationsRequest
      */
     'inboundTransactionDelay'?: number;
     /**
      * Outbound transaction delay in seconds.
-     * @type {number}
-     * @memberof ScreeningConfigurationsRequest
      */
     'outboundTransactionDelay'?: number;
 }

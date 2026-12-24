@@ -15,24 +15,12 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { Blockchain } from './blockchain';
+import type { Blockchain } from './blockchain';
 
-/**
- * 
- * @export
- * @interface CreateBlockchainResponse
- */
 export interface CreateBlockchainResponse {
-    /**
-     * 
-     * @type {Blockchain}
-     * @memberof CreateBlockchainResponse
-     */
     'blockchain': Blockchain;
     /**
      * Human-readable result message.
-     * @type {string}
-     * @memberof CreateBlockchainResponse
      */
     'message': string;
 }

@@ -15,37 +15,21 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { ConnectedAccountTradingPairSupportedType } from './connected-account-trading-pair-supported-type';
+import type { ConnectedAccountTradingPairSupportedType } from './connected-account-trading-pair-supported-type';
 
-/**
- * 
- * @export
- * @interface ConnectedAccountTradingPair
- */
 export interface ConnectedAccountTradingPair {
     /**
      * The ID of the trading pair.
-     * @type {string}
-     * @memberof ConnectedAccountTradingPair
      */
     'id': string;
     /**
      * The Symbol of the base asset.
-     * @type {string}
-     * @memberof ConnectedAccountTradingPair
      */
     'baseAssetId': string;
     /**
      * The symbol of the quote asset.
-     * @type {string}
-     * @memberof ConnectedAccountTradingPair
      */
     'quoteAssetId': string;
-    /**
-     * 
-     * @type {Array<ConnectedAccountTradingPairSupportedType>}
-     * @memberof ConnectedAccountTradingPair
-     */
     'supportedTypes': Array<ConnectedAccountTradingPairSupportedType>;
 }
 

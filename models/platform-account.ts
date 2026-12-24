@@ -15,25 +15,10 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { PlatformPeerType } from './platform-peer-type';
+import type { PlatformPeerType } from './platform-peer-type';
 
-/**
- * 
- * @export
- * @interface PlatformAccount
- */
 export interface PlatformAccount {
-    /**
-     * 
-     * @type {PlatformPeerType}
-     * @memberof PlatformAccount
-     */
     'type': PlatformPeerType;
-    /**
-     * 
-     * @type {string}
-     * @memberof PlatformAccount
-     */
     'accountId': string;
 }
 

@@ -14,34 +14,23 @@
 
 
 
-/**
- * 
- * @export
- * @interface AccountAccess
- */
 export interface AccountAccess {
     /**
      * Indicates this uses account-based access
-     * @type {string}
-     * @memberof AccountAccess
      */
     'type': AccountAccessTypeEnum;
     /**
      * The ID of the account
-     * @type {string}
-     * @memberof AccountAccess
      */
     'accountId': string;
     /**
      * The ID of the provider
-     * @type {string}
-     * @memberof AccountAccess
      */
     'providerId'?: string;
 }
 
 export const AccountAccessTypeEnum = {
-    ProviderAccount: 'PROVIDER_ACCOUNT'
+    ProviderAccount: 'PROVIDER_ACCOUNT',
 } as const;
 
 export type AccountAccessTypeEnum = typeof AccountAccessTypeEnum[keyof typeof AccountAccessTypeEnum];

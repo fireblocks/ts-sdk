@@ -14,22 +14,13 @@
 
 
 
-/**
- * 
- * @export
- * @interface TravelRuleLegalNameIdentifier
- */
 export interface TravelRuleLegalNameIdentifier {
     /**
      * Name by which the legal person is known. The value must be encrypted.
-     * @type {string}
-     * @memberof TravelRuleLegalNameIdentifier
      */
     'legalPersonName': string;
     /**
      * Specifies the type of name for a legal person (IVMS101 LegalPersonNameTypeCode). Acceptable values are: - \'LEGL\': Legal name - official name under which the organisation is registered. - \'SHRT\': Short name of the organisation. - \'TRAD\': Trading name - name used by the business for commercial purposes. The value must be encrypted.
-     * @type {string}
-     * @memberof TravelRuleLegalNameIdentifier
      */
     'legalPersonNameIdentifierType': string;
 }

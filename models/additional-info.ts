@@ -16,20 +16,14 @@
 
 /**
  * Additional information related to the blockchain. This may include extra details about the blockchain network.
- * @export
- * @interface AdditionalInfo
  */
 export interface AdditionalInfo {
     /**
      * The duration of the lockup period for certain actions on the blockchain, measured in milliseconds.
-     * @type {number}
-     * @memberof AdditionalInfo
      */
     'lockupPeriod': number;
     /**
      * The duration of the activation period for certain actions on the blockchain, measured in milliseconds.
-     * @type {number}
-     * @memberof AdditionalInfo
      */
     'activationPeriod': number;
 }

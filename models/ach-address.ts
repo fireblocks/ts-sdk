@@ -15,45 +15,24 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { AccountHolderDetails } from './account-holder-details';
+import type { AccountHolderDetails } from './account-holder-details';
 // May contain unused imports in some cases
 // @ts-ignore
-import { AchAccountType } from './ach-account-type';
+import type { AchAccountType } from './ach-account-type';
 
-/**
- * 
- * @export
- * @interface AchAddress
- */
 export interface AchAddress {
-    /**
-     * 
-     * @type {AccountHolderDetails}
-     * @memberof AchAddress
-     */
     'accountHolder': AccountHolderDetails;
     /**
      * The bank account number for the ACH transfer.
-     * @type {string}
-     * @memberof AchAddress
      */
     'bankAccountNumber': string;
     /**
      * Routing number identifying the bank account.
-     * @type {string}
-     * @memberof AchAddress
      */
     'routingNumber': string;
-    /**
-     * 
-     * @type {AchAccountType}
-     * @memberof AchAddress
-     */
     'accountType': AchAccountType;
     /**
      * Name of the bank.
-     * @type {string}
-     * @memberof AchAddress
      */
     'bankName'?: string;
 }

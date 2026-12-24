@@ -16,20 +16,14 @@
 
 /**
  * At least one property must be provided.
- * @export
- * @interface UpdateWebhookMtlsConfigRequest
  */
 export interface UpdateWebhookMtlsConfigRequest {
     /**
      * A new label for this mTLS configuration, or `null` to remove it. Letters, digits and spaces only.
-     * @type {string}
-     * @memberof UpdateWebhookMtlsConfigRequest
      */
     'name'?: string | null;
     /**
      * A replacement signed certificate PEM. Every webhook and OAuth credentials set using this configuration switches to it, and the private key it was issued for is re-derived from the certificate.
-     * @type {string}
-     * @memberof UpdateWebhookMtlsConfigRequest
      */
     'signedCert'?: string;
 }

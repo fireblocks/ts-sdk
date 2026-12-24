@@ -15,37 +15,20 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { AmountRangeMinMax2 } from './amount-range-min-max2';
+import type { AmountRangeMinMax2 } from './amount-range-min-max2';
 // May contain unused imports in some cases
 // @ts-ignore
-import { PolicyCurrency } from './policy-currency';
+import type { PolicyCurrency } from './policy-currency';
 // May contain unused imports in some cases
 // @ts-ignore
-import { TimePeriodConfig } from './time-period-config';
+import type { TimePeriodConfig } from './time-period-config';
 
 /**
  * Amount over time configuration
- * @export
- * @interface AmountOverTimeConfig
  */
 export interface AmountOverTimeConfig {
-    /**
-     * 
-     * @type {AmountRangeMinMax2}
-     * @memberof AmountOverTimeConfig
-     */
     'range': AmountRangeMinMax2;
-    /**
-     * 
-     * @type {PolicyCurrency}
-     * @memberof AmountOverTimeConfig
-     */
     'currency': PolicyCurrency;
-    /**
-     * 
-     * @type {TimePeriodConfig}
-     * @memberof AmountOverTimeConfig
-     */
     'timePeriod': TimePeriodConfig;
 }
 

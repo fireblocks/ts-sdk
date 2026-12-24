@@ -16,55 +16,41 @@
 
 /**
  * InstaPay payment information for Philippine instant payment transfers (PHP)
- * @export
- * @interface InstaPayPaymentInfo
  */
 export interface InstaPayPaymentInfo {
     /**
      * The payment rail type for InstaPay transfers
-     * @type {string}
-     * @memberof InstaPayPaymentInfo
      */
     'rail': InstaPayPaymentInfoRailEnum;
     /**
      * The addressing system used for InstaPay transfers
-     * @type {string}
-     * @memberof InstaPayPaymentInfo
      */
     'addressingSystem': InstaPayPaymentInfoAddressingSystemEnum;
     /**
      * The given name (first name) of the account holder
-     * @type {string}
-     * @memberof InstaPayPaymentInfo
      */
     'accountHolderGivenName': string;
     /**
      * The surname (last name) of the account holder
-     * @type {string}
-     * @memberof InstaPayPaymentInfo
      */
     'accountHolderSurname': string;
     /**
      * Recipient bank account or wallet number
-     * @type {string}
-     * @memberof InstaPayPaymentInfo
      */
     'accountNumber': string;
     /**
      * Name of the recipient\'s bank or wallet (e.g. BDO, BPI, GCash, Maya)
-     * @type {string}
-     * @memberof InstaPayPaymentInfo
      */
     'bankName': string;
 }
 
 export const InstaPayPaymentInfoRailEnum = {
-    InstaPay: 'INSTA_PAY'
+    InstaPay: 'INSTA_PAY',
 } as const;
 
 export type InstaPayPaymentInfoRailEnum = typeof InstaPayPaymentInfoRailEnum[keyof typeof InstaPayPaymentInfoRailEnum];
 export const InstaPayPaymentInfoAddressingSystemEnum = {
-    InstaPay: 'INSTA_PAY'
+    InstaPay: 'INSTA_PAY',
 } as const;
 
 export type InstaPayPaymentInfoAddressingSystemEnum = typeof InstaPayPaymentInfoAddressingSystemEnum[keyof typeof InstaPayPaymentInfoAddressingSystemEnum];

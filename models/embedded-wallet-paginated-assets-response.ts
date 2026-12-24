@@ -15,24 +15,15 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { EmbeddedWalletAssetResponse } from './embedded-wallet-asset-response';
+import type { EmbeddedWalletAssetResponse } from './embedded-wallet-asset-response';
 
-/**
- * 
- * @export
- * @interface EmbeddedWalletPaginatedAssetsResponse
- */
 export interface EmbeddedWalletPaginatedAssetsResponse {
     /**
      * The data of the current page
-     * @type {Array<EmbeddedWalletAssetResponse>}
-     * @memberof EmbeddedWalletPaginatedAssetsResponse
      */
     'data': Array<EmbeddedWalletAssetResponse>;
     /**
      * The ID of the next page
-     * @type {string}
-     * @memberof EmbeddedWalletPaginatedAssetsResponse
      */
     'next'?: string | null;
 }

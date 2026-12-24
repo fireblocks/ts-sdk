@@ -14,23 +14,8 @@
 
 
 
-/**
- * 
- * @export
- * @interface GasslessStandardConfigurationsGaslessStandardConfigurationsValue
- */
 export interface GasslessStandardConfigurationsGaslessStandardConfigurationsValue {
-    /**
-     * 
-     * @type {string}
-     * @memberof GasslessStandardConfigurationsGaslessStandardConfigurationsValue
-     */
     'lastOnChainCheck'?: string;
-    /**
-     * 
-     * @type {Array<string>}
-     * @memberof GasslessStandardConfigurationsGaslessStandardConfigurationsValue
-     */
     'forwarderAddresses'?: Array<string>;
 }
 

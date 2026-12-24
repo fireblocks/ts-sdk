@@ -14,22 +14,10 @@
 
 
 
-/**
- * 
- * @export
- * @interface UtxoInput
- */
 export interface UtxoInput {
-    /**
-     * 
-     * @type {string}
-     * @memberof UtxoInput
-     */
     'txHash': string;
     /**
      * The output index (vout)
-     * @type {number}
-     * @memberof UtxoInput
      */
     'index': number;
 }

@@ -16,20 +16,16 @@
 
 /**
  * Reject a Tradeweb co-signing delegation offer. Carries no arguments — Tradeweb does not record a reject reason on the ledger, so none is accepted.
- * @export
- * @interface OfferResponseTradewebReject
  */
 export interface OfferResponseTradewebReject {
     /**
      * How you are answering the offer — one of the offer transaction\'s `cantonDetails.offerResponse.availableResponses`. That list does not change after the offer arrives; check `expiresAt` and the transaction status to see whether it is still answerable.
-     * @type {string}
-     * @memberof OfferResponseTradewebReject
      */
     'responseType': OfferResponseTradewebRejectResponseTypeEnum;
 }
 
 export const OfferResponseTradewebRejectResponseTypeEnum = {
-    TradewebCosigningDelegationReject: 'TRADEWEB_COSIGNING_DELEGATION_REJECT'
+    TradewebCosigningDelegationReject: 'TRADEWEB_COSIGNING_DELEGATION_REJECT',
 } as const;
 
 export type OfferResponseTradewebRejectResponseTypeEnum = typeof OfferResponseTradewebRejectResponseTypeEnum[keyof typeof OfferResponseTradewebRejectResponseTypeEnum];

@@ -16,15 +16,13 @@
 
 /**
  * The direction of asset conversion in an order.
- * @export
- * @enum {string}
  */
 
 export const FlowDirection = {
     FiatToCrypto: 'FIAT_TO_CRYPTO',
     CryptoToFiat: 'CRYPTO_TO_FIAT',
     CryptoToCrypto: 'CRYPTO_TO_CRYPTO',
-    FiatToFiat: 'FIAT_TO_FIAT'
+    FiatToFiat: 'FIAT_TO_FIAT',
 } as const;
 
 export type FlowDirection = typeof FlowDirection[keyof typeof FlowDirection];

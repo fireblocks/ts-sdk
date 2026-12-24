@@ -15,72 +15,46 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { CreateTokenRequestDtoCreateParams } from './create-token-request-dto-create-params';
+import type { CreateTokenRequestDtoCreateParams } from './create-token-request-dto-create-params';
 
-/**
- * 
- * @export
- * @interface CreateTokenRequestDto
- */
 export interface CreateTokenRequestDto {
     /**
      * The id of the vault account that initiated the request to issue the token
-     * @type {string}
-     * @memberof CreateTokenRequestDto
      */
     'vaultAccountId': string;
-    /**
-     * 
-     * @type {CreateTokenRequestDtoCreateParams}
-     * @memberof CreateTokenRequestDto
-     */
     'createParams': CreateTokenRequestDtoCreateParams;
     /**
      * The id of the blockchain the request was initiated on
-     * @type {string}
-     * @memberof CreateTokenRequestDto
      */
     'blockchainId'?: string;
     /**
      * The base asset identifier of the blockchain you want to deploy to
-     * @type {string}
-     * @memberof CreateTokenRequestDto
      */
     'assetId'?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof CreateTokenRequestDto
-     */
     'displayName'?: string;
     /**
      * Indicates whether the token should be created in a gasless manner, utilizing the ERC-2771 standard. When set to true, the transaction will be relayed by a designated relayer. The workspace must be configured to use Fireblocks gasless relay.
-     * @type {boolean}
-     * @memberof CreateTokenRequestDto
      */
     'useGasless'?: boolean;
     /**
      * Max fee amount for the write function transaction. interchangeable with the \'feeLevel\' field
-     * @type {string}
-     * @memberof CreateTokenRequestDto
      */
     'fee'?: string;
     /**
      * Fee level for the write function transaction. interchangeable with the \'fee\' field
-     * @type {string}
-     * @memberof CreateTokenRequestDto
      */
     'feeLevel'?: CreateTokenRequestDtoFeeLevelEnum;
     /**
      * Custom note that describes the transaction at your Fireblocks workspace. This note will be visible in the Fireblocks UI and in the transaction details and not on the blockchain.
-     * @type {string}
-     * @memberof CreateTokenRequestDto
      */
     'txNote'?: string;
     /**
      * External id that can be used to identify the transaction in your system. The unique identifier of the transaction outside of Fireblocks with max length of 255 characters
-     * @type {string}
-     * @memberof CreateTokenRequestDto
+     */
+    'externalTxId'?: string;
+    /**
+     * Deprecated - Replaced by `externalTxId`. If both are sent, `externalTxId` is used.
+     * @deprecated
      */
     'externalId'?: string;
 }
@@ -88,7 +62,7 @@ export interface CreateTokenRequestDto {
 export const CreateTokenRequestDtoFeeLevelEnum = {
     Low: 'LOW',
     Medium: 'MEDIUM',
-    High: 'HIGH'
+    High: 'HIGH',
 } as const;
 
 export type CreateTokenRequestDtoFeeLevelEnum = typeof CreateTokenRequestDtoFeeLevelEnum[keyof typeof CreateTokenRequestDtoFeeLevelEnum];

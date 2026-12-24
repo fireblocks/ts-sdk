@@ -4,7 +4,6 @@
 
 |Name | Type | Description | Notes|
 |------------ | ------------- | ------------- | -------------|
-|**id** | **string** | Partner unique identifier | [default to undefined]|
 |**ident** | **string** | Partner identification code | [default to undefined]|
 |**name** | **string** | Partner display name | [default to undefined]|
 |**baseUrl** | **string** | Partner API base URL | [default to undefined]|

@@ -14,22 +14,13 @@
 
 
 
-/**
- * 
- * @export
- * @interface VendorDto
- */
 export interface VendorDto {
     /**
      * The unique identifier of the vendor of this contract template
-     * @type {string}
-     * @memberof VendorDto
      */
     'id': string;
     /**
      * The name of the vendor of this contract template
-     * @type {string}
-     * @memberof VendorDto
      */
     'name': string;
 }

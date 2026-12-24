@@ -16,8 +16,6 @@
 
 /**
  * Current status of the allowlist entry.   - `ACTIVE` — Entry is approved and usable.   - `PENDING_PROVIDER_COOLDOWN` — Entry was recently added or modified and is in the provider-enforced cooldown window before becoming active.   - `PENDING_PROVIDER_REVIEW` — Entry is awaiting provider-side review.   - `PENDING_APPROVAL` — Entry is awaiting customer/admin approval on the Fireblocks side.   - `REJECTED` — Entry was rejected at submission time and will not become active.   - `REMOVED` — Entry was deactivated after previously being active. May still appear in results for audit purposes. 
- * @export
- * @enum {string}
  */
 
 export const AllowlistEntryStatus = {
@@ -26,7 +24,7 @@ export const AllowlistEntryStatus = {
     PendingProviderReview: 'PENDING_PROVIDER_REVIEW',
     PendingApproval: 'PENDING_APPROVAL',
     Rejected: 'REJECTED',
-    Removed: 'REMOVED'
+    Removed: 'REMOVED',
 } as const;
 
 export type AllowlistEntryStatus = typeof AllowlistEntryStatus[keyof typeof AllowlistEntryStatus];

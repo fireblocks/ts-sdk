@@ -14,34 +14,21 @@
 
 
 
-/**
- * 
- * @export
- * @interface TokenContractSummaryResponse
- */
 export interface TokenContractSummaryResponse {
     /**
      * The base asset ID
-     * @type {string}
-     * @memberof TokenContractSummaryResponse
      */
     'baseAssetId': string;
     /**
      * The contract address
-     * @type {string}
-     * @memberof TokenContractSummaryResponse
      */
     'contractAddress': string;
     /**
      * Total number of addresses with balances
-     * @type {number}
-     * @memberof TokenContractSummaryResponse
      */
     'totalAddresses': number;
     /**
      * The total supply of the token
-     * @type {string}
-     * @memberof TokenContractSummaryResponse
      */
     'totalSupply': string;
 }

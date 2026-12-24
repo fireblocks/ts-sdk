@@ -14,28 +14,17 @@
 
 
 
-/**
- * 
- * @export
- * @interface NewAddress
- */
 export interface NewAddress {
     /**
      * The address string.
-     * @type {string}
-     * @memberof NewAddress
      */
     'address': string;
     /**
      * The index of the address in the list.
-     * @type {number}
-     * @memberof NewAddress
      */
     'index': number;
     /**
      * A description of the address.
-     * @type {string}
-     * @memberof NewAddress
      */
     'description': string;
 }

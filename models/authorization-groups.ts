@@ -14,31 +14,16 @@
 
 
 
-/**
- * 
- * @export
- * @interface AuthorizationGroups
- */
 export interface AuthorizationGroups {
-    /**
-     * 
-     * @type {number}
-     * @memberof AuthorizationGroups
-     */
     'th'?: number;
-    /**
-     * 
-     * @type {{ [key: string]: string; }}
-     * @memberof AuthorizationGroups
-     */
-    'users'?: { [key: string]: string; };
+    'users'?: { [key: string]: AuthorizationGroupsUsersEnum; };
 }
 
 export const AuthorizationGroupsUsersEnum = {
     PendingAuthorization: 'PENDING_AUTHORIZATION',
     Approved: 'APPROVED',
     Rejected: 'REJECTED',
-    Na: 'NA'
+    Na: 'NA',
 } as const;
 
 export type AuthorizationGroupsUsersEnum = typeof AuthorizationGroupsUsersEnum[keyof typeof AuthorizationGroupsUsersEnum];

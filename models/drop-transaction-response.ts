@@ -14,29 +14,9 @@
 
 
 
-/**
- * 
- * @export
- * @interface DropTransactionResponse
- */
 export interface DropTransactionResponse {
-    /**
-     * 
-     * @type {string}
-     * @memberof DropTransactionResponse
-     */
     'txStatus'?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof DropTransactionResponse
-     */
     'txId'?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof DropTransactionResponse
-     */
     'replacedTxHash'?: string;
 }
 

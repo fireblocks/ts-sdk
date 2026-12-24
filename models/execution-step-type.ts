@@ -14,11 +14,6 @@
 
 
 
-/**
- * 
- * @export
- * @enum {string}
- */
 
 export const ExecutionStepType = {
     Approve: 'APPROVE',
@@ -26,7 +21,7 @@ export const ExecutionStepType = {
     ContractCall: 'CONTRACT_CALL',
     Execute: 'EXECUTE',
     Settlement: 'SETTLEMENT',
-    Delivery: 'DELIVERY'
+    Delivery: 'DELIVERY',
 } as const;
 
 export type ExecutionStepType = typeof ExecutionStepType[keyof typeof ExecutionStepType];

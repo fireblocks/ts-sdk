@@ -15,223 +15,146 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { AmlStatusEnum } from './aml-status-enum';
+import type { AmlStatusEnum } from './aml-status-enum';
 // May contain unused imports in some cases
 // @ts-ignore
-import { ScreeningAmlResult } from './screening-aml-result';
+import type { ScreeningAmlResult } from './screening-aml-result';
 // May contain unused imports in some cases
 // @ts-ignore
-import { ScreeningProviderResponse } from './screening-provider-response';
+import type { ScreeningProviderResponse } from './screening-provider-response';
 // May contain unused imports in some cases
 // @ts-ignore
-import { ScreeningTravelRulePrescreeningRule } from './screening-travel-rule-prescreening-rule';
+import type { ScreeningTravelRulePrescreeningRule } from './screening-travel-rule-prescreening-rule';
 // May contain unused imports in some cases
 // @ts-ignore
-import { ScreeningTravelRuleResult } from './screening-travel-rule-result';
+import type { ScreeningTravelRuleResult } from './screening-travel-rule-result';
 // May contain unused imports in some cases
 // @ts-ignore
-import { ScreeningVerdictEnum } from './screening-verdict-enum';
+import type { ScreeningVerdictEnum } from './screening-verdict-enum';
 
 /**
  * The result of the AML/Travel Rule screening. This unified schema contains all fields that may be returned for both AML and Travel Rule screening results. Not all fields will be present in every response - the actual fields depend on the screening type and provider. 
- * @export
- * @interface ComplianceScreeningResultFullPayload
  */
 export interface ComplianceScreeningResultFullPayload {
     /**
      * The AML/Travel Rule provider name. For AML: ELLIPTIC, CHAINALYSIS, etc. For Travel Rule: NOTABENE, SUMSUB, GTR, or any TRLink provider name 
-     * @type {string}
-     * @memberof ComplianceScreeningResultFullPayload
      */
     'provider'?: string;
     /**
      * The raw payload of the screening result from the provider. The payload is a JSON object that contains the screening result. The payload structure is different for each screening provider. This field contains the complete, unmodified response from the screening service. 
-     * @type {object}
-     * @memberof ComplianceScreeningResultFullPayload
      */
     'payload'?: object;
     /**
      * Unix timestamp in milliseconds when the screening result was generated
-     * @type {number}
-     * @memberof ComplianceScreeningResultFullPayload
      */
     'timestamp'?: number;
     /**
      * Current status of the screening process
-     * @type {string}
-     * @memberof ComplianceScreeningResultFullPayload
      */
     'screeningStatus'?: ComplianceScreeningResultFullPayloadScreeningStatusEnum;
     /**
      * Reason for bypassing the screening, if applicable. For AML: UNSUPPORTED_ASSET, PASSED_BY_POLICY. For Travel Rule: UNSUPPORTED_ASSET, NO_TRAVEL_RULE_MESSAGE, TRANSACTION_ZERO_AMOUNT. 
-     * @type {string}
-     * @memberof ComplianceScreeningResultFullPayload
      */
     'bypassReason'?: string;
     /**
-     * 
-     * @type {AmlStatusEnum}
-     * @memberof ComplianceScreeningResultFullPayload
      * @deprecated
      */
     'status'?: AmlStatusEnum;
     /**
-     * 
-     * @type {AmlStatusEnum}
-     * @memberof ComplianceScreeningResultFullPayload
      * @deprecated
      */
     'prevStatus'?: AmlStatusEnum;
     /**
      * Deprecated: This field is not currently returned in the API response. Previous bypass reason before the current bypass reason change. 
-     * @type {string}
-     * @memberof ComplianceScreeningResultFullPayload
      * @deprecated
      */
     'prevBypassReason'?: string;
-    /**
-     * 
-     * @type {ScreeningVerdictEnum}
-     * @memberof ComplianceScreeningResultFullPayload
-     */
     'verdict'?: ScreeningVerdictEnum;
     /**
      * Risk level assessment for screening results. Values vary by provider and are not managed by this service.  Known values by provider: - Chainalysis: severeRisk, highRisk, mediumRisk, lowRisk, noRiskInfo - Elliptic: noRiskDetected  Legacy values (SCREAMING_SNAKE_CASE, may appear in old transactions): VERY_HIGH, SEVERE, HIGH, MEDIUM, LOW, NO_RISK_INFO, UNKNOWN 
-     * @type {string}
-     * @memberof ComplianceScreeningResultFullPayload
      */
     'risk'?: string;
     /**
      * Deprecated: This field is not currently returned in the API response. Use risk instead. 
-     * @type {string}
-     * @memberof ComplianceScreeningResultFullPayload
      * @deprecated
      */
     'extendedRisk'?: string;
     /**
      * External identifier for the screening (provider-specific)
-     * @type {string}
-     * @memberof ComplianceScreeningResultFullPayload
      */
     'externalId'?: string;
     /**
      * Customer-provided reference identifier for tracking
-     * @type {string}
-     * @memberof ComplianceScreeningResultFullPayload
      */
     'customerRefId'?: string;
     /**
      * Deprecated: This field is not currently returned in the API response. Internal reference identifier. 
-     * @type {string}
-     * @memberof ComplianceScreeningResultFullPayload
      * @deprecated
      */
     'refId'?: string;
     /**
      * Risk category classification. Examples: EXCHANGE, GAMBLING, MIXER, DARKNET_SERVICE, SANCTIONED_ENTITY 
-     * @type {string}
-     * @memberof ComplianceScreeningResultFullPayload
      */
     'category'?: string;
     /**
      * Numeric identifier for the risk category
-     * @type {number}
-     * @memberof ComplianceScreeningResultFullPayload
      */
     'categoryId'?: number;
     /**
      * The destination blockchain address associated with the screening
-     * @type {string}
-     * @memberof ComplianceScreeningResultFullPayload
      */
     'destAddress'?: string;
     /**
      * Destination tag or memo (for chains that support it like XRP, XLM)
-     * @type {string}
-     * @memberof ComplianceScreeningResultFullPayload
      */
     'destTag'?: string;
     /**
      * Deprecated: This field is not currently returned in the API response. The destination record identifier used by the screening provider. 
-     * @type {string}
-     * @memberof ComplianceScreeningResultFullPayload
      * @deprecated
      */
     'destRecordId'?: string;
     /**
      * Deprecated: This field is not currently returned in the API response. Cryptographic signature for address resolution verification. 
-     * @type {string}
-     * @memberof ComplianceScreeningResultFullPayload
      * @deprecated
      */
     'addressResolutionSignature'?: string;
     /**
-     * 
-     * @type {ScreeningAmlResult}
-     * @memberof ComplianceScreeningResultFullPayload
      * @deprecated
      */
     'amlResult'?: ScreeningAmlResult;
     /**
-     * 
-     * @type {ScreeningTravelRuleResult}
-     * @memberof ComplianceScreeningResultFullPayload
      * @deprecated
      */
     'result'?: ScreeningTravelRuleResult;
     /**
      * Additional human-readable details or message about the screening result
-     * @type {string}
-     * @memberof ComplianceScreeningResultFullPayload
      */
     'detailsMessage'?: string;
     /**
      * Information about the AML alert that was matched, if any. Contains details about the specific alert that triggered during screening. 
-     * @type {object}
-     * @memberof ComplianceScreeningResultFullPayload
      */
     'matchedAlert'?: object;
     /**
      * The matched rule information for this screening result. Contains details about which screening rule was applied and matched. 
-     * @type {object}
-     * @memberof ComplianceScreeningResultFullPayload
      */
     'matchedRule'?: object;
-    /**
-     * 
-     * @type {ScreeningTravelRulePrescreeningRule}
-     * @memberof ComplianceScreeningResultFullPayload
-     */
     'matchedPrescreeningRule'?: ScreeningTravelRulePrescreeningRule;
     /**
      * Matched no-TRM (Travel Rule Message) screening rule details. Used when TRLink screening detects a missing TRM scenario. 
-     * @type {object}
-     * @memberof ComplianceScreeningResultFullPayload
      */
     'matchedNoTrmScreeningRule'?: object;
     /**
      * Customer integration identifier used by Travel Rule providers
-     * @type {string}
-     * @memberof ComplianceScreeningResultFullPayload
      */
     'customerIntegrationId'?: string;
     /**
      * Customer short name registered with Travel Rule providers
-     * @type {string}
-     * @memberof ComplianceScreeningResultFullPayload
      */
     'customerShortName'?: string;
     /**
      * Travel rule message identifier for linking and tracking across providers
-     * @type {string}
-     * @memberof ComplianceScreeningResultFullPayload
      */
     'travelRuleMessageId'?: string;
-    /**
-     * 
-     * @type {ScreeningProviderResponse}
-     * @memberof ComplianceScreeningResultFullPayload
-     */
     'providerResponse'?: ScreeningProviderResponse;
 }
 
@@ -240,7 +163,7 @@ export const ComplianceScreeningResultFullPayloadScreeningStatusEnum = {
     Pending: 'PENDING',
     Bypassed: 'BYPASSED',
     Failed: 'FAILED',
-    Frozen: 'FROZEN'
+    Frozen: 'FROZEN',
 } as const;
 
 export type ComplianceScreeningResultFullPayloadScreeningStatusEnum = typeof ComplianceScreeningResultFullPayloadScreeningStatusEnum[keyof typeof ComplianceScreeningResultFullPayloadScreeningStatusEnum];

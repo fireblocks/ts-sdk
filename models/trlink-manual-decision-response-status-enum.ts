@@ -16,14 +16,12 @@
 
 /**
  * APPLIED - Decision applied to at least one destination immediately. ACCEPTED - Intent stored for deferred apply on the next processing attempt. PRE_ACCEPTED - Intent stored on the transaction before destinations entered the missing-TRM wait. 
- * @export
- * @enum {string}
  */
 
 export const TRLinkManualDecisionResponseStatusEnum = {
     Applied: 'APPLIED',
     Accepted: 'ACCEPTED',
-    PreAccepted: 'PRE_ACCEPTED'
+    PreAccepted: 'PRE_ACCEPTED',
 } as const;
 
 export type TRLinkManualDecisionResponseStatusEnum = typeof TRLinkManualDecisionResponseStatusEnum[keyof typeof TRLinkManualDecisionResponseStatusEnum];

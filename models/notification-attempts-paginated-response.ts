@@ -15,24 +15,15 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { NotificationAttempt } from './notification-attempt';
+import type { NotificationAttempt } from './notification-attempt';
 
-/**
- * 
- * @export
- * @interface NotificationAttemptsPaginatedResponse
- */
 export interface NotificationAttemptsPaginatedResponse {
     /**
      * The data of the current page
-     * @type {Array<NotificationAttempt>}
-     * @memberof NotificationAttemptsPaginatedResponse
      */
     'data': Array<NotificationAttempt>;
     /**
      * The ID of the next page
-     * @type {string}
-     * @memberof NotificationAttemptsPaginatedResponse
      */
     'next'?: string | null;
 }

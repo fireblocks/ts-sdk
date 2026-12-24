@@ -14,16 +14,9 @@
 
 
 
-/**
- * 
- * @export
- * @interface RemoveLayerZeroAdapterFailedResult
- */
 export interface RemoveLayerZeroAdapterFailedResult {
     /**
      * The adapter token link ID that failed to be removed
-     * @type {string}
-     * @memberof RemoveLayerZeroAdapterFailedResult
      */
     'adapterTokenLinkId': string;
 }

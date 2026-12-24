@@ -15,18 +15,14 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { DVPSettlementType } from './dvpsettlement-type';
+import type { DVPSettlementType } from './dvpsettlement-type';
 
 /**
  * Defines requirements for the POST /quotes endpoint.
- * @export
- * @interface ManifestQuoteInfo
  */
 export interface ManifestQuoteInfo {
     /**
      * Supported settlement types when requesting a quote. If present - settlement is required. If absent - no need to provide settlement. 
-     * @type {Array<DVPSettlementType>}
-     * @memberof ManifestQuoteInfo
      */
     'settlementTypes'?: Array<DVPSettlementType>;
 }

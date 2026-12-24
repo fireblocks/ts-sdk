@@ -15,36 +15,22 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { CipsAddress } from './cips-address';
+import type { CipsAddress } from './cips-address';
 
-/**
- * 
- * @export
- * @interface CipsDestination
- */
 export interface CipsDestination {
     /**
      * The transfer rail type for the destination
-     * @type {string}
-     * @memberof CipsDestination
      */
     'type': CipsDestinationTypeEnum;
-    /**
-     * 
-     * @type {CipsAddress}
-     * @memberof CipsDestination
-     */
     'address': CipsAddress;
     /**
      * Optional payment reference
-     * @type {string}
-     * @memberof CipsDestination
      */
     'referenceId'?: string;
 }
 
 export const CipsDestinationTypeEnum = {
-    Cips: 'CIPS'
+    Cips: 'CIPS',
 } as const;
 
 export type CipsDestinationTypeEnum = typeof CipsDestinationTypeEnum[keyof typeof CipsDestinationTypeEnum];

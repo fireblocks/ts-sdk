@@ -16,14 +16,12 @@
 
 /**
  * Decision about Travel Rule applicability
- * @export
- * @enum {string}
  */
 
 export const TRLinkAssessmentDecision = {
     Required: 'REQUIRED',
     NotRequired: 'NOT_REQUIRED',
-    NeedMoreInfo: 'NEED_MORE_INFO'
+    NeedMoreInfo: 'NEED_MORE_INFO',
 } as const;
 
 export type TRLinkAssessmentDecision = typeof TRLinkAssessmentDecision[keyof typeof TRLinkAssessmentDecision];

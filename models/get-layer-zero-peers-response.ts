@@ -15,30 +15,19 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { PeerAdapterInfo } from './peer-adapter-info';
+import type { PeerAdapterInfo } from './peer-adapter-info';
 
-/**
- * 
- * @export
- * @interface GetLayerZeroPeersResponse
- */
 export interface GetLayerZeroPeersResponse {
     /**
      * The token link id of the adapter
-     * @type {string}
-     * @memberof GetLayerZeroPeersResponse
      */
     'adapterTokenLinkId': string;
     /**
      * The adapter address
-     * @type {string}
-     * @memberof GetLayerZeroPeersResponse
      */
     'adapterAddress': string;
     /**
      * The peers for the adapter
-     * @type {Array<PeerAdapterInfo>}
-     * @memberof GetLayerZeroPeersResponse
      */
     'peers': Array<PeerAdapterInfo>;
 }

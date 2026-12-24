@@ -16,12 +16,10 @@
 
 /**
  * Order type for market orders
- * @export
- * @enum {string}
  */
 
 export const MarketTypeEnum = {
-    Market: 'MARKET'
+    Market: 'MARKET',
 } as const;
 
 export type MarketTypeEnum = typeof MarketTypeEnum[keyof typeof MarketTypeEnum];

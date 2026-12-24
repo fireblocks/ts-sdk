@@ -16,32 +16,22 @@
 
 /**
  * Transfer peer path for destination matching
- * @export
- * @interface TRLinkTransferPeerPath
  */
 export interface TRLinkTransferPeerPath {
     /**
      * Peer type
-     * @type {string}
-     * @memberof TRLinkTransferPeerPath
      */
     'type'?: string | null;
     /**
      * Peer ID
-     * @type {string}
-     * @memberof TRLinkTransferPeerPath
      */
     'id'?: string | null;
     /**
      * Peer subtype
-     * @type {string}
-     * @memberof TRLinkTransferPeerPath
      */
     'subType'?: string | null;
     /**
      * Peer address
-     * @type {string}
-     * @memberof TRLinkTransferPeerPath
      */
     'address'?: string | null;
 }

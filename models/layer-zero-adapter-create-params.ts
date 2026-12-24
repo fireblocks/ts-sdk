@@ -14,34 +14,21 @@
 
 
 
-/**
- * 
- * @export
- * @interface LayerZeroAdapterCreateParams
- */
 export interface LayerZeroAdapterCreateParams {
     /**
      * The token link id of the base token to deploy the adapters for
-     * @type {string}
-     * @memberof LayerZeroAdapterCreateParams
      */
     'tokenLinkId': string;
     /**
      * Address that will receive `CONTRACT_ADMIN_ROLE`.
-     * @type {string}
-     * @memberof LayerZeroAdapterCreateParams
      */
     'delegateAddress': string;
     /**
      * Address that will receive `DEFAULT_ADMIN_ROLE` on the adapter contract.
-     * @type {string}
-     * @memberof LayerZeroAdapterCreateParams
      */
     'defaultAdminAddress': string;
     /**
      * Address that will receive `PAUSER_ROLE`.
-     * @type {string}
-     * @memberof LayerZeroAdapterCreateParams
      */
     'pauserAddress': string;
 }

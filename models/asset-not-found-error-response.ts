@@ -14,22 +14,13 @@
 
 
 
-/**
- * 
- * @export
- * @interface AssetNotFoundErrorResponse
- */
 export interface AssetNotFoundErrorResponse {
     /**
      * Not found error code
-     * @type {string}
-     * @memberof AssetNotFoundErrorResponse
      */
     'message': string;
     /**
      * Error code
-     * @type {number}
-     * @memberof AssetNotFoundErrorResponse
      */
     'code': number;
 }

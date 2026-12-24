@@ -16,15 +16,13 @@
 
 /**
  * TRLink TRM screening status
- * @export
- * @enum {string}
  */
 
 export const TRLinkTrmScreeningStatusEnum = {
     Pending: 'PENDING',
     Accepted: 'ACCEPTED',
     Rejected: 'REJECTED',
-    Failed: 'FAILED'
+    Failed: 'FAILED',
 } as const;
 
 export type TRLinkTrmScreeningStatusEnum = typeof TRLinkTrmScreeningStatusEnum[keyof typeof TRLinkTrmScreeningStatusEnum];

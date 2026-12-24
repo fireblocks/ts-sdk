@@ -16,13 +16,11 @@
 
 /**
  * Transaction direction from workspace perspective
- * @export
- * @enum {string}
  */
 
 export const TRLinkTransactionDirection = {
     Inbound: 'INBOUND',
-    Outbound: 'OUTBOUND'
+    Outbound: 'OUTBOUND',
 } as const;
 
 export type TRLinkTransactionDirection = typeof TRLinkTransactionDirection[keyof typeof TRLinkTransactionDirection];

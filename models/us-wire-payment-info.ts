@@ -16,109 +16,77 @@
 
 /**
  * US Wire payment information for US domestic wire transfers
- * @export
- * @interface UsWirePaymentInfo
  */
 export interface UsWirePaymentInfo {
     /**
      * The payment rail type for US wire transfers
-     * @type {string}
-     * @memberof UsWirePaymentInfo
      */
     'rail': UsWirePaymentInfoRailEnum;
     /**
      * The addressing system used for US wire transfers
-     * @type {string}
-     * @memberof UsWirePaymentInfo
      */
     'addressingSystem': UsWirePaymentInfoAddressingSystemEnum;
     /**
      * The given name (first name) of the account holder
-     * @type {string}
-     * @memberof UsWirePaymentInfo
      */
     'accountHolderGivenName': string;
     /**
      * The surname (last name) of the account holder
-     * @type {string}
-     * @memberof UsWirePaymentInfo
      */
     'accountHolderSurname': string;
     /**
      * The country for the transfer (ISO 3166-1 alpha-2 code)
-     * @type {string}
-     * @memberof UsWirePaymentInfo
      */
     'country': string;
     /**
      * The bank account number
-     * @type {string}
-     * @memberof UsWirePaymentInfo
      */
     'accountNumber': string;
     /**
      * The bank routing number (ABA routing number)
-     * @type {string}
-     * @memberof UsWirePaymentInfo
      */
     'routingNumber': string;
     /**
      * The SWIFT/BIC code of the bank
-     * @type {string}
-     * @memberof UsWirePaymentInfo
      */
     'swiftCode': string;
     /**
      * The name of the bank
-     * @type {string}
-     * @memberof UsWirePaymentInfo
      */
     'bankName': string;
     /**
      * The street address of the bank
-     * @type {string}
-     * @memberof UsWirePaymentInfo
      */
     'bankAddressLine': string;
     /**
      * The city where the bank is located
-     * @type {string}
-     * @memberof UsWirePaymentInfo
      */
     'bankAddressCity': string;
     /**
      * The country where the bank is located (ISO 3166-1 alpha-2 code)
-     * @type {string}
-     * @memberof UsWirePaymentInfo
      */
     'bankAddressCountry': string;
     /**
      * The postal code of the bank\'s address
-     * @type {string}
-     * @memberof UsWirePaymentInfo
      */
     'bankAddressPostalCode': string;
     /**
      * The state where the bank is located
-     * @type {string}
-     * @memberof UsWirePaymentInfo
      */
     'bankAddressState'?: string;
     /**
      * The branch number of the bank
-     * @type {string}
-     * @memberof UsWirePaymentInfo
      */
     'branchNumber'?: string;
 }
 
 export const UsWirePaymentInfoRailEnum = {
-    UsWire: 'US_WIRE'
+    UsWire: 'US_WIRE',
 } as const;
 
 export type UsWirePaymentInfoRailEnum = typeof UsWirePaymentInfoRailEnum[keyof typeof UsWirePaymentInfoRailEnum];
 export const UsWirePaymentInfoAddressingSystemEnum = {
-    Aba: 'ABA'
+    Aba: 'ABA',
 } as const;
 
 export type UsWirePaymentInfoAddressingSystemEnum = typeof UsWirePaymentInfoAddressingSystemEnum[keyof typeof UsWirePaymentInfoAddressingSystemEnum];

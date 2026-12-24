@@ -15,12 +15,10 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { TokenLinkDto } from './token-link-dto';
+import type { TokenLinkDto } from './token-link-dto';
 
 /**
  * Response schema for issuing tokens across multiple chains
- * @export
- * @interface IssueTokenMultichainResponse
  */
 export interface IssueTokenMultichainResponse extends Array<TokenLinkDto> {
 }

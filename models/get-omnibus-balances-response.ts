@@ -15,30 +15,19 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { OmnibusAddressBalances } from './omnibus-address-balances';
+import type { OmnibusAddressBalances } from './omnibus-address-balances';
 
-/**
- * 
- * @export
- * @interface GetOmnibusBalancesResponse
- */
 export interface GetOmnibusBalancesResponse {
     /**
      * A page of per-address balances
-     * @type {Array<OmnibusAddressBalances>}
-     * @memberof GetOmnibusBalancesResponse
      */
     'data': Array<OmnibusAddressBalances>;
     /**
      * The total number of addresses matching the request (respecting `search` and `excludeZeroBalances`, ignoring pagination). With `excludeZeroBalances`, only addresses whose available balance is above 0 are counted. Returned only on the first page.
-     * @type {number}
-     * @memberof GetOmnibusBalancesResponse
      */
     'total'?: number;
     /**
      * The cursor for the next page. Absent on the last page.
-     * @type {string}
-     * @memberof GetOmnibusBalancesResponse
      */
     'next'?: string;
 }

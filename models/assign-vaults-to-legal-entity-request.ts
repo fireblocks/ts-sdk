@@ -16,14 +16,10 @@
 
 /**
  * Request body to assign vault accounts to a legal entity
- * @export
- * @interface AssignVaultsToLegalEntityRequest
  */
 export interface AssignVaultsToLegalEntityRequest {
     /**
      * List of vault account IDs to assign to the legal entity
-     * @type {Array<string>}
-     * @memberof AssignVaultsToLegalEntityRequest
      */
     'vaultAccountIds': Array<string>;
 }

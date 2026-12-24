@@ -15,25 +15,13 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { SmartTransferTicket } from './smart-transfer-ticket';
+import type { SmartTransferTicket } from './smart-transfer-ticket';
 
-/**
- * 
- * @export
- * @interface SmartTransferTicketResponse
- */
 export interface SmartTransferTicketResponse {
     /**
      * Result message
-     * @type {string}
-     * @memberof SmartTransferTicketResponse
      */
     'message': string | null;
-    /**
-     * 
-     * @type {SmartTransferTicket}
-     * @memberof SmartTransferTicketResponse
-     */
     'data'?: SmartTransferTicket | null;
 }
 

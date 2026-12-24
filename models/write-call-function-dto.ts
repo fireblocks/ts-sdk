@@ -15,60 +15,41 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { WriteCallFunctionDtoAbiFunction } from './write-call-function-dto-abi-function';
+import type { WriteCallFunctionDtoAbiFunction } from './write-call-function-dto-abi-function';
 
-/**
- * 
- * @export
- * @interface WriteCallFunctionDto
- */
 export interface WriteCallFunctionDto {
     /**
      * The vault account id this contract was deploy from
-     * @type {string}
-     * @memberof WriteCallFunctionDto
      */
     'vaultAccountId': string;
-    /**
-     * 
-     * @type {WriteCallFunctionDtoAbiFunction}
-     * @memberof WriteCallFunctionDto
-     */
     'abiFunction': WriteCallFunctionDtoAbiFunction;
     /**
      * Amount in base asset. Being used in payable functions
-     * @type {string}
-     * @memberof WriteCallFunctionDto
      */
     'amount'?: string;
     /**
      * Fee level for the write function transaction. interchangeable with the \'fee\' field
-     * @type {string}
-     * @memberof WriteCallFunctionDto
      */
     'feeLevel'?: WriteCallFunctionDtoFeeLevelEnum;
     /**
      * Max fee amount for the write function transaction. interchangeable with the \'feeLevel\' field
-     * @type {string}
-     * @memberof WriteCallFunctionDto
      */
     'fee'?: string;
     /**
      * Custom note, not sent to the blockchain, that describes the transaction at your Fireblocks workspace
-     * @type {string}
-     * @memberof WriteCallFunctionDto
      */
     'note'?: string;
     /**
      * Indicates whether the token should be created in a gasless manner, utilizing the ERC-2771 standard. When set to true, the transaction will be relayed by a designated relayer. The workspace must be configured to use Fireblocks gasless relay.
-     * @type {boolean}
-     * @memberof WriteCallFunctionDto
      */
     'useGasless'?: boolean;
     /**
      * External id that can be used to identify the transaction in your system. The unique identifier of the transaction outside of Fireblocks with max length of 255 characters
-     * @type {string}
-     * @memberof WriteCallFunctionDto
+     */
+    'externalTxId'?: string;
+    /**
+     * Deprecated - Replaced by `externalTxId`. If both are sent, `externalTxId` is used.
+     * @deprecated
      */
     'externalId'?: string;
 }
@@ -76,7 +57,7 @@ export interface WriteCallFunctionDto {
 export const WriteCallFunctionDtoFeeLevelEnum = {
     Low: 'LOW',
     Medium: 'MEDIUM',
-    High: 'HIGH'
+    High: 'HIGH',
 } as const;
 
 export type WriteCallFunctionDtoFeeLevelEnum = typeof WriteCallFunctionDtoFeeLevelEnum[keyof typeof WriteCallFunctionDtoFeeLevelEnum];

@@ -15,20 +15,19 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { ExternalAccount } from './external-account';
+import type { ExternalAccount } from './external-account';
 // May contain unused imports in some cases
 // @ts-ignore
-import { ExternalAccountSenderInformation } from './external-account-sender-information';
+import type { ExternalAccountSenderInformation } from './external-account-sender-information';
 // May contain unused imports in some cases
 // @ts-ignore
-import { ExternalAccountType } from './external-account-type';
+import type { ExternalAccountType } from './external-account-type';
 // May contain unused imports in some cases
 // @ts-ignore
-import { PlatformAccount } from './platform-account';
+import type { PlatformAccount } from './platform-account';
 
 /**
  * @type SettlementSourceAccount
- * @export
  */
 export type SettlementSourceAccount = { type: 'CONNECTED_ACCOUNT' } & PlatformAccount | { type: 'EXTERNAL' } & ExternalAccount | { type: 'FIAT_ACCOUNT' } & PlatformAccount | { type: 'VAULT_ACCOUNT' } & PlatformAccount;
 

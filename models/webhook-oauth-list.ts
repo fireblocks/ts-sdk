@@ -15,12 +15,10 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { WebhookOauthCredentials } from './webhook-oauth-credentials';
+import type { WebhookOauthCredentials } from './webhook-oauth-credentials';
 
 /**
  * Every OAuth credential set belonging to the workspace. Client secrets are never returned.
- * @export
- * @interface WebhookOauthList
  */
 export interface WebhookOauthList extends Array<WebhookOauthCredentials> {
 }

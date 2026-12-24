@@ -16,12 +16,10 @@
 
 /**
  * The output file format of the report
- * @export
- * @enum {string}
  */
 
 export const ReportOutputFormat = {
-    Csv: 'CSV'
+    Csv: 'CSV',
 } as const;
 
 export type ReportOutputFormat = typeof ReportOutputFormat[keyof typeof ReportOutputFormat];

@@ -14,16 +14,9 @@
 
 
 
-/**
- * 
- * @export
- * @interface CreateAssetsRequest
- */
 export interface CreateAssetsRequest {
     /**
      * Optional - when creating an EOS wallet, the account name. If not provided, a random name will be generated
-     * @type {string}
-     * @memberof CreateAssetsRequest
      */
     'eosAccountName'?: string;
 }

@@ -15,26 +15,25 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { Parameter } from './parameter';
+import type { Parameter } from './parameter';
 // May contain unused imports in some cases
 // @ts-ignore
-import { ParameterWithValue } from './parameter-with-value';
+import type { ParameterWithValue } from './parameter-with-value';
 // May contain unused imports in some cases
 // @ts-ignore
-import { SOLAccountWithValue } from './solaccount-with-value';
+import type { SOLAccountWithValue } from './solaccount-with-value';
 // May contain unused imports in some cases
 // @ts-ignore
-import { SolParameterWithValue } from './sol-parameter-with-value';
+import type { SolParameterWithValue } from './sol-parameter-with-value';
 // May contain unused imports in some cases
 // @ts-ignore
-import { SolanaInstructionWithValue } from './solana-instruction-with-value';
+import type { SolanaInstructionWithValue } from './solana-instruction-with-value';
 // May contain unused imports in some cases
 // @ts-ignore
-import { WriteAbiFunction } from './write-abi-function';
+import type { WriteAbiFunction } from './write-abi-function';
 
 /**
  * @type WriteCallFunctionDtoAbiFunction
- * @export
  */
 export type WriteCallFunctionDtoAbiFunction = SolanaInstructionWithValue | WriteAbiFunction;
 

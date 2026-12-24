@@ -15,61 +15,42 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { UsdcGatewayWalletAsset } from './usdc-gateway-wallet-asset';
+import type { UsdcGatewayWalletAsset } from './usdc-gateway-wallet-asset';
 
-/**
- * 
- * @export
- * @interface UsdcGatewayWalletInfoResponse
- */
 export interface UsdcGatewayWalletInfoResponse {
     /**
      * The USDC Gateway wallet identifier
-     * @type {string}
-     * @memberof UsdcGatewayWalletInfoResponse
      */
     'walletId': string;
     /**
      * The USDC Gateway provider identifier
-     * @type {string}
-     * @memberof UsdcGatewayWalletInfoResponse
      */
     'type': string;
     /**
      * Current activation status of the USDC Gateway wallet
-     * @type {string}
-     * @memberof UsdcGatewayWalletInfoResponse
      */
     'status': UsdcGatewayWalletInfoResponseStatusEnum;
     /**
      * The token symbol supported by this wallet (e.g. USDC)
-     * @type {string}
-     * @memberof UsdcGatewayWalletInfoResponse
      */
     'symbol': string;
     /**
      * Aggregate USDC balance across all assets
-     * @type {string}
-     * @memberof UsdcGatewayWalletInfoResponse
      */
     'totalBalance': string;
     /**
      * Per-chain USDC asset balances
-     * @type {Array<UsdcGatewayWalletAsset>}
-     * @memberof UsdcGatewayWalletInfoResponse
      */
     'assets': Array<UsdcGatewayWalletAsset>;
     /**
      * The id of the virtual asset
-     * @type {string}
-     * @memberof UsdcGatewayWalletInfoResponse
      */
     'virtualAssetId': string;
 }
 
 export const UsdcGatewayWalletInfoResponseStatusEnum = {
     Activated: 'ACTIVATED',
-    Deactivated: 'DEACTIVATED'
+    Deactivated: 'DEACTIVATED',
 } as const;
 
 export type UsdcGatewayWalletInfoResponseStatusEnum = typeof UsdcGatewayWalletInfoResponseStatusEnum[keyof typeof UsdcGatewayWalletInfoResponseStatusEnum];

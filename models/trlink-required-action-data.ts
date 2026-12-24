@@ -15,24 +15,18 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { TRLinkRequiredField } from './trlink-required-field';
+import type { TRLinkRequiredField } from './trlink-required-field';
 
 /**
  * Data describing what fields are required to resolve the action. The structure varies by action type and is defined by the TRP provider.  For UPLOAD_BENEFICIARY_PII action type: Contains beneficiaryRequiredFields and/or originatorRequiredFields listing the IVMS101 field paths that must be provided. 
- * @export
- * @interface TRLinkRequiredActionData
  */
 export interface TRLinkRequiredActionData {
     /**
      * List of required beneficiary IVMS101 fields
-     * @type {Array<TRLinkRequiredField>}
-     * @memberof TRLinkRequiredActionData
      */
     'beneficiaryRequiredFields'?: Array<TRLinkRequiredField>;
     /**
      * List of required originator IVMS101 fields
-     * @type {Array<TRLinkRequiredField>}
-     * @memberof TRLinkRequiredActionData
      */
     'originatorRequiredFields'?: Array<TRLinkRequiredField>;
 }

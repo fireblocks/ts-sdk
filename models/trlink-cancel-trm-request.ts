@@ -14,22 +14,13 @@
 
 
 
-/**
- * 
- * @export
- * @interface TRLinkCancelTrmRequest
- */
 export interface TRLinkCancelTrmRequest {
     /**
      * Reason for cancellation
-     * @type {string}
-     * @memberof TRLinkCancelTrmRequest
      */
     'reason'?: string | null;
     /**
      * User ID who cancelled the TRM
-     * @type {string}
-     * @memberof TRLinkCancelTrmRequest
      */
     'cancelledBy'?: string | null;
 }

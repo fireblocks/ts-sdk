@@ -15,55 +15,15 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { ConfigChangeRequestStatus } from './config-change-request-status';
+import type { ConfigChangeRequestStatus } from './config-change-request-status';
 
-/**
- * 
- * @export
- * @interface WalletAsset
- */
 export interface WalletAsset {
-    /**
-     * 
-     * @type {string}
-     * @memberof WalletAsset
-     */
     'id'?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof WalletAsset
-     */
     'balance'?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof WalletAsset
-     */
     'lockedAmount'?: string;
-    /**
-     * 
-     * @type {ConfigChangeRequestStatus}
-     * @memberof WalletAsset
-     */
     'status'?: ConfigChangeRequestStatus;
-    /**
-     * 
-     * @type {string}
-     * @memberof WalletAsset
-     */
     'address'?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof WalletAsset
-     */
     'tag'?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof WalletAsset
-     */
     'activationTime'?: string;
 }
 

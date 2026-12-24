@@ -15,48 +15,31 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { ParameterWithValue } from './parameter-with-value';
+import type { ParameterWithValue } from './parameter-with-value';
 
-/**
- * 
- * @export
- * @interface ContractDeployRequest
- */
 export interface ContractDeployRequest {
     /**
      * The base asset identifier of the blockchain you want to deploy to
-     * @type {string}
-     * @memberof ContractDeployRequest
      */
     'assetId': string;
     /**
      * The vault account id you wish to deploy from
-     * @type {string}
-     * @memberof ContractDeployRequest
      */
     'vaultAccountId': string;
     /**
      * The constructor parameters of this contract
-     * @type {Array<ParameterWithValue>}
-     * @memberof ContractDeployRequest
      */
     'constructorParameters'?: Array<ParameterWithValue>;
     /**
      * Indicates whether the token should be created in a gasless manner, utilizing the ERC-2771 standard. When set to true, the transaction will be relayed by a designated relayer. The workspace must be configured to use Fireblocks gasless relay.
-     * @type {boolean}
-     * @memberof ContractDeployRequest
      */
     'useGasless'?: boolean;
     /**
      * Max fee amount for the write function transaction. interchangeable with the \'feeLevel\' field
-     * @type {string}
-     * @memberof ContractDeployRequest
      */
     'fee'?: string;
     /**
      * Fee level for the write function transaction. interchangeable with the \'fee\' field
-     * @type {string}
-     * @memberof ContractDeployRequest
      */
     'feeLevel'?: ContractDeployRequestFeeLevelEnum;
 }
@@ -64,7 +47,7 @@ export interface ContractDeployRequest {
 export const ContractDeployRequestFeeLevelEnum = {
     Low: 'LOW',
     Medium: 'MEDIUM',
-    High: 'HIGH'
+    High: 'HIGH',
 } as const;
 
 export type ContractDeployRequestFeeLevelEnum = typeof ContractDeployRequestFeeLevelEnum[keyof typeof ContractDeployRequestFeeLevelEnum];

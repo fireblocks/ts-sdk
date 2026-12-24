@@ -14,16 +14,9 @@
 
 
 
-/**
- * 
- * @export
- * @interface TriggerValidationFlowResponse
- */
 export interface TriggerValidationFlowResponse {
     /**
      * Human-readable result message.
-     * @type {string}
-     * @memberof TriggerValidationFlowResponse
      */
     'message': string;
 }

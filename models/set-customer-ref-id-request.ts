@@ -14,16 +14,9 @@
 
 
 
-/**
- * 
- * @export
- * @interface SetCustomerRefIdRequest
- */
 export interface SetCustomerRefIdRequest {
     /**
      * Customer reference ID
-     * @type {string}
-     * @memberof SetCustomerRefIdRequest
      */
     'customerRefId'?: string;
 }

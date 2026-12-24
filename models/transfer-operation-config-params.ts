@@ -15,40 +15,15 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { Account } from './account';
+import type { Account } from './account';
 // May contain unused imports in some cases
 // @ts-ignore
-import { Destination } from './destination';
+import type { Destination } from './destination';
 
-/**
- * 
- * @export
- * @interface TransferOperationConfigParams
- */
 export interface TransferOperationConfigParams {
-    /**
-     * 
-     * @type {Destination}
-     * @memberof TransferOperationConfigParams
-     */
     'destination': Destination;
-    /**
-     * 
-     * @type {string}
-     * @memberof TransferOperationConfigParams
-     */
     'amount'?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof TransferOperationConfigParams
-     */
     'assetId'?: string;
-    /**
-     * 
-     * @type {Account}
-     * @memberof TransferOperationConfigParams
-     */
     'source'?: Account;
 }
 

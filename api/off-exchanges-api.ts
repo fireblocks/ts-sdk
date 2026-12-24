@@ -22,29 +22,28 @@ import { convertToFireblocksResponse } from "../response/fireblocksResponse";
 import { URL, URLSearchParams } from 'url';
 // Some imports not used depending on template conditions
 // @ts-ignore
-import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction } from '../common';
+import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction, replaceWithSerializableTypeIfNeeded } from '../common';
 import { assertParamExistsAndNotEmpty } from '../utils/validation_utils';
 // @ts-ignore
-import { BASE_PATH, COLLECTION_FORMATS, RequestArgs, BaseAPI, RequiredError, operationServerMap } from '../base';
+import { BASE_PATH, COLLECTION_FORMATS, type RequestArgs, BaseAPI, RequiredError, operationServerMap } from '../base';
 // @ts-ignore
-import { AddCollateralRequestBody } from '../models';
+import type { AddCollateralRequestBody } from '../models';
 // @ts-ignore
-import { CreateTransactionResponse } from '../models';
+import type { CreateTransactionResponse } from '../models';
 // @ts-ignore
-import { ErrorSchema } from '../models';
+import type { ErrorSchema } from '../models';
 // @ts-ignore
-import { ExchangeAccount } from '../models';
+import type { ExchangeAccount } from '../models';
 // @ts-ignore
-import { ExchangeSettlementTransactionsResponse } from '../models';
+import type { ExchangeSettlementTransactionsResponse } from '../models';
 // @ts-ignore
-import { RemoveCollateralRequestBody } from '../models';
+import type { RemoveCollateralRequestBody } from '../models';
 // @ts-ignore
-import { SettlementRequestBody } from '../models';
+import type { SettlementRequestBody } from '../models';
 // @ts-ignore
-import { SettlementResponse } from '../models';
+import type { SettlementResponse } from '../models';
 /**
  * OffExchangesApi - axios parameter creator
- * @export
  */
 export const OffExchangesApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
@@ -73,14 +72,12 @@ export const OffExchangesApiAxiosParamCreator = function (configuration?: Config
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -101,7 +98,7 @@ export const OffExchangesApiAxiosParamCreator = function (configuration?: Config
         getOffExchangeCollateralAccounts: async (mainExchangeAccountId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             assertParamExistsAndNotEmpty('getOffExchangeCollateralAccounts', 'mainExchangeAccountId', mainExchangeAccountId)
             const localVarPath = `/off_exchange/collateral_accounts/{mainExchangeAccountId}`
-                .replace(`{${"mainExchangeAccountId"}}`, encodeURIComponent(String(mainExchangeAccountId)));
+                .replace('{mainExchangeAccountId}', encodeURIComponent(String(mainExchangeAccountId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -117,8 +114,8 @@ export const OffExchangesApiAxiosParamCreator = function (configuration?: Config
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -157,8 +154,8 @@ export const OffExchangesApiAxiosParamCreator = function (configuration?: Config
                 localVarQueryParameter['mainExchangeAccountId'] = mainExchangeAccountId;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -193,14 +190,12 @@ export const OffExchangesApiAxiosParamCreator = function (configuration?: Config
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -236,14 +231,12 @@ export const OffExchangesApiAxiosParamCreator = function (configuration?: Config
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -259,7 +252,6 @@ export const OffExchangesApiAxiosParamCreator = function (configuration?: Config
 
 /**
  * OffExchangesApi - functional programming interface
- * @export
  */
 export const OffExchangesApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = OffExchangesApiAxiosParamCreator(configuration)
@@ -337,7 +329,6 @@ export const OffExchangesApiFp = function(configuration?: Configuration) {
 
 /**
  * OffExchangesApi - factory interface
- * @export
  */
 export const OffExchangesApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = OffExchangesApiFp(configuration)
@@ -397,100 +388,59 @@ export const OffExchangesApiFactory = function (configuration?: Configuration, b
 
 /**
  * Request parameters for addOffExchange operation in OffExchangesApi.
- * @export
- * @interface OffExchangesApiAddOffExchangeRequest
  */
 export interface OffExchangesApiAddOffExchangeRequest {
-    /**
-     * 
-     * @type {AddCollateralRequestBody}
-     * @memberof OffExchangesApiAddOffExchange
-     */
     readonly addCollateralRequestBody?: AddCollateralRequestBody
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof OffExchangesApiAddOffExchange
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for getOffExchangeCollateralAccounts operation in OffExchangesApi.
- * @export
- * @interface OffExchangesApiGetOffExchangeCollateralAccountsRequest
  */
 export interface OffExchangesApiGetOffExchangeCollateralAccountsRequest {
     /**
      * The id of the main exchange account for which the requested collateral account is associated with
-     * @type {string}
-     * @memberof OffExchangesApiGetOffExchangeCollateralAccounts
      */
     readonly mainExchangeAccountId: string
 }
 
 /**
  * Request parameters for getOffExchangeSettlementTransactions operation in OffExchangesApi.
- * @export
- * @interface OffExchangesApiGetOffExchangeSettlementTransactionsRequest
  */
 export interface OffExchangesApiGetOffExchangeSettlementTransactionsRequest {
-    /**
-     * 
-     * @type {string}
-     * @memberof OffExchangesApiGetOffExchangeSettlementTransactions
-     */
     readonly mainExchangeAccountId: string
 }
 
 /**
  * Request parameters for removeOffExchange operation in OffExchangesApi.
- * @export
- * @interface OffExchangesApiRemoveOffExchangeRequest
  */
 export interface OffExchangesApiRemoveOffExchangeRequest {
-    /**
-     * 
-     * @type {RemoveCollateralRequestBody}
-     * @memberof OffExchangesApiRemoveOffExchange
-     */
     readonly removeCollateralRequestBody?: RemoveCollateralRequestBody
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof OffExchangesApiRemoveOffExchange
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for settleOffExchangeTrades operation in OffExchangesApi.
- * @export
- * @interface OffExchangesApiSettleOffExchangeTradesRequest
  */
 export interface OffExchangesApiSettleOffExchangeTradesRequest {
-    /**
-     * 
-     * @type {SettlementRequestBody}
-     * @memberof OffExchangesApiSettleOffExchangeTrades
-     */
     readonly settlementRequestBody?: SettlementRequestBody
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof OffExchangesApiSettleOffExchangeTrades
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * OffExchangesApi - object-oriented interface
- * @export
- * @class OffExchangesApi
- * @extends {BaseAPI}
  */
 export class OffExchangesApi extends BaseAPI {
     /**
@@ -499,7 +449,6 @@ export class OffExchangesApi extends BaseAPI {
      * @param {OffExchangesApiAddOffExchangeRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof OffExchangesApi
      */
     public addOffExchange(requestParameters: OffExchangesApiAddOffExchangeRequest = {}) {
         return OffExchangesApiFp(this.configuration).addOffExchange(requestParameters.addCollateralRequestBody, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -511,7 +460,6 @@ export class OffExchangesApi extends BaseAPI {
      * @param {OffExchangesApiGetOffExchangeCollateralAccountsRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof OffExchangesApi
      */
     public getOffExchangeCollateralAccounts(requestParameters: OffExchangesApiGetOffExchangeCollateralAccountsRequest) {
         return OffExchangesApiFp(this.configuration).getOffExchangeCollateralAccounts(requestParameters.mainExchangeAccountId).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -523,7 +471,6 @@ export class OffExchangesApi extends BaseAPI {
      * @param {OffExchangesApiGetOffExchangeSettlementTransactionsRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof OffExchangesApi
      */
     public getOffExchangeSettlementTransactions(requestParameters: OffExchangesApiGetOffExchangeSettlementTransactionsRequest) {
         return OffExchangesApiFp(this.configuration).getOffExchangeSettlementTransactions(requestParameters.mainExchangeAccountId).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -535,7 +482,6 @@ export class OffExchangesApi extends BaseAPI {
      * @param {OffExchangesApiRemoveOffExchangeRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof OffExchangesApi
      */
     public removeOffExchange(requestParameters: OffExchangesApiRemoveOffExchangeRequest = {}) {
         return OffExchangesApiFp(this.configuration).removeOffExchange(requestParameters.removeCollateralRequestBody, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -547,7 +493,6 @@ export class OffExchangesApi extends BaseAPI {
      * @param {OffExchangesApiSettleOffExchangeTradesRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof OffExchangesApi
      */
     public settleOffExchangeTrades(requestParameters: OffExchangesApiSettleOffExchangeTradesRequest = {}) {
         return OffExchangesApiFp(this.configuration).settleOffExchangeTrades(requestParameters.settlementRequestBody, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);

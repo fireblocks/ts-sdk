@@ -14,28 +14,17 @@
 
 
 
-/**
- * 
- * @export
- * @interface FunctionDoc
- */
 export interface FunctionDoc {
     /**
      * A description of the function
-     * @type {string}
-     * @memberof FunctionDoc
      */
     'details'?: string;
     /**
      * A description of the function parameters
-     * @type {{ [key: string]: string; }}
-     * @memberof FunctionDoc
      */
     'params'?: { [key: string]: string; };
     /**
      * A description of the function return values. only for read functions
-     * @type {{ [key: string]: string; }}
-     * @memberof FunctionDoc
      */
     'returns'?: { [key: string]: string; };
 }

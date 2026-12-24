@@ -15,19 +15,9 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { ConsoleUsers } from './console-users';
+import type { ConsoleUsers } from './console-users';
 
-/**
- * 
- * @export
- * @interface GetConsoleUsersResponse
- */
 export interface GetConsoleUsersResponse {
-    /**
-     * 
-     * @type {ConsoleUsers}
-     * @memberof GetConsoleUsersResponse
-     */
     'users': ConsoleUsers;
 }
 

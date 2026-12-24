@@ -15,43 +15,25 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { VersionSummary } from './version-summary';
+import type { VersionSummary } from './version-summary';
 
-/**
- * 
- * @export
- * @interface Cosigner
- */
 export interface Cosigner {
     /**
      * Whether the cosigner is archived
-     * @type {boolean}
-     * @memberof Cosigner
      */
     'archived': boolean;
     /**
      * The unique identifier of the cosigner
-     * @type {string}
-     * @memberof Cosigner
      */
     'id': string;
     /**
      * The name of the cosigner
-     * @type {string}
-     * @memberof Cosigner
      */
     'name'?: string;
     /**
      * The type of the cosigner
-     * @type {string}
-     * @memberof Cosigner
      */
     'type'?: CosignerTypeEnum;
-    /**
-     * 
-     * @type {VersionSummary}
-     * @memberof Cosigner
-     */
     'version'?: VersionSummary;
 }
 
@@ -60,7 +42,7 @@ export const CosignerTypeEnum = {
     Sgx: 'SGX',
     GcpConfspace: 'GCP-CONFSPACE',
     AwsNitro: 'AWS-NITRO',
-    Plain: 'PLAIN'
+    Plain: 'PLAIN',
 } as const;
 
 export type CosignerTypeEnum = typeof CosignerTypeEnum[keyof typeof CosignerTypeEnum];

@@ -16,21 +16,9 @@
 
 /**
  * Decoded data for `CONTRACT_CALL` operations. The Fireblocks [development libraries](https://developers.fireblocks.com/docs/ethereum-development#convenience-libraries) are recommended for setting this parameter\'s value.
- * @export
- * @interface TransactionResponseContractCallDecodedData
  */
 export interface TransactionResponseContractCallDecodedData {
-    /**
-     * 
-     * @type {string}
-     * @memberof TransactionResponseContractCallDecodedData
-     */
     'contractName'?: string;
-    /**
-     * 
-     * @type {Array<object>}
-     * @memberof TransactionResponseContractCallDecodedData
-     */
     'functionCalls'?: Array<object>;
 }
 

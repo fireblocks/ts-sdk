@@ -15,19 +15,12 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { TRLinkIvms } from './trlink-ivms';
+import type { TRLinkIvms } from './trlink-ivms';
 
 /**
  * Beneficiary PII data in IVMS101 format
- * @export
- * @interface TRLinkBeneficiaryPii
  */
 export interface TRLinkBeneficiaryPii {
-    /**
-     * 
-     * @type {TRLinkIvms}
-     * @memberof TRLinkBeneficiaryPii
-     */
     'ivms101': TRLinkIvms;
 }
 

@@ -16,26 +16,18 @@
 
 /**
  * IVMS101 data in response format
- * @export
- * @interface TRLinkIvmsResponse
  */
 export interface TRLinkIvmsResponse {
     /**
      * IVMS101 version
-     * @type {string}
-     * @memberof TRLinkIvmsResponse
      */
     'version': string;
     /**
      * Base64 encoded IVMS101 data containing originator and beneficiary information
-     * @type {string}
-     * @memberof TRLinkIvmsResponse
      */
     'data': string;
     /**
      * List of fields that are filled in the IVMS101 data
-     * @type {Array<string>}
-     * @memberof TRLinkIvmsResponse
      */
     'filledFields': Array<string>;
 }

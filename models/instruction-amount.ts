@@ -14,23 +14,8 @@
 
 
 
-/**
- * 
- * @export
- * @interface InstructionAmount
- */
 export interface InstructionAmount {
-    /**
-     * 
-     * @type {string}
-     * @memberof InstructionAmount
-     */
     'amount': string;
-    /**
-     * 
-     * @type {string}
-     * @memberof InstructionAmount
-     */
     'assetId': string;
 }
 

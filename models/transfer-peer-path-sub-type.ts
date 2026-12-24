@@ -14,11 +14,6 @@
 
 
 
-/**
- * 
- * @export
- * @enum {string}
- */
 
 export const TransferPeerPathSubType = {
     Binance: 'BINANCE',
@@ -53,7 +48,7 @@ export const TransferPeerPathSubType = {
     Poloniex: 'POLONIEX',
     External: 'External',
     Internal: 'Internal',
-    VirtualAccount: 'VIRTUAL_ACCOUNT'
+    VirtualAccount: 'VIRTUAL_ACCOUNT',
 } as const;
 
 export type TransferPeerPathSubType = typeof TransferPeerPathSubType[keyof typeof TransferPeerPathSubType];

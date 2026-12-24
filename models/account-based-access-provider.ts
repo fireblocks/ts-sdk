@@ -15,21 +15,20 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { AccountBase } from './account-base';
+import type { AccountBase } from './account-base';
 // May contain unused imports in some cases
 // @ts-ignore
-import { AccountBasedAccessProviderInfo } from './account-based-access-provider-info';
+import type { AccountBasedAccessProviderInfo } from './account-based-access-provider-info';
 // May contain unused imports in some cases
 // @ts-ignore
-import { BaseProvider } from './base-provider';
+import type { BaseProvider } from './base-provider';
 // May contain unused imports in some cases
 // @ts-ignore
-import { Manifest } from './manifest';
+import type { Manifest } from './manifest';
 
 /**
  * @type AccountBasedAccessProvider
  * Provider integrated via Fireblocks connected accounts (`accountBased` is `true`).
- * @export
  */
 export type AccountBasedAccessProvider = AccountBasedAccessProviderInfo & BaseProvider;
 

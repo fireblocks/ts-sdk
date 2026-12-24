@@ -22,29 +22,28 @@ import { convertToFireblocksResponse } from "../response/fireblocksResponse";
 import { URL, URLSearchParams } from 'url';
 // Some imports not used depending on template conditions
 // @ts-ignore
-import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction } from '../common';
+import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction, replaceWithSerializableTypeIfNeeded } from '../common';
 import { assertParamExistsAndNotEmpty } from '../utils/validation_utils';
 // @ts-ignore
-import { BASE_PATH, COLLECTION_FORMATS, RequestArgs, BaseAPI, RequiredError, operationServerMap } from '../base';
+import { BASE_PATH, COLLECTION_FORMATS, type RequestArgs, BaseAPI, RequiredError, operationServerMap } from '../base';
 // @ts-ignore
-import { GetNFTsResponse } from '../models';
+import type { GetNFTsResponse } from '../models';
 // @ts-ignore
-import { GetOwnershipTokensResponse } from '../models';
+import type { GetOwnershipTokensResponse } from '../models';
 // @ts-ignore
-import { ListOwnedCollectionsResponse } from '../models';
+import type { ListOwnedCollectionsResponse } from '../models';
 // @ts-ignore
-import { ListOwnedTokensResponse } from '../models';
+import type { ListOwnedTokensResponse } from '../models';
 // @ts-ignore
-import { TokenResponse } from '../models';
+import type { TokenResponse } from '../models';
 // @ts-ignore
-import { UpdateTokenOwnershipStatusDto } from '../models';
+import type { UpdateTokenOwnershipStatusDto } from '../models';
 // @ts-ignore
-import { UpdateTokensOwnershipSpamRequest } from '../models';
+import type { UpdateTokensOwnershipSpamRequest } from '../models';
 // @ts-ignore
-import { UpdateTokensOwnershipStatusRequest } from '../models';
+import type { UpdateTokensOwnershipStatusRequest } from '../models';
 /**
  * NFTsApi - axios parameter creator
- * @export
  */
 export const NFTsApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
@@ -58,7 +57,7 @@ export const NFTsApiAxiosParamCreator = function (configuration?: Configuration)
         getNFT: async (id: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             assertParamExistsAndNotEmpty('getNFT', 'id', id)
             const localVarPath = `/nfts/tokens/{id}`
-                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+                .replace('{id}', encodeURIComponent(String(id)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -74,8 +73,8 @@ export const NFTsApiAxiosParamCreator = function (configuration?: Configuration)
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -134,8 +133,8 @@ export const NFTsApiAxiosParamCreator = function (configuration?: Configuration)
                 localVarQueryParameter['order'] = order;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -238,8 +237,8 @@ export const NFTsApiAxiosParamCreator = function (configuration?: Configuration)
                 localVarQueryParameter['spam'] = spam;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -312,8 +311,8 @@ export const NFTsApiAxiosParamCreator = function (configuration?: Configuration)
                 localVarQueryParameter['status'] = status;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -391,8 +390,8 @@ export const NFTsApiAxiosParamCreator = function (configuration?: Configuration)
                 localVarQueryParameter['spam'] = spam;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -414,7 +413,7 @@ export const NFTsApiAxiosParamCreator = function (configuration?: Configuration)
         refreshNFTMetadata: async (id: string, xEndUserWalletId?: string, idempotencyKey?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             assertParamExistsAndNotEmpty('refreshNFTMetadata', 'id', id)
             const localVarPath = `/nfts/tokens/{id}`
-                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+                .replace('{id}', encodeURIComponent(String(id)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -430,16 +429,13 @@ export const NFTsApiAxiosParamCreator = function (configuration?: Configuration)
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+
             if (xEndUserWalletId != null) {
                 localVarHeaderParameter['X-End-User-Wallet-Id'] = String(xEndUserWalletId);
             }
-
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -485,12 +481,10 @@ export const NFTsApiAxiosParamCreator = function (configuration?: Configuration)
                 localVarQueryParameter['vaultAccountId'] = vaultAccountId;
             }
 
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -514,7 +508,7 @@ export const NFTsApiAxiosParamCreator = function (configuration?: Configuration)
             assertParamExists('updateTokenOwnershipStatus', 'updateTokenOwnershipStatusDto', updateTokenOwnershipStatusDto)
             assertParamExistsAndNotEmpty('updateTokenOwnershipStatus', 'id', id)
             const localVarPath = `/nfts/ownership/tokens/{id}/status`
-                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+                .replace('{id}', encodeURIComponent(String(id)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -530,18 +524,14 @@ export const NFTsApiAxiosParamCreator = function (configuration?: Configuration)
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
             if (xEndUserWalletId != null) {
                 localVarHeaderParameter['X-End-User-Wallet-Id'] = String(xEndUserWalletId);
             }
-
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -579,18 +569,14 @@ export const NFTsApiAxiosParamCreator = function (configuration?: Configuration)
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
             if (xEndUserWalletId != null) {
                 localVarHeaderParameter['X-End-User-Wallet-Id'] = String(xEndUserWalletId);
             }
-
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -628,18 +614,14 @@ export const NFTsApiAxiosParamCreator = function (configuration?: Configuration)
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
             if (xEndUserWalletId != null) {
                 localVarHeaderParameter['X-End-User-Wallet-Id'] = String(xEndUserWalletId);
             }
-
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -655,7 +637,6 @@ export const NFTsApiAxiosParamCreator = function (configuration?: Configuration)
 
 /**
  * NFTsApi - functional programming interface
- * @export
  */
 export const NFTsApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = NFTsApiAxiosParamCreator(configuration)
@@ -838,7 +819,6 @@ export const NFTsApiFp = function(configuration?: Configuration) {
 
 /**
  * NFTsApi - factory interface
- * @export
  */
 export const NFTsApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = NFTsApiFp(configuration)
@@ -948,450 +928,312 @@ export const NFTsApiFactory = function (configuration?: Configuration, basePath?
 
 /**
  * Request parameters for getNFT operation in NFTsApi.
- * @export
- * @interface NFTsApiGetNFTRequest
  */
 export interface NFTsApiGetNFTRequest {
     /**
      * NFT ID
-     * @type {string}
-     * @memberof NFTsApiGetNFT
      */
     readonly id: string
 }
 
 /**
  * Request parameters for getNFTs operation in NFTsApi.
- * @export
- * @interface NFTsApiGetNFTsRequest
  */
 export interface NFTsApiGetNFTsRequest {
     /**
      * A comma separated list of NFT IDs. Up to 100 are allowed in a single request.
-     * @type {string}
-     * @memberof NFTsApiGetNFTs
      */
     readonly ids: string
 
     /**
      * Page cursor to fetch
-     * @type {string}
-     * @memberof NFTsApiGetNFTs
      */
     readonly pageCursor?: string
 
     /**
      * Items per page (max 100)
-     * @type {number}
-     * @memberof NFTsApiGetNFTs
      */
     readonly pageSize?: number
 
     /**
      * Sort by param, it can be one param or a list of params separated by comma
-     * @type {Array<'collection.name' | 'name' | 'blockchainDescriptor'>}
-     * @memberof NFTsApiGetNFTs
      */
     readonly sort?: Array<GetNFTsSortEnum>
 
     /**
      * Order direction, it can be &#x60;ASC&#x60; for ascending or &#x60;DESC&#x60; for descending
-     * @type {'DESC' | 'ASC'}
-     * @memberof NFTsApiGetNFTs
      */
     readonly order?: GetNFTsOrderEnum
 }
 
 /**
  * Request parameters for getOwnershipTokens operation in NFTsApi.
- * @export
- * @interface NFTsApiGetOwnershipTokensRequest
  */
 export interface NFTsApiGetOwnershipTokensRequest {
     /**
      * Blockchain descriptor filter
-     * @type {'ETH' | 'ETH_TEST3' | 'ETH_TEST5' | 'ETH_TEST6' | 'POLYGON' | 'POLYGON_TEST_MUMBAI' | 'AMOY_POLYGON_TEST' | 'XTZ' | 'XTZ_TEST' | 'BASECHAIN_ETH' | 'BASECHAIN_ETH_TEST3' | 'BASECHAIN_ETH_TEST5' | 'ETHERLINK' | 'ETHERLINK_TEST' | 'MANTLE' | 'MANTLE_TEST' | 'GUN_GUNZILLA' | 'GUN_GUNZILLA_TEST' | 'ETH_SONEIUM' | 'SONEIUM_MINATO_TEST' | 'IOTX_IOTEX' | 'KLAY_KAIA' | 'KLAY_KAIA_TEST' | 'APECHAIN' | 'APECHAIN_TEST' | 'CRONOS' | 'CRONOS_TEST' | 'ROBINHOOD_CHAIN_TESTNET_TEST' | 'ARB'}
-     * @memberof NFTsApiGetOwnershipTokens
      */
     readonly blockchainDescriptor?: GetOwnershipTokensBlockchainDescriptorEnum
 
     /**
      * A comma separated list of Vault Account IDs. Up to 100 are allowed in a single request.  This field will be ignored when walletType&#x3D;END_USER_WALLET or ncwId is provided.
-     * @type {string}
-     * @memberof NFTsApiGetOwnershipTokens
      */
     readonly vaultAccountIds?: string
 
     /**
      * Tenant\&#39;s Non-Custodial Wallet ID
-     * @type {string}
-     * @memberof NFTsApiGetOwnershipTokens
      */
     readonly ncwId?: string
 
     /**
      * A comma separated list of Non-Custodial account IDs. Up to 100 are allowed in a single request. This field will be ignored when walletType&#x3D;VAULT_ACCOUNT or ncwId is not provided.
-     * @type {string}
-     * @memberof NFTsApiGetOwnershipTokens
      */
     readonly ncwAccountIds?: string
 
     /**
      * Wallet type, it can be &#x60;VAULT_ACCOUNT&#x60; or &#x60;END_USER_WALLET&#x60;
-     * @type {'VAULT_ACCOUNT' | 'END_USER_WALLET'}
-     * @memberof NFTsApiGetOwnershipTokens
      */
     readonly walletType?: GetOwnershipTokensWalletTypeEnum
 
     /**
      * A comma separated list of NFT IDs. Up to 100 are allowed in a single request.
-     * @type {string}
-     * @memberof NFTsApiGetOwnershipTokens
      */
     readonly ids?: string
 
     /**
      * A comma separated list of collection IDs. Up to 100 are allowed in a single request.
-     * @type {string}
-     * @memberof NFTsApiGetOwnershipTokens
      */
     readonly collectionIds?: string
 
     /**
      * Page cursor to fetch
-     * @type {string}
-     * @memberof NFTsApiGetOwnershipTokens
      */
     readonly pageCursor?: string
 
     /**
      * Items per page (max 100)
-     * @type {number}
-     * @memberof NFTsApiGetOwnershipTokens
      */
     readonly pageSize?: number
 
     /**
      * Sort by param, it can be one param or a list of params separated by comma
-     * @type {Array<'ownershipLastUpdateTime' | 'name' | 'collection.name' | 'blockchainDescriptor'>}
-     * @memberof NFTsApiGetOwnershipTokens
      */
     readonly sort?: Array<GetOwnershipTokensSortEnum>
 
     /**
      * Order direction, it can be &#x60;ASC&#x60; for ascending or &#x60;DESC&#x60; for descending
-     * @type {'DESC' | 'ASC'}
-     * @memberof NFTsApiGetOwnershipTokens
      */
     readonly order?: GetOwnershipTokensOrderEnum
 
     /**
      * Token ownership status
-     * @type {'LISTED' | 'ARCHIVED'}
-     * @memberof NFTsApiGetOwnershipTokens
      */
     readonly status?: GetOwnershipTokensStatusEnum
 
     /**
      * Search owned tokens and their collections. Possible criteria for search:  token name and id within the contract/collection, collection name, blockchain descriptor and name.
-     * @type {string}
-     * @memberof NFTsApiGetOwnershipTokens
      */
     readonly search?: string
 
     /**
      * Token ownership spam status.
-     * @type {'true' | 'false' | 'all'}
-     * @memberof NFTsApiGetOwnershipTokens
      */
     readonly spam?: GetOwnershipTokensSpamEnum
 }
 
 /**
  * Request parameters for listOwnedCollections operation in NFTsApi.
- * @export
- * @interface NFTsApiListOwnedCollectionsRequest
  */
 export interface NFTsApiListOwnedCollectionsRequest {
     /**
      * Tenant\&#39;s Non-Custodial Wallet ID
-     * @type {string}
-     * @memberof NFTsApiListOwnedCollections
      */
     readonly ncwId?: string
 
     /**
      * Wallet type, it can be &#x60;VAULT_ACCOUNT&#x60; or &#x60;END_USER_WALLET&#x60;
-     * @type {'VAULT_ACCOUNT' | 'END_USER_WALLET'}
-     * @memberof NFTsApiListOwnedCollections
      */
     readonly walletType?: ListOwnedCollectionsWalletTypeEnum
 
     /**
      * Search owned collections. Possible criteria for search: collection name, collection contract address.
-     * @type {string}
-     * @memberof NFTsApiListOwnedCollections
      */
     readonly search?: string
 
     /**
      * Page cursor to fetch
-     * @type {string}
-     * @memberof NFTsApiListOwnedCollections
      */
     readonly pageCursor?: string
 
     /**
      * Items per page (max 100)
-     * @type {number}
-     * @memberof NFTsApiListOwnedCollections
      */
     readonly pageSize?: number
 
     /**
      * Sort by param, it can be one param or a list of params separated by comma
-     * @type {Array<'name'>}
-     * @memberof NFTsApiListOwnedCollections
      */
     readonly sort?: Array<ListOwnedCollectionsSortEnum>
 
     /**
      * Order direction, it can be &#x60;ASC&#x60; for ascending or &#x60;DESC&#x60; for descending
-     * @type {'DESC' | 'ASC'}
-     * @memberof NFTsApiListOwnedCollections
      */
     readonly order?: ListOwnedCollectionsOrderEnum
 
     /**
      * Token ownership status
-     * @type {'LISTED' | 'ARCHIVED'}
-     * @memberof NFTsApiListOwnedCollections
      */
     readonly status?: ListOwnedCollectionsStatusEnum
 }
 
 /**
  * Request parameters for listOwnedTokens operation in NFTsApi.
- * @export
- * @interface NFTsApiListOwnedTokensRequest
  */
 export interface NFTsApiListOwnedTokensRequest {
     /**
      * Tenant\&#39;s Non-Custodial Wallet ID
-     * @type {string}
-     * @memberof NFTsApiListOwnedTokens
      */
     readonly ncwId?: string
 
     /**
      * Wallet type, it can be &#x60;VAULT_ACCOUNT&#x60; or &#x60;END_USER_WALLET&#x60;
-     * @type {'VAULT_ACCOUNT' | 'END_USER_WALLET'}
-     * @memberof NFTsApiListOwnedTokens
      */
     readonly walletType?: ListOwnedTokensWalletTypeEnum
 
     /**
      * Page cursor to fetch
-     * @type {string}
-     * @memberof NFTsApiListOwnedTokens
      */
     readonly pageCursor?: string
 
     /**
      * Items per page (max 100)
-     * @type {number}
-     * @memberof NFTsApiListOwnedTokens
      */
     readonly pageSize?: number
 
     /**
      * Sort by param, it can be one param or a list of params separated by comma
-     * @type {Array<'name'>}
-     * @memberof NFTsApiListOwnedTokens
      */
     readonly sort?: Array<ListOwnedTokensSortEnum>
 
     /**
      * Order direction, it can be &#x60;ASC&#x60; for ascending or &#x60;DESC&#x60; for descending
-     * @type {'DESC' | 'ASC'}
-     * @memberof NFTsApiListOwnedTokens
      */
     readonly order?: ListOwnedTokensOrderEnum
 
     /**
      * Token ownership status
-     * @type {'LISTED' | 'ARCHIVED'}
-     * @memberof NFTsApiListOwnedTokens
      */
     readonly status?: ListOwnedTokensStatusEnum
 
     /**
      * Search owned tokens by token name
-     * @type {string}
-     * @memberof NFTsApiListOwnedTokens
      */
     readonly search?: string
 
     /**
      * Token ownership spam status.
-     * @type {'true' | 'false' | 'all'}
-     * @memberof NFTsApiListOwnedTokens
      */
     readonly spam?: ListOwnedTokensSpamEnum
 }
 
 /**
  * Request parameters for refreshNFTMetadata operation in NFTsApi.
- * @export
- * @interface NFTsApiRefreshNFTMetadataRequest
  */
 export interface NFTsApiRefreshNFTMetadataRequest {
     /**
      * NFT ID
-     * @type {string}
-     * @memberof NFTsApiRefreshNFTMetadata
      */
     readonly id: string
 
     /**
      * Unique ID of the End-User wallet to the API request. Required for end-user wallet operations.
-     * @type {string}
-     * @memberof NFTsApiRefreshNFTMetadata
      */
     readonly xEndUserWalletId?: string
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof NFTsApiRefreshNFTMetadata
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for updateOwnershipTokens operation in NFTsApi.
- * @export
- * @interface NFTsApiUpdateOwnershipTokensRequest
  */
 export interface NFTsApiUpdateOwnershipTokensRequest {
     /**
      * Blockchain descriptor filter
-     * @type {'ETH' | 'ETH_TEST5' | 'ETH_TEST6' | 'POLYGON' | 'POLYGON_TEST_MUMBAI' | 'AMOY_POLYGON_TEST' | 'BASECHAIN_ETH' | 'BASECHAIN_ETH_TEST5' | 'ETHERLINK' | 'ETHERLINK_TEST' | 'MANTLE' | 'MANTLE_TEST' | 'GUN_GUNZILLA' | 'GUN_GUNZILLA_TEST' | 'ETH_SONEIUM' | 'SONEIUM_MINATO_TEST' | 'IOTX_IOTEX' | 'KLAY_KAIA' | 'KLAY_KAIA_TEST' | 'APECHAIN' | 'APECHAIN_TEST' | 'ROBINHOOD_CHAIN_TESTNET_TEST'}
-     * @memberof NFTsApiUpdateOwnershipTokens
      */
     readonly blockchainDescriptor: UpdateOwnershipTokensBlockchainDescriptorEnum
 
     /**
      * Vault account filter
-     * @type {string}
-     * @memberof NFTsApiUpdateOwnershipTokens
      */
     readonly vaultAccountId: string
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof NFTsApiUpdateOwnershipTokens
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for updateTokenOwnershipStatus operation in NFTsApi.
- * @export
- * @interface NFTsApiUpdateTokenOwnershipStatusRequest
  */
 export interface NFTsApiUpdateTokenOwnershipStatusRequest {
-    /**
-     * 
-     * @type {UpdateTokenOwnershipStatusDto}
-     * @memberof NFTsApiUpdateTokenOwnershipStatus
-     */
     readonly updateTokenOwnershipStatusDto: UpdateTokenOwnershipStatusDto
 
     /**
      * NFT ID
-     * @type {string}
-     * @memberof NFTsApiUpdateTokenOwnershipStatus
      */
     readonly id: string
 
     /**
      * Unique ID of the End-User wallet to the API request. Required for end-user wallet operations.
-     * @type {string}
-     * @memberof NFTsApiUpdateTokenOwnershipStatus
      */
     readonly xEndUserWalletId?: string
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof NFTsApiUpdateTokenOwnershipStatus
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for updateTokensOwnershipSpam operation in NFTsApi.
- * @export
- * @interface NFTsApiUpdateTokensOwnershipSpamRequest
  */
 export interface NFTsApiUpdateTokensOwnershipSpamRequest {
-    /**
-     * 
-     * @type {UpdateTokensOwnershipSpamRequest}
-     * @memberof NFTsApiUpdateTokensOwnershipSpam
-     */
     readonly updateTokensOwnershipSpamRequest: UpdateTokensOwnershipSpamRequest
 
     /**
      * Unique ID of the End-User wallet to the API request. Required for end-user wallet operations.
-     * @type {string}
-     * @memberof NFTsApiUpdateTokensOwnershipSpam
      */
     readonly xEndUserWalletId?: string
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof NFTsApiUpdateTokensOwnershipSpam
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for updateTokensOwnershipStatus operation in NFTsApi.
- * @export
- * @interface NFTsApiUpdateTokensOwnershipStatusRequest
  */
 export interface NFTsApiUpdateTokensOwnershipStatusRequest {
-    /**
-     * 
-     * @type {UpdateTokensOwnershipStatusRequest}
-     * @memberof NFTsApiUpdateTokensOwnershipStatus
-     */
     readonly updateTokensOwnershipStatusRequest: UpdateTokensOwnershipStatusRequest
 
     /**
      * Unique ID of the End-User wallet to the API request. Required for end-user wallet operations.
-     * @type {string}
-     * @memberof NFTsApiUpdateTokensOwnershipStatus
      */
     readonly xEndUserWalletId?: string
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof NFTsApiUpdateTokensOwnershipStatus
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * NFTsApi - object-oriented interface
- * @export
- * @class NFTsApi
- * @extends {BaseAPI}
  */
 export class NFTsApi extends BaseAPI {
     /**
@@ -1400,7 +1242,6 @@ export class NFTsApi extends BaseAPI {
      * @param {NFTsApiGetNFTRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof NFTsApi
      */
     public getNFT(requestParameters: NFTsApiGetNFTRequest) {
         return NFTsApiFp(this.configuration).getNFT(requestParameters.id).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -1412,7 +1253,6 @@ export class NFTsApi extends BaseAPI {
      * @param {NFTsApiGetNFTsRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof NFTsApi
      */
     public getNFTs(requestParameters: NFTsApiGetNFTsRequest) {
         return NFTsApiFp(this.configuration).getNFTs(requestParameters.ids, requestParameters.pageCursor, requestParameters.pageSize, requestParameters.sort, requestParameters.order).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -1424,7 +1264,6 @@ export class NFTsApi extends BaseAPI {
      * @param {NFTsApiGetOwnershipTokensRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof NFTsApi
      */
     public getOwnershipTokens(requestParameters: NFTsApiGetOwnershipTokensRequest = {}) {
         return NFTsApiFp(this.configuration).getOwnershipTokens(requestParameters.blockchainDescriptor, requestParameters.vaultAccountIds, requestParameters.ncwId, requestParameters.ncwAccountIds, requestParameters.walletType, requestParameters.ids, requestParameters.collectionIds, requestParameters.pageCursor, requestParameters.pageSize, requestParameters.sort, requestParameters.order, requestParameters.status, requestParameters.search, requestParameters.spam).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -1436,7 +1275,6 @@ export class NFTsApi extends BaseAPI {
      * @param {NFTsApiListOwnedCollectionsRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof NFTsApi
      */
     public listOwnedCollections(requestParameters: NFTsApiListOwnedCollectionsRequest = {}) {
         return NFTsApiFp(this.configuration).listOwnedCollections(requestParameters.ncwId, requestParameters.walletType, requestParameters.search, requestParameters.pageCursor, requestParameters.pageSize, requestParameters.sort, requestParameters.order, requestParameters.status).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -1448,7 +1286,6 @@ export class NFTsApi extends BaseAPI {
      * @param {NFTsApiListOwnedTokensRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof NFTsApi
      */
     public listOwnedTokens(requestParameters: NFTsApiListOwnedTokensRequest = {}) {
         return NFTsApiFp(this.configuration).listOwnedTokens(requestParameters.ncwId, requestParameters.walletType, requestParameters.pageCursor, requestParameters.pageSize, requestParameters.sort, requestParameters.order, requestParameters.status, requestParameters.search, requestParameters.spam).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -1460,7 +1297,6 @@ export class NFTsApi extends BaseAPI {
      * @param {NFTsApiRefreshNFTMetadataRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof NFTsApi
      */
     public refreshNFTMetadata(requestParameters: NFTsApiRefreshNFTMetadataRequest) {
         return NFTsApiFp(this.configuration).refreshNFTMetadata(requestParameters.id, requestParameters.xEndUserWalletId, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -1472,7 +1308,6 @@ export class NFTsApi extends BaseAPI {
      * @param {NFTsApiUpdateOwnershipTokensRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof NFTsApi
      */
     public updateOwnershipTokens(requestParameters: NFTsApiUpdateOwnershipTokensRequest) {
         return NFTsApiFp(this.configuration).updateOwnershipTokens(requestParameters.blockchainDescriptor, requestParameters.vaultAccountId, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -1484,7 +1319,6 @@ export class NFTsApi extends BaseAPI {
      * @param {NFTsApiUpdateTokenOwnershipStatusRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof NFTsApi
      */
     public updateTokenOwnershipStatus(requestParameters: NFTsApiUpdateTokenOwnershipStatusRequest) {
         return NFTsApiFp(this.configuration).updateTokenOwnershipStatus(requestParameters.updateTokenOwnershipStatusDto, requestParameters.id, requestParameters.xEndUserWalletId, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -1496,7 +1330,6 @@ export class NFTsApi extends BaseAPI {
      * @param {NFTsApiUpdateTokensOwnershipSpamRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof NFTsApi
      */
     public updateTokensOwnershipSpam(requestParameters: NFTsApiUpdateTokensOwnershipSpamRequest) {
         return NFTsApiFp(this.configuration).updateTokensOwnershipSpam(requestParameters.updateTokensOwnershipSpamRequest, requestParameters.xEndUserWalletId, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -1508,33 +1341,23 @@ export class NFTsApi extends BaseAPI {
      * @param {NFTsApiUpdateTokensOwnershipStatusRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof NFTsApi
      */
     public updateTokensOwnershipStatus(requestParameters: NFTsApiUpdateTokensOwnershipStatusRequest) {
         return NFTsApiFp(this.configuration).updateTokensOwnershipStatus(requestParameters.updateTokensOwnershipStatusRequest, requestParameters.xEndUserWalletId, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
     }
 }
 
-/**
- * @export
- */
 export const GetNFTsSortEnum = {
     CollectionName: 'collection.name',
     Name: 'name',
-    BlockchainDescriptor: 'blockchainDescriptor'
+    BlockchainDescriptor: 'blockchainDescriptor',
 } as const;
 export type GetNFTsSortEnum = typeof GetNFTsSortEnum[keyof typeof GetNFTsSortEnum];
-/**
- * @export
- */
 export const GetNFTsOrderEnum = {
     Desc: 'DESC',
-    Asc: 'ASC'
+    Asc: 'ASC',
 } as const;
 export type GetNFTsOrderEnum = typeof GetNFTsOrderEnum[keyof typeof GetNFTsOrderEnum];
-/**
- * @export
- */
 export const GetOwnershipTokensBlockchainDescriptorEnum = {
     Eth: 'ETH',
     EthTest3: 'ETH_TEST3',
@@ -1564,126 +1387,81 @@ export const GetOwnershipTokensBlockchainDescriptorEnum = {
     Cronos: 'CRONOS',
     CronosTest: 'CRONOS_TEST',
     RobinhoodChainTestnetTest: 'ROBINHOOD_CHAIN_TESTNET_TEST',
-    Arb: 'ARB'
+    Arb: 'ARB',
 } as const;
 export type GetOwnershipTokensBlockchainDescriptorEnum = typeof GetOwnershipTokensBlockchainDescriptorEnum[keyof typeof GetOwnershipTokensBlockchainDescriptorEnum];
-/**
- * @export
- */
 export const GetOwnershipTokensWalletTypeEnum = {
     VaultAccount: 'VAULT_ACCOUNT',
-    EndUserWallet: 'END_USER_WALLET'
+    EndUserWallet: 'END_USER_WALLET',
 } as const;
 export type GetOwnershipTokensWalletTypeEnum = typeof GetOwnershipTokensWalletTypeEnum[keyof typeof GetOwnershipTokensWalletTypeEnum];
-/**
- * @export
- */
 export const GetOwnershipTokensSortEnum = {
     OwnershipLastUpdateTime: 'ownershipLastUpdateTime',
     Name: 'name',
     CollectionName: 'collection.name',
-    BlockchainDescriptor: 'blockchainDescriptor'
+    BlockchainDescriptor: 'blockchainDescriptor',
 } as const;
 export type GetOwnershipTokensSortEnum = typeof GetOwnershipTokensSortEnum[keyof typeof GetOwnershipTokensSortEnum];
-/**
- * @export
- */
 export const GetOwnershipTokensOrderEnum = {
     Desc: 'DESC',
-    Asc: 'ASC'
+    Asc: 'ASC',
 } as const;
 export type GetOwnershipTokensOrderEnum = typeof GetOwnershipTokensOrderEnum[keyof typeof GetOwnershipTokensOrderEnum];
-/**
- * @export
- */
 export const GetOwnershipTokensStatusEnum = {
     Listed: 'LISTED',
-    Archived: 'ARCHIVED'
+    Archived: 'ARCHIVED',
 } as const;
 export type GetOwnershipTokensStatusEnum = typeof GetOwnershipTokensStatusEnum[keyof typeof GetOwnershipTokensStatusEnum];
-/**
- * @export
- */
 export const GetOwnershipTokensSpamEnum = {
     True: 'true',
     False: 'false',
-    All: 'all'
+    All: 'all',
 } as const;
 export type GetOwnershipTokensSpamEnum = typeof GetOwnershipTokensSpamEnum[keyof typeof GetOwnershipTokensSpamEnum];
-/**
- * @export
- */
 export const ListOwnedCollectionsWalletTypeEnum = {
     VaultAccount: 'VAULT_ACCOUNT',
-    EndUserWallet: 'END_USER_WALLET'
+    EndUserWallet: 'END_USER_WALLET',
 } as const;
 export type ListOwnedCollectionsWalletTypeEnum = typeof ListOwnedCollectionsWalletTypeEnum[keyof typeof ListOwnedCollectionsWalletTypeEnum];
-/**
- * @export
- */
 export const ListOwnedCollectionsSortEnum = {
-    Name: 'name'
+    Name: 'name',
 } as const;
 export type ListOwnedCollectionsSortEnum = typeof ListOwnedCollectionsSortEnum[keyof typeof ListOwnedCollectionsSortEnum];
-/**
- * @export
- */
 export const ListOwnedCollectionsOrderEnum = {
     Desc: 'DESC',
-    Asc: 'ASC'
+    Asc: 'ASC',
 } as const;
 export type ListOwnedCollectionsOrderEnum = typeof ListOwnedCollectionsOrderEnum[keyof typeof ListOwnedCollectionsOrderEnum];
-/**
- * @export
- */
 export const ListOwnedCollectionsStatusEnum = {
     Listed: 'LISTED',
-    Archived: 'ARCHIVED'
+    Archived: 'ARCHIVED',
 } as const;
 export type ListOwnedCollectionsStatusEnum = typeof ListOwnedCollectionsStatusEnum[keyof typeof ListOwnedCollectionsStatusEnum];
-/**
- * @export
- */
 export const ListOwnedTokensWalletTypeEnum = {
     VaultAccount: 'VAULT_ACCOUNT',
-    EndUserWallet: 'END_USER_WALLET'
+    EndUserWallet: 'END_USER_WALLET',
 } as const;
 export type ListOwnedTokensWalletTypeEnum = typeof ListOwnedTokensWalletTypeEnum[keyof typeof ListOwnedTokensWalletTypeEnum];
-/**
- * @export
- */
 export const ListOwnedTokensSortEnum = {
-    Name: 'name'
+    Name: 'name',
 } as const;
 export type ListOwnedTokensSortEnum = typeof ListOwnedTokensSortEnum[keyof typeof ListOwnedTokensSortEnum];
-/**
- * @export
- */
 export const ListOwnedTokensOrderEnum = {
     Desc: 'DESC',
-    Asc: 'ASC'
+    Asc: 'ASC',
 } as const;
 export type ListOwnedTokensOrderEnum = typeof ListOwnedTokensOrderEnum[keyof typeof ListOwnedTokensOrderEnum];
-/**
- * @export
- */
 export const ListOwnedTokensStatusEnum = {
     Listed: 'LISTED',
-    Archived: 'ARCHIVED'
+    Archived: 'ARCHIVED',
 } as const;
 export type ListOwnedTokensStatusEnum = typeof ListOwnedTokensStatusEnum[keyof typeof ListOwnedTokensStatusEnum];
-/**
- * @export
- */
 export const ListOwnedTokensSpamEnum = {
     True: 'true',
     False: 'false',
-    All: 'all'
+    All: 'all',
 } as const;
 export type ListOwnedTokensSpamEnum = typeof ListOwnedTokensSpamEnum[keyof typeof ListOwnedTokensSpamEnum];
-/**
- * @export
- */
 export const UpdateOwnershipTokensBlockchainDescriptorEnum = {
     Eth: 'ETH',
     EthTest5: 'ETH_TEST5',
@@ -1706,6 +1484,6 @@ export const UpdateOwnershipTokensBlockchainDescriptorEnum = {
     KlayKaiaTest: 'KLAY_KAIA_TEST',
     Apechain: 'APECHAIN',
     ApechainTest: 'APECHAIN_TEST',
-    RobinhoodChainTestnetTest: 'ROBINHOOD_CHAIN_TESTNET_TEST'
+    RobinhoodChainTestnetTest: 'ROBINHOOD_CHAIN_TESTNET_TEST',
 } as const;
 export type UpdateOwnershipTokensBlockchainDescriptorEnum = typeof UpdateOwnershipTokensBlockchainDescriptorEnum[keyof typeof UpdateOwnershipTokensBlockchainDescriptorEnum];

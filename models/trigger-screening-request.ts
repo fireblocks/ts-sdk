@@ -15,25 +15,16 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { ScreeningInput } from './screening-input';
+import type { ScreeningInput } from './screening-input';
 
 /**
  * Request to trigger a screening against an active workflow.
- * @export
- * @interface TriggerScreeningRequest
  */
 export interface TriggerScreeningRequest {
     /**
      * The workflow to screen against. Must be in `ACTIVE` status.
-     * @type {string}
-     * @memberof TriggerScreeningRequest
      */
     'workflowId': string;
-    /**
-     * 
-     * @type {ScreeningInput}
-     * @memberof TriggerScreeningRequest
-     */
     'input': ScreeningInput;
 }
 

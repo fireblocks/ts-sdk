@@ -15,14 +15,13 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { FeePropertiesDetails } from './fee-properties-details';
+import type { FeePropertiesDetails } from './fee-properties-details';
 // May contain unused imports in some cases
 // @ts-ignore
-import { FeeTypeEnum } from './fee-type-enum';
+import type { FeeTypeEnum } from './fee-type-enum';
 
 /**
  * @type Fee
- * @export
  */
 export type Fee = FeePropertiesDetails;
 

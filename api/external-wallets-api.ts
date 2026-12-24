@@ -22,27 +22,26 @@ import { convertToFireblocksResponse } from "../response/fireblocksResponse";
 import { URL, URLSearchParams } from 'url';
 // Some imports not used depending on template conditions
 // @ts-ignore
-import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction } from '../common';
+import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction, replaceWithSerializableTypeIfNeeded } from '../common';
 import { assertParamExistsAndNotEmpty } from '../utils/validation_utils';
 // @ts-ignore
-import { BASE_PATH, COLLECTION_FORMATS, RequestArgs, BaseAPI, RequiredError, operationServerMap } from '../base';
+import { BASE_PATH, COLLECTION_FORMATS, type RequestArgs, BaseAPI, RequiredError, operationServerMap } from '../base';
 // @ts-ignore
-import { AddAssetToExternalWalletRequest } from '../models';
+import type { AddAssetToExternalWalletRequest } from '../models';
 // @ts-ignore
-import { CreateWalletRequest } from '../models';
+import type { CreateWalletRequest } from '../models';
 // @ts-ignore
-import { ErrorSchema } from '../models';
+import type { ErrorSchema } from '../models';
 // @ts-ignore
-import { ExternalWalletAsset } from '../models';
+import type { ExternalWalletAsset } from '../models';
 // @ts-ignore
-import { GetExternalWalletsResponse } from '../models';
+import type { GetExternalWalletsResponse } from '../models';
 // @ts-ignore
-import { SetCustomerRefIdRequest } from '../models';
+import type { SetCustomerRefIdRequest } from '../models';
 // @ts-ignore
-import { UnmanagedWallet } from '../models';
+import type { UnmanagedWallet } from '../models';
 /**
  * ExternalWalletsApi - axios parameter creator
- * @export
  */
 export const ExternalWalletsApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
@@ -60,8 +59,8 @@ export const ExternalWalletsApiAxiosParamCreator = function (configuration?: Con
             assertParamExistsAndNotEmpty('addAssetToExternalWallet', 'walletId', walletId)
             assertParamExistsAndNotEmpty('addAssetToExternalWallet', 'assetId', assetId)
             const localVarPath = `/external_wallets/{walletId}/{assetId}`
-                .replace(`{${"walletId"}}`, encodeURIComponent(String(walletId)))
-                .replace(`{${"assetId"}}`, encodeURIComponent(String(assetId)));
+                .replace('{walletId}', encodeURIComponent(String(walletId)))
+                .replace('{assetId}', encodeURIComponent(String(assetId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -77,14 +76,12 @@ export const ExternalWalletsApiAxiosParamCreator = function (configuration?: Con
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -120,14 +117,12 @@ export const ExternalWalletsApiAxiosParamCreator = function (configuration?: Con
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -148,7 +143,7 @@ export const ExternalWalletsApiAxiosParamCreator = function (configuration?: Con
         deleteExternalWallet: async (walletId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             assertParamExistsAndNotEmpty('deleteExternalWallet', 'walletId', walletId)
             const localVarPath = `/external_wallets/{walletId}`
-                .replace(`{${"walletId"}}`, encodeURIComponent(String(walletId)));
+                .replace('{walletId}', encodeURIComponent(String(walletId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -164,8 +159,8 @@ export const ExternalWalletsApiAxiosParamCreator = function (configuration?: Con
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -185,7 +180,7 @@ export const ExternalWalletsApiAxiosParamCreator = function (configuration?: Con
         getExternalWallet: async (walletId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             assertParamExistsAndNotEmpty('getExternalWallet', 'walletId', walletId)
             const localVarPath = `/external_wallets/{walletId}`
-                .replace(`{${"walletId"}}`, encodeURIComponent(String(walletId)));
+                .replace('{walletId}', encodeURIComponent(String(walletId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -201,8 +196,8 @@ export const ExternalWalletsApiAxiosParamCreator = function (configuration?: Con
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -224,8 +219,8 @@ export const ExternalWalletsApiAxiosParamCreator = function (configuration?: Con
             assertParamExistsAndNotEmpty('getExternalWalletAsset', 'walletId', walletId)
             assertParamExistsAndNotEmpty('getExternalWalletAsset', 'assetId', assetId)
             const localVarPath = `/external_wallets/{walletId}/{assetId}`
-                .replace(`{${"walletId"}}`, encodeURIComponent(String(walletId)))
-                .replace(`{${"assetId"}}`, encodeURIComponent(String(assetId)));
+                .replace('{walletId}', encodeURIComponent(String(walletId)))
+                .replace('{assetId}', encodeURIComponent(String(assetId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -241,8 +236,8 @@ export const ExternalWalletsApiAxiosParamCreator = function (configuration?: Con
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -275,8 +270,8 @@ export const ExternalWalletsApiAxiosParamCreator = function (configuration?: Con
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -298,8 +293,8 @@ export const ExternalWalletsApiAxiosParamCreator = function (configuration?: Con
             assertParamExistsAndNotEmpty('removeAssetFromExternalWallet', 'walletId', walletId)
             assertParamExistsAndNotEmpty('removeAssetFromExternalWallet', 'assetId', assetId)
             const localVarPath = `/external_wallets/{walletId}/{assetId}`
-                .replace(`{${"walletId"}}`, encodeURIComponent(String(walletId)))
-                .replace(`{${"assetId"}}`, encodeURIComponent(String(assetId)));
+                .replace('{walletId}', encodeURIComponent(String(walletId)))
+                .replace('{assetId}', encodeURIComponent(String(assetId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -315,8 +310,8 @@ export const ExternalWalletsApiAxiosParamCreator = function (configuration?: Con
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -339,7 +334,7 @@ export const ExternalWalletsApiAxiosParamCreator = function (configuration?: Con
             assertParamExists('setExternalWalletCustomerRefId', 'setCustomerRefIdRequest', setCustomerRefIdRequest)
             assertParamExistsAndNotEmpty('setExternalWalletCustomerRefId', 'walletId', walletId)
             const localVarPath = `/external_wallets/{walletId}/set_customer_ref_id`
-                .replace(`{${"walletId"}}`, encodeURIComponent(String(walletId)));
+                .replace('{walletId}', encodeURIComponent(String(walletId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -355,14 +350,12 @@ export const ExternalWalletsApiAxiosParamCreator = function (configuration?: Con
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -378,7 +371,6 @@ export const ExternalWalletsApiAxiosParamCreator = function (configuration?: Con
 
 /**
  * ExternalWalletsApi - functional programming interface
- * @export
  */
 export const ExternalWalletsApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = ExternalWalletsApiAxiosParamCreator(configuration)
@@ -499,7 +491,6 @@ export const ExternalWalletsApiFp = function(configuration?: Configuration) {
 
 /**
  * ExternalWalletsApi - factory interface
- * @export
  */
 export const ExternalWalletsApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = ExternalWalletsApiFp(configuration)
@@ -588,163 +579,107 @@ export const ExternalWalletsApiFactory = function (configuration?: Configuration
 
 /**
  * Request parameters for addAssetToExternalWallet operation in ExternalWalletsApi.
- * @export
- * @interface ExternalWalletsApiAddAssetToExternalWalletRequest
  */
 export interface ExternalWalletsApiAddAssetToExternalWalletRequest {
     /**
      * The ID of the wallet
-     * @type {string}
-     * @memberof ExternalWalletsApiAddAssetToExternalWallet
      */
     readonly walletId: string
 
     /**
      * The ID of the asset to add
-     * @type {string}
-     * @memberof ExternalWalletsApiAddAssetToExternalWallet
      */
     readonly assetId: string
 
-    /**
-     * 
-     * @type {AddAssetToExternalWalletRequest}
-     * @memberof ExternalWalletsApiAddAssetToExternalWallet
-     */
     readonly addAssetToExternalWalletRequest?: AddAssetToExternalWalletRequest
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof ExternalWalletsApiAddAssetToExternalWallet
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for createExternalWallet operation in ExternalWalletsApi.
- * @export
- * @interface ExternalWalletsApiCreateExternalWalletRequest
  */
 export interface ExternalWalletsApiCreateExternalWalletRequest {
-    /**
-     * 
-     * @type {CreateWalletRequest}
-     * @memberof ExternalWalletsApiCreateExternalWallet
-     */
     readonly createWalletRequest?: CreateWalletRequest
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof ExternalWalletsApiCreateExternalWallet
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for deleteExternalWallet operation in ExternalWalletsApi.
- * @export
- * @interface ExternalWalletsApiDeleteExternalWalletRequest
  */
 export interface ExternalWalletsApiDeleteExternalWalletRequest {
     /**
      * The ID of the wallet to delete
-     * @type {string}
-     * @memberof ExternalWalletsApiDeleteExternalWallet
      */
     readonly walletId: string
 }
 
 /**
  * Request parameters for getExternalWallet operation in ExternalWalletsApi.
- * @export
- * @interface ExternalWalletsApiGetExternalWalletRequest
  */
 export interface ExternalWalletsApiGetExternalWalletRequest {
     /**
      * The ID of the wallet to return
-     * @type {string}
-     * @memberof ExternalWalletsApiGetExternalWallet
      */
     readonly walletId: string
 }
 
 /**
  * Request parameters for getExternalWalletAsset operation in ExternalWalletsApi.
- * @export
- * @interface ExternalWalletsApiGetExternalWalletAssetRequest
  */
 export interface ExternalWalletsApiGetExternalWalletAssetRequest {
     /**
      * The ID of the wallet
-     * @type {string}
-     * @memberof ExternalWalletsApiGetExternalWalletAsset
      */
     readonly walletId: string
 
     /**
      * The ID of the asset to return
-     * @type {string}
-     * @memberof ExternalWalletsApiGetExternalWalletAsset
      */
     readonly assetId: string
 }
 
 /**
  * Request parameters for removeAssetFromExternalWallet operation in ExternalWalletsApi.
- * @export
- * @interface ExternalWalletsApiRemoveAssetFromExternalWalletRequest
  */
 export interface ExternalWalletsApiRemoveAssetFromExternalWalletRequest {
     /**
      * The ID of the wallet
-     * @type {string}
-     * @memberof ExternalWalletsApiRemoveAssetFromExternalWallet
      */
     readonly walletId: string
 
     /**
      * The ID of the asset to delete
-     * @type {string}
-     * @memberof ExternalWalletsApiRemoveAssetFromExternalWallet
      */
     readonly assetId: string
 }
 
 /**
  * Request parameters for setExternalWalletCustomerRefId operation in ExternalWalletsApi.
- * @export
- * @interface ExternalWalletsApiSetExternalWalletCustomerRefIdRequest
  */
 export interface ExternalWalletsApiSetExternalWalletCustomerRefIdRequest {
-    /**
-     * 
-     * @type {SetCustomerRefIdRequest}
-     * @memberof ExternalWalletsApiSetExternalWalletCustomerRefId
-     */
     readonly setCustomerRefIdRequest: SetCustomerRefIdRequest
 
     /**
      * The wallet ID
-     * @type {string}
-     * @memberof ExternalWalletsApiSetExternalWalletCustomerRefId
      */
     readonly walletId: string
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof ExternalWalletsApiSetExternalWalletCustomerRefId
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * ExternalWalletsApi - object-oriented interface
- * @export
- * @class ExternalWalletsApi
- * @extends {BaseAPI}
  */
 export class ExternalWalletsApi extends BaseAPI {
     /**
@@ -753,7 +688,6 @@ export class ExternalWalletsApi extends BaseAPI {
      * @param {ExternalWalletsApiAddAssetToExternalWalletRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof ExternalWalletsApi
      */
     public addAssetToExternalWallet(requestParameters: ExternalWalletsApiAddAssetToExternalWalletRequest) {
         return ExternalWalletsApiFp(this.configuration).addAssetToExternalWallet(requestParameters.walletId, requestParameters.assetId, requestParameters.addAssetToExternalWalletRequest, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -765,7 +699,6 @@ export class ExternalWalletsApi extends BaseAPI {
      * @param {ExternalWalletsApiCreateExternalWalletRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof ExternalWalletsApi
      */
     public createExternalWallet(requestParameters: ExternalWalletsApiCreateExternalWalletRequest = {}) {
         return ExternalWalletsApiFp(this.configuration).createExternalWallet(requestParameters.createWalletRequest, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -777,7 +710,6 @@ export class ExternalWalletsApi extends BaseAPI {
      * @param {ExternalWalletsApiDeleteExternalWalletRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof ExternalWalletsApi
      */
     public deleteExternalWallet(requestParameters: ExternalWalletsApiDeleteExternalWalletRequest) {
         return ExternalWalletsApiFp(this.configuration).deleteExternalWallet(requestParameters.walletId).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -789,7 +721,6 @@ export class ExternalWalletsApi extends BaseAPI {
      * @param {ExternalWalletsApiGetExternalWalletRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof ExternalWalletsApi
      */
     public getExternalWallet(requestParameters: ExternalWalletsApiGetExternalWalletRequest) {
         return ExternalWalletsApiFp(this.configuration).getExternalWallet(requestParameters.walletId).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -801,7 +732,6 @@ export class ExternalWalletsApi extends BaseAPI {
      * @param {ExternalWalletsApiGetExternalWalletAssetRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof ExternalWalletsApi
      */
     public getExternalWalletAsset(requestParameters: ExternalWalletsApiGetExternalWalletAssetRequest) {
         return ExternalWalletsApiFp(this.configuration).getExternalWalletAsset(requestParameters.walletId, requestParameters.assetId).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -812,7 +742,6 @@ export class ExternalWalletsApi extends BaseAPI {
      * @summary List external wallets
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof ExternalWalletsApi
      */
     public getExternalWallets() {
         return ExternalWalletsApiFp(this.configuration).getExternalWallets().then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -824,7 +753,6 @@ export class ExternalWalletsApi extends BaseAPI {
      * @param {ExternalWalletsApiRemoveAssetFromExternalWalletRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof ExternalWalletsApi
      */
     public removeAssetFromExternalWallet(requestParameters: ExternalWalletsApiRemoveAssetFromExternalWalletRequest) {
         return ExternalWalletsApiFp(this.configuration).removeAssetFromExternalWallet(requestParameters.walletId, requestParameters.assetId).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -836,7 +764,6 @@ export class ExternalWalletsApi extends BaseAPI {
      * @param {ExternalWalletsApiSetExternalWalletCustomerRefIdRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof ExternalWalletsApi
      */
     public setExternalWalletCustomerRefId(requestParameters: ExternalWalletsApiSetExternalWalletCustomerRefIdRequest) {
         return ExternalWalletsApiFp(this.configuration).setExternalWalletCustomerRefId(requestParameters.setCustomerRefIdRequest, requestParameters.walletId, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);

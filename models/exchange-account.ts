@@ -15,72 +15,34 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { ExchangeAsset } from './exchange-asset';
+import type { ExchangeAsset } from './exchange-asset';
 // May contain unused imports in some cases
 // @ts-ignore
-import { ExchangeTradingAccount } from './exchange-trading-account';
+import type { ExchangeTradingAccount } from './exchange-trading-account';
 // May contain unused imports in some cases
 // @ts-ignore
-import { ExchangeType } from './exchange-type';
+import type { ExchangeType } from './exchange-type';
 
-/**
- * 
- * @export
- * @interface ExchangeAccount
- */
 export interface ExchangeAccount {
-    /**
-     * 
-     * @type {string}
-     * @memberof ExchangeAccount
-     */
     'id'?: string;
-    /**
-     * 
-     * @type {ExchangeType}
-     * @memberof ExchangeAccount
-     */
     'type'?: ExchangeType;
     /**
      * Display name of the exchange account
-     * @type {string}
-     * @memberof ExchangeAccount
      */
     'name'?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof ExchangeAccount
-     */
     'status'?: string;
-    /**
-     * 
-     * @type {Array<ExchangeAsset>}
-     * @memberof ExchangeAccount
-     */
     'assets'?: Array<ExchangeAsset>;
     /**
      * Did succeed in retrieve balance data
-     * @type {boolean}
-     * @memberof ExchangeAccount
      */
     'success'?: boolean;
-    /**
-     * 
-     * @type {Array<ExchangeTradingAccount>}
-     * @memberof ExchangeAccount
-     */
     'tradingAccounts'?: Array<ExchangeTradingAccount>;
     /**
      * True if the account is a subaccount in an exchange
-     * @type {boolean}
-     * @memberof ExchangeAccount
      */
     'isSubaccount'?: boolean;
     /**
      * if the account is a sub-account, the ID of the main account
-     * @type {string}
-     * @memberof ExchangeAccount
      */
     'mainAccountId'?: string;
 }

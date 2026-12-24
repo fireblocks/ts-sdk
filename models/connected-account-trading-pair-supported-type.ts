@@ -14,16 +14,11 @@
 
 
 
-/**
- * 
- * @export
- * @enum {string}
- */
 
 export const ConnectedAccountTradingPairSupportedType = {
     Quote: 'QUOTE',
     Market: 'MARKET',
-    Limit: 'LIMIT'
+    Limit: 'LIMIT',
 } as const;
 
 export type ConnectedAccountTradingPairSupportedType = typeof ConnectedAccountTradingPairSupportedType[keyof typeof ConnectedAccountTradingPairSupportedType];

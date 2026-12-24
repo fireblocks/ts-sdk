@@ -15,96 +15,63 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { TxLog } from './tx-log';
+import type { TxLog } from './tx-log';
 
-/**
- * 
- * @export
- * @interface TransactionReceiptResponse
- */
 export interface TransactionReceiptResponse {
     /**
      * The block hash
-     * @type {string}
-     * @memberof TransactionReceiptResponse
      */
     'blockHash': string;
     /**
      * The block number
-     * @type {number}
-     * @memberof TransactionReceiptResponse
      */
     'blockNumber': number;
     /**
      * The cumulative gas used in the transaction
-     * @type {number}
-     * @memberof TransactionReceiptResponse
      */
     'cumulativeGasUsed': number;
     /**
      * The effective gas price
-     * @type {number}
-     * @memberof TransactionReceiptResponse
      */
     'effectiveGasPrice': number;
     /**
      * Sender address
-     * @type {string}
-     * @memberof TransactionReceiptResponse
      */
     'from': string;
     /**
      * Gas used by the transaction
-     * @type {number}
-     * @memberof TransactionReceiptResponse
      */
     'gasUsed': number;
     /**
      * Array of transaction logs
-     * @type {Array<TxLog>}
-     * @memberof TransactionReceiptResponse
      */
     'logs': Array<TxLog>;
     /**
      * Logs bloom filter
-     * @type {string}
-     * @memberof TransactionReceiptResponse
      */
     'logsBloom': string;
     /**
      * Transaction status (1 for success, 0 for failure)
-     * @type {number}
-     * @memberof TransactionReceiptResponse
      */
     'status': number;
     /**
      * The transaction hash
-     * @type {string}
-     * @memberof TransactionReceiptResponse
      */
     'transactionHash': string;
     /**
      * Transaction index in the block
-     * @type {number}
-     * @memberof TransactionReceiptResponse
      */
     'transactionIndex': number;
     /**
      * Type of transaction
-     * @type {string}
-     * @memberof TransactionReceiptResponse
      */
     'type': string;
     /**
      * The address of deployed contract
-     * @type {string}
-     * @memberof TransactionReceiptResponse
      */
     'contractAddress'?: string | null;
     /**
      * Recipient address
-     * @type {string}
-     * @memberof TransactionReceiptResponse
      */
     'to'?: string | null;
 }

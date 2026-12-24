@@ -14,15 +14,10 @@
 
 
 
-/**
- * 
- * @export
- * @enum {string}
- */
 
 export const TRLinkPreScreeningAction2 = {
     Screen: 'SCREEN',
-    Pass: 'PASS'
+    Pass: 'PASS',
 } as const;
 
 export type TRLinkPreScreeningAction2 = typeof TRLinkPreScreeningAction2[keyof typeof TRLinkPreScreeningAction2];

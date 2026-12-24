@@ -15,28 +15,13 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { AssetWallet } from './asset-wallet';
+import type { AssetWallet } from './asset-wallet';
 // May contain unused imports in some cases
 // @ts-ignore
-import { PaginatedAssetWalletResponsePaging } from './paginated-asset-wallet-response-paging';
+import type { PaginatedAssetWalletResponsePaging } from './paginated-asset-wallet-response-paging';
 
-/**
- * 
- * @export
- * @interface PaginatedAssetWalletResponse
- */
 export interface PaginatedAssetWalletResponse {
-    /**
-     * 
-     * @type {Array<AssetWallet>}
-     * @memberof PaginatedAssetWalletResponse
-     */
     'assetWallets'?: Array<AssetWallet>;
-    /**
-     * 
-     * @type {PaginatedAssetWalletResponsePaging}
-     * @memberof PaginatedAssetWalletResponse
-     */
     'paging'?: PaginatedAssetWalletResponsePaging;
 }
 

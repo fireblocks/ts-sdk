@@ -16,8 +16,6 @@
 
 /**
  * Policy verdict action
- * @export
- * @enum {string}
  */
 
 export const PolicyVerdictActionEnum2 = {
@@ -29,7 +27,7 @@ export const PolicyVerdictActionEnum2 = {
     Alert: 'ALERT',
     Wait: 'WAIT',
     Freeze: 'FREEZE',
-    Cancel: 'CANCEL'
+    Cancel: 'CANCEL',
 } as const;
 
 export type PolicyVerdictActionEnum2 = typeof PolicyVerdictActionEnum2[keyof typeof PolicyVerdictActionEnum2];

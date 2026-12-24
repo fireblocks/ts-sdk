@@ -14,16 +14,11 @@
 
 
 
-/**
- * 
- * @export
- * @enum {string}
- */
 
 export const PlatformPeerType = {
     VaultAccount: 'VAULT_ACCOUNT',
     ConnectedAccount: 'CONNECTED_ACCOUNT',
-    FiatAccount: 'FIAT_ACCOUNT'
+    FiatAccount: 'FIAT_ACCOUNT',
 } as const;
 
 export type PlatformPeerType = typeof PlatformPeerType[keyof typeof PlatformPeerType];

@@ -14,23 +14,8 @@
 
 
 
-/**
- * 
- * @export
- * @interface OneTimeAddress
- */
 export interface OneTimeAddress {
-    /**
-     * 
-     * @type {string}
-     * @memberof OneTimeAddress
-     */
     'address': string;
-    /**
-     * 
-     * @type {string}
-     * @memberof OneTimeAddress
-     */
     'tag'?: string;
 }
 

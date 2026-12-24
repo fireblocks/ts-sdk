@@ -15,62 +15,44 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { SorobanCallData } from './soroban-call-data';
+import type { SorobanCallData } from './soroban-call-data';
 
 /**
  * Additional protocol / operation specific key-value parameters:  For UTXO-based blockchain input selection, add the key `inputsSelection` with the value set to the [input selection structure.](https://developers.fireblocks.com/reference/transaction-objects#inputsselection) The inputs can be retrieved from the [Retrieve Unspent Inputs endpoint.](https://developers.fireblocks.com/reference/getunspentinputs)  For `RAW` operations, add the key `rawMessageData` with the value set to the [raw message data structure.](https://developers.fireblocks.com/reference/raw-signing-objects#rawmessagedata)  For `SOROBAN_CALL` operations, add the key `sorobanCallData` with the value set to an object containing `envelopeXdr` - a base64 encoded, unsigned Stellar `TransactionEnvelope` holding the contract invocation.  For `CONTRACT_CALL` operations, add the key `contractCallData` with the value set to the Ethereum smart contract Application Binary Interface (ABI) payload. The Fireblocks [development libraries](https://developers.fireblocks.com/docs/ethereum-development#convenience-libraries) are recommended for building contract call transactions. For **exchange compliance (e.g., Binance) and Travel Rule purposes**, include the key `piiData` containing a **custom JSON structure** with Personally Identifiable Information (PII) relevant to the transaction. This data must be fully **encrypted by the sender** before being submitted to the Fireblocks API. The recommended encryption method is **hybrid encryption** using AES-256-GCM for the payload and RSA-OAEP for key exchange, with the recipient exchange\'s public key. [development libraries](https://developers.fireblocks.com/docs/a-developers-guide-to-constructing-encrypted-pii-messages-for-binance-via-fireblocks)  **Note:** `rawMessageData`, `contractCallData`, `sorobanCallData`, and `inputsSelection` cannot be used together in the same call. 
- * @export
- * @interface ExtraParameters
  */
 export interface ExtraParameters {
     [key: string]: any;
 
     /**
-     * 
-     * @type {{ [key: string]: any; }}
-     * @memberof ExtraParameters
+     * Configure special node requirements. For routing transactions to a custom node: Set `type` to `NODE_ROUTER` and `tag` to the pre-configured tag value. **For MEV protection:** Set only the `type` property to `MEV` (tag is not required at this stage). **Note:** This is a premium feature that should be enabled in your workspace. Please contact your Customer Success Manager/Fireblocks Support for more info.
      */
     'nodeControls'?: { [key: string]: any; } | null;
     /**
-     * 
-     * @type {{ [key: string]: any; }}
-     * @memberof ExtraParameters
+     * Object containing messages for raw signing and the algorithm to be used. The value should be set to the [raw message data structure.](https://developers.fireblocks.com/reference/raw-signing-objects#rawmessagedata) A single `RAW` transaction may contain at most **250** messages in `messages` by default. Requests exceeding the limit are rejected with HTTP 400 (error code `1409`). The limit may differ per workspace; contact Fireblocks Support if you need a different limit.
      */
     'rawMessageData'?: { [key: string]: any; } | null;
     /**
-     * 
-     * @type {string}
-     * @memberof ExtraParameters
+     * Hex encoded contract call data as a string. For `CONTRACT_CALL` operations, the value should be set to the Ethereum smart contract Application Binary Interface (ABI) payload. The Fireblocks [development libraries](https://developers.fireblocks.com/docs/ethereum-development#convenience-libraries) are recommended for building contract call transactions.
      */
     'contractCallData'?: string | null;
     /**
-     * 
-     * @type {string}
-     * @memberof ExtraParameters
+     * BASE64 encoded Solana unsigned serialized transaction object.
      */
     'programCallData'?: string | null;
     /**
-     * 
-     * @type {SorobanCallData}
-     * @memberof ExtraParameters
+     * For `SOROBAN_CALL` operations, the Soroban contract invocation to execute. Contains a base64 encoded, unsigned Stellar `TransactionEnvelope` in `envelopeXdr`.
      */
     'sorobanCallData'?: SorobanCallData | null;
     /**
-     * 
-     * @type {{ [key: string]: any; }}
-     * @memberof ExtraParameters
+     * For UTXO based blockchains, selections of inputs for the transaction. The value should be set to the [input selection structure.](https://developers.fireblocks.com/reference/transaction-objects#inputsselection) The inputs can be retrieved from the [Retrieve Unspent Inputs endpoint.](https://developers.fireblocks.com/reference/get_vault-accounts-vaultaccountid-assetid-unspent-inputs)
      */
     'inputsSelection'?: { [key: string]: any; } | null;
     /**
-     * 
-     * @type {boolean}
-     * @memberof ExtraParameters
+     * Transfers to unmanaged wallets only. When true, if the destination doesn\'t have a whitelisted address for the requested asset, we\'ll use the destination\'s whitelisted address of the base asset (e.g., use the ETH address for an ERC-20). If the requested asset\'s whitelisted address exists, it is used. **Note:** This is a premium feature that should be enabled in your workspace. Please contact your Customer Success Manager or Fireblocks Support for more information.
      */
     'allowBaseAssetAddress'?: boolean | null;
     /**
-     * 
-     * @type {{ [key: string]: any; }}
-     * @memberof ExtraParameters
+     * For exchange compliance (e.g., Binance) and Travel Rule purposes, contains a custom JSON structure with Personally Identifiable Information (PII) relevant to the transaction. This data must be fully encrypted by the sender before being submitted to the Fireblocks API. The recommended encryption method is hybrid encryption using AES-256-GCM for the payload and RSA-OAEP for key exchange, with the recipient exchange\'s public key. [Learn more](https://developers.fireblocks.com/docs/a-developers-guide-to-constructing-encrypted-pii-messages-for-binance-via-fireblocks)
      */
     'piiData'?: { [key: string]: any; } | null;
 }

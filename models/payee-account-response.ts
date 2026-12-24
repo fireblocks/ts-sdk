@@ -15,25 +15,10 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { PayeeAccountType } from './payee-account-type';
+import type { PayeeAccountType } from './payee-account-type';
 
-/**
- * 
- * @export
- * @interface PayeeAccountResponse
- */
 export interface PayeeAccountResponse {
-    /**
-     * 
-     * @type {string}
-     * @memberof PayeeAccountResponse
-     */
     'id'?: string;
-    /**
-     * 
-     * @type {PayeeAccountType}
-     * @memberof PayeeAccountResponse
-     */
     'type'?: PayeeAccountType;
 }
 

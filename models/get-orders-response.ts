@@ -15,30 +15,16 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { OrderSummary } from './order-summary';
+import type { OrderSummary } from './order-summary';
 
-/**
- * 
- * @export
- * @interface GetOrdersResponse
- */
 export interface GetOrdersResponse {
-    /**
-     * 
-     * @type {Array<OrderSummary>}
-     * @memberof GetOrdersResponse
-     */
     'data': Array<OrderSummary>;
     /**
      * Total number of orders matching the query.
-     * @type {number}
-     * @memberof GetOrdersResponse
      */
     'total': number;
     /**
      * A cursor for the next page of results, if available.
-     * @type {string}
-     * @memberof GetOrdersResponse
      */
     'next'?: string;
 }

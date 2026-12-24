@@ -15,73 +15,47 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { GleifData } from './gleif-data';
+import type { GleifData } from './gleif-data';
 // May contain unused imports in some cases
 // @ts-ignore
-import { LeiStatus } from './lei-status';
+import type { LeiStatus } from './lei-status';
 // May contain unused imports in some cases
 // @ts-ignore
-import { TravelRuleProvider } from './travel-rule-provider';
+import type { TravelRuleProvider } from './travel-rule-provider';
 
 /**
  * Legal entity registration record
- * @export
- * @interface LegalEntityRegistration
  */
 export interface LegalEntityRegistration {
     /**
      * Unique registration identifier
-     * @type {string}
-     * @memberof LegalEntityRegistration
      */
     'id': string;
     /**
      * Legal Entity Identifier (LEI) code
-     * @type {string}
-     * @memberof LegalEntityRegistration
      */
     'lei': string;
-    /**
-     * 
-     * @type {LeiStatus}
-     * @memberof LegalEntityRegistration
-     */
     'status': LeiStatus;
     /**
      * Whether this is the default legal entity for the workspace
-     * @type {boolean}
-     * @memberof LegalEntityRegistration
      */
     'isDefault': boolean;
     /**
      * Travel rule providers configured for this registration
-     * @type {Array<TravelRuleProvider>}
-     * @memberof LegalEntityRegistration
      */
     'travelRuleProviders': Array<TravelRuleProvider>;
     /**
      * Creation timestamp in milliseconds since epoch
-     * @type {string}
-     * @memberof LegalEntityRegistration
      */
     'createdAt': string;
     /**
      * Last update timestamp in milliseconds since epoch
-     * @type {string}
-     * @memberof LegalEntityRegistration
      */
     'updatedAt': string;
     /**
      * Contact email for travel rule communications
-     * @type {string}
-     * @memberof LegalEntityRegistration
      */
     'travelRuleContactEmail'?: string;
-    /**
-     * 
-     * @type {GleifData}
-     * @memberof LegalEntityRegistration
-     */
     'gleifData'?: GleifData;
 }
 

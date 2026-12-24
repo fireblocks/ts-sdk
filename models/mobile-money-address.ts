@@ -15,58 +15,33 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { AccountHolderDetails } from './account-holder-details';
+import type { AccountHolderDetails } from './account-holder-details';
 // May contain unused imports in some cases
 // @ts-ignore
-import { PaymentRedirect } from './payment-redirect';
+import type { PaymentRedirect } from './payment-redirect';
 
-/**
- * 
- * @export
- * @interface MobileMoneyAddress
- */
 export interface MobileMoneyAddress {
-    /**
-     * 
-     * @type {AccountHolderDetails}
-     * @memberof MobileMoneyAddress
-     */
     'accountHolder': AccountHolderDetails;
     /**
      * Mobile phone number in E.164 format
-     * @type {string}
-     * @memberof MobileMoneyAddress
      */
     'mobilePhoneNumber': string;
     /**
      * Mobile money provider
-     * @type {string}
-     * @memberof MobileMoneyAddress
      */
     'provider': MobileMoneyAddressProviderEnum;
     /**
      * Beneficiary document identification (may be required)
-     * @type {string}
-     * @memberof MobileMoneyAddress
      */
     'beneficiaryDocumentId'?: string;
     /**
      * Relationship to beneficiary for AML purposes
-     * @type {string}
-     * @memberof MobileMoneyAddress
      */
     'beneficiaryRelationship'?: string;
     /**
      * The URL to redirect to after the payment instruction is successful
-     * @type {string}
-     * @memberof MobileMoneyAddress
      */
     'successPaymentInstructionRedirectUrl'?: string;
-    /**
-     * 
-     * @type {PaymentRedirect}
-     * @memberof MobileMoneyAddress
-     */
     'paymentRedirect'?: PaymentRedirect;
 }
 
@@ -75,7 +50,7 @@ export const MobileMoneyAddressProviderEnum = {
     Airtel: 'airtel',
     Mtn: 'mtn',
     Tigo: 'tigo',
-    Orange: 'orange'
+    Orange: 'orange',
 } as const;
 
 export type MobileMoneyAddressProviderEnum = typeof MobileMoneyAddressProviderEnum[keyof typeof MobileMoneyAddressProviderEnum];

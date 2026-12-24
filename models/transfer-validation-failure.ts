@@ -14,23 +14,8 @@
 
 
 
-/**
- * 
- * @export
- * @interface TransferValidationFailure
- */
 export interface TransferValidationFailure {
-    /**
-     * 
-     * @type {string}
-     * @memberof TransferValidationFailure
-     */
     'reason': TransferValidationFailureReasonEnum;
-    /**
-     * 
-     * @type {{ [key: string]: any; }}
-     * @memberof TransferValidationFailure
-     */
     'data'?: { [key: string]: any; };
 }
 
@@ -47,7 +32,7 @@ export const TransferValidationFailureReasonEnum = {
     EqualAssetsNotAllowed: 'EQUAL_ASSETS_NOT_ALLOWED',
     InvalidAmount: 'INVALID_AMOUNT',
     UnmanagedWalletAsSourceNotAllowed: 'UNMANAGED_WALLET_AS_SOURCE_NOT_ALLOWED',
-    ManagedOperationParamsInvalidSchema: 'MANAGED_OPERATION_PARAMS_INVALID_SCHEMA'
+    ManagedOperationParamsInvalidSchema: 'MANAGED_OPERATION_PARAMS_INVALID_SCHEMA',
 } as const;
 
 export type TransferValidationFailureReasonEnum = typeof TransferValidationFailureReasonEnum[keyof typeof TransferValidationFailureReasonEnum];

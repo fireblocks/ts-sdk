@@ -15,30 +15,19 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { Contact } from './contact';
+import type { Contact } from './contact';
 
-/**
- * 
- * @export
- * @interface ContactsPagedResponse
- */
 export interface ContactsPagedResponse {
     /**
      * The page of contacts
-     * @type {Array<Contact>}
-     * @memberof ContactsPagedResponse
      */
     'data': Array<Contact>;
     /**
      * Cursor to the next page; absent when the current page is the last. Opaque, and bound to the sort that minted it — replay it unchanged and keep sortBy/order steady across pages.
-     * @type {string}
-     * @memberof ContactsPagedResponse
      */
     'next'?: string;
     /**
      * The number of contacts matching the filters, ignoring pagination. Present only when the request passed `includeTotal=true`; the key is absent otherwise.
-     * @type {number}
-     * @memberof ContactsPagedResponse
      */
     'total'?: number;
 }

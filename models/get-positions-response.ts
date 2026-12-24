@@ -15,36 +15,23 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { Position2 } from './position2';
+import type { Position2 } from './position2';
 
-/**
- * 
- * @export
- * @interface GetPositionsResponse
- */
 export interface GetPositionsResponse {
     /**
      * Page of user lending positions for this query.
-     * @type {Array<Position2>}
-     * @memberof GetPositionsResponse
      */
     'data': Array<Position2>;
     /**
      * Total number of items matching the query.
-     * @type {number}
-     * @memberof GetPositionsResponse
      */
     'total': number;
     /**
      * Opaque cursor for the next page; empty when there is no next page.
-     * @type {string}
-     * @memberof GetPositionsResponse
      */
     'next'?: string;
     /**
      * Opaque cursor for the previous page; empty when there is no previous page.
-     * @type {string}
-     * @memberof GetPositionsResponse
      */
     'prev'?: string;
 }

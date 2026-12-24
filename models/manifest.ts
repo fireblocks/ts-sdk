@@ -15,37 +15,20 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { ManifestBase } from './manifest-base';
+import type { ManifestBase } from './manifest-base';
 // May contain unused imports in some cases
 // @ts-ignore
-import { ManifestOrder } from './manifest-order';
+import type { ManifestOrder } from './manifest-order';
 // May contain unused imports in some cases
 // @ts-ignore
-import { ManifestQuote } from './manifest-quote';
+import type { ManifestQuote } from './manifest-quote';
 
 /**
  * The manifest of the provider, describing its supported order, quote, and rate requirements.
- * @export
- * @interface Manifest
  */
 export interface Manifest {
-    /**
-     * 
-     * @type {ManifestOrder}
-     * @memberof Manifest
-     */
     'order': ManifestOrder;
-    /**
-     * 
-     * @type {ManifestQuote}
-     * @memberof Manifest
-     */
     'quote': ManifestQuote;
-    /**
-     * 
-     * @type {ManifestBase}
-     * @memberof Manifest
-     */
     'rate': ManifestBase;
 }
 

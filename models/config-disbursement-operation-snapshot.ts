@@ -15,34 +15,14 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { DisbursementOperationConfigParams } from './disbursement-operation-config-params';
+import type { DisbursementOperationConfigParams } from './disbursement-operation-config-params';
 // May contain unused imports in some cases
 // @ts-ignore
-import { DisbursementOperationType } from './disbursement-operation-type';
+import type { DisbursementOperationType } from './disbursement-operation-type';
 
-/**
- * 
- * @export
- * @interface ConfigDisbursementOperationSnapshot
- */
 export interface ConfigDisbursementOperationSnapshot {
-    /**
-     * 
-     * @type {string}
-     * @memberof ConfigDisbursementOperationSnapshot
-     */
     'operationId': string;
-    /**
-     * 
-     * @type {DisbursementOperationType}
-     * @memberof ConfigDisbursementOperationSnapshot
-     */
     'type': DisbursementOperationType;
-    /**
-     * 
-     * @type {DisbursementOperationConfigParams}
-     * @memberof ConfigDisbursementOperationSnapshot
-     */
     'params': DisbursementOperationConfigParams;
 }
 

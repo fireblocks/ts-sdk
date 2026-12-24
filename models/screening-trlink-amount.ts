@@ -15,31 +15,22 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { AmountRangeMinMax } from './amount-range-min-max';
+import type { AmountRangeMinMax } from './amount-range-min-max';
 
 /**
  * TRLink amount definition with range and currency, compatible with TAP format from Policy Engine V2
- * @export
- * @interface ScreeningTRLinkAmount
  */
 export interface ScreeningTRLinkAmount {
-    /**
-     * 
-     * @type {AmountRangeMinMax}
-     * @memberof ScreeningTRLinkAmount
-     */
     'range'?: AmountRangeMinMax;
     /**
      * Currency type
-     * @type {string}
-     * @memberof ScreeningTRLinkAmount
      */
     'currency'?: ScreeningTRLinkAmountCurrencyEnum;
 }
 
 export const ScreeningTRLinkAmountCurrencyEnum = {
     Usd: 'USD',
-    Native: 'NATIVE'
+    Native: 'NATIVE',
 } as const;
 
 export type ScreeningTRLinkAmountCurrencyEnum = typeof ScreeningTRLinkAmountCurrencyEnum[keyof typeof ScreeningTRLinkAmountCurrencyEnum];

@@ -14,28 +14,13 @@
 
 
 
-/**
- * 
- * @export
- * @interface ScreeningValidationFailure
- */
 export interface ScreeningValidationFailure {
-    /**
-     * 
-     * @type {string}
-     * @memberof ScreeningValidationFailure
-     */
     'reason': ScreeningValidationFailureReasonEnum;
-    /**
-     * 
-     * @type {{ [key: string]: any; }}
-     * @memberof ScreeningValidationFailure
-     */
     'data'?: { [key: string]: any; };
 }
 
 export const ScreeningValidationFailureReasonEnum = {
-    ScreeningDisabledInTenant: 'SCREENING_DISABLED_IN_TENANT'
+    ScreeningDisabledInTenant: 'SCREENING_DISABLED_IN_TENANT',
 } as const;
 
 export type ScreeningValidationFailureReasonEnum = typeof ScreeningValidationFailureReasonEnum[keyof typeof ScreeningValidationFailureReasonEnum];

@@ -15,30 +15,19 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { EmbeddedWalletLatestBackupKey } from './embedded-wallet-latest-backup-key';
+import type { EmbeddedWalletLatestBackupKey } from './embedded-wallet-latest-backup-key';
 
-/**
- * 
- * @export
- * @interface EmbeddedWalletLatestBackupResponse
- */
 export interface EmbeddedWalletLatestBackupResponse {
     /**
      * passphraseId
-     * @type {string}
-     * @memberof EmbeddedWalletLatestBackupResponse
      */
     'passphraseId': string;
     /**
      * createdAt
-     * @type {number}
-     * @memberof EmbeddedWalletLatestBackupResponse
      */
     'createdAt': number;
     /**
      * keys
-     * @type {Array<EmbeddedWalletLatestBackupKey>}
-     * @memberof EmbeddedWalletLatestBackupResponse
      */
     'keys': Array<EmbeddedWalletLatestBackupKey>;
 }

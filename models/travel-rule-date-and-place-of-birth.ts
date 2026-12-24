@@ -16,20 +16,14 @@
 
 /**
  * Represents the date and place of birth for a natural person
- * @export
- * @interface TravelRuleDateAndPlaceOfBirth
  */
 export interface TravelRuleDateAndPlaceOfBirth {
     /**
      * Date of birth. The value must be encrypted.
-     * @type {string}
-     * @memberof TravelRuleDateAndPlaceOfBirth
      */
     'dateOfBirth'?: string;
     /**
      * Place of birth. The value must be encrypted.
-     * @type {string}
-     * @memberof TravelRuleDateAndPlaceOfBirth
      */
     'placeOfBirth'?: string;
 }

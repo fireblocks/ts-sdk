@@ -15,70 +15,41 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { ApprovalRequest } from './approval-request';
+import type { ApprovalRequest } from './approval-request';
 // May contain unused imports in some cases
 // @ts-ignore
-import { TagType } from './tag-type';
+import type { TagType } from './tag-type';
 
-/**
- * 
- * @export
- * @interface Tag
- */
 export interface Tag {
     /**
      * The unique identifier of the tag
-     * @type {string}
-     * @memberof Tag
      */
     'id': string;
     /**
      * The tag label
-     * @type {string}
-     * @memberof Tag
      */
     'label': string;
     /**
      * Indication if the tag is a protected tag
-     * @type {boolean}
-     * @memberof Tag
      */
     'isProtected': boolean;
     /**
      * The date and time the tag was last updated
-     * @type {number}
-     * @memberof Tag
      */
     'updatedAt': number;
     /**
      * Description for the tag
-     * @type {string}
-     * @memberof Tag
      */
     'description'?: string;
     /**
      * The tag color in hex format
-     * @type {string}
-     * @memberof Tag
      */
     'color'?: string;
-    /**
-     * 
-     * @type {TagType}
-     * @memberof Tag
-     */
     'type'?: TagType;
     /**
      * The entity types this tag may be attached to. Tags created before this field was introduced read back as [\'vault_account\']. Known values: vault_account (default), contact.
-     * @type {Array<string>}
-     * @memberof Tag
      */
     'allowedEntityTypes'?: Array<string>;
-    /**
-     * 
-     * @type {ApprovalRequest}
-     * @memberof Tag
-     */
     'pendingApprovalRequest'?: ApprovalRequest;
 }
 

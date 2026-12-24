@@ -16,44 +16,30 @@
 
 /**
  * Discriminated RPC auth payload. Sent on create/update so backend can distinguish \"no auth\" from \"field unchanged\" on PUT updates. Credential values are stored inside declaredProperties and fetched at activation time; they are deliberately not carried through workflow context.
- * @export
- * @interface BlockchainRpcAuth
  */
 export interface BlockchainRpcAuth {
     /**
      * Authentication scheme used when calling the RPC endpoint.
-     * @type {string}
-     * @memberof BlockchainRpcAuth
      */
     'type': BlockchainRpcAuthTypeEnum;
     /**
      * Username for RPC_AUTH_BASIC authentication.
-     * @type {string}
-     * @memberof BlockchainRpcAuth
      */
     'username'?: string;
     /**
      * Password for RPC_AUTH_BASIC authentication.
-     * @type {string}
-     * @memberof BlockchainRpcAuth
      */
     'password'?: string;
     /**
      * Bearer token for RPC_AUTH_BEARER authentication.
-     * @type {string}
-     * @memberof BlockchainRpcAuth
      */
     'token'?: string;
     /**
      * Header name for RPC_AUTH_CUSTOM_HEADER authentication.
-     * @type {string}
-     * @memberof BlockchainRpcAuth
      */
     'headerName'?: string;
     /**
      * Header value for RPC_AUTH_CUSTOM_HEADER authentication.
-     * @type {string}
-     * @memberof BlockchainRpcAuth
      */
     'headerValue'?: string;
 }
@@ -61,7 +47,7 @@ export interface BlockchainRpcAuth {
 export const BlockchainRpcAuthTypeEnum = {
     Basic: 'RPC_AUTH_BASIC',
     Bearer: 'RPC_AUTH_BEARER',
-    CustomHeader: 'RPC_AUTH_CUSTOM_HEADER'
+    CustomHeader: 'RPC_AUTH_CUSTOM_HEADER',
 } as const;
 
 export type BlockchainRpcAuthTypeEnum = typeof BlockchainRpcAuthTypeEnum[keyof typeof BlockchainRpcAuthTypeEnum];

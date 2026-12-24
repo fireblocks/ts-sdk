@@ -16,8 +16,6 @@
 
 /**
  * Travel rule status
- * @export
- * @enum {string}
  */
 
 export const TravelRuleStatusEnum = {
@@ -28,7 +26,7 @@ export const TravelRuleStatusEnum = {
     Frozen: 'FROZEN',
     Rejected: 'REJECTED',
     Canceled: 'CANCELED',
-    BlockingTimeExpired: 'BLOCKING_TIME_EXPIRED'
+    BlockingTimeExpired: 'BLOCKING_TIME_EXPIRED',
 } as const;
 
 export type TravelRuleStatusEnum = typeof TravelRuleStatusEnum[keyof typeof TravelRuleStatusEnum];

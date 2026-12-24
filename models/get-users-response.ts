@@ -15,13 +15,8 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { UserResponse } from './user-response';
+import type { UserResponse } from './user-response';
 
-/**
- * 
- * @export
- * @interface GetUsersResponse
- */
 export interface GetUsersResponse extends Array<UserResponse> {
 }
 

@@ -14,16 +14,9 @@
 
 
 
-/**
- * 
- * @export
- * @interface SpamTokenResponse
- */
 export interface SpamTokenResponse {
     /**
      * Token spam result
-     * @type {boolean}
-     * @memberof SpamTokenResponse
      */
     'result': boolean;
 }

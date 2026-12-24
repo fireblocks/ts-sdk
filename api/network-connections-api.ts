@@ -22,49 +22,48 @@ import { convertToFireblocksResponse } from "../response/fireblocksResponse";
 import { URL, URLSearchParams } from 'url';
 // Some imports not used depending on template conditions
 // @ts-ignore
-import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction } from '../common';
+import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction, replaceWithSerializableTypeIfNeeded } from '../common';
 import { assertParamExistsAndNotEmpty } from '../utils/validation_utils';
 // @ts-ignore
-import { BASE_PATH, COLLECTION_FORMATS, RequestArgs, BaseAPI, RequiredError, operationServerMap } from '../base';
+import { BASE_PATH, COLLECTION_FORMATS, type RequestArgs, BaseAPI, RequiredError, operationServerMap } from '../base';
 // @ts-ignore
-import { CreateNetworkIdRequest } from '../models';
+import type { CreateNetworkIdRequest } from '../models';
 // @ts-ignore
-import { DeleteNetworkConnectionResponse } from '../models';
+import type { DeleteNetworkConnectionResponse } from '../models';
 // @ts-ignore
-import { DeleteNetworkIdResponse } from '../models';
+import type { DeleteNetworkIdResponse } from '../models';
 // @ts-ignore
-import { ErrorSchema } from '../models';
+import type { ErrorSchema } from '../models';
 // @ts-ignore
-import { GetNetworkConnectionsResponse } from '../models';
+import type { GetNetworkConnectionsResponse } from '../models';
 // @ts-ignore
-import { GetNetworkIdsResponse } from '../models';
+import type { GetNetworkIdsResponse } from '../models';
 // @ts-ignore
-import { GetRoutingPolicyAssetGroupsResponse } from '../models';
+import type { GetRoutingPolicyAssetGroupsResponse } from '../models';
 // @ts-ignore
-import { NetworkConnection } from '../models';
+import type { NetworkConnection } from '../models';
 // @ts-ignore
-import { NetworkConnectionResponse } from '../models';
+import type { NetworkConnectionResponse } from '../models';
 // @ts-ignore
-import { NetworkIdResponse } from '../models';
+import type { NetworkIdResponse } from '../models';
 // @ts-ignore
-import { SearchNetworkIdsResponse } from '../models';
+import type { SearchNetworkIdsResponse } from '../models';
 // @ts-ignore
-import { SetNetworkIdDiscoverabilityRequest } from '../models';
+import type { SetNetworkIdDiscoverabilityRequest } from '../models';
 // @ts-ignore
-import { SetNetworkIdNameRequest } from '../models';
+import type { SetNetworkIdNameRequest } from '../models';
 // @ts-ignore
-import { SetNetworkIdResponse } from '../models';
+import type { SetNetworkIdResponse } from '../models';
 // @ts-ignore
-import { SetNetworkIdRoutingPolicyRequest } from '../models';
+import type { SetNetworkIdRoutingPolicyRequest } from '../models';
 // @ts-ignore
-import { SetRoutingPolicyRequest } from '../models';
+import type { SetRoutingPolicyRequest } from '../models';
 // @ts-ignore
-import { SetRoutingPolicyResponse } from '../models';
+import type { SetRoutingPolicyResponse } from '../models';
 // @ts-ignore
-import { ThirdPartyRouting } from '../models';
+import type { ThirdPartyRouting } from '../models';
 /**
  * NetworkConnectionsApi - axios parameter creator
- * @export
  */
 export const NetworkConnectionsApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
@@ -80,8 +79,8 @@ export const NetworkConnectionsApiAxiosParamCreator = function (configuration?: 
             assertParamExistsAndNotEmpty('checkThirdPartyRouting', 'connectionId', connectionId)
             assertParamExistsAndNotEmpty('checkThirdPartyRouting', 'assetType', assetType)
             const localVarPath = `/network_connections/{connectionId}/is_third_party_routing/{assetType}`
-                .replace(`{${"connectionId"}}`, encodeURIComponent(String(connectionId)))
-                .replace(`{${"assetType"}}`, encodeURIComponent(String(assetType)));
+                .replace('{connectionId}', encodeURIComponent(String(connectionId)))
+                .replace('{assetType}', encodeURIComponent(String(assetType)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -97,8 +96,8 @@ export const NetworkConnectionsApiAxiosParamCreator = function (configuration?: 
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -133,14 +132,12 @@ export const NetworkConnectionsApiAxiosParamCreator = function (configuration?: 
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -176,14 +173,12 @@ export const NetworkConnectionsApiAxiosParamCreator = function (configuration?: 
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -204,7 +199,7 @@ export const NetworkConnectionsApiAxiosParamCreator = function (configuration?: 
         deleteNetworkConnection: async (connectionId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             assertParamExistsAndNotEmpty('deleteNetworkConnection', 'connectionId', connectionId)
             const localVarPath = `/network_connections/{connectionId}`
-                .replace(`{${"connectionId"}}`, encodeURIComponent(String(connectionId)));
+                .replace('{connectionId}', encodeURIComponent(String(connectionId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -220,8 +215,8 @@ export const NetworkConnectionsApiAxiosParamCreator = function (configuration?: 
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -241,7 +236,7 @@ export const NetworkConnectionsApiAxiosParamCreator = function (configuration?: 
         deleteNetworkId: async (networkId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             assertParamExistsAndNotEmpty('deleteNetworkId', 'networkId', networkId)
             const localVarPath = `/network_ids/{networkId}`
-                .replace(`{${"networkId"}}`, encodeURIComponent(String(networkId)));
+                .replace('{networkId}', encodeURIComponent(String(networkId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -257,8 +252,8 @@ export const NetworkConnectionsApiAxiosParamCreator = function (configuration?: 
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -278,7 +273,7 @@ export const NetworkConnectionsApiAxiosParamCreator = function (configuration?: 
         getNetwork: async (connectionId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             assertParamExistsAndNotEmpty('getNetwork', 'connectionId', connectionId)
             const localVarPath = `/network_connections/{connectionId}`
-                .replace(`{${"connectionId"}}`, encodeURIComponent(String(connectionId)));
+                .replace('{connectionId}', encodeURIComponent(String(connectionId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -294,8 +289,8 @@ export const NetworkConnectionsApiAxiosParamCreator = function (configuration?: 
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -328,8 +323,8 @@ export const NetworkConnectionsApiAxiosParamCreator = function (configuration?: 
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -349,7 +344,7 @@ export const NetworkConnectionsApiAxiosParamCreator = function (configuration?: 
         getNetworkId: async (networkId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             assertParamExistsAndNotEmpty('getNetworkId', 'networkId', networkId)
             const localVarPath = `/network_ids/{networkId}`
-                .replace(`{${"networkId"}}`, encodeURIComponent(String(networkId)));
+                .replace('{networkId}', encodeURIComponent(String(networkId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -365,8 +360,8 @@ export const NetworkConnectionsApiAxiosParamCreator = function (configuration?: 
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -400,8 +395,8 @@ export const NetworkConnectionsApiAxiosParamCreator = function (configuration?: 
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -434,8 +429,8 @@ export const NetworkConnectionsApiAxiosParamCreator = function (configuration?: 
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -498,8 +493,8 @@ export const NetworkConnectionsApiAxiosParamCreator = function (configuration?: 
                 localVarQueryParameter['pageSize'] = pageSize;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -521,7 +516,7 @@ export const NetworkConnectionsApiAxiosParamCreator = function (configuration?: 
             assertParamExists('setNetworkIdDiscoverability', 'setNetworkIdDiscoverabilityRequest', setNetworkIdDiscoverabilityRequest)
             assertParamExistsAndNotEmpty('setNetworkIdDiscoverability', 'networkId', networkId)
             const localVarPath = `/network_ids/{networkId}/set_discoverability`
-                .replace(`{${"networkId"}}`, encodeURIComponent(String(networkId)));
+                .replace('{networkId}', encodeURIComponent(String(networkId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -537,9 +532,8 @@ export const NetworkConnectionsApiAxiosParamCreator = function (configuration?: 
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
-
-    
             localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
@@ -563,7 +557,7 @@ export const NetworkConnectionsApiAxiosParamCreator = function (configuration?: 
             assertParamExists('setNetworkIdName', 'setNetworkIdNameRequest', setNetworkIdNameRequest)
             assertParamExistsAndNotEmpty('setNetworkIdName', 'networkId', networkId)
             const localVarPath = `/network_ids/{networkId}/set_name`
-                .replace(`{${"networkId"}}`, encodeURIComponent(String(networkId)));
+                .replace('{networkId}', encodeURIComponent(String(networkId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -579,9 +573,8 @@ export const NetworkConnectionsApiAxiosParamCreator = function (configuration?: 
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
-
-    
             localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
@@ -604,7 +597,7 @@ export const NetworkConnectionsApiAxiosParamCreator = function (configuration?: 
         setNetworkIdRoutingPolicy: async (networkId: string, setNetworkIdRoutingPolicyRequest?: SetNetworkIdRoutingPolicyRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             assertParamExistsAndNotEmpty('setNetworkIdRoutingPolicy', 'networkId', networkId)
             const localVarPath = `/network_ids/{networkId}/set_routing_policy`
-                .replace(`{${"networkId"}}`, encodeURIComponent(String(networkId)));
+                .replace('{networkId}', encodeURIComponent(String(networkId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -620,9 +613,8 @@ export const NetworkConnectionsApiAxiosParamCreator = function (configuration?: 
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
-
-    
             localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
@@ -645,7 +637,7 @@ export const NetworkConnectionsApiAxiosParamCreator = function (configuration?: 
         setRoutingPolicy: async (connectionId: string, setRoutingPolicyRequest?: SetRoutingPolicyRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             assertParamExistsAndNotEmpty('setRoutingPolicy', 'connectionId', connectionId)
             const localVarPath = `/network_connections/{connectionId}/set_routing_policy`
-                .replace(`{${"connectionId"}}`, encodeURIComponent(String(connectionId)));
+                .replace('{connectionId}', encodeURIComponent(String(connectionId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -661,9 +653,8 @@ export const NetworkConnectionsApiAxiosParamCreator = function (configuration?: 
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
-
-    
             localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
@@ -680,7 +671,6 @@ export const NetworkConnectionsApiAxiosParamCreator = function (configuration?: 
 
 /**
  * NetworkConnectionsApi - functional programming interface
- * @export
  */
 export const NetworkConnectionsApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = NetworkConnectionsApiAxiosParamCreator(configuration)
@@ -895,7 +885,6 @@ export const NetworkConnectionsApiFp = function(configuration?: Configuration) {
 
 /**
  * NetworkConnectionsApi - factory interface
- * @export
  */
 export const NetworkConnectionsApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = NetworkConnectionsApiFp(configuration)
@@ -1053,261 +1042,168 @@ export const NetworkConnectionsApiFactory = function (configuration?: Configurat
 
 /**
  * Request parameters for checkThirdPartyRouting operation in NetworkConnectionsApi.
- * @export
- * @interface NetworkConnectionsApiCheckThirdPartyRoutingRequest
  */
 export interface NetworkConnectionsApiCheckThirdPartyRoutingRequest {
     /**
      * The ID of the network connection
-     * @type {string}
-     * @memberof NetworkConnectionsApiCheckThirdPartyRouting
      */
     readonly connectionId: string
 
     /**
      * The destination asset type
-     * @type {string}
-     * @memberof NetworkConnectionsApiCheckThirdPartyRouting
      */
     readonly assetType: string
 }
 
 /**
  * Request parameters for createNetworkConnection operation in NetworkConnectionsApi.
- * @export
- * @interface NetworkConnectionsApiCreateNetworkConnectionRequest
  */
 export interface NetworkConnectionsApiCreateNetworkConnectionRequest {
-    /**
-     * 
-     * @type {NetworkConnection}
-     * @memberof NetworkConnectionsApiCreateNetworkConnection
-     */
     readonly networkConnection?: NetworkConnection
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof NetworkConnectionsApiCreateNetworkConnection
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for createNetworkId operation in NetworkConnectionsApi.
- * @export
- * @interface NetworkConnectionsApiCreateNetworkIdRequest
  */
 export interface NetworkConnectionsApiCreateNetworkIdRequest {
-    /**
-     * 
-     * @type {CreateNetworkIdRequest}
-     * @memberof NetworkConnectionsApiCreateNetworkId
-     */
     readonly createNetworkIdRequest?: CreateNetworkIdRequest
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof NetworkConnectionsApiCreateNetworkId
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for deleteNetworkConnection operation in NetworkConnectionsApi.
- * @export
- * @interface NetworkConnectionsApiDeleteNetworkConnectionRequest
  */
 export interface NetworkConnectionsApiDeleteNetworkConnectionRequest {
     /**
      * The ID of the network connection to delete
-     * @type {string}
-     * @memberof NetworkConnectionsApiDeleteNetworkConnection
      */
     readonly connectionId: string
 }
 
 /**
  * Request parameters for deleteNetworkId operation in NetworkConnectionsApi.
- * @export
- * @interface NetworkConnectionsApiDeleteNetworkIdRequest
  */
 export interface NetworkConnectionsApiDeleteNetworkIdRequest {
     /**
      * The ID of the network
-     * @type {string}
-     * @memberof NetworkConnectionsApiDeleteNetworkId
      */
     readonly networkId: string
 }
 
 /**
  * Request parameters for getNetwork operation in NetworkConnectionsApi.
- * @export
- * @interface NetworkConnectionsApiGetNetworkRequest
  */
 export interface NetworkConnectionsApiGetNetworkRequest {
     /**
      * The ID of the connection
-     * @type {string}
-     * @memberof NetworkConnectionsApiGetNetwork
      */
     readonly connectionId: string
 }
 
 /**
  * Request parameters for getNetworkId operation in NetworkConnectionsApi.
- * @export
- * @interface NetworkConnectionsApiGetNetworkIdRequest
  */
 export interface NetworkConnectionsApiGetNetworkIdRequest {
     /**
      * The ID of the network
-     * @type {string}
-     * @memberof NetworkConnectionsApiGetNetworkId
      */
     readonly networkId: string
 }
 
 /**
  * Request parameters for searchNetworkIds operation in NetworkConnectionsApi.
- * @export
- * @interface NetworkConnectionsApiSearchNetworkIdsRequest
  */
 export interface NetworkConnectionsApiSearchNetworkIdsRequest {
     /**
      * Search string - displayName networkId. Optional
-     * @type {string}
-     * @memberof NetworkConnectionsApiSearchNetworkIds
      */
     readonly search?: string
 
     /**
      * Exclude your networkIds. Optional, default false
-     * @type {boolean}
-     * @memberof NetworkConnectionsApiSearchNetworkIds
      */
     readonly excludeSelf?: boolean
 
     /**
      * Include just your networkIds. Optional, default false
-     * @type {boolean}
-     * @memberof NetworkConnectionsApiSearchNetworkIds
      */
     readonly onlySelf?: boolean
 
     /**
      * Exclude connected networkIds. Optional, default false
-     * @type {boolean}
-     * @memberof NetworkConnectionsApiSearchNetworkIds
      */
     readonly excludeConnected?: boolean
 
     /**
      * ID of the record after which to fetch $limit records
-     * @type {string}
-     * @memberof NetworkConnectionsApiSearchNetworkIds
      */
     readonly pageCursor?: string
 
     /**
      * Number of records to fetch. By default, it is 50
-     * @type {number}
-     * @memberof NetworkConnectionsApiSearchNetworkIds
      */
     readonly pageSize?: number
 }
 
 /**
  * Request parameters for setNetworkIdDiscoverability operation in NetworkConnectionsApi.
- * @export
- * @interface NetworkConnectionsApiSetNetworkIdDiscoverabilityRequest
  */
 export interface NetworkConnectionsApiSetNetworkIdDiscoverabilityRequest {
-    /**
-     * 
-     * @type {SetNetworkIdDiscoverabilityRequest}
-     * @memberof NetworkConnectionsApiSetNetworkIdDiscoverability
-     */
     readonly setNetworkIdDiscoverabilityRequest: SetNetworkIdDiscoverabilityRequest
 
     /**
      * The ID of the network
-     * @type {string}
-     * @memberof NetworkConnectionsApiSetNetworkIdDiscoverability
      */
     readonly networkId: string
 }
 
 /**
  * Request parameters for setNetworkIdName operation in NetworkConnectionsApi.
- * @export
- * @interface NetworkConnectionsApiSetNetworkIdNameRequest
  */
 export interface NetworkConnectionsApiSetNetworkIdNameRequest {
-    /**
-     * 
-     * @type {SetNetworkIdNameRequest}
-     * @memberof NetworkConnectionsApiSetNetworkIdName
-     */
     readonly setNetworkIdNameRequest: SetNetworkIdNameRequest
 
     /**
      * The ID of the network
-     * @type {string}
-     * @memberof NetworkConnectionsApiSetNetworkIdName
      */
     readonly networkId: string
 }
 
 /**
  * Request parameters for setNetworkIdRoutingPolicy operation in NetworkConnectionsApi.
- * @export
- * @interface NetworkConnectionsApiSetNetworkIdRoutingPolicyRequest
  */
 export interface NetworkConnectionsApiSetNetworkIdRoutingPolicyRequest {
     /**
      * The ID of the network
-     * @type {string}
-     * @memberof NetworkConnectionsApiSetNetworkIdRoutingPolicy
      */
     readonly networkId: string
 
-    /**
-     * 
-     * @type {SetNetworkIdRoutingPolicyRequest}
-     * @memberof NetworkConnectionsApiSetNetworkIdRoutingPolicy
-     */
     readonly setNetworkIdRoutingPolicyRequest?: SetNetworkIdRoutingPolicyRequest
 }
 
 /**
  * Request parameters for setRoutingPolicy operation in NetworkConnectionsApi.
- * @export
- * @interface NetworkConnectionsApiSetRoutingPolicyRequest
  */
 export interface NetworkConnectionsApiSetRoutingPolicyRequest {
     /**
      * The ID of the network connection
-     * @type {string}
-     * @memberof NetworkConnectionsApiSetRoutingPolicy
      */
     readonly connectionId: string
 
-    /**
-     * 
-     * @type {SetRoutingPolicyRequest}
-     * @memberof NetworkConnectionsApiSetRoutingPolicy
-     */
     readonly setRoutingPolicyRequest?: SetRoutingPolicyRequest
 }
 
 /**
  * NetworkConnectionsApi - object-oriented interface
- * @export
- * @class NetworkConnectionsApi
- * @extends {BaseAPI}
  */
 export class NetworkConnectionsApi extends BaseAPI {
     /**
@@ -1316,7 +1212,6 @@ export class NetworkConnectionsApi extends BaseAPI {
      * @param {NetworkConnectionsApiCheckThirdPartyRoutingRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof NetworkConnectionsApi
      */
     public checkThirdPartyRouting(requestParameters: NetworkConnectionsApiCheckThirdPartyRoutingRequest) {
         return NetworkConnectionsApiFp(this.configuration).checkThirdPartyRouting(requestParameters.connectionId, requestParameters.assetType).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -1328,7 +1223,6 @@ export class NetworkConnectionsApi extends BaseAPI {
      * @param {NetworkConnectionsApiCreateNetworkConnectionRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof NetworkConnectionsApi
      */
     public createNetworkConnection(requestParameters: NetworkConnectionsApiCreateNetworkConnectionRequest = {}) {
         return NetworkConnectionsApiFp(this.configuration).createNetworkConnection(requestParameters.networkConnection, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -1340,7 +1234,6 @@ export class NetworkConnectionsApi extends BaseAPI {
      * @param {NetworkConnectionsApiCreateNetworkIdRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof NetworkConnectionsApi
      */
     public createNetworkId(requestParameters: NetworkConnectionsApiCreateNetworkIdRequest = {}) {
         return NetworkConnectionsApiFp(this.configuration).createNetworkId(requestParameters.createNetworkIdRequest, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -1352,7 +1245,6 @@ export class NetworkConnectionsApi extends BaseAPI {
      * @param {NetworkConnectionsApiDeleteNetworkConnectionRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof NetworkConnectionsApi
      */
     public deleteNetworkConnection(requestParameters: NetworkConnectionsApiDeleteNetworkConnectionRequest) {
         return NetworkConnectionsApiFp(this.configuration).deleteNetworkConnection(requestParameters.connectionId).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -1364,7 +1256,6 @@ export class NetworkConnectionsApi extends BaseAPI {
      * @param {NetworkConnectionsApiDeleteNetworkIdRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof NetworkConnectionsApi
      */
     public deleteNetworkId(requestParameters: NetworkConnectionsApiDeleteNetworkIdRequest) {
         return NetworkConnectionsApiFp(this.configuration).deleteNetworkId(requestParameters.networkId).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -1376,7 +1267,6 @@ export class NetworkConnectionsApi extends BaseAPI {
      * @param {NetworkConnectionsApiGetNetworkRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof NetworkConnectionsApi
      */
     public getNetwork(requestParameters: NetworkConnectionsApiGetNetworkRequest) {
         return NetworkConnectionsApiFp(this.configuration).getNetwork(requestParameters.connectionId).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -1387,7 +1277,6 @@ export class NetworkConnectionsApi extends BaseAPI {
      * @summary List network connections
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof NetworkConnectionsApi
      */
     public getNetworkConnections() {
         return NetworkConnectionsApiFp(this.configuration).getNetworkConnections().then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -1399,7 +1288,6 @@ export class NetworkConnectionsApi extends BaseAPI {
      * @param {NetworkConnectionsApiGetNetworkIdRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof NetworkConnectionsApi
      */
     public getNetworkId(requestParameters: NetworkConnectionsApiGetNetworkIdRequest) {
         return NetworkConnectionsApiFp(this.configuration).getNetworkId(requestParameters.networkId).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -1411,7 +1299,6 @@ export class NetworkConnectionsApi extends BaseAPI {
      * @param {*} [options] Override http request option.
      * @deprecated
      * @throws {RequiredError}
-     * @memberof NetworkConnectionsApi
      */
     public getNetworkIds() {
         return NetworkConnectionsApiFp(this.configuration).getNetworkIds().then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -1422,7 +1309,6 @@ export class NetworkConnectionsApi extends BaseAPI {
      * @summary Return all enabled routing policy asset groups
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof NetworkConnectionsApi
      */
     public getRoutingPolicyAssetGroups() {
         return NetworkConnectionsApiFp(this.configuration).getRoutingPolicyAssetGroups().then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -1434,7 +1320,6 @@ export class NetworkConnectionsApi extends BaseAPI {
      * @param {NetworkConnectionsApiSearchNetworkIdsRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof NetworkConnectionsApi
      */
     public searchNetworkIds(requestParameters: NetworkConnectionsApiSearchNetworkIdsRequest = {}) {
         return NetworkConnectionsApiFp(this.configuration).searchNetworkIds(requestParameters.search, requestParameters.excludeSelf, requestParameters.onlySelf, requestParameters.excludeConnected, requestParameters.pageCursor, requestParameters.pageSize).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -1446,7 +1331,6 @@ export class NetworkConnectionsApi extends BaseAPI {
      * @param {NetworkConnectionsApiSetNetworkIdDiscoverabilityRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof NetworkConnectionsApi
      */
     public setNetworkIdDiscoverability(requestParameters: NetworkConnectionsApiSetNetworkIdDiscoverabilityRequest) {
         return NetworkConnectionsApiFp(this.configuration).setNetworkIdDiscoverability(requestParameters.setNetworkIdDiscoverabilityRequest, requestParameters.networkId).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -1458,7 +1342,6 @@ export class NetworkConnectionsApi extends BaseAPI {
      * @param {NetworkConnectionsApiSetNetworkIdNameRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof NetworkConnectionsApi
      */
     public setNetworkIdName(requestParameters: NetworkConnectionsApiSetNetworkIdNameRequest) {
         return NetworkConnectionsApiFp(this.configuration).setNetworkIdName(requestParameters.setNetworkIdNameRequest, requestParameters.networkId).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -1470,7 +1353,6 @@ export class NetworkConnectionsApi extends BaseAPI {
      * @param {NetworkConnectionsApiSetNetworkIdRoutingPolicyRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof NetworkConnectionsApi
      */
     public setNetworkIdRoutingPolicy(requestParameters: NetworkConnectionsApiSetNetworkIdRoutingPolicyRequest) {
         return NetworkConnectionsApiFp(this.configuration).setNetworkIdRoutingPolicy(requestParameters.networkId, requestParameters.setNetworkIdRoutingPolicyRequest).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -1482,7 +1364,6 @@ export class NetworkConnectionsApi extends BaseAPI {
      * @param {NetworkConnectionsApiSetRoutingPolicyRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof NetworkConnectionsApi
      */
     public setRoutingPolicy(requestParameters: NetworkConnectionsApiSetRoutingPolicyRequest) {
         return NetworkConnectionsApiFp(this.configuration).setRoutingPolicy(requestParameters.connectionId, requestParameters.setRoutingPolicyRequest).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);

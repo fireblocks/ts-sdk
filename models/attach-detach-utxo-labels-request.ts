@@ -15,30 +15,19 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { UtxoIdentifier } from './utxo-identifier';
+import type { UtxoIdentifier } from './utxo-identifier';
 
-/**
- * 
- * @export
- * @interface AttachDetachUtxoLabelsRequest
- */
 export interface AttachDetachUtxoLabelsRequest {
     /**
      * List of UTXO identifiers to apply label changes to
-     * @type {Array<UtxoIdentifier>}
-     * @memberof AttachDetachUtxoLabelsRequest
      */
     'utxoIdentifiers': Array<UtxoIdentifier>;
     /**
      * Labels to attach to the specified UTXOs. At least one of labelsToAttach or labelsToDetach must be provided.
-     * @type {Array<string>}
-     * @memberof AttachDetachUtxoLabelsRequest
      */
     'labelsToAttach'?: Array<string>;
     /**
      * Labels to detach from the specified UTXOs. At least one of labelsToAttach or labelsToDetach must be provided.
-     * @type {Array<string>}
-     * @memberof AttachDetachUtxoLabelsRequest
      */
     'labelsToDetach'?: Array<string>;
 }

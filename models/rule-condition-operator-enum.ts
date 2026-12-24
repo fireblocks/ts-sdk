@@ -16,8 +16,6 @@
 
 /**
  * The comparison applied between a rule condition\'s `field` and its `value`.
- * @export
- * @enum {string}
  */
 
 export const RuleConditionOperatorEnum = {
@@ -26,7 +24,7 @@ export const RuleConditionOperatorEnum = {
     Gt: 'GT',
     Gte: 'GTE',
     Lt: 'LT',
-    Lte: 'LTE'
+    Lte: 'LTE',
 } as const;
 
 export type RuleConditionOperatorEnum = typeof RuleConditionOperatorEnum[keyof typeof RuleConditionOperatorEnum];

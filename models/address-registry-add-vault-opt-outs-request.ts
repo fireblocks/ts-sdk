@@ -15,18 +15,11 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { AddressRegistryAddVaultOptOutsRequestVaultAccountIdsInner } from './address-registry-add-vault-opt-outs-request-vault-account-ids-inner';
+import type { AddressRegistryAddVaultOptOutsRequestVaultAccountIdsInner } from './address-registry-add-vault-opt-outs-request-vault-account-ids-inner';
 
-/**
- * 
- * @export
- * @interface AddressRegistryAddVaultOptOutsRequest
- */
 export interface AddressRegistryAddVaultOptOutsRequest {
     /**
      * Vault account ids to add to the opt-out list (non-empty). Each element may be a JSON number or a decimal string; both forms are accepted. 
-     * @type {Array<AddressRegistryAddVaultOptOutsRequestVaultAccountIdsInner>}
-     * @memberof AddressRegistryAddVaultOptOutsRequest
      */
     'vaultAccountIds': Array<AddressRegistryAddVaultOptOutsRequestVaultAccountIdsInner>;
 }

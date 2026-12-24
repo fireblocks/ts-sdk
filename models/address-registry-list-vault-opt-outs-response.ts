@@ -15,36 +15,20 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { AddressRegistryVaultOptOutItem } from './address-registry-vault-opt-out-item';
+import type { AddressRegistryVaultOptOutItem } from './address-registry-vault-opt-out-item';
 
-/**
- * 
- * @export
- * @interface AddressRegistryListVaultOptOutsResponse
- */
 export interface AddressRegistryListVaultOptOutsResponse {
     /**
      * Total number of vault accounts excluded from the address registry for your workspace.
-     * @type {number}
-     * @memberof AddressRegistryListVaultOptOutsResponse
      */
     'total': number;
-    /**
-     * 
-     * @type {Array<AddressRegistryVaultOptOutItem>}
-     * @memberof AddressRegistryListVaultOptOutsResponse
-     */
     'data': Array<AddressRegistryVaultOptOutItem>;
     /**
      * Opaque cursor for the next page; empty when there is no next page.
-     * @type {string}
-     * @memberof AddressRegistryListVaultOptOutsResponse
      */
     'next'?: string;
     /**
      * Opaque cursor for the previous page; empty when there is no previous page.
-     * @type {string}
-     * @memberof AddressRegistryListVaultOptOutsResponse
      */
     'prev'?: string;
 }

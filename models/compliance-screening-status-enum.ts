@@ -16,15 +16,13 @@
 
 /**
  * A screening\'s lifecycle status.  - `PENDING` — accepted, not started - `RUNNING` — one or more steps in flight - `COMPLETED` — every step finished and the workflow outcome is set - `FAILED` — the screening could not be completed 
- * @export
- * @enum {string}
  */
 
 export const ComplianceScreeningStatusEnum = {
     Pending: 'PENDING',
     Running: 'RUNNING',
     Completed: 'COMPLETED',
-    Failed: 'FAILED'
+    Failed: 'FAILED',
 } as const;
 
 export type ComplianceScreeningStatusEnum = typeof ComplianceScreeningStatusEnum[keyof typeof ComplianceScreeningStatusEnum];

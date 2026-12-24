@@ -14,22 +14,13 @@
 
 
 
-/**
- * 
- * @export
- * @interface RelatedTransaction
- */
 export interface RelatedTransaction {
     /**
      * The transaction ID
-     * @type {string}
-     * @memberof RelatedTransaction
      */
     'txId': string;
     /**
      * Is the transaction completed or not
-     * @type {boolean}
-     * @memberof RelatedTransaction
      */
     'completed': boolean;
 }

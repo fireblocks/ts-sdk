@@ -14,22 +14,15 @@
 
 
 
-/**
- * 
- * @export
- * @interface NoneNetworkRoutingDest
- */
 export interface NoneNetworkRoutingDest {
     /**
      * No network routing logic.
-     * @type {string}
-     * @memberof NoneNetworkRoutingDest
      */
     'scheme': NoneNetworkRoutingDestSchemeEnum;
 }
 
 export const NoneNetworkRoutingDestSchemeEnum = {
-    None: 'NONE'
+    None: 'NONE',
 } as const;
 
 export type NoneNetworkRoutingDestSchemeEnum = typeof NoneNetworkRoutingDestSchemeEnum[keyof typeof NoneNetworkRoutingDestSchemeEnum];

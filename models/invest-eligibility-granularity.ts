@@ -13,14 +13,17 @@
  */
 
 
-// May contain unused imports in some cases
-// @ts-ignore
-import { DvnConfigWithConfirmations } from './dvn-config-with-confirmations';
 
 /**
- * @type ChannelDvnConfigWithConfirmationsReceiveConfig
- * @export
+ * Scope of an eligibility verdict. WORKSPACE covers every vault of the workspace, VAULT one vault address.
  */
-export type ChannelDvnConfigWithConfirmationsReceiveConfig = DvnConfigWithConfirmations;
+
+export const InvestEligibilityGranularity = {
+    Workspace: 'WORKSPACE',
+    Vault: 'VAULT',
+} as const;
+
+export type InvestEligibilityGranularity = typeof InvestEligibilityGranularity[keyof typeof InvestEligibilityGranularity];
+
 
 

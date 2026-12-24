@@ -16,68 +16,46 @@
 
 /**
  * Geographic address following IVMS101 standard
- * @export
- * @interface TRLinkGeographicAddressRequest
  */
 export interface TRLinkGeographicAddressRequest {
     /**
      * Address lines (max 3, each up to 70 characters)
-     * @type {Array<string>}
-     * @memberof TRLinkGeographicAddressRequest
      */
     'addressLine'?: Array<string> | null;
     /**
      * Street name (required if buildingNumber is provided)
-     * @type {string}
-     * @memberof TRLinkGeographicAddressRequest
      */
     'streetName'?: string | null;
     /**
      * Building number
-     * @type {string}
-     * @memberof TRLinkGeographicAddressRequest
      */
     'buildingNumber'?: string | null;
     /**
      * Floor number
-     * @type {string}
-     * @memberof TRLinkGeographicAddressRequest
      */
     'floor'?: string | null;
     /**
      * Post box number
-     * @type {string}
-     * @memberof TRLinkGeographicAddressRequest
      */
     'postBox'?: string | null;
     /**
      * Postal code (required if townName is provided)
-     * @type {string}
-     * @memberof TRLinkGeographicAddressRequest
      */
     'postCode'?: string | null;
     /**
      * City or town name (required if postCode is provided)
-     * @type {string}
-     * @memberof TRLinkGeographicAddressRequest
      */
     'townName'?: string | null;
     /**
      * District name
-     * @type {string}
-     * @memberof TRLinkGeographicAddressRequest
      */
     'districtName'?: string | null;
     /**
      * State or province (validated against country)
-     * @type {string}
-     * @memberof TRLinkGeographicAddressRequest
      */
     'countrySubDivision'?: string | null;
     /**
      * ISO 3166-1 alpha-2 country code (required if town, district, or sub-division provided)
-     * @type {string}
-     * @memberof TRLinkGeographicAddressRequest
      */
     'country'?: string | null;
 }

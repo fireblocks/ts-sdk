@@ -15,36 +15,23 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { BalanceHistoryItemDto } from './balance-history-item-dto';
+import type { BalanceHistoryItemDto } from './balance-history-item-dto';
 
-/**
- * 
- * @export
- * @interface BalanceHistoryPagedResponse2
- */
 export interface BalanceHistoryPagedResponse2 {
     /**
      * Array of balance history data points
-     * @type {Array<BalanceHistoryItemDto>}
-     * @memberof BalanceHistoryPagedResponse2
      */
     'data': Array<BalanceHistoryItemDto>;
     /**
      * Cursor for next page
-     * @type {string}
-     * @memberof BalanceHistoryPagedResponse2
      */
     'next'?: string;
     /**
      * Cursor for previous page
-     * @type {string}
-     * @memberof BalanceHistoryPagedResponse2
      */
     'prev'?: string;
     /**
      * Total count of items
-     * @type {number}
-     * @memberof BalanceHistoryPagedResponse2
      */
     'total'?: number;
 }

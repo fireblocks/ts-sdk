@@ -22,25 +22,24 @@ import { convertToFireblocksResponse } from "../response/fireblocksResponse";
 import { URL, URLSearchParams } from 'url';
 // Some imports not used depending on template conditions
 // @ts-ignore
-import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction } from '../common';
+import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction, replaceWithSerializableTypeIfNeeded } from '../common';
 import { assertParamExistsAndNotEmpty } from '../utils/validation_utils';
 // @ts-ignore
-import { BASE_PATH, COLLECTION_FORMATS, RequestArgs, BaseAPI, RequiredError, operationServerMap } from '../base';
+import { BASE_PATH, COLLECTION_FORMATS, type RequestArgs, BaseAPI, RequiredError, operationServerMap } from '../base';
 // @ts-ignore
-import { AddAbiRequestDto } from '../models';
+import type { AddAbiRequestDto } from '../models';
 // @ts-ignore
-import { ContractWithAbiDto } from '../models';
+import type { ContractWithAbiDto } from '../models';
 // @ts-ignore
-import { DeployedContractResponseDto } from '../models';
+import type { DeployedContractResponseDto } from '../models';
 // @ts-ignore
-import { DeployedContractsPaginatedResponse } from '../models';
+import type { DeployedContractsPaginatedResponse } from '../models';
 // @ts-ignore
-import { ErrorSchema } from '../models';
+import type { ErrorSchema } from '../models';
 // @ts-ignore
-import { FetchAbiRequestDto } from '../models';
+import type { FetchAbiRequestDto } from '../models';
 /**
  * DeployedContractsApi - axios parameter creator
- * @export
  */
 export const DeployedContractsApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
@@ -70,14 +69,12 @@ export const DeployedContractsApiAxiosParamCreator = function (configuration?: C
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -114,14 +111,12 @@ export const DeployedContractsApiAxiosParamCreator = function (configuration?: C
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -144,8 +139,8 @@ export const DeployedContractsApiAxiosParamCreator = function (configuration?: C
             assertParamExistsAndNotEmpty('getDeployedContractByAddress', 'contractAddress', contractAddress)
             assertParamExistsAndNotEmpty('getDeployedContractByAddress', 'assetId', assetId)
             const localVarPath = `/tokenization/contracts/{assetId}/{contractAddress}`
-                .replace(`{${"contractAddress"}}`, encodeURIComponent(String(contractAddress)))
-                .replace(`{${"assetId"}}`, encodeURIComponent(String(assetId)));
+                .replace('{contractAddress}', encodeURIComponent(String(contractAddress)))
+                .replace('{assetId}', encodeURIComponent(String(assetId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -161,8 +156,8 @@ export const DeployedContractsApiAxiosParamCreator = function (configuration?: C
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -182,7 +177,7 @@ export const DeployedContractsApiAxiosParamCreator = function (configuration?: C
         getDeployedContractById: async (id: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             assertParamExistsAndNotEmpty('getDeployedContractById', 'id', id)
             const localVarPath = `/tokenization/contracts/{id}`
-                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+                .replace('{id}', encodeURIComponent(String(id)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -198,8 +193,8 @@ export const DeployedContractsApiAxiosParamCreator = function (configuration?: C
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -257,8 +252,8 @@ export const DeployedContractsApiAxiosParamCreator = function (configuration?: C
                 localVarQueryParameter['contractTemplateId'] = contractTemplateId;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -273,7 +268,6 @@ export const DeployedContractsApiAxiosParamCreator = function (configuration?: C
 
 /**
  * DeployedContractsApi - functional programming interface
- * @export
  */
 export const DeployedContractsApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = DeployedContractsApiAxiosParamCreator(configuration)
@@ -355,7 +349,6 @@ export const DeployedContractsApiFp = function(configuration?: Configuration) {
 
 /**
  * DeployedContractsApi - factory interface
- * @export
  */
 export const DeployedContractsApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = DeployedContractsApiFp(configuration)
@@ -415,128 +408,76 @@ export const DeployedContractsApiFactory = function (configuration?: Configurati
 
 /**
  * Request parameters for addContractABI operation in DeployedContractsApi.
- * @export
- * @interface DeployedContractsApiAddContractABIRequest
  */
 export interface DeployedContractsApiAddContractABIRequest {
-    /**
-     * 
-     * @type {AddAbiRequestDto}
-     * @memberof DeployedContractsApiAddContractABI
-     */
     readonly addAbiRequestDto: AddAbiRequestDto
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof DeployedContractsApiAddContractABI
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for fetchContractAbi operation in DeployedContractsApi.
- * @export
- * @interface DeployedContractsApiFetchContractAbiRequest
  */
 export interface DeployedContractsApiFetchContractAbiRequest {
-    /**
-     * 
-     * @type {FetchAbiRequestDto}
-     * @memberof DeployedContractsApiFetchContractAbi
-     */
     readonly fetchAbiRequestDto: FetchAbiRequestDto
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof DeployedContractsApiFetchContractAbi
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for getDeployedContractByAddress operation in DeployedContractsApi.
- * @export
- * @interface DeployedContractsApiGetDeployedContractByAddressRequest
  */
 export interface DeployedContractsApiGetDeployedContractByAddressRequest {
     /**
      * The contract\&#39;s onchain address
-     * @type {string}
-     * @memberof DeployedContractsApiGetDeployedContractByAddress
      */
     readonly contractAddress: string
 
-    /**
-     * 
-     * @type {string}
-     * @memberof DeployedContractsApiGetDeployedContractByAddress
-     */
     readonly assetId: string
 }
 
 /**
  * Request parameters for getDeployedContractById operation in DeployedContractsApi.
- * @export
- * @interface DeployedContractsApiGetDeployedContractByIdRequest
  */
 export interface DeployedContractsApiGetDeployedContractByIdRequest {
     /**
      * The deployed contract data identifier
-     * @type {string}
-     * @memberof DeployedContractsApiGetDeployedContractById
      */
     readonly id: string
 }
 
 /**
  * Request parameters for getDeployedContracts operation in DeployedContractsApi.
- * @export
- * @interface DeployedContractsApiGetDeployedContractsRequest
  */
 export interface DeployedContractsApiGetDeployedContractsRequest {
     /**
      * Page cursor to get the next page
-     * @type {string}
-     * @memberof DeployedContractsApiGetDeployedContracts
      */
     readonly pageCursor?: string
 
     /**
      * Number of items per page, requesting more then max will return max items
-     * @type {number}
-     * @memberof DeployedContractsApiGetDeployedContracts
      */
     readonly pageSize?: number
 
     /**
      * The contract\&#39;s onchain address
-     * @type {string}
-     * @memberof DeployedContractsApiGetDeployedContracts
      */
     readonly contractAddress?: string
 
-    /**
-     * 
-     * @type {string}
-     * @memberof DeployedContractsApiGetDeployedContracts
-     */
     readonly baseAssetId?: string
 
-    /**
-     * 
-     * @type {string}
-     * @memberof DeployedContractsApiGetDeployedContracts
-     */
     readonly contractTemplateId?: string
 }
 
 /**
  * DeployedContractsApi - object-oriented interface
- * @export
- * @class DeployedContractsApi
- * @extends {BaseAPI}
  */
 export class DeployedContractsApi extends BaseAPI {
     /**
@@ -545,7 +486,6 @@ export class DeployedContractsApi extends BaseAPI {
      * @param {DeployedContractsApiAddContractABIRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof DeployedContractsApi
      */
     public addContractABI(requestParameters: DeployedContractsApiAddContractABIRequest) {
         return DeployedContractsApiFp(this.configuration).addContractABI(requestParameters.addAbiRequestDto, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -557,7 +497,6 @@ export class DeployedContractsApi extends BaseAPI {
      * @param {DeployedContractsApiFetchContractAbiRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof DeployedContractsApi
      */
     public fetchContractAbi(requestParameters: DeployedContractsApiFetchContractAbiRequest) {
         return DeployedContractsApiFp(this.configuration).fetchContractAbi(requestParameters.fetchAbiRequestDto, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -569,7 +508,6 @@ export class DeployedContractsApi extends BaseAPI {
      * @param {DeployedContractsApiGetDeployedContractByAddressRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof DeployedContractsApi
      */
     public getDeployedContractByAddress(requestParameters: DeployedContractsApiGetDeployedContractByAddressRequest) {
         return DeployedContractsApiFp(this.configuration).getDeployedContractByAddress(requestParameters.contractAddress, requestParameters.assetId).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -581,7 +519,6 @@ export class DeployedContractsApi extends BaseAPI {
      * @param {DeployedContractsApiGetDeployedContractByIdRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof DeployedContractsApi
      */
     public getDeployedContractById(requestParameters: DeployedContractsApiGetDeployedContractByIdRequest) {
         return DeployedContractsApiFp(this.configuration).getDeployedContractById(requestParameters.id).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -593,7 +530,6 @@ export class DeployedContractsApi extends BaseAPI {
      * @param {DeployedContractsApiGetDeployedContractsRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof DeployedContractsApi
      */
     public getDeployedContracts(requestParameters: DeployedContractsApiGetDeployedContractsRequest = {}) {
         return DeployedContractsApiFp(this.configuration).getDeployedContracts(requestParameters.pageCursor, requestParameters.pageSize, requestParameters.contractAddress, requestParameters.baseAssetId, requestParameters.contractTemplateId).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);

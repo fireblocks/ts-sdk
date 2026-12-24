@@ -15,28 +15,13 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { ExternalAccountSenderInformation } from './external-account-sender-information';
+import type { ExternalAccountSenderInformation } from './external-account-sender-information';
 // May contain unused imports in some cases
 // @ts-ignore
-import { ExternalAccountType } from './external-account-type';
+import type { ExternalAccountType } from './external-account-type';
 
-/**
- * 
- * @export
- * @interface ExternalAccount
- */
 export interface ExternalAccount {
-    /**
-     * 
-     * @type {ExternalAccountType}
-     * @memberof ExternalAccount
-     */
     'type': ExternalAccountType;
-    /**
-     * 
-     * @type {ExternalAccountSenderInformation}
-     * @memberof ExternalAccount
-     */
     'senderInformation'?: ExternalAccountSenderInformation;
 }
 

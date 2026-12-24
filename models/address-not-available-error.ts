@@ -14,22 +14,13 @@
 
 
 
-/**
- * 
- * @export
- * @interface AddressNotAvailableError
- */
 export interface AddressNotAvailableError {
     /**
      * Conflict error message
-     * @type {string}
-     * @memberof AddressNotAvailableError
      */
     'message': string;
     /**
      * Error code
-     * @type {number}
-     * @memberof AddressNotAvailableError
      */
     'code': number;
 }

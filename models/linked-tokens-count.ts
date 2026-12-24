@@ -14,16 +14,9 @@
 
 
 
-/**
- * 
- * @export
- * @interface LinkedTokensCount
- */
 export interface LinkedTokensCount {
     /**
      * The total count of linked tokens
-     * @type {number}
-     * @memberof LinkedTokensCount
      */
     'count': number;
 }

@@ -16,7 +16,6 @@
 
 /**
  * @type AddressRegistryAddVaultOptOutsRequestVaultAccountIdsInner
- * @export
  */
 export type AddressRegistryAddVaultOptOutsRequestVaultAccountIdsInner = number | string;
 

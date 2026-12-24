@@ -15,31 +15,17 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { ExchangeType } from './exchange-type';
+import type { ExchangeType } from './exchange-type';
 
-/**
- * 
- * @export
- * @interface AddExchangeAccountResponse
- */
 export interface AddExchangeAccountResponse {
     /**
      * Exchange account\'s identifier
-     * @type {string}
-     * @memberof AddExchangeAccountResponse
      */
     'id'?: string;
     /**
      * Display name of the exchange account
-     * @type {string}
-     * @memberof AddExchangeAccountResponse
      */
     'name'?: string;
-    /**
-     * 
-     * @type {ExchangeType}
-     * @memberof AddExchangeAccountResponse
-     */
     'exchangeType'?: ExchangeType;
 }
 

@@ -22,35 +22,34 @@ import { convertToFireblocksResponse } from "../response/fireblocksResponse";
 import { URL, URLSearchParams } from 'url';
 // Some imports not used depending on template conditions
 // @ts-ignore
-import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction } from '../common';
+import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction, replaceWithSerializableTypeIfNeeded } from '../common';
 import { assertParamExistsAndNotEmpty } from '../utils/validation_utils';
 // @ts-ignore
-import { BASE_PATH, COLLECTION_FORMATS, RequestArgs, BaseAPI, RequiredError, operationServerMap } from '../base';
+import { BASE_PATH, COLLECTION_FORMATS, type RequestArgs, BaseAPI, RequiredError, operationServerMap } from '../base';
 // @ts-ignore
-import { ContractAbiResponseDto } from '../models';
+import type { ContractAbiResponseDto } from '../models';
 // @ts-ignore
-import { ContractAddressResponse } from '../models';
+import type { ContractAddressResponse } from '../models';
 // @ts-ignore
-import { ContractDataDecodeError } from '../models';
+import type { ContractDataDecodeError } from '../models';
 // @ts-ignore
-import { ContractDataDecodeRequest } from '../models';
+import type { ContractDataDecodeRequest } from '../models';
 // @ts-ignore
-import { ContractDataDecodedResponse } from '../models';
+import type { ContractDataDecodedResponse } from '../models';
 // @ts-ignore
-import { ErrorSchema } from '../models';
+import type { ErrorSchema } from '../models';
 // @ts-ignore
-import { ParameterWithValueList } from '../models';
+import type { ParameterWithValueList } from '../models';
 // @ts-ignore
-import { ReadCallFunctionDto } from '../models';
+import type { ReadCallFunctionDto } from '../models';
 // @ts-ignore
-import { TransactionReceiptResponse } from '../models';
+import type { TransactionReceiptResponse } from '../models';
 // @ts-ignore
-import { WriteCallFunctionDto } from '../models';
+import type { WriteCallFunctionDto } from '../models';
 // @ts-ignore
-import { WriteCallFunctionResponseDto } from '../models';
+import type { WriteCallFunctionResponseDto } from '../models';
 /**
  * ContractInteractionsApi - axios parameter creator
- * @export
  */
 export const ContractInteractionsApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
@@ -69,8 +68,8 @@ export const ContractInteractionsApiAxiosParamCreator = function (configuration?
             assertParamExistsAndNotEmpty('decodeContractData', 'contractAddress', contractAddress)
             assertParamExistsAndNotEmpty('decodeContractData', 'baseAssetId', baseAssetId)
             const localVarPath = `/contract_interactions/base_asset_id/{baseAssetId}/contract_address/{contractAddress}/decode`
-                .replace(`{${"contractAddress"}}`, encodeURIComponent(String(contractAddress)))
-                .replace(`{${"baseAssetId"}}`, encodeURIComponent(String(baseAssetId)));
+                .replace('{contractAddress}', encodeURIComponent(String(contractAddress)))
+                .replace('{baseAssetId}', encodeURIComponent(String(baseAssetId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -86,14 +85,12 @@ export const ContractInteractionsApiAxiosParamCreator = function (configuration?
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -117,8 +114,8 @@ export const ContractInteractionsApiAxiosParamCreator = function (configuration?
             assertParamExistsAndNotEmpty('getContractAddress', 'baseAssetId', baseAssetId)
             assertParamExistsAndNotEmpty('getContractAddress', 'txHash', txHash)
             const localVarPath = `/contract_interactions/base_asset_id/{baseAssetId}/tx_hash/{txHash}`
-                .replace(`{${"baseAssetId"}}`, encodeURIComponent(String(baseAssetId)))
-                .replace(`{${"txHash"}}`, encodeURIComponent(String(txHash)));
+                .replace('{baseAssetId}', encodeURIComponent(String(baseAssetId)))
+                .replace('{txHash}', encodeURIComponent(String(txHash)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -134,12 +131,11 @@ export const ContractInteractionsApiAxiosParamCreator = function (configuration?
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -162,8 +158,8 @@ export const ContractInteractionsApiAxiosParamCreator = function (configuration?
             assertParamExistsAndNotEmpty('getDeployedContractAbi', 'contractAddress', contractAddress)
             assertParamExistsAndNotEmpty('getDeployedContractAbi', 'baseAssetId', baseAssetId)
             const localVarPath = `/contract_interactions/base_asset_id/{baseAssetId}/contract_address/{contractAddress}/functions`
-                .replace(`{${"contractAddress"}}`, encodeURIComponent(String(contractAddress)))
-                .replace(`{${"baseAssetId"}}`, encodeURIComponent(String(baseAssetId)));
+                .replace('{contractAddress}', encodeURIComponent(String(contractAddress)))
+                .replace('{baseAssetId}', encodeURIComponent(String(baseAssetId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -179,12 +175,11 @@ export const ContractInteractionsApiAxiosParamCreator = function (configuration?
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -206,8 +201,8 @@ export const ContractInteractionsApiAxiosParamCreator = function (configuration?
             assertParamExistsAndNotEmpty('getTransactionReceipt', 'baseAssetId', baseAssetId)
             assertParamExistsAndNotEmpty('getTransactionReceipt', 'txHash', txHash)
             const localVarPath = `/contract_interactions/base_asset_id/{baseAssetId}/tx_hash/{txHash}/receipt`
-                .replace(`{${"baseAssetId"}}`, encodeURIComponent(String(baseAssetId)))
-                .replace(`{${"txHash"}}`, encodeURIComponent(String(txHash)));
+                .replace('{baseAssetId}', encodeURIComponent(String(baseAssetId)))
+                .replace('{txHash}', encodeURIComponent(String(txHash)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -223,8 +218,8 @@ export const ContractInteractionsApiAxiosParamCreator = function (configuration?
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -249,8 +244,8 @@ export const ContractInteractionsApiAxiosParamCreator = function (configuration?
             assertParamExistsAndNotEmpty('readCallFunction', 'contractAddress', contractAddress)
             assertParamExistsAndNotEmpty('readCallFunction', 'baseAssetId', baseAssetId)
             const localVarPath = `/contract_interactions/base_asset_id/{baseAssetId}/contract_address/{contractAddress}/functions/read`
-                .replace(`{${"contractAddress"}}`, encodeURIComponent(String(contractAddress)))
-                .replace(`{${"baseAssetId"}}`, encodeURIComponent(String(baseAssetId)));
+                .replace('{contractAddress}', encodeURIComponent(String(contractAddress)))
+                .replace('{baseAssetId}', encodeURIComponent(String(baseAssetId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -266,14 +261,12 @@ export const ContractInteractionsApiAxiosParamCreator = function (configuration?
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -299,8 +292,8 @@ export const ContractInteractionsApiAxiosParamCreator = function (configuration?
             assertParamExistsAndNotEmpty('writeCallFunction', 'contractAddress', contractAddress)
             assertParamExistsAndNotEmpty('writeCallFunction', 'baseAssetId', baseAssetId)
             const localVarPath = `/contract_interactions/base_asset_id/{baseAssetId}/contract_address/{contractAddress}/functions/write`
-                .replace(`{${"contractAddress"}}`, encodeURIComponent(String(contractAddress)))
-                .replace(`{${"baseAssetId"}}`, encodeURIComponent(String(baseAssetId)));
+                .replace('{contractAddress}', encodeURIComponent(String(contractAddress)))
+                .replace('{baseAssetId}', encodeURIComponent(String(baseAssetId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -316,14 +309,12 @@ export const ContractInteractionsApiAxiosParamCreator = function (configuration?
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -339,7 +330,6 @@ export const ContractInteractionsApiAxiosParamCreator = function (configuration?
 
 /**
  * ContractInteractionsApi - functional programming interface
- * @export
  */
 export const ContractInteractionsApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = ContractInteractionsApiAxiosParamCreator(configuration)
@@ -441,7 +431,6 @@ export const ContractInteractionsApiFp = function(configuration?: Configuration)
 
 /**
  * ContractInteractionsApi - factory interface
- * @export
  */
 export const ContractInteractionsApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = ContractInteractionsApiFp(configuration)
@@ -511,191 +500,121 @@ export const ContractInteractionsApiFactory = function (configuration?: Configur
 
 /**
  * Request parameters for decodeContractData operation in ContractInteractionsApi.
- * @export
- * @interface ContractInteractionsApiDecodeContractDataRequest
  */
 export interface ContractInteractionsApiDecodeContractDataRequest {
-    /**
-     * 
-     * @type {ContractDataDecodeRequest}
-     * @memberof ContractInteractionsApiDecodeContractData
-     */
     readonly contractDataDecodeRequest: ContractDataDecodeRequest
 
     /**
      * The contract\&#39;s onchain address
-     * @type {string}
-     * @memberof ContractInteractionsApiDecodeContractData
      */
     readonly contractAddress: string
 
     /**
      * The blockchain native asset identifier
-     * @type {string}
-     * @memberof ContractInteractionsApiDecodeContractData
      */
     readonly baseAssetId: string
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof ContractInteractionsApiDecodeContractData
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for getContractAddress operation in ContractInteractionsApi.
- * @export
- * @interface ContractInteractionsApiGetContractAddressRequest
  */
 export interface ContractInteractionsApiGetContractAddressRequest {
     /**
      * The blockchain base assetId
-     * @type {string}
-     * @memberof ContractInteractionsApiGetContractAddress
      */
     readonly baseAssetId: string
 
     /**
      * The transaction hash
-     * @type {string}
-     * @memberof ContractInteractionsApiGetContractAddress
      */
     readonly txHash: string
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof ContractInteractionsApiGetContractAddress
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for getDeployedContractAbi operation in ContractInteractionsApi.
- * @export
- * @interface ContractInteractionsApiGetDeployedContractAbiRequest
  */
 export interface ContractInteractionsApiGetDeployedContractAbiRequest {
     /**
      * The contract\&#39;s onchain address
-     * @type {string}
-     * @memberof ContractInteractionsApiGetDeployedContractAbi
      */
     readonly contractAddress: string
 
     /**
      * The blockchain base assetId
-     * @type {string}
-     * @memberof ContractInteractionsApiGetDeployedContractAbi
      */
     readonly baseAssetId: string
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof ContractInteractionsApiGetDeployedContractAbi
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for getTransactionReceipt operation in ContractInteractionsApi.
- * @export
- * @interface ContractInteractionsApiGetTransactionReceiptRequest
  */
 export interface ContractInteractionsApiGetTransactionReceiptRequest {
     /**
      * The blockchain base assetId
-     * @type {string}
-     * @memberof ContractInteractionsApiGetTransactionReceipt
      */
     readonly baseAssetId: string
 
     /**
      * The transaction hash
-     * @type {string}
-     * @memberof ContractInteractionsApiGetTransactionReceipt
      */
     readonly txHash: string
 }
 
 /**
  * Request parameters for readCallFunction operation in ContractInteractionsApi.
- * @export
- * @interface ContractInteractionsApiReadCallFunctionRequest
  */
 export interface ContractInteractionsApiReadCallFunctionRequest {
-    /**
-     * 
-     * @type {ReadCallFunctionDto}
-     * @memberof ContractInteractionsApiReadCallFunction
-     */
     readonly readCallFunctionDto: ReadCallFunctionDto
 
     /**
      * The contract\&#39;s onchain address
-     * @type {string}
-     * @memberof ContractInteractionsApiReadCallFunction
      */
     readonly contractAddress: string
 
-    /**
-     * 
-     * @type {string}
-     * @memberof ContractInteractionsApiReadCallFunction
-     */
     readonly baseAssetId: string
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof ContractInteractionsApiReadCallFunction
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for writeCallFunction operation in ContractInteractionsApi.
- * @export
- * @interface ContractInteractionsApiWriteCallFunctionRequest
  */
 export interface ContractInteractionsApiWriteCallFunctionRequest {
-    /**
-     * 
-     * @type {WriteCallFunctionDto}
-     * @memberof ContractInteractionsApiWriteCallFunction
-     */
     readonly writeCallFunctionDto: WriteCallFunctionDto
 
     /**
      * The contract\&#39;s onchain address
-     * @type {string}
-     * @memberof ContractInteractionsApiWriteCallFunction
      */
     readonly contractAddress: string
 
-    /**
-     * 
-     * @type {string}
-     * @memberof ContractInteractionsApiWriteCallFunction
-     */
     readonly baseAssetId: string
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof ContractInteractionsApiWriteCallFunction
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * ContractInteractionsApi - object-oriented interface
- * @export
- * @class ContractInteractionsApi
- * @extends {BaseAPI}
  */
 export class ContractInteractionsApi extends BaseAPI {
     /**
@@ -704,7 +623,6 @@ export class ContractInteractionsApi extends BaseAPI {
      * @param {ContractInteractionsApiDecodeContractDataRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof ContractInteractionsApi
      */
     public decodeContractData(requestParameters: ContractInteractionsApiDecodeContractDataRequest) {
         return ContractInteractionsApiFp(this.configuration).decodeContractData(requestParameters.contractDataDecodeRequest, requestParameters.contractAddress, requestParameters.baseAssetId, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -716,7 +634,6 @@ export class ContractInteractionsApi extends BaseAPI {
      * @param {ContractInteractionsApiGetContractAddressRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof ContractInteractionsApi
      */
     public getContractAddress(requestParameters: ContractInteractionsApiGetContractAddressRequest) {
         return ContractInteractionsApiFp(this.configuration).getContractAddress(requestParameters.baseAssetId, requestParameters.txHash, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -728,7 +645,6 @@ export class ContractInteractionsApi extends BaseAPI {
      * @param {ContractInteractionsApiGetDeployedContractAbiRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof ContractInteractionsApi
      */
     public getDeployedContractAbi(requestParameters: ContractInteractionsApiGetDeployedContractAbiRequest) {
         return ContractInteractionsApiFp(this.configuration).getDeployedContractAbi(requestParameters.contractAddress, requestParameters.baseAssetId, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -740,7 +656,6 @@ export class ContractInteractionsApi extends BaseAPI {
      * @param {ContractInteractionsApiGetTransactionReceiptRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof ContractInteractionsApi
      */
     public getTransactionReceipt(requestParameters: ContractInteractionsApiGetTransactionReceiptRequest) {
         return ContractInteractionsApiFp(this.configuration).getTransactionReceipt(requestParameters.baseAssetId, requestParameters.txHash).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -752,7 +667,6 @@ export class ContractInteractionsApi extends BaseAPI {
      * @param {ContractInteractionsApiReadCallFunctionRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof ContractInteractionsApi
      */
     public readCallFunction(requestParameters: ContractInteractionsApiReadCallFunctionRequest) {
         return ContractInteractionsApiFp(this.configuration).readCallFunction(requestParameters.readCallFunctionDto, requestParameters.contractAddress, requestParameters.baseAssetId, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -764,7 +678,6 @@ export class ContractInteractionsApi extends BaseAPI {
      * @param {ContractInteractionsApiWriteCallFunctionRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof ContractInteractionsApi
      */
     public writeCallFunction(requestParameters: ContractInteractionsApiWriteCallFunctionRequest) {
         return ContractInteractionsApiFp(this.configuration).writeCallFunction(requestParameters.writeCallFunctionDto, requestParameters.contractAddress, requestParameters.baseAssetId, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);

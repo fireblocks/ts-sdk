@@ -15,45 +15,27 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { CantonDomainEnum } from './canton-domain-enum';
+import type { CantonDomainEnum } from './canton-domain-enum';
 // May contain unused imports in some cases
 // @ts-ignore
-import { CantonVendorEnum } from './canton-vendor-enum';
+import type { CantonVendorEnum } from './canton-vendor-enum';
 
 /**
  * A call made through the Canton calls endpoint. Written once and never changed.
- * @export
- * @interface CantonCallDetails
  */
 export interface CantonCallDetails {
     /**
      * The shape of this block. Stamped at creation and never changed, so a reader always knows which version it is holding.
-     * @type {number}
-     * @memberof CantonCallDetails
      */
     'version'?: number;
-    /**
-     * 
-     * @type {CantonDomainEnum}
-     * @memberof CantonCallDetails
-     */
     'domain'?: CantonDomainEnum;
     /**
      * The call type, matching the `type` sent when the call was created. Transactions created before a type moved to the offers endpoint keep the value they were written with — `ALLOCATION_WITHDRAW` is one; new withdraws are offer responses.
-     * @type {string}
-     * @memberof CantonCallDetails
      */
     'type'?: string;
-    /**
-     * 
-     * @type {CantonVendorEnum}
-     * @memberof CantonCallDetails
-     */
     'vendor'?: CantonVendorEnum;
     /**
      * The transaction this call acts on, where it acts on one.
-     * @type {string}
-     * @memberof CantonCallDetails
      */
     'originalTransactionId'?: string;
 }

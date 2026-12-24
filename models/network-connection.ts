@@ -15,31 +15,17 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { NetworkConnectionRoutingPolicy } from './network-connection-routing-policy';
+import type { NetworkConnectionRoutingPolicy } from './network-connection-routing-policy';
 
-/**
- * 
- * @export
- * @interface NetworkConnection
- */
 export interface NetworkConnection {
     /**
      * The network ID of the profile trying to create the connection.
-     * @type {string}
-     * @memberof NetworkConnection
      */
     'localNetworkId': string;
     /**
      * The network ID the profile is attempting to connect to.
-     * @type {string}
-     * @memberof NetworkConnection
      */
     'remoteNetworkId': string;
-    /**
-     * 
-     * @type {NetworkConnectionRoutingPolicy}
-     * @memberof NetworkConnection
-     */
     'routingPolicy'?: NetworkConnectionRoutingPolicy;
 }
 

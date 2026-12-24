@@ -16,14 +16,10 @@
 
 /**
  * Data object with result data
- * @export
- * @interface SmartTransferUserGroups
  */
 export interface SmartTransferUserGroups {
     /**
      * Data object with result data
-     * @type {Array<string>}
-     * @memberof SmartTransferUserGroups
      */
     'userGroupIds': Array<string> | null;
 }

@@ -15,30 +15,19 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { SecurityFinding } from './security-finding';
+import type { SecurityFinding } from './security-finding';
 
-/**
- * 
- * @export
- * @interface GetFindingsExternalResponse
- */
 export interface GetFindingsExternalResponse {
     /**
      * List of FSPM findings for the current page.
-     * @type {Array<SecurityFinding>}
-     * @memberof GetFindingsExternalResponse
      */
     'data': Array<SecurityFinding>;
     /**
      * Total number of findings matching the query.
-     * @type {number}
-     * @memberof GetFindingsExternalResponse
      */
     'total': number;
     /**
      * Cursor for the next page of results, omitted when there are no more results.
-     * @type {string}
-     * @memberof GetFindingsExternalResponse
      */
     'next'?: string;
 }

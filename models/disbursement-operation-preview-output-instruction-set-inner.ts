@@ -15,17 +15,16 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { AssetAmount } from './asset-amount';
+import type { AssetAmount } from './asset-amount';
 // May contain unused imports in some cases
 // @ts-ignore
-import { Destination } from './destination';
+import type { Destination } from './destination';
 // May contain unused imports in some cases
 // @ts-ignore
-import { DisbursementInstructionOutput } from './disbursement-instruction-output';
+import type { DisbursementInstructionOutput } from './disbursement-instruction-output';
 
 /**
  * @type DisbursementOperationPreviewOutputInstructionSetInner
- * @export
  */
 export type DisbursementOperationPreviewOutputInstructionSetInner = DisbursementInstructionOutput;
 

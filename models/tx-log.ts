@@ -14,64 +14,41 @@
 
 
 
-/**
- * 
- * @export
- * @interface TxLog
- */
 export interface TxLog {
     /**
      * The log address
-     * @type {string}
-     * @memberof TxLog
      */
     'address': string;
     /**
      * Array of log topics
-     * @type {Array<string>}
-     * @memberof TxLog
      */
     'topics': Array<string>;
     /**
      * The log data
-     * @type {string}
-     * @memberof TxLog
      */
     'data': string;
     /**
      * Block number where the log occurred
-     * @type {number}
-     * @memberof TxLog
      */
     'blockNumber': number;
     /**
      * Transaction hash associated with the log
-     * @type {string}
-     * @memberof TxLog
      */
     'transactionHash': string;
     /**
      * Transaction index in the block
-     * @type {number}
-     * @memberof TxLog
      */
     'transactionIndex': number;
     /**
      * The hash of the block
-     * @type {string}
-     * @memberof TxLog
      */
     'blockHash': string;
     /**
      * Log index in the block
-     * @type {number}
-     * @memberof TxLog
      */
     'logIndex': number;
     /**
      * Indicates if the log was removed
-     * @type {boolean}
-     * @memberof TxLog
      */
     'removed': boolean;
 }

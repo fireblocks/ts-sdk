@@ -15,30 +15,19 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { Notification } from './notification';
+import type { Notification } from './notification';
 
-/**
- * 
- * @export
- * @interface NotificationPaginatedResponse
- */
 export interface NotificationPaginatedResponse {
     /**
      * The data of the current page
-     * @type {Array<Notification>}
-     * @memberof NotificationPaginatedResponse
      */
     'data': Array<Notification>;
     /**
      * The total number of notifications after all filters applied (not returned when \'pageCursor\' parameter is used)
-     * @type {number}
-     * @memberof NotificationPaginatedResponse
      */
     'total'?: number | null;
     /**
      * The ID of the next page
-     * @type {string}
-     * @memberof NotificationPaginatedResponse
      */
     'next'?: string | null;
 }

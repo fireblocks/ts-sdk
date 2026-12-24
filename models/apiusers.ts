@@ -15,13 +15,8 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { APIUser } from './apiuser';
+import type { APIUser } from './apiuser';
 
-/**
- * 
- * @export
- * @interface APIUsers
- */
 export interface APIUsers extends Array<APIUser> {
 }
 

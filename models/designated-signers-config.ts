@@ -15,41 +15,27 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { PolicyGroupIds } from './policy-group-ids';
+import type { PolicyGroupIds } from './policy-group-ids';
 // May contain unused imports in some cases
 // @ts-ignore
-import { PolicyUserIds } from './policy-user-ids';
+import type { PolicyUserIds } from './policy-user-ids';
 
 /**
  * Designated signers configuration
- * @export
- * @interface DesignatedSignersConfig
  */
 export interface DesignatedSignersConfig {
     /**
      * Type of designated signers
-     * @type {string}
-     * @memberof DesignatedSignersConfig
      */
     'type': DesignatedSignersConfigTypeEnum;
-    /**
-     * 
-     * @type {PolicyUserIds}
-     * @memberof DesignatedSignersConfig
-     */
     'users'?: PolicyUserIds;
-    /**
-     * 
-     * @type {PolicyGroupIds}
-     * @memberof DesignatedSignersConfig
-     */
     'groups'?: PolicyGroupIds;
 }
 
 export const DesignatedSignersConfigTypeEnum = {
     Single: 'SINGLE',
     Multiple: 'MULTIPLE',
-    Initiator: 'INITIATOR'
+    Initiator: 'INITIATOR',
 } as const;
 
 export type DesignatedSignersConfigTypeEnum = typeof DesignatedSignersConfigTypeEnum[keyof typeof DesignatedSignersConfigTypeEnum];

@@ -15,37 +15,12 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { TradingAccountType } from './trading-account-type';
+import type { TradingAccountType } from './trading-account-type';
 
-/**
- * 
- * @export
- * @interface CreateInternalTransferRequest
- */
 export interface CreateInternalTransferRequest {
-    /**
-     * 
-     * @type {string}
-     * @memberof CreateInternalTransferRequest
-     */
     'asset': string;
-    /**
-     * 
-     * @type {string}
-     * @memberof CreateInternalTransferRequest
-     */
     'amount': string;
-    /**
-     * 
-     * @type {TradingAccountType}
-     * @memberof CreateInternalTransferRequest
-     */
     'sourceType': TradingAccountType;
-    /**
-     * 
-     * @type {TradingAccountType}
-     * @memberof CreateInternalTransferRequest
-     */
     'destType': TradingAccountType;
 }
 

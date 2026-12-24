@@ -15,24 +15,15 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { Asset } from './asset';
+import type { Asset } from './asset';
 
-/**
- * 
- * @export
- * @interface ListAssetsResponse
- */
 export interface ListAssetsResponse {
     /**
      * The data of the current page
-     * @type {Array<Asset>}
-     * @memberof ListAssetsResponse
      */
     'data': Array<Asset>;
     /**
      * Cursor to the next page
-     * @type {string}
-     * @memberof ListAssetsResponse
      */
     'next': string | null;
 }

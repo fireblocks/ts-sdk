@@ -14,14 +14,9 @@
 
 
 
-/**
- * 
- * @export
- * @enum {string}
- */
 
 export const TransferOperationType = {
-    Transfer: 'TRANSFER'
+    Transfer: 'TRANSFER',
 } as const;
 
 export type TransferOperationType = typeof TransferOperationType[keyof typeof TransferOperationType];

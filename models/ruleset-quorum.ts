@@ -15,57 +15,42 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { QuorumApprovalState } from './quorum-approval-state';
+import type { QuorumApprovalState } from './quorum-approval-state';
 // May contain unused imports in some cases
 // @ts-ignore
-import { QuorumRuleset } from './quorum-ruleset';
+import type { QuorumRuleset } from './quorum-ruleset';
 
 /**
  * The general shape, used when the request has more than one sub-request or a sub-request with more than one tier. Each entry in `rulesets` is a sub-request; each of its `groups` is a tier.
- * @export
- * @interface RulesetQuorum
  */
 export interface RulesetQuorum {
     /**
      * Discriminator identifying the multi-tier shape.
-     * @type {string}
-     * @memberof RulesetQuorum
      */
     'type': RulesetQuorumTypeEnum;
     /**
      * Whether every sub-request in `rulesets` must be satisfied (`ALL`) or any single one of them (`ANY`).
-     * @type {string}
-     * @memberof RulesetQuorum
      */
     'rulesetMatch': RulesetQuorumRulesetMatchEnum;
-    /**
-     * 
-     * @type {QuorumApprovalState}
-     * @memberof RulesetQuorum
-     */
     'status': QuorumApprovalState;
     /**
      * The sub-requests of the approval criteria, evaluated according to `rulesetMatch`.
-     * @type {Array<QuorumRuleset>}
-     * @memberof RulesetQuorum
      */
     'rulesets': Array<QuorumRuleset>;
     /**
      * Present only when this request additionally requires the workspace owner\'s approval. `false` means the owner has not approved yet. Absent when no owner approval is required.
-     * @type {boolean}
-     * @memberof RulesetQuorum
      */
     'isMandatoryOwnerApproved'?: boolean;
 }
 
 export const RulesetQuorumTypeEnum = {
-    Ruleset: 'RULESET'
+    Ruleset: 'RULESET',
 } as const;
 
 export type RulesetQuorumTypeEnum = typeof RulesetQuorumTypeEnum[keyof typeof RulesetQuorumTypeEnum];
 export const RulesetQuorumRulesetMatchEnum = {
     All: 'ALL',
-    Any: 'ANY'
+    Any: 'ANY',
 } as const;
 
 export type RulesetQuorumRulesetMatchEnum = typeof RulesetQuorumRulesetMatchEnum[keyof typeof RulesetQuorumRulesetMatchEnum];

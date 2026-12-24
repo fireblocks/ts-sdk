@@ -15,19 +15,12 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { ActiveContractsEventFormat } from './active-contracts-event-format';
+import type { ActiveContractsEventFormat } from './active-contracts-event-format';
 
 /**
  * The Canton read request. Only `eventFormat` is supported.
- * @export
- * @interface ActiveContractsRequestPayload
  */
 export interface ActiveContractsRequestPayload {
-    /**
-     * 
-     * @type {ActiveContractsEventFormat}
-     * @memberof ActiveContractsRequestPayload
-     */
     'eventFormat': ActiveContractsEventFormat;
 }
 

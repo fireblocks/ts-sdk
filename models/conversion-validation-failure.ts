@@ -14,23 +14,8 @@
 
 
 
-/**
- * 
- * @export
- * @interface ConversionValidationFailure
- */
 export interface ConversionValidationFailure {
-    /**
-     * 
-     * @type {string}
-     * @memberof ConversionValidationFailure
-     */
     'reason': ConversionValidationFailureReasonEnum;
-    /**
-     * 
-     * @type {{ [key: string]: any; }}
-     * @memberof ConversionValidationFailure
-     */
     'data'?: { [key: string]: any; };
 }
 
@@ -50,7 +35,7 @@ export const ConversionValidationFailureReasonEnum = {
     ManagedOperationParamsInvalidSchema: 'MANAGED_OPERATION_PARAMS_INVALID_SCHEMA',
     AccountIsNotExchange: 'ACCOUNT_IS_NOT_EXCHANGE',
     UnsupportedTradingMethod: 'UNSUPPORTED_TRADING_METHOD',
-    AssetsCanNotConverted: 'ASSETS_CAN_NOT_CONVERTED'
+    AssetsCanNotConverted: 'ASSETS_CAN_NOT_CONVERTED',
 } as const;
 
 export type ConversionValidationFailureReasonEnum = typeof ConversionValidationFailureReasonEnum[keyof typeof ConversionValidationFailureReasonEnum];

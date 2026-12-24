@@ -14,22 +14,13 @@
 
 
 
-/**
- * 
- * @export
- * @interface RemoveLayerZeroAdaptersRequest
- */
 export interface RemoveLayerZeroAdaptersRequest {
     /**
      * The vault account ID to use for signing the role revocation transactions.
-     * @type {string}
-     * @memberof RemoveLayerZeroAdaptersRequest
      */
     'vaultAccountId': string;
     /**
      * A list of adapter token link IDs to be deactivated and unlinked.
-     * @type {Array<string>}
-     * @memberof RemoveLayerZeroAdaptersRequest
      */
     'adapterTokenLinkIds': Array<string>;
 }

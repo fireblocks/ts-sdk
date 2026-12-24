@@ -15,48 +15,31 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { ParameterWithValueList } from './parameter-with-value-list';
+import type { ParameterWithValueList } from './parameter-with-value-list';
 
 /**
  * The multichain deployment metadata
- * @export
- * @interface MultichainDeploymentMetadata
  */
 export interface MultichainDeploymentMetadata {
     /**
      * The unique identifier of the deployment metadata
-     * @type {string}
-     * @memberof MultichainDeploymentMetadata
      */
     'id'?: string;
     /**
      * The address of the deployed contract
-     * @type {string}
-     * @memberof MultichainDeploymentMetadata
      */
     'address'?: string;
     /**
      * The unique identifier of the contract template
-     * @type {string}
-     * @memberof MultichainDeploymentMetadata
      */
     'templateId'?: string;
     /**
      * The salt used for the deployment
-     * @type {string}
-     * @memberof MultichainDeploymentMetadata
      */
     'deploymentSalt'?: string;
-    /**
-     * 
-     * @type {ParameterWithValueList}
-     * @memberof MultichainDeploymentMetadata
-     */
     'initParams'?: ParameterWithValueList;
     /**
      * The encoded init params
-     * @type {string}
-     * @memberof MultichainDeploymentMetadata
      */
     'encodedInitParams'?: string;
 }

@@ -15,32 +15,17 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { TransferOperationFailureData } from './transfer-operation-failure-data';
+import type { TransferOperationFailureData } from './transfer-operation-failure-data';
 
-/**
- * 
- * @export
- * @interface TransferOperationFailure
- */
 export interface TransferOperationFailure {
-    /**
-     * 
-     * @type {string}
-     * @memberof TransferOperationFailure
-     */
     'reason': TransferOperationFailureReasonEnum;
-    /**
-     * 
-     * @type {TransferOperationFailureData}
-     * @memberof TransferOperationFailure
-     */
     'data'?: TransferOperationFailureData;
 }
 
 export const TransferOperationFailureReasonEnum = {
     InvalidAmount: 'INVALID_AMOUNT',
     SubmissionFailed: 'SUBMISSION_FAILED',
-    TransactionFailed: 'TRANSACTION_FAILED'
+    TransactionFailed: 'TRANSACTION_FAILED',
 } as const;
 
 export type TransferOperationFailureReasonEnum = typeof TransferOperationFailureReasonEnum[keyof typeof TransferOperationFailureReasonEnum];

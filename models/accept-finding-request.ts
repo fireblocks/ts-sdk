@@ -16,26 +16,20 @@
 
 /**
  * Request to accept a FSPM finding. A reason is required.
- * @export
- * @interface AcceptFindingRequest
  */
 export interface AcceptFindingRequest {
     /**
      * Marks the finding as accepted.
-     * @type {string}
-     * @memberof AcceptFindingRequest
      */
     'status': AcceptFindingRequestStatusEnum;
     /**
      * The reason for accepting the finding.
-     * @type {string}
-     * @memberof AcceptFindingRequest
      */
     'statusUpdatedReason': string;
 }
 
 export const AcceptFindingRequestStatusEnum = {
-    Accepted: 'ACCEPTED'
+    Accepted: 'ACCEPTED',
 } as const;
 
 export type AcceptFindingRequestStatusEnum = typeof AcceptFindingRequestStatusEnum[keyof typeof AcceptFindingRequestStatusEnum];

@@ -15,46 +15,25 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { AccountHolderDetails } from './account-holder-details';
+import type { AccountHolderDetails } from './account-holder-details';
 // May contain unused imports in some cases
 // @ts-ignore
-import { BankAddress } from './bank-address';
+import type { BankAddress } from './bank-address';
 
-/**
- * 
- * @export
- * @interface USWireAddress
- */
 export interface USWireAddress {
-    /**
-     * 
-     * @type {AccountHolderDetails}
-     * @memberof USWireAddress
-     */
     'accountHolder': AccountHolderDetails;
     /**
      * The bank account number for the wire transfer.
-     * @type {string}
-     * @memberof USWireAddress
      */
     'bankAccountNumber': string;
     /**
      * Routing number identifying the bank account.
-     * @type {string}
-     * @memberof USWireAddress
      */
     'routingNumber': string;
     /**
      * Name of the bank.
-     * @type {string}
-     * @memberof USWireAddress
      */
     'bankName'?: string;
-    /**
-     * 
-     * @type {BankAddress}
-     * @memberof USWireAddress
-     */
     'bankAddress'?: BankAddress;
 }
 

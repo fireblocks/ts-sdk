@@ -15,18 +15,14 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { ActiveContractEntry } from './active-contract-entry';
+import type { ActiveContractEntry } from './active-contract-entry';
 
 /**
  * The active contracts at the current ledger end. Not paged, and no ledger offset is returned.
- * @export
- * @interface ActiveContractsResponse
  */
 export interface ActiveContractsResponse {
     /**
      * The active contracts that match the filter, at most 1000 and about 3 MiB in total. Empty when nothing matched. When more match, the request is a 400 instead: narrow the filter.
-     * @type {Array<ActiveContractEntry>}
-     * @memberof ActiveContractsResponse
      */
     'activeContracts': Array<ActiveContractEntry>;
 }

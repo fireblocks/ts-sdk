@@ -15,30 +15,15 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { SwiftAddress } from './swift-address';
+import type { SwiftAddress } from './swift-address';
 
-/**
- * 
- * @export
- * @interface SwiftDestination
- */
 export interface SwiftDestination {
-    /**
-     * 
-     * @type {string}
-     * @memberof SwiftDestination
-     */
     'type': SwiftDestinationTypeEnum;
-    /**
-     * 
-     * @type {SwiftAddress}
-     * @memberof SwiftDestination
-     */
     'address': SwiftAddress;
 }
 
 export const SwiftDestinationTypeEnum = {
-    Swift: 'SWIFT'
+    Swift: 'SWIFT',
 } as const;
 
 export type SwiftDestinationTypeEnum = typeof SwiftDestinationTypeEnum[keyof typeof SwiftDestinationTypeEnum];

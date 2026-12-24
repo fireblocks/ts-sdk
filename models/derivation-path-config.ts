@@ -16,20 +16,14 @@
 
 /**
  * Derivation path configuration
- * @export
- * @interface DerivationPathConfig
  */
 export interface DerivationPathConfig {
     /**
      * Derivation path as array of numbers
-     * @type {Array<number>}
-     * @memberof DerivationPathConfig
      */
     'path': Array<number>;
     /**
      * Whether this is a partial path
-     * @type {boolean}
-     * @memberof DerivationPathConfig
      */
     'partial'?: boolean;
 }

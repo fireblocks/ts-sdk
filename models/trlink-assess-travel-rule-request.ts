@@ -15,96 +15,59 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { TRLinkDestinationTransferPeerPath } from './trlink-destination-transfer-peer-path';
+import type { TRLinkDestinationTransferPeerPath } from './trlink-destination-transfer-peer-path';
 // May contain unused imports in some cases
 // @ts-ignore
-import { TRLinkSourceTransferPeerPath } from './trlink-source-transfer-peer-path';
+import type { TRLinkSourceTransferPeerPath } from './trlink-source-transfer-peer-path';
 // May contain unused imports in some cases
 // @ts-ignore
-import { TRLinkTransactionDirection } from './trlink-transaction-direction';
+import type { TRLinkTransactionDirection } from './trlink-transaction-direction';
 
 /**
  * Request to assess whether Travel Rule compliance is required for a transaction
- * @export
- * @interface TRLinkAssessTravelRuleRequest
  */
 export interface TRLinkAssessTravelRuleRequest {
     /**
      * Fireblocks transaction ID (optional) - RECOMMENDED for inbound transactions
-     * @type {string}
-     * @memberof TRLinkAssessTravelRuleRequest
      */
     'txId'?: string | null;
     /**
      * Transaction amount (required when txId not provided)
-     * @type {string}
-     * @memberof TRLinkAssessTravelRuleRequest
      */
     'amount'?: string | null;
     /**
      * Transaction amount in USD (optional)
-     * @type {string}
-     * @memberof TRLinkAssessTravelRuleRequest
      */
     'amountUSD'?: string | null;
-    /**
-     * 
-     * @type {TRLinkDestinationTransferPeerPath}
-     * @memberof TRLinkAssessTravelRuleRequest
-     */
     'destination'?: TRLinkDestinationTransferPeerPath;
     /**
      * Destination address (optional)
-     * @type {string}
-     * @memberof TRLinkAssessTravelRuleRequest
      */
     'destAddress'?: string | null;
     /**
      * Destination tag (optional)
-     * @type {string}
-     * @memberof TRLinkAssessTravelRuleRequest
      */
     'destTag'?: string | null;
-    /**
-     * 
-     * @type {TRLinkSourceTransferPeerPath}
-     * @memberof TRLinkAssessTravelRuleRequest
-     */
     'source'?: TRLinkSourceTransferPeerPath;
     /**
      * Source address (optional)
-     * @type {string}
-     * @memberof TRLinkAssessTravelRuleRequest
      */
     'srcAddress'?: string | null;
     /**
      * Asset identifier (e.g., ETH, BTC, USDC)
-     * @type {string}
-     * @memberof TRLinkAssessTravelRuleRequest
      */
     'assetId'?: string | null;
-    /**
-     * 
-     * @type {TRLinkTransactionDirection}
-     * @memberof TRLinkAssessTravelRuleRequest
-     */
     'direction'?: TRLinkTransactionDirection;
     /**
      * Transaction hash (optional)
-     * @type {string}
-     * @memberof TRLinkAssessTravelRuleRequest
      */
     'txHash'?: string | null;
     /**
      * Originator VASP identifier - required for inbound transactions
-     * @type {string}
-     * @memberof TRLinkAssessTravelRuleRequest
      */
     'originatorVaspId'?: string | null;
     /**
      * Beneficiary VASP identifier - required for outbound transactions
-     * @type {string}
-     * @memberof TRLinkAssessTravelRuleRequest
      */
     'beneficiaryVaspId'?: string | null;
 }

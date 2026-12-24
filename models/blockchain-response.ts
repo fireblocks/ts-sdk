@@ -15,64 +15,39 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { BlockchainMetadata } from './blockchain-metadata';
+import type { BlockchainMetadata } from './blockchain-metadata';
 // May contain unused imports in some cases
 // @ts-ignore
-import { BlockchainOnchain } from './blockchain-onchain';
+import type { BlockchainOnchain } from './blockchain-onchain';
 
-/**
- * 
- * @export
- * @interface BlockchainResponse
- */
 export interface BlockchainResponse {
     /**
      * The ID of the blockchain
-     * @type {string}
-     * @memberof BlockchainResponse
      */
     'id': string;
     /**
      * The old blockchain ID representation of the blockchain
-     * @type {string}
-     * @memberof BlockchainResponse
      */
     'legacyId': string;
     /**
      * The name of the blockchain
-     * @type {string}
-     * @memberof BlockchainResponse
      */
     'displayName': string;
     /**
      * Native asset ID of this blockchain
-     * @type {string}
-     * @memberof BlockchainResponse
      */
     'nativeAssetId': string;
-    /**
-     * 
-     * @type {BlockchainOnchain}
-     * @memberof BlockchainResponse
-     */
     'onchain': BlockchainOnchain;
-    /**
-     * 
-     * @type {BlockchainMetadata}
-     * @memberof BlockchainResponse
-     */
     'metadata': BlockchainMetadata;
     /**
      * The blockchain\'s SLA level (Standard SLA / Basic SLA). Returned only for workspaces where the Blockchain SLA feature is enabled; otherwise the field is omitted. Testnet blockchains are always BASIC. See [Blockchain SLA](https://support.fireblocks.io/hc/en-us/articles/15948217169436-Blockchains-SLA).
-     * @type {string}
-     * @memberof BlockchainResponse
      */
     'slaLevel'?: BlockchainResponseSlaLevelEnum;
 }
 
 export const BlockchainResponseSlaLevelEnum = {
     Basic: 'BASIC',
-    Standard: 'STANDARD'
+    Standard: 'STANDARD',
 } as const;
 
 export type BlockchainResponseSlaLevelEnum = typeof BlockchainResponseSlaLevelEnum[keyof typeof BlockchainResponseSlaLevelEnum];

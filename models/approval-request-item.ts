@@ -15,37 +15,21 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { QuorumStatus } from './quorum-status';
+import type { QuorumStatus } from './quorum-status';
 
-/**
- * 
- * @export
- * @interface ApprovalRequestItem
- */
 export interface ApprovalRequestItem {
     /**
      * The pending approval request as a JSON string, exactly as produced by the backend — this is the precise string to sign in order to approve the request (sign it as-is; do not re-serialize). The JSON has the shape { requestId, requestType, requestTimestamp (epoch ms), expiresAt (epoch seconds), requestData }, where requestData is the request-type-specific payload.
-     * @type {string}
-     * @memberof ApprovalRequestItem
      */
     'requestPayload': string;
     /**
      * The authenticated user\'s approval status for this request.
-     * @type {string}
-     * @memberof ApprovalRequestItem
      */
     'userStatus': ApprovalRequestItemUserStatusEnum;
     /**
      * Signature over the requestPayload. Empty until request signing is implemented.
-     * @type {string}
-     * @memberof ApprovalRequestItem
      */
     'requestSignature'?: string;
-    /**
-     * 
-     * @type {QuorumStatus}
-     * @memberof ApprovalRequestItem
-     */
     'quorumStatus'?: QuorumStatus | null;
 }
 
@@ -53,7 +37,7 @@ export const ApprovalRequestItemUserStatusEnum = {
     StatusNotApplicable: 'USER_STATUS_NOT_APPLICABLE',
     NotEligibleToApprove: 'USER_NOT_ELIGIBLE_TO_APPROVE',
     NotApproved: 'USER_NOT_APPROVED',
-    Approved: 'USER_APPROVED'
+    Approved: 'USER_APPROVED',
 } as const;
 
 export type ApprovalRequestItemUserStatusEnum = typeof ApprovalRequestItemUserStatusEnum[keyof typeof ApprovalRequestItemUserStatusEnum];

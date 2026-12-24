@@ -15,27 +15,18 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { ConnectedAccountAssetType } from './connected-account-asset-type';
+import type { ConnectedAccountAssetType } from './connected-account-asset-type';
 // May contain unused imports in some cases
 // @ts-ignore
-import { ConnectedAccountCapability } from './connected-account-capability';
+import type { ConnectedAccountCapability } from './connected-account-capability';
 
-/**
- * 
- * @export
- * @interface ConnectedAccountManifest
- */
 export interface ConnectedAccountManifest {
     /**
      * Asset types supported by the connected account.
-     * @type {Array<ConnectedAccountAssetType>}
-     * @memberof ConnectedAccountManifest
      */
     'assetTypes': Array<ConnectedAccountAssetType>;
     /**
      * Features supported for the connected account. Logic: - If account capabilities include ramp -> TRADING - If account capabilities include transfers -> DEPOSITS - If account capabilities include transfersBlockchain / transfersFiat / transfersPeerAccounts / transfersInternal -> WITHDRAWALS 
-     * @type {Array<ConnectedAccountCapability>}
-     * @memberof ConnectedAccountManifest
      */
     'capabilities': Array<ConnectedAccountCapability>;
 }

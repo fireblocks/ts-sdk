@@ -15,36 +15,23 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { OnchainEvent } from './onchain-event';
+import type { OnchainEvent } from './onchain-event';
 
-/**
- * 
- * @export
- * @interface OnchainEventsPagedResponse
- */
 export interface OnchainEventsPagedResponse {
     /**
      * Array of onchain events
-     * @type {Array<OnchainEvent>}
-     * @memberof OnchainEventsPagedResponse
      */
     'data': Array<OnchainEvent>;
     /**
      * Cursor for next page
-     * @type {string}
-     * @memberof OnchainEventsPagedResponse
      */
     'next'?: string;
     /**
      * Cursor for previous page
-     * @type {string}
-     * @memberof OnchainEventsPagedResponse
      */
     'prev'?: string;
     /**
      * Total count of items
-     * @type {number}
-     * @memberof OnchainEventsPagedResponse
      */
     'total'?: number;
 }

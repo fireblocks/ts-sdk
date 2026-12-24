@@ -15,24 +15,12 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { ActiveContractCreatedEvent } from './active-contract-created-event';
+import type { ActiveContractCreatedEvent } from './active-contract-created-event';
 
-/**
- * 
- * @export
- * @interface JsActiveContract
- */
 export interface JsActiveContract {
-    /**
-     * 
-     * @type {ActiveContractCreatedEvent}
-     * @memberof JsActiveContract
-     */
     'createdEvent': ActiveContractCreatedEvent;
     /**
      * The synchronizer the contract is assigned to.
-     * @type {string}
-     * @memberof JsActiveContract
      */
     'synchronizerId': string;
 }

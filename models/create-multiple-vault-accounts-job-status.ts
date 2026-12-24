@@ -14,40 +14,22 @@
 
 
 
-/**
- * 
- * @export
- * @interface CreateMultipleVaultAccountsJobStatus
- */
 export interface CreateMultipleVaultAccountsJobStatus {
     /**
      * Status of the job. Possible values - Success, In Progress, Error, Pending Approval, Canceled
-     * @type {string}
-     * @memberof CreateMultipleVaultAccountsJobStatus
      */
     'status': string;
     /**
      * Mapping between VaultAccountId to a mapping of asset to address, and the vault account name
-     * @type {{ [key: string]: { [key: string]: string; }; }}
-     * @memberof CreateMultipleVaultAccountsJobStatus
      */
     'vaultAccounts'?: { [key: string]: { [key: string]: string; }; };
     /**
      * List of tag IDs successfully attached to each of the created vault accounts
-     * @type {Array<string>}
-     * @memberof CreateMultipleVaultAccountsJobStatus
      */
     'tagIds'?: Array<string>;
-    /**
-     * 
-     * @type {string}
-     * @memberof CreateMultipleVaultAccountsJobStatus
-     */
     'errorMessage'?: string;
     /**
      * Approval request ID if the job has protected tags to attach to the vault accounts
-     * @type {string}
-     * @memberof CreateMultipleVaultAccountsJobStatus
      */
     'approvalRequestId'?: string;
 }

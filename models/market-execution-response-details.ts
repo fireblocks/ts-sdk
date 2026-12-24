@@ -15,23 +15,22 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { ExecutionResponseBaseDetails } from './execution-response-base-details';
+import type { ExecutionResponseBaseDetails } from './execution-response-base-details';
 // May contain unused imports in some cases
 // @ts-ignore
-import { MarketTypeDetails } from './market-type-details';
+import type { MarketTypeDetails } from './market-type-details';
 // May contain unused imports in some cases
 // @ts-ignore
-import { MarketTypeEnum } from './market-type-enum';
+import type { MarketTypeEnum } from './market-type-enum';
 // May contain unused imports in some cases
 // @ts-ignore
-import { Side } from './side';
+import type { Side } from './side';
 // May contain unused imports in some cases
 // @ts-ignore
-import { TransferRail } from './transfer-rail';
+import type { TransferRail } from './transfer-rail';
 
 /**
  * @type MarketExecutionResponseDetails
- * @export
  */
 export type MarketExecutionResponseDetails = ExecutionResponseBaseDetails & MarketTypeDetails;
 

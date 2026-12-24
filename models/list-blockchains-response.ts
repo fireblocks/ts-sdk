@@ -15,24 +15,15 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { BlockchainResponse } from './blockchain-response';
+import type { BlockchainResponse } from './blockchain-response';
 
-/**
- * 
- * @export
- * @interface ListBlockchainsResponse
- */
 export interface ListBlockchainsResponse {
     /**
      * The data of the current page
-     * @type {Array<BlockchainResponse>}
-     * @memberof ListBlockchainsResponse
      */
     'data': Array<BlockchainResponse>;
     /**
      * Cursor to the next page
-     * @type {string}
-     * @memberof ListBlockchainsResponse
      */
     'next': string | null;
 }

@@ -14,11 +14,6 @@
 
 
 
-/**
- * 
- * @export
- * @enum {string}
- */
 
 export const ExecutionStepError = {
     InternalError: 'INTERNAL_ERROR',
@@ -27,7 +22,7 @@ export const ExecutionStepError = {
     InsufficientFunds: 'INSUFFICIENT_FUNDS',
     LastTransactionFailed: 'LAST_TRANSACTION_FAILED',
     SwapApprovalFailed: 'SWAP_APPROVAL_FAILED',
-    ProviderExecutionError: 'PROVIDER_EXECUTION_ERROR'
+    ProviderExecutionError: 'PROVIDER_EXECUTION_ERROR',
 } as const;
 
 export type ExecutionStepError = typeof ExecutionStepError[keyof typeof ExecutionStepError];

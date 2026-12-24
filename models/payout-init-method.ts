@@ -14,15 +14,10 @@
 
 
 
-/**
- * 
- * @export
- * @enum {string}
- */
 
 export const PayoutInitMethod = {
     File: 'FILE',
-    Api: 'API'
+    Api: 'API',
 } as const;
 
 export type PayoutInitMethod = typeof PayoutInitMethod[keyof typeof PayoutInitMethod];

@@ -14,22 +14,13 @@
 
 
 
-/**
- * 
- * @export
- * @interface CreateAddressRequest
- */
 export interface CreateAddressRequest {
     /**
      * (Optional) Attach a description to the new address
-     * @type {string}
-     * @memberof CreateAddressRequest
      */
     'description'?: string;
     /**
      * Optional - Sets a customer reference ID
-     * @type {string}
-     * @memberof CreateAddressRequest
      */
     'customerRefId'?: string;
 }

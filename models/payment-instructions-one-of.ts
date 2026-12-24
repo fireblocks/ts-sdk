@@ -15,17 +15,16 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { FiatDestination } from './fiat-destination';
+import type { FedwireAddress } from './fedwire-address';
 // May contain unused imports in some cases
 // @ts-ignore
-import { FiatPaymentMetadata } from './fiat-payment-metadata';
+import type { FiatDestination } from './fiat-destination';
 // May contain unused imports in some cases
 // @ts-ignore
-import { PesonetAddress } from './pesonet-address';
+import type { FiatPaymentMetadata } from './fiat-payment-metadata';
 
 /**
  * @type PaymentInstructionsOneOf
- * @export
  */
 export type PaymentInstructionsOneOf = FiatDestination & FiatPaymentMetadata;
 

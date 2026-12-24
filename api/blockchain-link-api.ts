@@ -22,41 +22,40 @@ import { convertToFireblocksResponse } from "../response/fireblocksResponse";
 import { URL, URLSearchParams } from 'url';
 // Some imports not used depending on template conditions
 // @ts-ignore
-import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction } from '../common';
+import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction, replaceWithSerializableTypeIfNeeded } from '../common';
 import { assertParamExistsAndNotEmpty } from '../utils/validation_utils';
 // @ts-ignore
-import { BASE_PATH, COLLECTION_FORMATS, RequestArgs, BaseAPI, RequiredError, operationServerMap } from '../base';
+import { BASE_PATH, COLLECTION_FORMATS, type RequestArgs, BaseAPI, RequiredError, operationServerMap } from '../base';
 // @ts-ignore
-import { ActivateBlockchainResponse } from '../models';
+import type { ActivateBlockchainResponse } from '../models';
 // @ts-ignore
-import { BlockchainDeclaredProperties } from '../models';
+import type { BlockchainDeclaredProperties } from '../models';
 // @ts-ignore
-import { BlockchainEnvironment } from '../models';
+import type { BlockchainEnvironment } from '../models';
 // @ts-ignore
-import { BlockchainSortField } from '../models';
+import type { BlockchainSortField } from '../models';
 // @ts-ignore
-import { BlockchainStateFilter } from '../models';
+import type { BlockchainStateFilter } from '../models';
 // @ts-ignore
-import { CreateBlockchainRequest } from '../models';
+import type { CreateBlockchainRequest } from '../models';
 // @ts-ignore
-import { CreateBlockchainResponse } from '../models';
+import type { CreateBlockchainResponse } from '../models';
 // @ts-ignore
-import { ErrorSchema } from '../models';
+import type { ErrorSchema } from '../models';
 // @ts-ignore
-import { GetBillingInfoResponse } from '../models';
+import type { GetBillingInfoResponse } from '../models';
 // @ts-ignore
-import { GetBlockchainByIdResponse } from '../models';
+import type { GetBlockchainByIdResponse } from '../models';
 // @ts-ignore
-import { GetTestWalletAddressResponse } from '../models';
+import type { GetTestWalletAddressResponse } from '../models';
 // @ts-ignore
-import { ListBlockchainsResponse2 } from '../models';
+import type { ListBlockchainsResponse2 } from '../models';
 // @ts-ignore
-import { TriggerValidationFlowResponse } from '../models';
+import type { TriggerValidationFlowResponse } from '../models';
 // @ts-ignore
-import { UpdateBlockchainResponse } from '../models';
+import type { UpdateBlockchainResponse } from '../models';
 /**
  * BlockchainLinkApi - axios parameter creator
- * @export
  */
 export const BlockchainLinkApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
@@ -71,7 +70,7 @@ export const BlockchainLinkApiAxiosParamCreator = function (configuration?: Conf
         activateBlockchainLinkChain: async (blockchainId: string, idempotencyKey?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             assertParamExistsAndNotEmpty('activateBlockchainLinkChain', 'blockchainId', blockchainId)
             const localVarPath = `/blockchain_link/blockchains/{blockchainId}/activate`
-                .replace(`{${"blockchainId"}}`, encodeURIComponent(String(blockchainId)));
+                .replace('{blockchainId}', encodeURIComponent(String(blockchainId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -87,12 +86,11 @@ export const BlockchainLinkApiAxiosParamCreator = function (configuration?: Conf
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -128,14 +126,12 @@ export const BlockchainLinkApiAxiosParamCreator = function (configuration?: Conf
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -156,7 +152,7 @@ export const BlockchainLinkApiAxiosParamCreator = function (configuration?: Conf
         deleteBlockchainLinkChain: async (blockchainId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             assertParamExistsAndNotEmpty('deleteBlockchainLinkChain', 'blockchainId', blockchainId)
             const localVarPath = `/blockchain_link/blockchains/{blockchainId}`
-                .replace(`{${"blockchainId"}}`, encodeURIComponent(String(blockchainId)));
+                .replace('{blockchainId}', encodeURIComponent(String(blockchainId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -172,8 +168,8 @@ export const BlockchainLinkApiAxiosParamCreator = function (configuration?: Conf
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -206,8 +202,8 @@ export const BlockchainLinkApiAxiosParamCreator = function (configuration?: Conf
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -227,7 +223,7 @@ export const BlockchainLinkApiAxiosParamCreator = function (configuration?: Conf
         getBlockchainLinkChain: async (blockchainId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             assertParamExistsAndNotEmpty('getBlockchainLinkChain', 'blockchainId', blockchainId)
             const localVarPath = `/blockchain_link/blockchains/{blockchainId}`
-                .replace(`{${"blockchainId"}}`, encodeURIComponent(String(blockchainId)));
+                .replace('{blockchainId}', encodeURIComponent(String(blockchainId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -243,8 +239,8 @@ export const BlockchainLinkApiAxiosParamCreator = function (configuration?: Conf
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -277,8 +273,8 @@ export const BlockchainLinkApiAxiosParamCreator = function (configuration?: Conf
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -351,8 +347,8 @@ export const BlockchainLinkApiAxiosParamCreator = function (configuration?: Conf
                 localVarQueryParameter['statusExclude'] = statusExclude;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -373,7 +369,7 @@ export const BlockchainLinkApiAxiosParamCreator = function (configuration?: Conf
         triggerBlockchainLinkValidation: async (blockchainId: string, idempotencyKey?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             assertParamExistsAndNotEmpty('triggerBlockchainLinkValidation', 'blockchainId', blockchainId)
             const localVarPath = `/blockchain_link/blockchains/{blockchainId}/validate`
-                .replace(`{${"blockchainId"}}`, encodeURIComponent(String(blockchainId)));
+                .replace('{blockchainId}', encodeURIComponent(String(blockchainId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -389,12 +385,11 @@ export const BlockchainLinkApiAxiosParamCreator = function (configuration?: Conf
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -417,7 +412,7 @@ export const BlockchainLinkApiAxiosParamCreator = function (configuration?: Conf
             assertParamExists('updateBlockchainLinkChain', 'blockchainDeclaredProperties', blockchainDeclaredProperties)
             assertParamExistsAndNotEmpty('updateBlockchainLinkChain', 'blockchainId', blockchainId)
             const localVarPath = `/blockchain_link/blockchains/{blockchainId}`
-                .replace(`{${"blockchainId"}}`, encodeURIComponent(String(blockchainId)));
+                .replace('{blockchainId}', encodeURIComponent(String(blockchainId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -433,14 +428,12 @@ export const BlockchainLinkApiAxiosParamCreator = function (configuration?: Conf
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -456,7 +449,6 @@ export const BlockchainLinkApiAxiosParamCreator = function (configuration?: Conf
 
 /**
  * BlockchainLinkApi - functional programming interface
- * @export
  */
 export const BlockchainLinkApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = BlockchainLinkApiAxiosParamCreator(configuration)
@@ -593,7 +585,6 @@ export const BlockchainLinkApiFp = function(configuration?: Configuration) {
 
 /**
  * BlockchainLinkApi - factory interface
- * @export
  */
 export const BlockchainLinkApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = BlockchainLinkApiFp(configuration)
@@ -691,191 +682,130 @@ export const BlockchainLinkApiFactory = function (configuration?: Configuration,
 
 /**
  * Request parameters for activateBlockchainLinkChain operation in BlockchainLinkApi.
- * @export
- * @interface BlockchainLinkApiActivateBlockchainLinkChainRequest
  */
 export interface BlockchainLinkApiActivateBlockchainLinkChainRequest {
     /**
      * Required blockchain ID to activate
-     * @type {string}
-     * @memberof BlockchainLinkApiActivateBlockchainLinkChain
      */
     readonly blockchainId: string
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof BlockchainLinkApiActivateBlockchainLinkChain
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for createBlockchainLinkChain operation in BlockchainLinkApi.
- * @export
- * @interface BlockchainLinkApiCreateBlockchainLinkChainRequest
  */
 export interface BlockchainLinkApiCreateBlockchainLinkChainRequest {
-    /**
-     * 
-     * @type {CreateBlockchainRequest}
-     * @memberof BlockchainLinkApiCreateBlockchainLinkChain
-     */
     readonly createBlockchainRequest: CreateBlockchainRequest
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof BlockchainLinkApiCreateBlockchainLinkChain
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for deleteBlockchainLinkChain operation in BlockchainLinkApi.
- * @export
- * @interface BlockchainLinkApiDeleteBlockchainLinkChainRequest
  */
 export interface BlockchainLinkApiDeleteBlockchainLinkChainRequest {
     /**
      * tenant_id is extracted from JWT token context
-     * @type {string}
-     * @memberof BlockchainLinkApiDeleteBlockchainLinkChain
      */
     readonly blockchainId: string
 }
 
 /**
  * Request parameters for getBlockchainLinkChain operation in BlockchainLinkApi.
- * @export
- * @interface BlockchainLinkApiGetBlockchainLinkChainRequest
  */
 export interface BlockchainLinkApiGetBlockchainLinkChainRequest {
     /**
      * ID of the blockchain to retrieve (supplied as a path parameter).
-     * @type {string}
-     * @memberof BlockchainLinkApiGetBlockchainLinkChain
      */
     readonly blockchainId: string
 }
 
 /**
  * Request parameters for listBlockchainLinkChains operation in BlockchainLinkApi.
- * @export
- * @interface BlockchainLinkApiListBlockchainLinkChainsRequest
  */
 export interface BlockchainLinkApiListBlockchainLinkChainsRequest {
     /**
      * tenant_id is extracted from JWT token context. Opaque cursor for the requested page. Currently encodes the 1-based page number as a decimal string (\&quot;1\&quot;, \&quot;2\&quot;, ...); treat as opaque on the client. Absent &#x3D; first page.
-     * @type {string}
-     * @memberof BlockchainLinkApiListBlockchainLinkChains
      */
     readonly pageCursor?: string
 
     /**
      * Maximum number of items per page. Default 20, clamped to [1, 1000].
-     * @type {number}
-     * @memberof BlockchainLinkApiListBlockchainLinkChains
      */
     readonly pageSize?: number
 
     /**
      * Free-text search across chain and symbol name.
-     * @type {string}
-     * @memberof BlockchainLinkApiListBlockchainLinkChains
      */
     readonly search?: string
 
     /**
      * Include filter (repeated query params).
-     * @type {Array<BlockchainStateFilter>}
-     * @memberof BlockchainLinkApiListBlockchainLinkChains
      */
     readonly status?: Array<BlockchainStateFilter>
 
     /**
      * Filter by network.
-     * @type {BlockchainEnvironment}
-     * @memberof BlockchainLinkApiListBlockchainLinkChains
      */
     readonly blockchainEnv?: BlockchainEnvironment
 
     /**
      * Sort field. Default: createdAt.
-     * @type {BlockchainSortField}
-     * @memberof BlockchainLinkApiListBlockchainLinkChains
      */
     readonly sortBy?: BlockchainSortField
 
     /**
      * Sort order. Default: DESC.
-     * @type {'ASC' | 'DESC'}
-     * @memberof BlockchainLinkApiListBlockchainLinkChains
      */
     readonly order?: ListBlockchainLinkChainsOrderEnum
 
     /**
      * Exclude filter (repeated query params).
-     * @type {Array<BlockchainStateFilter>}
-     * @memberof BlockchainLinkApiListBlockchainLinkChains
      */
     readonly statusExclude?: Array<BlockchainStateFilter>
 }
 
 /**
  * Request parameters for triggerBlockchainLinkValidation operation in BlockchainLinkApi.
- * @export
- * @interface BlockchainLinkApiTriggerBlockchainLinkValidationRequest
  */
 export interface BlockchainLinkApiTriggerBlockchainLinkValidationRequest {
     /**
      * ID of the blockchain to validate.
-     * @type {string}
-     * @memberof BlockchainLinkApiTriggerBlockchainLinkValidation
      */
     readonly blockchainId: string
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof BlockchainLinkApiTriggerBlockchainLinkValidation
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for updateBlockchainLinkChain operation in BlockchainLinkApi.
- * @export
- * @interface BlockchainLinkApiUpdateBlockchainLinkChainRequest
  */
 export interface BlockchainLinkApiUpdateBlockchainLinkChainRequest {
-    /**
-     * 
-     * @type {BlockchainDeclaredProperties}
-     * @memberof BlockchainLinkApiUpdateBlockchainLinkChain
-     */
     readonly blockchainDeclaredProperties: BlockchainDeclaredProperties
 
     /**
      * ID of the blockchain to update (supplied as a path parameter).
-     * @type {string}
-     * @memberof BlockchainLinkApiUpdateBlockchainLinkChain
      */
     readonly blockchainId: string
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof BlockchainLinkApiUpdateBlockchainLinkChain
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * BlockchainLinkApi - object-oriented interface
- * @export
- * @class BlockchainLinkApi
- * @extends {BaseAPI}
  */
 export class BlockchainLinkApi extends BaseAPI {
     /**
@@ -884,7 +814,6 @@ export class BlockchainLinkApi extends BaseAPI {
      * @param {BlockchainLinkApiActivateBlockchainLinkChainRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof BlockchainLinkApi
      */
     public activateBlockchainLinkChain(requestParameters: BlockchainLinkApiActivateBlockchainLinkChainRequest) {
         return BlockchainLinkApiFp(this.configuration).activateBlockchainLinkChain(requestParameters.blockchainId, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -896,7 +825,6 @@ export class BlockchainLinkApi extends BaseAPI {
      * @param {BlockchainLinkApiCreateBlockchainLinkChainRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof BlockchainLinkApi
      */
     public createBlockchainLinkChain(requestParameters: BlockchainLinkApiCreateBlockchainLinkChainRequest) {
         return BlockchainLinkApiFp(this.configuration).createBlockchainLinkChain(requestParameters.createBlockchainRequest, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -908,7 +836,6 @@ export class BlockchainLinkApi extends BaseAPI {
      * @param {BlockchainLinkApiDeleteBlockchainLinkChainRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof BlockchainLinkApi
      */
     public deleteBlockchainLinkChain(requestParameters: BlockchainLinkApiDeleteBlockchainLinkChainRequest) {
         return BlockchainLinkApiFp(this.configuration).deleteBlockchainLinkChain(requestParameters.blockchainId).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -919,7 +846,6 @@ export class BlockchainLinkApi extends BaseAPI {
      * @summary Get tenant billing info
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof BlockchainLinkApi
      */
     public getBlockchainLinkBillingInfo() {
         return BlockchainLinkApiFp(this.configuration).getBlockchainLinkBillingInfo().then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -931,7 +857,6 @@ export class BlockchainLinkApi extends BaseAPI {
      * @param {BlockchainLinkApiGetBlockchainLinkChainRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof BlockchainLinkApi
      */
     public getBlockchainLinkChain(requestParameters: BlockchainLinkApiGetBlockchainLinkChainRequest) {
         return BlockchainLinkApiFp(this.configuration).getBlockchainLinkChain(requestParameters.blockchainId).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -942,7 +867,6 @@ export class BlockchainLinkApi extends BaseAPI {
      * @summary Get the test wallet address
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof BlockchainLinkApi
      */
     public getBlockchainLinkTestWalletAddress() {
         return BlockchainLinkApiFp(this.configuration).getBlockchainLinkTestWalletAddress().then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -954,7 +878,6 @@ export class BlockchainLinkApi extends BaseAPI {
      * @param {BlockchainLinkApiListBlockchainLinkChainsRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof BlockchainLinkApi
      */
     public listBlockchainLinkChains(requestParameters: BlockchainLinkApiListBlockchainLinkChainsRequest = {}) {
         return BlockchainLinkApiFp(this.configuration).listBlockchainLinkChains(requestParameters.pageCursor, requestParameters.pageSize, requestParameters.search, requestParameters.status, requestParameters.blockchainEnv, requestParameters.sortBy, requestParameters.order, requestParameters.statusExclude).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -966,7 +889,6 @@ export class BlockchainLinkApi extends BaseAPI {
      * @param {BlockchainLinkApiTriggerBlockchainLinkValidationRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof BlockchainLinkApi
      */
     public triggerBlockchainLinkValidation(requestParameters: BlockchainLinkApiTriggerBlockchainLinkValidationRequest) {
         return BlockchainLinkApiFp(this.configuration).triggerBlockchainLinkValidation(requestParameters.blockchainId, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -978,18 +900,14 @@ export class BlockchainLinkApi extends BaseAPI {
      * @param {BlockchainLinkApiUpdateBlockchainLinkChainRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof BlockchainLinkApi
      */
     public updateBlockchainLinkChain(requestParameters: BlockchainLinkApiUpdateBlockchainLinkChainRequest) {
         return BlockchainLinkApiFp(this.configuration).updateBlockchainLinkChain(requestParameters.blockchainDeclaredProperties, requestParameters.blockchainId, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
     }
 }
 
-/**
- * @export
- */
 export const ListBlockchainLinkChainsOrderEnum = {
     Asc: 'ASC',
-    Desc: 'DESC'
+    Desc: 'DESC',
 } as const;
 export type ListBlockchainLinkChainsOrderEnum = typeof ListBlockchainLinkChainsOrderEnum[keyof typeof ListBlockchainLinkChainsOrderEnum];

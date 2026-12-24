@@ -15,30 +15,22 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { UtxoInput } from './utxo-input';
+import type { UtxoInput } from './utxo-input';
 
 /**
  * Explicitly control which UTXOs to include or exclude. 
- * @export
- * @interface UtxoInputSelection
  */
 export interface UtxoInputSelection {
     /**
      * Force-include specific UTXOs by txHash and index.
-     * @type {Array<UtxoInput>}
-     * @memberof UtxoInputSelection
      */
     'inputsToSpend'?: Array<UtxoInput>;
     /**
      * Exclude specific UTXOs from selection.
-     * @type {Array<UtxoInput>}
-     * @memberof UtxoInputSelection
      */
     'inputsToExclude'?: Array<UtxoInput>;
     /**
      * When true and inputsToSpend is provided, automatically add more UTXOs to cover the transaction fee. Requires inputsToSpend. 
-     * @type {boolean}
-     * @memberof UtxoInputSelection
      */
     'fillFeeForSelectedInputs'?: boolean;
 }

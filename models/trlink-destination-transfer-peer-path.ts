@@ -15,37 +15,24 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { TRLinkOneTimeAddress } from './trlink-one-time-address';
+import type { TRLinkOneTimeAddress } from './trlink-one-time-address';
 
 /**
  * Destination peer path for transaction
- * @export
- * @interface TRLinkDestinationTransferPeerPath
  */
 export interface TRLinkDestinationTransferPeerPath {
     /**
      * Destination peer type (e.g., ONE_TIME_ADDRESS, VAULT_ACCOUNT)
-     * @type {string}
-     * @memberof TRLinkDestinationTransferPeerPath
      */
     'type': string;
     /**
      * Destination peer ID
-     * @type {string}
-     * @memberof TRLinkDestinationTransferPeerPath
      */
     'id'?: string | null;
     /**
      * Destination wallet ID
-     * @type {string}
-     * @memberof TRLinkDestinationTransferPeerPath
      */
     'walletId'?: string | null;
-    /**
-     * 
-     * @type {TRLinkOneTimeAddress}
-     * @memberof TRLinkDestinationTransferPeerPath
-     */
     'oneTimeAddress'?: TRLinkOneTimeAddress;
 }
 

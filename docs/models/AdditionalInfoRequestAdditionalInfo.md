@@ -26,7 +26,7 @@
 |**bankCode** | **string** | Hong Kong bank code | [default to undefined]|
 |**keyType** | **string** | The type of PIX key being used | [default to undefined]|
 |**accountNumber** | **string** | Recipient bank account number | [default to undefined]|
-|**routingNumber** | **string** | The bank routing number (ABA routing number) | [default to undefined]|
+|**routingNumber** | **string** | The U.S. ABA routing number (exactly 9 digits) | [default to undefined]|
 |**accountType** | **string** | The type of bank account | [default to undefined]|
 |**swiftCode** | **string** | SWIFT/BIC code of the recipient bank | [default to undefined]|
 |**bankAddressLine** | **string** | The street address of the bank | [default to undefined]|

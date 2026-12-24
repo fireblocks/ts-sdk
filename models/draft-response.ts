@@ -15,40 +15,27 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { PolicyMetadata } from './policy-metadata';
+import type { PolicyMetadata } from './policy-metadata';
 // May contain unused imports in some cases
 // @ts-ignore
-import { PolicyRule } from './policy-rule';
+import type { PolicyRule } from './policy-rule';
 
 /**
  * Response object for draft operations
- * @export
- * @interface DraftResponse
  */
 export interface DraftResponse {
     /**
      * Operation status
-     * @type {string}
-     * @memberof DraftResponse
      */
     'status': string;
     /**
      * Draft rules
-     * @type {Array<PolicyRule>}
-     * @memberof DraftResponse
      */
     'rules': Array<PolicyRule>;
     /**
      * Draft unique id
-     * @type {string}
-     * @memberof DraftResponse
      */
     'draftId': string;
-    /**
-     * 
-     * @type {PolicyMetadata}
-     * @memberof DraftResponse
-     */
     'metadata': PolicyMetadata;
 }
 

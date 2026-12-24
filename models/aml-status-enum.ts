@@ -16,8 +16,6 @@
 
 /**
  * Deprecated: Use screeningStatus instead. AML screening status. 
- * @export
- * @enum {string}
  */
 
 export const AmlStatusEnum = {
@@ -25,7 +23,7 @@ export const AmlStatusEnum = {
     Pending: 'PENDING',
     Bypassed: 'BYPASSED',
     Failed: 'FAILED',
-    Frozen: 'FROZEN'
+    Frozen: 'FROZEN',
 } as const;
 
 export type AmlStatusEnum = typeof AmlStatusEnum[keyof typeof AmlStatusEnum];

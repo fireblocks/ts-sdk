@@ -15,219 +15,105 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { AccountConfig } from './account-config';
+import type { AccountConfig } from './account-config';
 // May contain unused imports in some cases
 // @ts-ignore
-import { AmountConfig } from './amount-config';
+import type { AmountConfig } from './amount-config';
 // May contain unused imports in some cases
 // @ts-ignore
-import { AmountOverTimeConfig } from './amount-over-time-config';
+import type { AmountOverTimeConfig } from './amount-over-time-config';
 // May contain unused imports in some cases
 // @ts-ignore
-import { AmountRange } from './amount-range';
+import type { AmountRange } from './amount-range';
 // May contain unused imports in some cases
 // @ts-ignore
-import { AssetConfig } from './asset-config';
+import type { AssetConfig } from './asset-config';
 // May contain unused imports in some cases
 // @ts-ignore
-import { ContractMethodPattern } from './contract-method-pattern';
+import type { ContractMethodPattern } from './contract-method-pattern';
 // May contain unused imports in some cases
 // @ts-ignore
-import { DAppAddressConfig } from './dapp-address-config';
+import type { DAppAddressConfig } from './dapp-address-config';
 // May contain unused imports in some cases
 // @ts-ignore
-import { DerivationPathConfig } from './derivation-path-config';
+import type { DerivationPathConfig } from './derivation-path-config';
 // May contain unused imports in some cases
 // @ts-ignore
-import { DestinationConfig } from './destination-config';
+import type { DestinationConfig } from './destination-config';
 // May contain unused imports in some cases
 // @ts-ignore
-import { InitiatorConfigPattern } from './initiator-config-pattern';
+import type { InitiatorConfigPattern } from './initiator-config-pattern';
 // May contain unused imports in some cases
 // @ts-ignore
-import { OrderSide } from './order-side';
+import type { OrderSide } from './order-side';
 // May contain unused imports in some cases
 // @ts-ignore
-import { PolicyType } from './policy-type';
+import type { PolicyType } from './policy-type';
 // May contain unused imports in some cases
 // @ts-ignore
-import { ProgramCallConfig } from './program-call-config';
+import type { ProgramCallConfig } from './program-call-config';
 // May contain unused imports in some cases
 // @ts-ignore
-import { ScreeningMetadataConfig } from './screening-metadata-config';
+import type { ScreeningMetadataConfig } from './screening-metadata-config';
 // May contain unused imports in some cases
 // @ts-ignore
-import { SourceConfig } from './source-config';
+import type { SourceConfig } from './source-config';
 // May contain unused imports in some cases
 // @ts-ignore
-import { VerdictConfig } from './verdict-config';
+import type { VerdictConfig } from './verdict-config';
 
 /**
  * V2 Policy rule which is enforced on transactions
- * @export
- * @interface PolicyRule
  */
 export interface PolicyRule {
     /**
      * Name of the policy rule
-     * @type {string}
-     * @memberof PolicyRule
      */
     'name': string;
     /**
      * Unique identifier for the policy rule
-     * @type {string}
-     * @memberof PolicyRule
      */
     'id': string;
     /**
      * Policy engine version
-     * @type {string}
-     * @memberof PolicyRule
      */
     'policyEngineVersion': PolicyRulePolicyEngineVersionEnum;
-    /**
-     * 
-     * @type {PolicyType}
-     * @memberof PolicyRule
-     */
     'type': PolicyType;
-    /**
-     * 
-     * @type {InitiatorConfigPattern}
-     * @memberof PolicyRule
-     */
     'initiator': InitiatorConfigPattern;
-    /**
-     * 
-     * @type {SourceConfig}
-     * @memberof PolicyRule
-     */
     'source': SourceConfig;
-    /**
-     * 
-     * @type {VerdictConfig}
-     * @memberof PolicyRule
-     */
     'verdict': VerdictConfig;
-    /**
-     * 
-     * @type {PolicyType}
-     * @memberof PolicyRule
-     */
     'subType'?: PolicyType;
-    /**
-     * 
-     * @type {AssetConfig}
-     * @memberof PolicyRule
-     */
     'asset'?: AssetConfig;
-    /**
-     * 
-     * @type {DestinationConfig}
-     * @memberof PolicyRule
-     */
     'destination'?: DestinationConfig;
-    /**
-     * 
-     * @type {AccountConfig}
-     * @memberof PolicyRule
-     */
     'account'?: AccountConfig;
-    /**
-     * 
-     * @type {OrderSide}
-     * @memberof PolicyRule
-     */
     'side'?: OrderSide;
-    /**
-     * 
-     * @type {AmountOverTimeConfig}
-     * @memberof PolicyRule
-     */
     'amountOverTime'?: AmountOverTimeConfig;
-    /**
-     * 
-     * @type {AmountConfig}
-     * @memberof PolicyRule
-     */
     'amount'?: AmountConfig;
     /**
      * External descriptor for the rule
-     * @type {string}
-     * @memberof PolicyRule
      */
     'externalDescriptor'?: string;
-    /**
-     * 
-     * @type {ContractMethodPattern}
-     * @memberof PolicyRule
-     */
     'method'?: ContractMethodPattern;
     /**
      * Whether this is a global policy
-     * @type {boolean}
-     * @memberof PolicyRule
      */
     'isGlobalPolicy'?: boolean;
-    /**
-     * 
-     * @type {ProgramCallConfig}
-     * @memberof PolicyRule
-     */
     'programCall'?: ProgramCallConfig;
-    /**
-     * 
-     * @type {ScreeningMetadataConfig}
-     * @memberof PolicyRule
-     */
     'screeningMetadata'?: ScreeningMetadataConfig;
-    /**
-     * 
-     * @type {AssetConfig}
-     * @memberof PolicyRule
-     */
     'quoteAsset'?: AssetConfig;
-    /**
-     * 
-     * @type {AssetConfig}
-     * @memberof PolicyRule
-     */
     'baseAsset'?: AssetConfig;
-    /**
-     * 
-     * @type {AmountRange}
-     * @memberof PolicyRule
-     */
     'quoteAmount'?: AmountRange;
-    /**
-     * 
-     * @type {AmountRange}
-     * @memberof PolicyRule
-     */
     'baseAmount'?: AmountRange;
-    /**
-     * 
-     * @type {DAppAddressConfig}
-     * @memberof PolicyRule
-     */
     'dAppAddress'?: DAppAddressConfig;
-    /**
-     * 
-     * @type {DerivationPathConfig}
-     * @memberof PolicyRule
-     */
     'derivationPath'?: DerivationPathConfig;
     /**
      * Index for the policy rule
-     * @type {number}
-     * @memberof PolicyRule
      */
     'index'?: number;
 }
 
 export const PolicyRulePolicyEngineVersionEnum = {
-    V2: 'v2'
+    V2: 'v2',
 } as const;
 
 export type PolicyRulePolicyEngineVersionEnum = typeof PolicyRulePolicyEngineVersionEnum[keyof typeof PolicyRulePolicyEngineVersionEnum];

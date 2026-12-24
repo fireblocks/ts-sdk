@@ -15,27 +15,18 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { Rate } from './rate';
+import type { Rate } from './rate';
 // May contain unused imports in some cases
 // @ts-ignore
-import { ScopeItemFailure } from './scope-item-failure';
+import type { ScopeItemFailure } from './scope-item-failure';
 
-/**
- * 
- * @export
- * @interface RatesResponse
- */
 export interface RatesResponse {
     /**
      * List of indicative rates returned for the requested asset pair.
-     * @type {Array<Rate>}
-     * @memberof RatesResponse
      */
     'rates': Array<Rate>;
     /**
      * Partial failures encountered while requesting rates. Empty when all rate requests succeed.
-     * @type {Array<ScopeItemFailure>}
-     * @memberof RatesResponse
      */
     'errors': Array<ScopeItemFailure>;
 }

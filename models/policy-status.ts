@@ -16,8 +16,6 @@
 
 /**
  * * SUCCESS - success * UNVALIDATED - not validated yet * INVALID_CONFIGURATION - at least one rule is invalid * PENDING - pending approval * PENDING_CONSOLE_APPROVAL - pending approval from the console app * AWAITING_QUORUM - pending quorum approval * UNHANDLED_ERROR - unhandled error 
- * @export
- * @enum {string}
  */
 
 export const PolicyStatus = {
@@ -27,7 +25,7 @@ export const PolicyStatus = {
     Pending: 'PENDING',
     PendingConsoleApproval: 'PENDING_CONSOLE_APPROVAL',
     AwaitingQuorum: 'AWAITING_QUORUM',
-    UnhandledError: 'UNHANDLED_ERROR'
+    UnhandledError: 'UNHANDLED_ERROR',
 } as const;
 
 export type PolicyStatus = typeof PolicyStatus[keyof typeof PolicyStatus];

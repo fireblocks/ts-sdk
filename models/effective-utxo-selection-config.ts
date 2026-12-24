@@ -15,28 +15,13 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { UtxoSelectionConfigSourceEnum } from './utxo-selection-config-source-enum';
+import type { UtxoSelectionConfigSourceEnum } from './utxo-selection-config-source-enum';
 // May contain unused imports in some cases
 // @ts-ignore
-import { UtxoSelectionStrategyEnum } from './utxo-selection-strategy-enum';
+import type { UtxoSelectionStrategyEnum } from './utxo-selection-strategy-enum';
 
-/**
- * 
- * @export
- * @interface EffectiveUtxoSelectionConfig
- */
 export interface EffectiveUtxoSelectionConfig {
-    /**
-     * 
-     * @type {UtxoSelectionStrategyEnum}
-     * @memberof EffectiveUtxoSelectionConfig
-     */
     'strategy': UtxoSelectionStrategyEnum;
-    /**
-     * 
-     * @type {UtxoSelectionConfigSourceEnum}
-     * @memberof EffectiveUtxoSelectionConfig
-     */
     'source': UtxoSelectionConfigSourceEnum;
 }
 

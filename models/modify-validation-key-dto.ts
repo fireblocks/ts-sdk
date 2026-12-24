@@ -14,16 +14,9 @@
 
 
 
-/**
- * 
- * @export
- * @interface ModifyValidationKeyDto
- */
 export interface ModifyValidationKeyDto {
     /**
      * Disable validation key
-     * @type {boolean}
-     * @memberof ModifyValidationKeyDto
      */
     'enabled': boolean;
 }

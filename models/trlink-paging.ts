@@ -14,16 +14,9 @@
 
 
 
-/**
- * 
- * @export
- * @interface TRLinkPaging
- */
 export interface TRLinkPaging {
     /**
      * Cursor for next page
-     * @type {string}
-     * @memberof TRLinkPaging
      */
     'next': string;
 }

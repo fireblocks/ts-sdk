@@ -22,97 +22,96 @@ import { convertToFireblocksResponse } from "../response/fireblocksResponse";
 import { URL, URLSearchParams } from 'url';
 // Some imports not used depending on template conditions
 // @ts-ignore
-import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction } from '../common';
+import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction, replaceWithSerializableTypeIfNeeded } from '../common';
 import { assertParamExistsAndNotEmpty } from '../utils/validation_utils';
 // @ts-ignore
-import { BASE_PATH, COLLECTION_FORMATS, RequestArgs, BaseAPI, RequiredError, operationServerMap } from '../base';
+import { BASE_PATH, COLLECTION_FORMATS, type RequestArgs, BaseAPI, RequiredError, operationServerMap } from '../base';
 // @ts-ignore
-import { AddressRegistryAddVaultOptOutsRequest } from '../models';
+import type { AddressRegistryAddVaultOptOutsRequest } from '../models';
 // @ts-ignore
-import { AddressRegistryAddVaultOptOutsResponse } from '../models';
+import type { AddressRegistryAddVaultOptOutsResponse } from '../models';
 // @ts-ignore
-import { AddressRegistryCreateProofOfOwnershipRequest } from '../models';
+import type { AddressRegistryCreateProofOfOwnershipRequest } from '../models';
 // @ts-ignore
-import { AddressRegistryCreateProofOfOwnershipResponse } from '../models';
+import type { AddressRegistryCreateProofOfOwnershipResponse } from '../models';
 // @ts-ignore
-import { AddressRegistryCustomerRegistryResponse } from '../models';
+import type { AddressRegistryCustomerRegistryResponse } from '../models';
 // @ts-ignore
-import { AddressRegistryGetVaultOptOutResponse } from '../models';
+import type { AddressRegistryGetVaultOptOutResponse } from '../models';
 // @ts-ignore
-import { AddressRegistryLegalEntity } from '../models';
+import type { AddressRegistryLegalEntity } from '../models';
 // @ts-ignore
-import { AddressRegistryListVaultOptOutsResponse } from '../models';
+import type { AddressRegistryListVaultOptOutsResponse } from '../models';
 // @ts-ignore
-import { AddressRegistryRemoveAllVaultOptOutsResponse } from '../models';
+import type { AddressRegistryRemoveAllVaultOptOutsResponse } from '../models';
 // @ts-ignore
-import { AddressRegistryRemoveVaultOptOutResponse } from '../models';
+import type { AddressRegistryRemoveVaultOptOutResponse } from '../models';
 // @ts-ignore
-import { AddressRegistryTenantRegistryResponse } from '../models';
+import type { AddressRegistryTenantRegistryResponse } from '../models';
 // @ts-ignore
-import { AddressRegistryVaultListOrder } from '../models';
+import type { AddressRegistryVaultListOrder } from '../models';
 // @ts-ignore
-import { AddressRegistryVerifyProofOfOwnershipRequest } from '../models';
+import type { AddressRegistryVerifyProofOfOwnershipRequest } from '../models';
 // @ts-ignore
-import { AddressRegistryVerifyProofOfOwnershipResponse } from '../models';
+import type { AddressRegistryVerifyProofOfOwnershipResponse } from '../models';
 // @ts-ignore
-import { AmlVerdictManualRequest } from '../models';
+import type { AmlVerdictManualRequest } from '../models';
 // @ts-ignore
-import { AmlVerdictManualResponse } from '../models';
+import type { AmlVerdictManualResponse } from '../models';
 // @ts-ignore
-import { ArsConfigResponse } from '../models';
+import type { ArsConfigResponse } from '../models';
 // @ts-ignore
-import { AssignVaultsToLegalEntityRequest } from '../models';
+import type { AssignVaultsToLegalEntityRequest } from '../models';
 // @ts-ignore
-import { AssignVaultsToLegalEntityResponse } from '../models';
+import type { AssignVaultsToLegalEntityResponse } from '../models';
 // @ts-ignore
-import { ByorkConfigResponse } from '../models';
+import type { ByorkConfigResponse } from '../models';
 // @ts-ignore
-import { ByorkSetTimeoutsRequest } from '../models';
+import type { ByorkSetTimeoutsRequest } from '../models';
 // @ts-ignore
-import { ByorkVerdictRequest } from '../models';
+import type { ByorkVerdictRequest } from '../models';
 // @ts-ignore
-import { ByorkVerdictResponse } from '../models';
+import type { ByorkVerdictResponse } from '../models';
 // @ts-ignore
-import { ComplianceResultFullPayload } from '../models';
+import type { ComplianceResultFullPayload } from '../models';
 // @ts-ignore
-import { CounterpartyGroup } from '../models';
+import type { CounterpartyGroup } from '../models';
 // @ts-ignore
-import { CounterpartyGroupsPaginatedResponse } from '../models';
+import type { CounterpartyGroupsPaginatedResponse } from '../models';
 // @ts-ignore
-import { CreateCounterpartyGroupRequest } from '../models';
+import type { CreateCounterpartyGroupRequest } from '../models';
 // @ts-ignore
-import { CreateTransactionResponse } from '../models';
+import type { CreateTransactionResponse } from '../models';
 // @ts-ignore
-import { ErrorSchema } from '../models';
+import type { ErrorSchema } from '../models';
 // @ts-ignore
-import { GetByorkVerdictResponse } from '../models';
+import type { GetByorkVerdictResponse } from '../models';
 // @ts-ignore
-import { LegalEntityRegistration } from '../models';
+import type { LegalEntityRegistration } from '../models';
 // @ts-ignore
-import { ListLegalEntitiesResponse } from '../models';
+import type { ListLegalEntitiesResponse } from '../models';
 // @ts-ignore
-import { ListVaultsForRegistrationResponse } from '../models';
+import type { ListVaultsForRegistrationResponse } from '../models';
 // @ts-ignore
-import { RegisterLegalEntityRequest } from '../models';
+import type { RegisterLegalEntityRequest } from '../models';
 // @ts-ignore
-import { RescreenTransactionRequest } from '../models';
+import type { RescreenTransactionRequest } from '../models';
 // @ts-ignore
-import { RescreenTransactionResponse } from '../models';
+import type { RescreenTransactionResponse } from '../models';
 // @ts-ignore
-import { ScreeningConfigurationsRequest } from '../models';
+import type { ScreeningConfigurationsRequest } from '../models';
 // @ts-ignore
-import { ScreeningPolicyResponse } from '../models';
+import type { ScreeningPolicyResponse } from '../models';
 // @ts-ignore
-import { ScreeningProviderRulesConfigurationResponse } from '../models';
+import type { ScreeningProviderRulesConfigurationResponse } from '../models';
 // @ts-ignore
-import { ScreeningUpdateConfigurations } from '../models';
+import type { ScreeningUpdateConfigurations } from '../models';
 // @ts-ignore
-import { UpdateCounterpartyGroupRequest } from '../models';
+import type { UpdateCounterpartyGroupRequest } from '../models';
 // @ts-ignore
-import { UpdateLegalEntityRequest } from '../models';
+import type { UpdateLegalEntityRequest } from '../models';
 /**
  * ComplianceApi - axios parameter creator
- * @export
  */
 export const ComplianceApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
@@ -140,12 +139,11 @@ export const ComplianceApiAxiosParamCreator = function (configuration?: Configur
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -179,12 +177,11 @@ export const ComplianceApiAxiosParamCreator = function (configuration?: Configur
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -220,14 +217,12 @@ export const ComplianceApiAxiosParamCreator = function (configuration?: Configur
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -251,7 +246,7 @@ export const ComplianceApiAxiosParamCreator = function (configuration?: Configur
             assertParamExists('assignVaultsToLegalEntity', 'assignVaultsToLegalEntityRequest', assignVaultsToLegalEntityRequest)
             assertParamExistsAndNotEmpty('assignVaultsToLegalEntity', 'legalEntityId', legalEntityId)
             const localVarPath = `/legal_entities/{legalEntityId}/vaults`
-                .replace(`{${"legalEntityId"}}`, encodeURIComponent(String(legalEntityId)));
+                .replace('{legalEntityId}', encodeURIComponent(String(legalEntityId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -267,14 +262,12 @@ export const ComplianceApiAxiosParamCreator = function (configuration?: Configur
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -311,14 +304,12 @@ export const ComplianceApiAxiosParamCreator = function (configuration?: Configur
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -355,14 +346,12 @@ export const ComplianceApiAxiosParamCreator = function (configuration?: Configur
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -397,12 +386,11 @@ export const ComplianceApiAxiosParamCreator = function (configuration?: Configur
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -436,12 +424,11 @@ export const ComplianceApiAxiosParamCreator = function (configuration?: Configur
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -461,7 +448,7 @@ export const ComplianceApiAxiosParamCreator = function (configuration?: Configur
         deleteCounterpartyGroup: async (groupId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             assertParamExistsAndNotEmpty('deleteCounterpartyGroup', 'groupId', groupId)
             const localVarPath = `/counterparty_groups/{groupId}`
-                .replace(`{${"groupId"}}`, encodeURIComponent(String(groupId)));
+                .replace('{groupId}', encodeURIComponent(String(groupId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -477,8 +464,8 @@ export const ComplianceApiAxiosParamCreator = function (configuration?: Configur
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -498,7 +485,7 @@ export const ComplianceApiAxiosParamCreator = function (configuration?: Configur
         deleteLegalEntity: async (legalEntityId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             assertParamExistsAndNotEmpty('deleteLegalEntity', 'legalEntityId', legalEntityId)
             const localVarPath = `/legal_entities/{legalEntityId}`
-                .replace(`{${"legalEntityId"}}`, encodeURIComponent(String(legalEntityId)));
+                .replace('{legalEntityId}', encodeURIComponent(String(legalEntityId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -514,8 +501,8 @@ export const ComplianceApiAxiosParamCreator = function (configuration?: Configur
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -548,8 +535,8 @@ export const ComplianceApiAxiosParamCreator = function (configuration?: Configur
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -582,8 +569,8 @@ export const ComplianceApiAxiosParamCreator = function (configuration?: Configur
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -603,7 +590,7 @@ export const ComplianceApiAxiosParamCreator = function (configuration?: Configur
         getAddressRegistryVaultOptOut: async (vaultAccountId: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             assertParamExists('getAddressRegistryVaultOptOut', 'vaultAccountId', vaultAccountId)
             const localVarPath = `/address_registry/vaults/{vaultAccountId}`
-                .replace(`{${"vaultAccountId"}}`, encodeURIComponent(String(vaultAccountId)));
+                .replace('{vaultAccountId}', encodeURIComponent(String(vaultAccountId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -619,8 +606,8 @@ export const ComplianceApiAxiosParamCreator = function (configuration?: Configur
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -653,8 +640,8 @@ export const ComplianceApiAxiosParamCreator = function (configuration?: Configur
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -687,8 +674,8 @@ export const ComplianceApiAxiosParamCreator = function (configuration?: Configur
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -721,8 +708,8 @@ export const ComplianceApiAxiosParamCreator = function (configuration?: Configur
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -761,8 +748,8 @@ export const ComplianceApiAxiosParamCreator = function (configuration?: Configur
                 localVarQueryParameter['txId'] = txId;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -782,7 +769,7 @@ export const ComplianceApiAxiosParamCreator = function (configuration?: Configur
         getCounterpartyGroup: async (groupId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             assertParamExistsAndNotEmpty('getCounterpartyGroup', 'groupId', groupId)
             const localVarPath = `/counterparty_groups/{groupId}`
-                .replace(`{${"groupId"}}`, encodeURIComponent(String(groupId)));
+                .replace('{groupId}', encodeURIComponent(String(groupId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -798,8 +785,8 @@ export const ComplianceApiAxiosParamCreator = function (configuration?: Configur
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -819,7 +806,7 @@ export const ComplianceApiAxiosParamCreator = function (configuration?: Configur
         getLegalEntity: async (legalEntityId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             assertParamExistsAndNotEmpty('getLegalEntity', 'legalEntityId', legalEntityId)
             const localVarPath = `/legal_entities/{legalEntityId}`
-                .replace(`{${"legalEntityId"}}`, encodeURIComponent(String(legalEntityId)));
+                .replace('{legalEntityId}', encodeURIComponent(String(legalEntityId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -835,8 +822,8 @@ export const ComplianceApiAxiosParamCreator = function (configuration?: Configur
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -856,7 +843,7 @@ export const ComplianceApiAxiosParamCreator = function (configuration?: Configur
         getLegalEntityForAddress: async (address: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             assertParamExistsAndNotEmpty('getLegalEntityForAddress', 'address', address)
             const localVarPath = `/address_registry/legal_entities/{address}`
-                .replace(`{${"address"}}`, encodeURIComponent(String(address)));
+                .replace('{address}', encodeURIComponent(String(address)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -872,8 +859,8 @@ export const ComplianceApiAxiosParamCreator = function (configuration?: Configur
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -906,8 +893,8 @@ export const ComplianceApiAxiosParamCreator = function (configuration?: Configur
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -927,7 +914,7 @@ export const ComplianceApiAxiosParamCreator = function (configuration?: Configur
         getScreeningFullDetails: async (txId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             assertParamExistsAndNotEmpty('getScreeningFullDetails', 'txId', txId)
             const localVarPath = `/screening/transaction/{txId}`
-                .replace(`{${"txId"}}`, encodeURIComponent(String(txId)));
+                .replace('{txId}', encodeURIComponent(String(txId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -943,8 +930,8 @@ export const ComplianceApiAxiosParamCreator = function (configuration?: Configur
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -977,8 +964,8 @@ export const ComplianceApiAxiosParamCreator = function (configuration?: Configur
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -1026,8 +1013,8 @@ export const ComplianceApiAxiosParamCreator = function (configuration?: Configur
                 localVarQueryParameter['order'] = order;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -1070,8 +1057,8 @@ export const ComplianceApiAxiosParamCreator = function (configuration?: Configur
                 localVarQueryParameter['pageSize'] = pageSize;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -1119,8 +1106,8 @@ export const ComplianceApiAxiosParamCreator = function (configuration?: Configur
                 localVarQueryParameter['pageSize'] = pageSize;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -1142,7 +1129,7 @@ export const ComplianceApiAxiosParamCreator = function (configuration?: Configur
         listVaultsForLegalEntity: async (legalEntityId: string, pageCursor?: string, pageSize?: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             assertParamExistsAndNotEmpty('listVaultsForLegalEntity', 'legalEntityId', legalEntityId)
             const localVarPath = `/legal_entities/{legalEntityId}/vaults`
-                .replace(`{${"legalEntityId"}}`, encodeURIComponent(String(legalEntityId)));
+                .replace('{legalEntityId}', encodeURIComponent(String(legalEntityId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -1166,8 +1153,8 @@ export const ComplianceApiAxiosParamCreator = function (configuration?: Configur
                 localVarQueryParameter['pageSize'] = pageSize;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -1201,12 +1188,11 @@ export const ComplianceApiAxiosParamCreator = function (configuration?: Configur
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -1240,12 +1226,11 @@ export const ComplianceApiAxiosParamCreator = function (configuration?: Configur
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -1278,8 +1263,8 @@ export const ComplianceApiAxiosParamCreator = function (configuration?: Configur
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -1312,8 +1297,8 @@ export const ComplianceApiAxiosParamCreator = function (configuration?: Configur
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -1349,14 +1334,12 @@ export const ComplianceApiAxiosParamCreator = function (configuration?: Configur
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -1377,7 +1360,7 @@ export const ComplianceApiAxiosParamCreator = function (configuration?: Configur
         removeAddressRegistryVaultOptOut: async (vaultAccountId: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             assertParamExists('removeAddressRegistryVaultOptOut', 'vaultAccountId', vaultAccountId)
             const localVarPath = `/address_registry/vaults/{vaultAccountId}`
-                .replace(`{${"vaultAccountId"}}`, encodeURIComponent(String(vaultAccountId)));
+                .replace('{vaultAccountId}', encodeURIComponent(String(vaultAccountId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -1393,8 +1376,8 @@ export const ComplianceApiAxiosParamCreator = function (configuration?: Configur
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -1427,8 +1410,8 @@ export const ComplianceApiAxiosParamCreator = function (configuration?: Configur
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -1450,7 +1433,7 @@ export const ComplianceApiAxiosParamCreator = function (configuration?: Configur
         rescreenRejectedTransaction: async (txId: string, rescreenTransactionRequest?: RescreenTransactionRequest, idempotencyKey?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             assertParamExistsAndNotEmpty('rescreenRejectedTransaction', 'txId', txId)
             const localVarPath = `/screening/transaction/{txId}/rescreen`
-                .replace(`{${"txId"}}`, encodeURIComponent(String(txId)));
+                .replace('{txId}', encodeURIComponent(String(txId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -1466,14 +1449,12 @@ export const ComplianceApiAxiosParamCreator = function (configuration?: Configur
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -1495,7 +1476,7 @@ export const ComplianceApiAxiosParamCreator = function (configuration?: Configur
         retryRejectedTransactionBypassScreeningChecks: async (txId: string, idempotencyKey?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             assertParamExistsAndNotEmpty('retryRejectedTransactionBypassScreeningChecks', 'txId', txId)
             const localVarPath = `/screening/transaction/{txId}/bypass_screening_policy`
-                .replace(`{${"txId"}}`, encodeURIComponent(String(txId)));
+                .replace('{txId}', encodeURIComponent(String(txId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -1511,12 +1492,11 @@ export const ComplianceApiAxiosParamCreator = function (configuration?: Configur
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -1552,14 +1532,12 @@ export const ComplianceApiAxiosParamCreator = function (configuration?: Configur
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -1596,14 +1574,12 @@ export const ComplianceApiAxiosParamCreator = function (configuration?: Configur
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -1640,14 +1616,12 @@ export const ComplianceApiAxiosParamCreator = function (configuration?: Configur
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -1682,12 +1656,11 @@ export const ComplianceApiAxiosParamCreator = function (configuration?: Configur
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -1710,7 +1683,7 @@ export const ComplianceApiAxiosParamCreator = function (configuration?: Configur
             assertParamExists('updateCounterpartyGroup', 'updateCounterpartyGroupRequest', updateCounterpartyGroupRequest)
             assertParamExistsAndNotEmpty('updateCounterpartyGroup', 'groupId', groupId)
             const localVarPath = `/counterparty_groups/{groupId}`
-                .replace(`{${"groupId"}}`, encodeURIComponent(String(groupId)));
+                .replace('{groupId}', encodeURIComponent(String(groupId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -1726,14 +1699,12 @@ export const ComplianceApiAxiosParamCreator = function (configuration?: Configur
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -1757,7 +1728,7 @@ export const ComplianceApiAxiosParamCreator = function (configuration?: Configur
             assertParamExists('updateLegalEntity', 'updateLegalEntityRequest', updateLegalEntityRequest)
             assertParamExistsAndNotEmpty('updateLegalEntity', 'legalEntityId', legalEntityId)
             const localVarPath = `/legal_entities/{legalEntityId}`
-                .replace(`{${"legalEntityId"}}`, encodeURIComponent(String(legalEntityId)));
+                .replace('{legalEntityId}', encodeURIComponent(String(legalEntityId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -1773,14 +1744,12 @@ export const ComplianceApiAxiosParamCreator = function (configuration?: Configur
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -1817,14 +1786,12 @@ export const ComplianceApiAxiosParamCreator = function (configuration?: Configur
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -1859,12 +1826,11 @@ export const ComplianceApiAxiosParamCreator = function (configuration?: Configur
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -1900,14 +1866,12 @@ export const ComplianceApiAxiosParamCreator = function (configuration?: Configur
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -1923,7 +1887,6 @@ export const ComplianceApiAxiosParamCreator = function (configuration?: Configur
 
 /**
  * ComplianceApi - functional programming interface
- * @export
  */
 export const ComplianceApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = ComplianceApiAxiosParamCreator(configuration)
@@ -2533,7 +2496,6 @@ export const ComplianceApiFp = function(configuration?: Configuration) {
 
 /**
  * ComplianceApi - factory interface
- * @export
  */
 export const ComplianceApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = ComplianceApiFp(configuration)
@@ -2983,674 +2945,442 @@ export const ComplianceApiFactory = function (configuration?: Configuration, bas
 
 /**
  * Request parameters for activateArsConfig operation in ComplianceApi.
- * @export
- * @interface ComplianceApiActivateArsConfigRequest
  */
 export interface ComplianceApiActivateArsConfigRequest {
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof ComplianceApiActivateArsConfig
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for activateByorkConfig operation in ComplianceApi.
- * @export
- * @interface ComplianceApiActivateByorkConfigRequest
  */
 export interface ComplianceApiActivateByorkConfigRequest {
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof ComplianceApiActivateByorkConfig
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for addAddressRegistryVaultOptOuts operation in ComplianceApi.
- * @export
- * @interface ComplianceApiAddAddressRegistryVaultOptOutsRequest
  */
 export interface ComplianceApiAddAddressRegistryVaultOptOutsRequest {
-    /**
-     * 
-     * @type {AddressRegistryAddVaultOptOutsRequest}
-     * @memberof ComplianceApiAddAddressRegistryVaultOptOuts
-     */
     readonly addressRegistryAddVaultOptOutsRequest: AddressRegistryAddVaultOptOutsRequest
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof ComplianceApiAddAddressRegistryVaultOptOuts
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for assignVaultsToLegalEntity operation in ComplianceApi.
- * @export
- * @interface ComplianceApiAssignVaultsToLegalEntityRequest
  */
 export interface ComplianceApiAssignVaultsToLegalEntityRequest {
-    /**
-     * 
-     * @type {AssignVaultsToLegalEntityRequest}
-     * @memberof ComplianceApiAssignVaultsToLegalEntity
-     */
     readonly assignVaultsToLegalEntityRequest: AssignVaultsToLegalEntityRequest
 
     /**
      * The unique ID of the legal entity registration
-     * @type {string}
-     * @memberof ComplianceApiAssignVaultsToLegalEntity
      */
     readonly legalEntityId: string
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof ComplianceApiAssignVaultsToLegalEntity
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for createAddressRegistryProofOfOwnership operation in ComplianceApi.
- * @export
- * @interface ComplianceApiCreateAddressRegistryProofOfOwnershipRequest
  */
 export interface ComplianceApiCreateAddressRegistryProofOfOwnershipRequest {
-    /**
-     * 
-     * @type {AddressRegistryCreateProofOfOwnershipRequest}
-     * @memberof ComplianceApiCreateAddressRegistryProofOfOwnership
-     */
     readonly addressRegistryCreateProofOfOwnershipRequest: AddressRegistryCreateProofOfOwnershipRequest
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof ComplianceApiCreateAddressRegistryProofOfOwnership
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for createCounterpartyGroup operation in ComplianceApi.
- * @export
- * @interface ComplianceApiCreateCounterpartyGroupRequest
  */
 export interface ComplianceApiCreateCounterpartyGroupRequest {
-    /**
-     * 
-     * @type {CreateCounterpartyGroupRequest}
-     * @memberof ComplianceApiCreateCounterpartyGroup
-     */
     readonly createCounterpartyGroupRequest: CreateCounterpartyGroupRequest
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof ComplianceApiCreateCounterpartyGroup
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for deactivateArsConfig operation in ComplianceApi.
- * @export
- * @interface ComplianceApiDeactivateArsConfigRequest
  */
 export interface ComplianceApiDeactivateArsConfigRequest {
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof ComplianceApiDeactivateArsConfig
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for deactivateByorkConfig operation in ComplianceApi.
- * @export
- * @interface ComplianceApiDeactivateByorkConfigRequest
  */
 export interface ComplianceApiDeactivateByorkConfigRequest {
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof ComplianceApiDeactivateByorkConfig
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for deleteCounterpartyGroup operation in ComplianceApi.
- * @export
- * @interface ComplianceApiDeleteCounterpartyGroupRequest
  */
 export interface ComplianceApiDeleteCounterpartyGroupRequest {
     /**
      * The unique identifier of the counterparty group
-     * @type {string}
-     * @memberof ComplianceApiDeleteCounterpartyGroup
      */
     readonly groupId: string
 }
 
 /**
  * Request parameters for deleteLegalEntity operation in ComplianceApi.
- * @export
- * @interface ComplianceApiDeleteLegalEntityRequest
  */
 export interface ComplianceApiDeleteLegalEntityRequest {
     /**
      * The unique ID of the legal entity registration to delete
-     * @type {string}
-     * @memberof ComplianceApiDeleteLegalEntity
      */
     readonly legalEntityId: string
 }
 
 /**
  * Request parameters for getAddressRegistryVaultOptOut operation in ComplianceApi.
- * @export
- * @interface ComplianceApiGetAddressRegistryVaultOptOutRequest
  */
 export interface ComplianceApiGetAddressRegistryVaultOptOutRequest {
     /**
      * Vault account id (non-negative integer).
-     * @type {number}
-     * @memberof ComplianceApiGetAddressRegistryVaultOptOut
      */
     readonly vaultAccountId: number
 }
 
 /**
  * Request parameters for getByorkVerdict operation in ComplianceApi.
- * @export
- * @interface ComplianceApiGetByorkVerdictRequest
  */
 export interface ComplianceApiGetByorkVerdictRequest {
     /**
      * Transaction ID
-     * @type {string}
-     * @memberof ComplianceApiGetByorkVerdict
      */
     readonly txId: string
 }
 
 /**
  * Request parameters for getCounterpartyGroup operation in ComplianceApi.
- * @export
- * @interface ComplianceApiGetCounterpartyGroupRequest
  */
 export interface ComplianceApiGetCounterpartyGroupRequest {
     /**
      * The unique identifier of the counterparty group
-     * @type {string}
-     * @memberof ComplianceApiGetCounterpartyGroup
      */
     readonly groupId: string
 }
 
 /**
  * Request parameters for getLegalEntity operation in ComplianceApi.
- * @export
- * @interface ComplianceApiGetLegalEntityRequest
  */
 export interface ComplianceApiGetLegalEntityRequest {
     /**
      * The unique ID of the legal entity registration
-     * @type {string}
-     * @memberof ComplianceApiGetLegalEntity
      */
     readonly legalEntityId: string
 }
 
 /**
  * Request parameters for getLegalEntityForAddress operation in ComplianceApi.
- * @export
- * @interface ComplianceApiGetLegalEntityForAddressRequest
  */
 export interface ComplianceApiGetLegalEntityForAddressRequest {
     /**
      * Blockchain address to look up
-     * @type {string}
-     * @memberof ComplianceApiGetLegalEntityForAddress
      */
     readonly address: string
 }
 
 /**
  * Request parameters for getScreeningFullDetails operation in ComplianceApi.
- * @export
- * @interface ComplianceApiGetScreeningFullDetailsRequest
  */
 export interface ComplianceApiGetScreeningFullDetailsRequest {
     /**
      * Fireblocks transaction ID of the screened transaction
-     * @type {string}
-     * @memberof ComplianceApiGetScreeningFullDetails
      */
     readonly txId: string
 }
 
 /**
  * Request parameters for listAddressRegistryVaultOptOuts operation in ComplianceApi.
- * @export
- * @interface ComplianceApiListAddressRegistryVaultOptOutsRequest
  */
 export interface ComplianceApiListAddressRegistryVaultOptOutsRequest {
     /**
      * Opaque cursor from a previous response (&#x60;next&#x60; or &#x60;prev&#x60;). Omit for the first page.
-     * @type {string}
-     * @memberof ComplianceApiListAddressRegistryVaultOptOuts
      */
     readonly pageCursor?: string
 
     /**
      * Page size. Default **50** if omitted; must be between **1** and **100**.
-     * @type {number}
-     * @memberof ComplianceApiListAddressRegistryVaultOptOuts
      */
     readonly pageSize?: number
 
     /**
      * Sort direction by vault account id. Omit for ascending; use the enum value for descending.
-     * @type {AddressRegistryVaultListOrder}
-     * @memberof ComplianceApiListAddressRegistryVaultOptOuts
      */
     readonly order?: AddressRegistryVaultListOrder
 }
 
 /**
  * Request parameters for listCounterpartyGroups operation in ComplianceApi.
- * @export
- * @interface ComplianceApiListCounterpartyGroupsRequest
  */
 export interface ComplianceApiListCounterpartyGroupsRequest {
     /**
      * Cursor of the required page
-     * @type {string}
-     * @memberof ComplianceApiListCounterpartyGroups
      */
     readonly pageCursor?: string
 
     /**
      * Maximum number of items in the page
-     * @type {number}
-     * @memberof ComplianceApiListCounterpartyGroups
      */
     readonly pageSize?: number
 }
 
 /**
  * Request parameters for listLegalEntities operation in ComplianceApi.
- * @export
- * @interface ComplianceApiListLegalEntitiesRequest
  */
 export interface ComplianceApiListLegalEntitiesRequest {
     /**
      * The ID of the vault account. When provided, returns the legal entity associated with that vault account and pagination parameters are ignored.
-     * @type {string}
-     * @memberof ComplianceApiListLegalEntities
      */
     readonly vaultAccountId?: string
 
     /**
      * Cursor string returned in &#x60;next&#x60; or &#x60;prev&#x60; of a previous response. Ignored when &#x60;vaultAccountId&#x60; is provided.
-     * @type {string}
-     * @memberof ComplianceApiListLegalEntities
      */
     readonly pageCursor?: string
 
     /**
      * Maximum number of registrations to return. Ignored when &#x60;vaultAccountId&#x60; is provided.
-     * @type {number}
-     * @memberof ComplianceApiListLegalEntities
      */
     readonly pageSize?: number
 }
 
 /**
  * Request parameters for listVaultsForLegalEntity operation in ComplianceApi.
- * @export
- * @interface ComplianceApiListVaultsForLegalEntityRequest
  */
 export interface ComplianceApiListVaultsForLegalEntityRequest {
     /**
      * The unique ID of the legal entity registration
-     * @type {string}
-     * @memberof ComplianceApiListVaultsForLegalEntity
      */
     readonly legalEntityId: string
 
     /**
      * Cursor string returned in &#x60;next&#x60; or &#x60;prev&#x60; of a previous response
-     * @type {string}
-     * @memberof ComplianceApiListVaultsForLegalEntity
      */
     readonly pageCursor?: string
 
     /**
      * Maximum number of registrations to return
-     * @type {number}
-     * @memberof ComplianceApiListVaultsForLegalEntity
      */
     readonly pageSize?: number
 }
 
 /**
  * Request parameters for optInAddressRegistryCustomer operation in ComplianceApi.
- * @export
- * @interface ComplianceApiOptInAddressRegistryCustomerRequest
  */
 export interface ComplianceApiOptInAddressRegistryCustomerRequest {
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof ComplianceApiOptInAddressRegistryCustomer
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for optInAddressRegistryTenant operation in ComplianceApi.
- * @export
- * @interface ComplianceApiOptInAddressRegistryTenantRequest
  */
 export interface ComplianceApiOptInAddressRegistryTenantRequest {
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof ComplianceApiOptInAddressRegistryTenant
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for registerLegalEntity operation in ComplianceApi.
- * @export
- * @interface ComplianceApiRegisterLegalEntityRequest
  */
 export interface ComplianceApiRegisterLegalEntityRequest {
-    /**
-     * 
-     * @type {RegisterLegalEntityRequest}
-     * @memberof ComplianceApiRegisterLegalEntity
-     */
     readonly registerLegalEntityRequest: RegisterLegalEntityRequest
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof ComplianceApiRegisterLegalEntity
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for removeAddressRegistryVaultOptOut operation in ComplianceApi.
- * @export
- * @interface ComplianceApiRemoveAddressRegistryVaultOptOutRequest
  */
 export interface ComplianceApiRemoveAddressRegistryVaultOptOutRequest {
     /**
      * Vault account id (non-negative integer).
-     * @type {number}
-     * @memberof ComplianceApiRemoveAddressRegistryVaultOptOut
      */
     readonly vaultAccountId: number
 }
 
 /**
  * Request parameters for rescreenRejectedTransaction operation in ComplianceApi.
- * @export
- * @interface ComplianceApiRescreenRejectedTransactionRequest
  */
 export interface ComplianceApiRescreenRejectedTransactionRequest {
     /**
      * The transaction id that was rejected by screening checks
-     * @type {string}
-     * @memberof ComplianceApiRescreenRejectedTransaction
      */
     readonly txId: string
 
-    /**
-     * 
-     * @type {RescreenTransactionRequest}
-     * @memberof ComplianceApiRescreenRejectedTransaction
-     */
     readonly rescreenTransactionRequest?: RescreenTransactionRequest
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof ComplianceApiRescreenRejectedTransaction
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for retryRejectedTransactionBypassScreeningChecks operation in ComplianceApi.
- * @export
- * @interface ComplianceApiRetryRejectedTransactionBypassScreeningChecksRequest
  */
 export interface ComplianceApiRetryRejectedTransactionBypassScreeningChecksRequest {
     /**
      * The transaction id that was rejected by screening checks
-     * @type {string}
-     * @memberof ComplianceApiRetryRejectedTransactionBypassScreeningChecks
      */
     readonly txId: string
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof ComplianceApiRetryRejectedTransactionBypassScreeningChecks
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for setAmlVerdict operation in ComplianceApi.
- * @export
- * @interface ComplianceApiSetAmlVerdictRequest
  */
 export interface ComplianceApiSetAmlVerdictRequest {
-    /**
-     * 
-     * @type {AmlVerdictManualRequest}
-     * @memberof ComplianceApiSetAmlVerdict
-     */
     readonly amlVerdictManualRequest: AmlVerdictManualRequest
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof ComplianceApiSetAmlVerdict
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for setByorkTimeouts operation in ComplianceApi.
- * @export
- * @interface ComplianceApiSetByorkTimeoutsRequest
  */
 export interface ComplianceApiSetByorkTimeoutsRequest {
-    /**
-     * 
-     * @type {ByorkSetTimeoutsRequest}
-     * @memberof ComplianceApiSetByorkTimeouts
-     */
     readonly byorkSetTimeoutsRequest: ByorkSetTimeoutsRequest
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof ComplianceApiSetByorkTimeouts
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for setByorkVerdict operation in ComplianceApi.
- * @export
- * @interface ComplianceApiSetByorkVerdictRequest
  */
 export interface ComplianceApiSetByorkVerdictRequest {
-    /**
-     * 
-     * @type {ByorkVerdictRequest}
-     * @memberof ComplianceApiSetByorkVerdict
-     */
     readonly byorkVerdictRequest: ByorkVerdictRequest
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof ComplianceApiSetByorkVerdict
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for updateAmlScreeningConfiguration operation in ComplianceApi.
- * @export
- * @interface ComplianceApiUpdateAmlScreeningConfigurationRequest
  */
 export interface ComplianceApiUpdateAmlScreeningConfigurationRequest {
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof ComplianceApiUpdateAmlScreeningConfiguration
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for updateCounterpartyGroup operation in ComplianceApi.
- * @export
- * @interface ComplianceApiUpdateCounterpartyGroupRequest
  */
 export interface ComplianceApiUpdateCounterpartyGroupRequest {
-    /**
-     * 
-     * @type {UpdateCounterpartyGroupRequest}
-     * @memberof ComplianceApiUpdateCounterpartyGroup
-     */
     readonly updateCounterpartyGroupRequest: UpdateCounterpartyGroupRequest
 
     /**
      * The unique identifier of the counterparty group
-     * @type {string}
-     * @memberof ComplianceApiUpdateCounterpartyGroup
      */
     readonly groupId: string
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof ComplianceApiUpdateCounterpartyGroup
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for updateLegalEntity operation in ComplianceApi.
- * @export
- * @interface ComplianceApiUpdateLegalEntityRequest
  */
 export interface ComplianceApiUpdateLegalEntityRequest {
-    /**
-     * 
-     * @type {UpdateLegalEntityRequest}
-     * @memberof ComplianceApiUpdateLegalEntity
-     */
     readonly updateLegalEntityRequest: UpdateLegalEntityRequest
 
     /**
      * The unique ID of the legal entity registration
-     * @type {string}
-     * @memberof ComplianceApiUpdateLegalEntity
      */
     readonly legalEntityId: string
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof ComplianceApiUpdateLegalEntity
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for updateScreeningConfiguration operation in ComplianceApi.
- * @export
- * @interface ComplianceApiUpdateScreeningConfigurationRequest
  */
 export interface ComplianceApiUpdateScreeningConfigurationRequest {
-    /**
-     * 
-     * @type {ScreeningUpdateConfigurations}
-     * @memberof ComplianceApiUpdateScreeningConfiguration
-     */
     readonly screeningUpdateConfigurations: ScreeningUpdateConfigurations
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof ComplianceApiUpdateScreeningConfiguration
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for updateTravelRuleConfig operation in ComplianceApi.
- * @export
- * @interface ComplianceApiUpdateTravelRuleConfigRequest
  */
 export interface ComplianceApiUpdateTravelRuleConfigRequest {
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof ComplianceApiUpdateTravelRuleConfig
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for verifyAddressRegistryProofOfOwnership operation in ComplianceApi.
- * @export
- * @interface ComplianceApiVerifyAddressRegistryProofOfOwnershipRequest
  */
 export interface ComplianceApiVerifyAddressRegistryProofOfOwnershipRequest {
-    /**
-     * 
-     * @type {AddressRegistryVerifyProofOfOwnershipRequest}
-     * @memberof ComplianceApiVerifyAddressRegistryProofOfOwnership
-     */
     readonly addressRegistryVerifyProofOfOwnershipRequest: AddressRegistryVerifyProofOfOwnershipRequest
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof ComplianceApiVerifyAddressRegistryProofOfOwnership
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * ComplianceApi - object-oriented interface
- * @export
- * @class ComplianceApi
- * @extends {BaseAPI}
  */
 export class ComplianceApi extends BaseAPI {
     /**
@@ -3659,7 +3389,6 @@ export class ComplianceApi extends BaseAPI {
      * @param {ComplianceApiActivateArsConfigRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof ComplianceApi
      */
     public activateArsConfig(requestParameters: ComplianceApiActivateArsConfigRequest = {}) {
         return ComplianceApiFp(this.configuration).activateArsConfig(requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -3671,7 +3400,6 @@ export class ComplianceApi extends BaseAPI {
      * @param {ComplianceApiActivateByorkConfigRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof ComplianceApi
      */
     public activateByorkConfig(requestParameters: ComplianceApiActivateByorkConfigRequest = {}) {
         return ComplianceApiFp(this.configuration).activateByorkConfig(requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -3683,7 +3411,6 @@ export class ComplianceApi extends BaseAPI {
      * @param {ComplianceApiAddAddressRegistryVaultOptOutsRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof ComplianceApi
      */
     public addAddressRegistryVaultOptOuts(requestParameters: ComplianceApiAddAddressRegistryVaultOptOutsRequest) {
         return ComplianceApiFp(this.configuration).addAddressRegistryVaultOptOuts(requestParameters.addressRegistryAddVaultOptOutsRequest, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -3695,7 +3422,6 @@ export class ComplianceApi extends BaseAPI {
      * @param {ComplianceApiAssignVaultsToLegalEntityRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof ComplianceApi
      */
     public assignVaultsToLegalEntity(requestParameters: ComplianceApiAssignVaultsToLegalEntityRequest) {
         return ComplianceApiFp(this.configuration).assignVaultsToLegalEntity(requestParameters.assignVaultsToLegalEntityRequest, requestParameters.legalEntityId, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -3707,7 +3433,6 @@ export class ComplianceApi extends BaseAPI {
      * @param {ComplianceApiCreateAddressRegistryProofOfOwnershipRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof ComplianceApi
      */
     public createAddressRegistryProofOfOwnership(requestParameters: ComplianceApiCreateAddressRegistryProofOfOwnershipRequest) {
         return ComplianceApiFp(this.configuration).createAddressRegistryProofOfOwnership(requestParameters.addressRegistryCreateProofOfOwnershipRequest, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -3719,7 +3444,6 @@ export class ComplianceApi extends BaseAPI {
      * @param {ComplianceApiCreateCounterpartyGroupRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof ComplianceApi
      */
     public createCounterpartyGroup(requestParameters: ComplianceApiCreateCounterpartyGroupRequest) {
         return ComplianceApiFp(this.configuration).createCounterpartyGroup(requestParameters.createCounterpartyGroupRequest, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -3731,7 +3455,6 @@ export class ComplianceApi extends BaseAPI {
      * @param {ComplianceApiDeactivateArsConfigRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof ComplianceApi
      */
     public deactivateArsConfig(requestParameters: ComplianceApiDeactivateArsConfigRequest = {}) {
         return ComplianceApiFp(this.configuration).deactivateArsConfig(requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -3743,7 +3466,6 @@ export class ComplianceApi extends BaseAPI {
      * @param {ComplianceApiDeactivateByorkConfigRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof ComplianceApi
      */
     public deactivateByorkConfig(requestParameters: ComplianceApiDeactivateByorkConfigRequest = {}) {
         return ComplianceApiFp(this.configuration).deactivateByorkConfig(requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -3755,7 +3477,6 @@ export class ComplianceApi extends BaseAPI {
      * @param {ComplianceApiDeleteCounterpartyGroupRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof ComplianceApi
      */
     public deleteCounterpartyGroup(requestParameters: ComplianceApiDeleteCounterpartyGroupRequest) {
         return ComplianceApiFp(this.configuration).deleteCounterpartyGroup(requestParameters.groupId).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -3767,7 +3488,6 @@ export class ComplianceApi extends BaseAPI {
      * @param {ComplianceApiDeleteLegalEntityRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof ComplianceApi
      */
     public deleteLegalEntity(requestParameters: ComplianceApiDeleteLegalEntityRequest) {
         return ComplianceApiFp(this.configuration).deleteLegalEntity(requestParameters.legalEntityId).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -3778,7 +3498,6 @@ export class ComplianceApi extends BaseAPI {
      * @summary Get your customer\'s address registry default
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof ComplianceApi
      */
     public getAddressRegistryCustomerParticipationStatus() {
         return ComplianceApiFp(this.configuration).getAddressRegistryCustomerParticipationStatus().then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -3789,7 +3508,6 @@ export class ComplianceApi extends BaseAPI {
      * @summary Get address registry status for this workspace
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof ComplianceApi
      */
     public getAddressRegistryTenantParticipationStatus() {
         return ComplianceApiFp(this.configuration).getAddressRegistryTenantParticipationStatus().then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -3801,7 +3519,6 @@ export class ComplianceApi extends BaseAPI {
      * @param {ComplianceApiGetAddressRegistryVaultOptOutRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof ComplianceApi
      */
     public getAddressRegistryVaultOptOut(requestParameters: ComplianceApiGetAddressRegistryVaultOptOutRequest) {
         return ComplianceApiFp(this.configuration).getAddressRegistryVaultOptOut(requestParameters.vaultAccountId).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -3812,7 +3529,6 @@ export class ComplianceApi extends BaseAPI {
      * @summary AML - View Post-Screening Policy
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof ComplianceApi
      */
     public getAmlPostScreeningPolicy() {
         return ComplianceApiFp(this.configuration).getAmlPostScreeningPolicy().then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -3823,7 +3539,6 @@ export class ComplianceApi extends BaseAPI {
      * @summary AML - View Screening Policy
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof ComplianceApi
      */
     public getAmlScreeningPolicy() {
         return ComplianceApiFp(this.configuration).getAmlScreeningPolicy().then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -3834,7 +3549,6 @@ export class ComplianceApi extends BaseAPI {
      * @summary Get BYORK Light configuration
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof ComplianceApi
      */
     public getByorkConfig() {
         return ComplianceApiFp(this.configuration).getByorkConfig().then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -3846,7 +3560,6 @@ export class ComplianceApi extends BaseAPI {
      * @param {ComplianceApiGetByorkVerdictRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof ComplianceApi
      */
     public getByorkVerdict(requestParameters: ComplianceApiGetByorkVerdictRequest) {
         return ComplianceApiFp(this.configuration).getByorkVerdict(requestParameters.txId).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -3858,7 +3571,6 @@ export class ComplianceApi extends BaseAPI {
      * @param {ComplianceApiGetCounterpartyGroupRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof ComplianceApi
      */
     public getCounterpartyGroup(requestParameters: ComplianceApiGetCounterpartyGroupRequest) {
         return ComplianceApiFp(this.configuration).getCounterpartyGroup(requestParameters.groupId).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -3870,7 +3582,6 @@ export class ComplianceApi extends BaseAPI {
      * @param {ComplianceApiGetLegalEntityRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof ComplianceApi
      */
     public getLegalEntity(requestParameters: ComplianceApiGetLegalEntityRequest) {
         return ComplianceApiFp(this.configuration).getLegalEntity(requestParameters.legalEntityId).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -3882,7 +3593,6 @@ export class ComplianceApi extends BaseAPI {
      * @param {ComplianceApiGetLegalEntityForAddressRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof ComplianceApi
      */
     public getLegalEntityForAddress(requestParameters: ComplianceApiGetLegalEntityForAddressRequest) {
         return ComplianceApiFp(this.configuration).getLegalEntityForAddress(requestParameters.address).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -3893,7 +3603,6 @@ export class ComplianceApi extends BaseAPI {
      * @summary Travel Rule - View Post-Screening Policy
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof ComplianceApi
      */
     public getPostScreeningPolicy() {
         return ComplianceApiFp(this.configuration).getPostScreeningPolicy().then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -3905,7 +3614,6 @@ export class ComplianceApi extends BaseAPI {
      * @param {ComplianceApiGetScreeningFullDetailsRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof ComplianceApi
      */
     public getScreeningFullDetails(requestParameters: ComplianceApiGetScreeningFullDetailsRequest) {
         return ComplianceApiFp(this.configuration).getScreeningFullDetails(requestParameters.txId).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -3916,7 +3624,6 @@ export class ComplianceApi extends BaseAPI {
      * @summary Travel Rule - View Screening Policy
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof ComplianceApi
      */
     public getScreeningPolicy() {
         return ComplianceApiFp(this.configuration).getScreeningPolicy().then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -3928,7 +3635,6 @@ export class ComplianceApi extends BaseAPI {
      * @param {ComplianceApiListAddressRegistryVaultOptOutsRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof ComplianceApi
      */
     public listAddressRegistryVaultOptOuts(requestParameters: ComplianceApiListAddressRegistryVaultOptOutsRequest = {}) {
         return ComplianceApiFp(this.configuration).listAddressRegistryVaultOptOuts(requestParameters.pageCursor, requestParameters.pageSize, requestParameters.order).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -3940,7 +3646,6 @@ export class ComplianceApi extends BaseAPI {
      * @param {ComplianceApiListCounterpartyGroupsRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof ComplianceApi
      */
     public listCounterpartyGroups(requestParameters: ComplianceApiListCounterpartyGroupsRequest = {}) {
         return ComplianceApiFp(this.configuration).listCounterpartyGroups(requestParameters.pageCursor, requestParameters.pageSize).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -3952,7 +3657,6 @@ export class ComplianceApi extends BaseAPI {
      * @param {ComplianceApiListLegalEntitiesRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof ComplianceApi
      */
     public listLegalEntities(requestParameters: ComplianceApiListLegalEntitiesRequest = {}) {
         return ComplianceApiFp(this.configuration).listLegalEntities(requestParameters.vaultAccountId, requestParameters.pageCursor, requestParameters.pageSize).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -3964,7 +3668,6 @@ export class ComplianceApi extends BaseAPI {
      * @param {ComplianceApiListVaultsForLegalEntityRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof ComplianceApi
      */
     public listVaultsForLegalEntity(requestParameters: ComplianceApiListVaultsForLegalEntityRequest) {
         return ComplianceApiFp(this.configuration).listVaultsForLegalEntity(requestParameters.legalEntityId, requestParameters.pageCursor, requestParameters.pageSize).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -3976,7 +3679,6 @@ export class ComplianceApi extends BaseAPI {
      * @param {ComplianceApiOptInAddressRegistryCustomerRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof ComplianceApi
      */
     public optInAddressRegistryCustomer(requestParameters: ComplianceApiOptInAddressRegistryCustomerRequest = {}) {
         return ComplianceApiFp(this.configuration).optInAddressRegistryCustomer(requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -3988,7 +3690,6 @@ export class ComplianceApi extends BaseAPI {
      * @param {ComplianceApiOptInAddressRegistryTenantRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof ComplianceApi
      */
     public optInAddressRegistryTenant(requestParameters: ComplianceApiOptInAddressRegistryTenantRequest = {}) {
         return ComplianceApiFp(this.configuration).optInAddressRegistryTenant(requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -3999,7 +3700,6 @@ export class ComplianceApi extends BaseAPI {
      * @summary Opt your customer out of the address registry
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof ComplianceApi
      */
     public optOutAddressRegistryCustomer() {
         return ComplianceApiFp(this.configuration).optOutAddressRegistryCustomer().then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -4010,7 +3710,6 @@ export class ComplianceApi extends BaseAPI {
      * @summary Opt this workspace out of the address registry
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof ComplianceApi
      */
     public optOutAddressRegistryTenant() {
         return ComplianceApiFp(this.configuration).optOutAddressRegistryTenant().then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -4022,7 +3721,6 @@ export class ComplianceApi extends BaseAPI {
      * @param {ComplianceApiRegisterLegalEntityRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof ComplianceApi
      */
     public registerLegalEntity(requestParameters: ComplianceApiRegisterLegalEntityRequest) {
         return ComplianceApiFp(this.configuration).registerLegalEntity(requestParameters.registerLegalEntityRequest, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -4034,7 +3732,6 @@ export class ComplianceApi extends BaseAPI {
      * @param {ComplianceApiRemoveAddressRegistryVaultOptOutRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof ComplianceApi
      */
     public removeAddressRegistryVaultOptOut(requestParameters: ComplianceApiRemoveAddressRegistryVaultOptOutRequest) {
         return ComplianceApiFp(this.configuration).removeAddressRegistryVaultOptOut(requestParameters.vaultAccountId).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -4045,7 +3742,6 @@ export class ComplianceApi extends BaseAPI {
      * @summary Remove all vault-level address registry opt-outs for the workspace
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof ComplianceApi
      */
     public removeAllAddressRegistryVaultOptOuts() {
         return ComplianceApiFp(this.configuration).removeAllAddressRegistryVaultOptOuts().then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -4057,7 +3753,6 @@ export class ComplianceApi extends BaseAPI {
      * @param {ComplianceApiRescreenRejectedTransactionRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof ComplianceApi
      */
     public rescreenRejectedTransaction(requestParameters: ComplianceApiRescreenRejectedTransactionRequest) {
         return ComplianceApiFp(this.configuration).rescreenRejectedTransaction(requestParameters.txId, requestParameters.rescreenTransactionRequest, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -4069,7 +3764,6 @@ export class ComplianceApi extends BaseAPI {
      * @param {ComplianceApiRetryRejectedTransactionBypassScreeningChecksRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof ComplianceApi
      */
     public retryRejectedTransactionBypassScreeningChecks(requestParameters: ComplianceApiRetryRejectedTransactionBypassScreeningChecksRequest) {
         return ComplianceApiFp(this.configuration).retryRejectedTransactionBypassScreeningChecks(requestParameters.txId, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -4081,7 +3775,6 @@ export class ComplianceApi extends BaseAPI {
      * @param {ComplianceApiSetAmlVerdictRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof ComplianceApi
      */
     public setAmlVerdict(requestParameters: ComplianceApiSetAmlVerdictRequest) {
         return ComplianceApiFp(this.configuration).setAmlVerdict(requestParameters.amlVerdictManualRequest, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -4093,7 +3786,6 @@ export class ComplianceApi extends BaseAPI {
      * @param {ComplianceApiSetByorkTimeoutsRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof ComplianceApi
      */
     public setByorkTimeouts(requestParameters: ComplianceApiSetByorkTimeoutsRequest) {
         return ComplianceApiFp(this.configuration).setByorkTimeouts(requestParameters.byorkSetTimeoutsRequest, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -4105,7 +3797,6 @@ export class ComplianceApi extends BaseAPI {
      * @param {ComplianceApiSetByorkVerdictRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof ComplianceApi
      */
     public setByorkVerdict(requestParameters: ComplianceApiSetByorkVerdictRequest) {
         return ComplianceApiFp(this.configuration).setByorkVerdict(requestParameters.byorkVerdictRequest, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -4117,7 +3808,6 @@ export class ComplianceApi extends BaseAPI {
      * @param {ComplianceApiUpdateAmlScreeningConfigurationRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof ComplianceApi
      */
     public updateAmlScreeningConfiguration(requestParameters: ComplianceApiUpdateAmlScreeningConfigurationRequest = {}) {
         return ComplianceApiFp(this.configuration).updateAmlScreeningConfiguration(requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -4129,7 +3819,6 @@ export class ComplianceApi extends BaseAPI {
      * @param {ComplianceApiUpdateCounterpartyGroupRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof ComplianceApi
      */
     public updateCounterpartyGroup(requestParameters: ComplianceApiUpdateCounterpartyGroupRequest) {
         return ComplianceApiFp(this.configuration).updateCounterpartyGroup(requestParameters.updateCounterpartyGroupRequest, requestParameters.groupId, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -4141,7 +3830,6 @@ export class ComplianceApi extends BaseAPI {
      * @param {ComplianceApiUpdateLegalEntityRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof ComplianceApi
      */
     public updateLegalEntity(requestParameters: ComplianceApiUpdateLegalEntityRequest) {
         return ComplianceApiFp(this.configuration).updateLegalEntity(requestParameters.updateLegalEntityRequest, requestParameters.legalEntityId, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -4153,7 +3841,6 @@ export class ComplianceApi extends BaseAPI {
      * @param {ComplianceApiUpdateScreeningConfigurationRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof ComplianceApi
      */
     public updateScreeningConfiguration(requestParameters: ComplianceApiUpdateScreeningConfigurationRequest) {
         return ComplianceApiFp(this.configuration).updateScreeningConfiguration(requestParameters.screeningUpdateConfigurations, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -4165,7 +3852,6 @@ export class ComplianceApi extends BaseAPI {
      * @param {ComplianceApiUpdateTravelRuleConfigRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof ComplianceApi
      */
     public updateTravelRuleConfig(requestParameters: ComplianceApiUpdateTravelRuleConfigRequest = {}) {
         return ComplianceApiFp(this.configuration).updateTravelRuleConfig(requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -4177,7 +3863,6 @@ export class ComplianceApi extends BaseAPI {
      * @param {ComplianceApiVerifyAddressRegistryProofOfOwnershipRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof ComplianceApi
      */
     public verifyAddressRegistryProofOfOwnership(requestParameters: ComplianceApiVerifyAddressRegistryProofOfOwnershipRequest) {
         return ComplianceApiFp(this.configuration).verifyAddressRegistryProofOfOwnership(requestParameters.addressRegistryVerifyProofOfOwnershipRequest, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);

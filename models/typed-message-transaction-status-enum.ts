@@ -16,8 +16,6 @@
 
 /**
  * Status of the typed message transaction from Fireblocks. For details, see [Primary transaction statuses](https://developers.fireblocks.com/reference/primary-transaction-statuses)
- * @export
- * @enum {string}
  */
 
 export const TypedMessageTransactionStatusEnum = {
@@ -38,7 +36,7 @@ export const TypedMessageTransactionStatusEnum = {
     Rejected: 'REJECTED',
     Failed: 'FAILED',
     Timeout: 'TIMEOUT',
-    Blocked: 'BLOCKED'
+    Blocked: 'BLOCKED',
 } as const;
 
 export type TypedMessageTransactionStatusEnum = typeof TypedMessageTransactionStatusEnum[keyof typeof TypedMessageTransactionStatusEnum];

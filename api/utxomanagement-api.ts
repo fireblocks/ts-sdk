@@ -22,27 +22,26 @@ import { convertToFireblocksResponse } from "../response/fireblocksResponse";
 import { URL, URLSearchParams } from 'url';
 // Some imports not used depending on template conditions
 // @ts-ignore
-import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction } from '../common';
+import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction, replaceWithSerializableTypeIfNeeded } from '../common';
 import { assertParamExistsAndNotEmpty } from '../utils/validation_utils';
 // @ts-ignore
-import { BASE_PATH, COLLECTION_FORMATS, RequestArgs, BaseAPI, RequiredError, operationServerMap } from '../base';
+import { BASE_PATH, COLLECTION_FORMATS, type RequestArgs, BaseAPI, RequiredError, operationServerMap } from '../base';
 // @ts-ignore
-import { AttachDetachUtxoLabelsRequest } from '../models';
+import type { AttachDetachUtxoLabelsRequest } from '../models';
 // @ts-ignore
-import { AttachDetachUtxoLabelsResponse } from '../models';
+import type { AttachDetachUtxoLabelsResponse } from '../models';
 // @ts-ignore
-import { ErrorSchema } from '../models';
+import type { ErrorSchema } from '../models';
 // @ts-ignore
-import { ListUtxosResponse } from '../models';
+import type { ListUtxosResponse } from '../models';
 // @ts-ignore
-import { UpsertUtxoSelectionConfigRequest } from '../models';
+import type { UpsertUtxoSelectionConfigRequest } from '../models';
 // @ts-ignore
-import { UtxoLabelsErrorResponse } from '../models';
+import type { UtxoLabelsErrorResponse } from '../models';
 // @ts-ignore
-import { UtxoSelectionConfigResponse } from '../models';
+import type { UtxoSelectionConfigResponse } from '../models';
 /**
  * UTXOManagementApi - axios parameter creator
- * @export
  */
 export const UTXOManagementApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
@@ -69,8 +68,8 @@ export const UTXOManagementApiAxiosParamCreator = function (configuration?: Conf
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -105,8 +104,8 @@ export const UTXOManagementApiAxiosParamCreator = function (configuration?: Conf
             assertParamExistsAndNotEmpty('getUtxos', 'vaultAccountId', vaultAccountId)
             assertParamExistsAndNotEmpty('getUtxos', 'assetId', assetId)
             const localVarPath = `/utxo_management/{vaultAccountId}/{assetId}/unspent_outputs`
-                .replace(`{${"vaultAccountId"}}`, encodeURIComponent(String(vaultAccountId)))
-                .replace(`{${"assetId"}}`, encodeURIComponent(String(assetId)));
+                .replace('{vaultAccountId}', encodeURIComponent(String(vaultAccountId)))
+                .replace('{assetId}', encodeURIComponent(String(assetId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -174,8 +173,8 @@ export const UTXOManagementApiAxiosParamCreator = function (configuration?: Conf
                 localVarQueryParameter['maxAmount'] = maxAmount;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -197,8 +196,8 @@ export const UTXOManagementApiAxiosParamCreator = function (configuration?: Conf
             assertParamExistsAndNotEmpty('getVaultAssetUtxoSelectionConfig', 'vaultAccountId', vaultAccountId)
             assertParamExistsAndNotEmpty('getVaultAssetUtxoSelectionConfig', 'assetId', assetId)
             const localVarPath = `/utxo_management/{vaultAccountId}/{assetId}/selection_config`
-                .replace(`{${"vaultAccountId"}}`, encodeURIComponent(String(vaultAccountId)))
-                .replace(`{${"assetId"}}`, encodeURIComponent(String(assetId)));
+                .replace('{vaultAccountId}', encodeURIComponent(String(vaultAccountId)))
+                .replace('{assetId}', encodeURIComponent(String(assetId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -214,8 +213,8 @@ export const UTXOManagementApiAxiosParamCreator = function (configuration?: Conf
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -240,8 +239,8 @@ export const UTXOManagementApiAxiosParamCreator = function (configuration?: Conf
             assertParamExistsAndNotEmpty('updateUtxoLabels', 'vaultAccountId', vaultAccountId)
             assertParamExistsAndNotEmpty('updateUtxoLabels', 'assetId', assetId)
             const localVarPath = `/utxo_management/{vaultAccountId}/{assetId}/labels`
-                .replace(`{${"vaultAccountId"}}`, encodeURIComponent(String(vaultAccountId)))
-                .replace(`{${"assetId"}}`, encodeURIComponent(String(assetId)));
+                .replace('{vaultAccountId}', encodeURIComponent(String(vaultAccountId)))
+                .replace('{assetId}', encodeURIComponent(String(assetId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -257,14 +256,12 @@ export const UTXOManagementApiAxiosParamCreator = function (configuration?: Conf
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -301,14 +298,12 @@ export const UTXOManagementApiAxiosParamCreator = function (configuration?: Conf
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -334,8 +329,8 @@ export const UTXOManagementApiAxiosParamCreator = function (configuration?: Conf
             assertParamExistsAndNotEmpty('upsertVaultAssetUtxoSelectionConfig', 'vaultAccountId', vaultAccountId)
             assertParamExistsAndNotEmpty('upsertVaultAssetUtxoSelectionConfig', 'assetId', assetId)
             const localVarPath = `/utxo_management/{vaultAccountId}/{assetId}/selection_config`
-                .replace(`{${"vaultAccountId"}}`, encodeURIComponent(String(vaultAccountId)))
-                .replace(`{${"assetId"}}`, encodeURIComponent(String(assetId)));
+                .replace('{vaultAccountId}', encodeURIComponent(String(vaultAccountId)))
+                .replace('{assetId}', encodeURIComponent(String(assetId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -351,14 +346,12 @@ export const UTXOManagementApiAxiosParamCreator = function (configuration?: Conf
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -374,7 +367,6 @@ export const UTXOManagementApiAxiosParamCreator = function (configuration?: Conf
 
 /**
  * UTXOManagementApi - functional programming interface
- * @export
  */
 export const UTXOManagementApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = UTXOManagementApiAxiosParamCreator(configuration)
@@ -483,7 +475,6 @@ export const UTXOManagementApiFp = function(configuration?: Configuration) {
 
 /**
  * UTXOManagementApi - factory interface
- * @export
  */
 export const UTXOManagementApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = UTXOManagementApiFp(configuration)
@@ -552,233 +543,157 @@ export const UTXOManagementApiFactory = function (configuration?: Configuration,
 
 /**
  * Request parameters for getUtxos operation in UTXOManagementApi.
- * @export
- * @interface UTXOManagementApiGetUtxosRequest
  */
 export interface UTXOManagementApiGetUtxosRequest {
     /**
      * The ID of the vault account
-     * @type {string}
-     * @memberof UTXOManagementApiGetUtxos
      */
     readonly vaultAccountId: string
 
     /**
      * The ID of the asset
-     * @type {string}
-     * @memberof UTXOManagementApiGetUtxos
      */
     readonly assetId: string
 
     /**
      * Cursor for the next page of results
-     * @type {string}
-     * @memberof UTXOManagementApiGetUtxos
      */
     readonly pageCursor?: string
 
     /**
      * Number of results per page (max 250, default 50)
-     * @type {number}
-     * @memberof UTXOManagementApiGetUtxos
      */
     readonly pageSize?: number
 
     /**
      * Field to sort by
-     * @type {'AMOUNT' | 'CONFIRMATIONS'}
-     * @memberof UTXOManagementApiGetUtxos
      */
     readonly sort?: GetUtxosSortEnum
 
     /**
      * Sort order
-     * @type {'ASC' | 'DESC'}
-     * @memberof UTXOManagementApiGetUtxos
      */
     readonly order?: GetUtxosOrderEnum
 
     /**
      * Only return UTXOs that have ALL of these labels (AND logic).
-     * @type {Array<string>}
-     * @memberof UTXOManagementApiGetUtxos
      */
     readonly includeAllLabels?: Array<string>
 
     /**
      * Return UTXOs that have ANY of these labels (OR logic).
-     * @type {Array<string>}
-     * @memberof UTXOManagementApiGetUtxos
      */
     readonly includeAnyLabels?: Array<string>
 
     /**
      * Exclude UTXOs that have ANY of these labels.
-     * @type {Array<string>}
-     * @memberof UTXOManagementApiGetUtxos
      */
     readonly excludeAnyLabels?: Array<string>
 
     /**
      * Filter by UTXO statuses to include.
-     * @type {Array<string>}
-     * @memberof UTXOManagementApiGetUtxos
      */
     readonly includeStatuses?: Array<string>
 
     /**
      * Filter by address
-     * @type {string}
-     * @memberof UTXOManagementApiGetUtxos
      */
     readonly address?: string
 
     /**
      * Filter by the on-chain hash of the transaction that created the UTXOs. Returns all UTXOs originating from that transaction.
-     * @type {string}
-     * @memberof UTXOManagementApiGetUtxos
      */
     readonly txHash?: string
 
     /**
      * Filter by the Fireblocks transaction ID that created the UTXOs.
-     * @type {string}
-     * @memberof UTXOManagementApiGetUtxos
      */
     readonly txId?: string
 
     /**
      * Minimum amount filter
-     * @type {string}
-     * @memberof UTXOManagementApiGetUtxos
      */
     readonly minAmount?: string
 
     /**
      * Maximum amount filter
-     * @type {string}
-     * @memberof UTXOManagementApiGetUtxos
      */
     readonly maxAmount?: string
 }
 
 /**
  * Request parameters for getVaultAssetUtxoSelectionConfig operation in UTXOManagementApi.
- * @export
- * @interface UTXOManagementApiGetVaultAssetUtxoSelectionConfigRequest
  */
 export interface UTXOManagementApiGetVaultAssetUtxoSelectionConfigRequest {
     /**
      * The ID of the vault account.
-     * @type {string}
-     * @memberof UTXOManagementApiGetVaultAssetUtxoSelectionConfig
      */
     readonly vaultAccountId: string
 
     /**
      * The ID of the asset
-     * @type {string}
-     * @memberof UTXOManagementApiGetVaultAssetUtxoSelectionConfig
      */
     readonly assetId: string
 }
 
 /**
  * Request parameters for updateUtxoLabels operation in UTXOManagementApi.
- * @export
- * @interface UTXOManagementApiUpdateUtxoLabelsRequest
  */
 export interface UTXOManagementApiUpdateUtxoLabelsRequest {
-    /**
-     * 
-     * @type {AttachDetachUtxoLabelsRequest}
-     * @memberof UTXOManagementApiUpdateUtxoLabels
-     */
     readonly attachDetachUtxoLabelsRequest: AttachDetachUtxoLabelsRequest
 
     /**
      * The ID of the vault account
-     * @type {string}
-     * @memberof UTXOManagementApiUpdateUtxoLabels
      */
     readonly vaultAccountId: string
 
     /**
      * The ID of the asset
-     * @type {string}
-     * @memberof UTXOManagementApiUpdateUtxoLabels
      */
     readonly assetId: string
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof UTXOManagementApiUpdateUtxoLabels
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for upsertUtxoSelectionConfig operation in UTXOManagementApi.
- * @export
- * @interface UTXOManagementApiUpsertUtxoSelectionConfigRequest
  */
 export interface UTXOManagementApiUpsertUtxoSelectionConfigRequest {
-    /**
-     * 
-     * @type {UpsertUtxoSelectionConfigRequest}
-     * @memberof UTXOManagementApiUpsertUtxoSelectionConfig
-     */
     readonly upsertUtxoSelectionConfigRequest: UpsertUtxoSelectionConfigRequest
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof UTXOManagementApiUpsertUtxoSelectionConfig
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for upsertVaultAssetUtxoSelectionConfig operation in UTXOManagementApi.
- * @export
- * @interface UTXOManagementApiUpsertVaultAssetUtxoSelectionConfigRequest
  */
 export interface UTXOManagementApiUpsertVaultAssetUtxoSelectionConfigRequest {
-    /**
-     * 
-     * @type {UpsertUtxoSelectionConfigRequest}
-     * @memberof UTXOManagementApiUpsertVaultAssetUtxoSelectionConfig
-     */
     readonly upsertUtxoSelectionConfigRequest: UpsertUtxoSelectionConfigRequest
 
     /**
      * The ID of the vault account.
-     * @type {string}
-     * @memberof UTXOManagementApiUpsertVaultAssetUtxoSelectionConfig
      */
     readonly vaultAccountId: string
 
     /**
      * The ID of the asset
-     * @type {string}
-     * @memberof UTXOManagementApiUpsertVaultAssetUtxoSelectionConfig
      */
     readonly assetId: string
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof UTXOManagementApiUpsertVaultAssetUtxoSelectionConfig
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * UTXOManagementApi - object-oriented interface
- * @export
- * @class UTXOManagementApi
- * @extends {BaseAPI}
  */
 export class UTXOManagementApi extends BaseAPI {
     /**
@@ -786,7 +701,6 @@ export class UTXOManagementApi extends BaseAPI {
      * @summary Get UTXO selection config
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof UTXOManagementApi
      */
     public getUtxoSelectionConfig() {
         return UTXOManagementApiFp(this.configuration).getUtxoSelectionConfig().then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -798,7 +712,6 @@ export class UTXOManagementApi extends BaseAPI {
      * @param {UTXOManagementApiGetUtxosRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof UTXOManagementApi
      */
     public getUtxos(requestParameters: UTXOManagementApiGetUtxosRequest) {
         return UTXOManagementApiFp(this.configuration).getUtxos(requestParameters.vaultAccountId, requestParameters.assetId, requestParameters.pageCursor, requestParameters.pageSize, requestParameters.sort, requestParameters.order, requestParameters.includeAllLabels, requestParameters.includeAnyLabels, requestParameters.excludeAnyLabels, requestParameters.includeStatuses, requestParameters.address, requestParameters.txHash, requestParameters.txId, requestParameters.minAmount, requestParameters.maxAmount).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -810,7 +723,6 @@ export class UTXOManagementApi extends BaseAPI {
      * @param {UTXOManagementApiGetVaultAssetUtxoSelectionConfigRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof UTXOManagementApi
      */
     public getVaultAssetUtxoSelectionConfig(requestParameters: UTXOManagementApiGetVaultAssetUtxoSelectionConfigRequest) {
         return UTXOManagementApiFp(this.configuration).getVaultAssetUtxoSelectionConfig(requestParameters.vaultAccountId, requestParameters.assetId).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -822,7 +734,6 @@ export class UTXOManagementApi extends BaseAPI {
      * @param {UTXOManagementApiUpdateUtxoLabelsRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof UTXOManagementApi
      */
     public updateUtxoLabels(requestParameters: UTXOManagementApiUpdateUtxoLabelsRequest) {
         return UTXOManagementApiFp(this.configuration).updateUtxoLabels(requestParameters.attachDetachUtxoLabelsRequest, requestParameters.vaultAccountId, requestParameters.assetId, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -834,7 +745,6 @@ export class UTXOManagementApi extends BaseAPI {
      * @param {UTXOManagementApiUpsertUtxoSelectionConfigRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof UTXOManagementApi
      */
     public upsertUtxoSelectionConfig(requestParameters: UTXOManagementApiUpsertUtxoSelectionConfigRequest) {
         return UTXOManagementApiFp(this.configuration).upsertUtxoSelectionConfig(requestParameters.upsertUtxoSelectionConfigRequest, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -846,26 +756,19 @@ export class UTXOManagementApi extends BaseAPI {
      * @param {UTXOManagementApiUpsertVaultAssetUtxoSelectionConfigRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof UTXOManagementApi
      */
     public upsertVaultAssetUtxoSelectionConfig(requestParameters: UTXOManagementApiUpsertVaultAssetUtxoSelectionConfigRequest) {
         return UTXOManagementApiFp(this.configuration).upsertVaultAssetUtxoSelectionConfig(requestParameters.upsertUtxoSelectionConfigRequest, requestParameters.vaultAccountId, requestParameters.assetId, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
     }
 }
 
-/**
- * @export
- */
 export const GetUtxosSortEnum = {
     Amount: 'AMOUNT',
-    Confirmations: 'CONFIRMATIONS'
+    Confirmations: 'CONFIRMATIONS',
 } as const;
 export type GetUtxosSortEnum = typeof GetUtxosSortEnum[keyof typeof GetUtxosSortEnum];
-/**
- * @export
- */
 export const GetUtxosOrderEnum = {
     Asc: 'ASC',
-    Desc: 'DESC'
+    Desc: 'DESC',
 } as const;
 export type GetUtxosOrderEnum = typeof GetUtxosOrderEnum[keyof typeof GetUtxosOrderEnum];

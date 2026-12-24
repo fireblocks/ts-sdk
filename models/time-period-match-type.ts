@@ -16,13 +16,11 @@
 
 /**
  * Type of match for time period application
- * @export
- * @enum {string}
  */
 
 export const TimePeriodMatchType = {
     PerSingleMatch: 'PER_SINGLE_MATCH',
-    AcrossAllMatches: 'ACROSS_ALL_MATCHES'
+    AcrossAllMatches: 'ACROSS_ALL_MATCHES',
 } as const;
 
 export type TimePeriodMatchType = typeof TimePeriodMatchType[keyof typeof TimePeriodMatchType];

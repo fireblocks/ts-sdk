@@ -15,28 +15,13 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { ConversionOperationConfigParams } from './conversion-operation-config-params';
+import type { ConversionOperationConfigParams } from './conversion-operation-config-params';
 // May contain unused imports in some cases
 // @ts-ignore
-import { ConversionOperationType } from './conversion-operation-type';
+import type { ConversionOperationType } from './conversion-operation-type';
 
-/**
- * 
- * @export
- * @interface CreateConversionConfigOperationRequest
- */
 export interface CreateConversionConfigOperationRequest {
-    /**
-     * 
-     * @type {ConversionOperationType}
-     * @memberof CreateConversionConfigOperationRequest
-     */
     'type': ConversionOperationType;
-    /**
-     * 
-     * @type {ConversionOperationConfigParams}
-     * @memberof CreateConversionConfigOperationRequest
-     */
     'params': ConversionOperationConfigParams;
 }
 

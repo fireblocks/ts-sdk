@@ -15,30 +15,21 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { DtccOnboardingRejectPayload } from './dtcc-onboarding-reject-payload';
+import type { DtccOnboardingRejectPayload } from './dtcc-onboarding-reject-payload';
 
 /**
  * Reject a DTCC end-investor onboarding offer.
- * @export
- * @interface OfferResponseDtccOnboardingReject
  */
 export interface OfferResponseDtccOnboardingReject {
     /**
      * How you are answering the offer — one of the offer transaction\'s `cantonDetails.offerResponse.availableResponses`. That list does not change after the offer arrives; check `expiresAt` and the transaction status to see whether it is still answerable.
-     * @type {string}
-     * @memberof OfferResponseDtccOnboardingReject
      */
     'responseType': OfferResponseDtccOnboardingRejectResponseTypeEnum;
-    /**
-     * 
-     * @type {DtccOnboardingRejectPayload}
-     * @memberof OfferResponseDtccOnboardingReject
-     */
     'payload': DtccOnboardingRejectPayload;
 }
 
 export const OfferResponseDtccOnboardingRejectResponseTypeEnum = {
-    DtccEndInvestorOnboardingReject: 'DTCC_END_INVESTOR_ONBOARDING_REJECT'
+    DtccEndInvestorOnboardingReject: 'DTCC_END_INVESTOR_ONBOARDING_REJECT',
 } as const;
 
 export type OfferResponseDtccOnboardingRejectResponseTypeEnum = typeof OfferResponseDtccOnboardingRejectResponseTypeEnum[keyof typeof OfferResponseDtccOnboardingRejectResponseTypeEnum];

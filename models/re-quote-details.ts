@@ -15,19 +15,9 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { ReQuoteDetailsReQuote } from './re-quote-details-re-quote';
+import type { ReQuoteDetailsReQuote } from './re-quote-details-re-quote';
 
-/**
- * 
- * @export
- * @interface ReQuoteDetails
- */
 export interface ReQuoteDetails {
-    /**
-     * 
-     * @type {ReQuoteDetailsReQuote}
-     * @memberof ReQuoteDetails
-     */
     'reQuote'?: ReQuoteDetailsReQuote;
 }
 

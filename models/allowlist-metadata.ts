@@ -16,20 +16,14 @@
 
 /**
  * Allowlist-specific metadata
- * @export
- * @interface AllowlistMetadata
  */
 export interface AllowlistMetadata {
     /**
      * ISO 8601 timestamp of last sync with provider
-     * @type {string}
-     * @memberof AllowlistMetadata
      */
     'lastSyncedAt'?: string;
     /**
      * Status of last sync operation
-     * @type {string}
-     * @memberof AllowlistMetadata
      */
     'syncStatus'?: AllowlistMetadataSyncStatusEnum;
 }
@@ -38,7 +32,7 @@ export const AllowlistMetadataSyncStatusEnum = {
     Success: 'SUCCESS',
     Failed: 'FAILED',
     InProgress: 'IN_PROGRESS',
-    NeverSynced: 'NEVER_SYNCED'
+    NeverSynced: 'NEVER_SYNCED',
 } as const;
 
 export type AllowlistMetadataSyncStatusEnum = typeof AllowlistMetadataSyncStatusEnum[keyof typeof AllowlistMetadataSyncStatusEnum];

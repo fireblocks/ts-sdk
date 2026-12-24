@@ -22,53 +22,52 @@ import { convertToFireblocksResponse } from "../response/fireblocksResponse";
 import { URL, URLSearchParams } from 'url';
 // Some imports not used depending on template conditions
 // @ts-ignore
-import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction } from '../common';
+import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction, replaceWithSerializableTypeIfNeeded } from '../common';
 import { assertParamExistsAndNotEmpty } from '../utils/validation_utils';
 // @ts-ignore
-import { BASE_PATH, COLLECTION_FORMATS, RequestArgs, BaseAPI, RequiredError, operationServerMap } from '../base';
+import { BASE_PATH, COLLECTION_FORMATS, type RequestArgs, BaseAPI, RequiredError, operationServerMap } from '../base';
 // @ts-ignore
-import { ErrorSchema } from '../models';
+import type { ErrorSchema } from '../models';
 // @ts-ignore
-import { SmartTransferApproveTerm } from '../models';
+import type { SmartTransferApproveTerm } from '../models';
 // @ts-ignore
-import { SmartTransferBadRequestResponse } from '../models';
+import type { SmartTransferBadRequestResponse } from '../models';
 // @ts-ignore
-import { SmartTransferCreateTicket } from '../models';
+import type { SmartTransferCreateTicket } from '../models';
 // @ts-ignore
-import { SmartTransferCreateTicketTerm } from '../models';
+import type { SmartTransferCreateTicketTerm } from '../models';
 // @ts-ignore
-import { SmartTransferForbiddenResponse } from '../models';
+import type { SmartTransferForbiddenResponse } from '../models';
 // @ts-ignore
-import { SmartTransferFundDvpTicket } from '../models';
+import type { SmartTransferFundDvpTicket } from '../models';
 // @ts-ignore
-import { SmartTransferFundTerm } from '../models';
+import type { SmartTransferFundTerm } from '../models';
 // @ts-ignore
-import { SmartTransferManuallyFundTerm } from '../models';
+import type { SmartTransferManuallyFundTerm } from '../models';
 // @ts-ignore
-import { SmartTransferNotFoundResponse } from '../models';
+import type { SmartTransferNotFoundResponse } from '../models';
 // @ts-ignore
-import { SmartTransferSetTicketExpiration } from '../models';
+import type { SmartTransferSetTicketExpiration } from '../models';
 // @ts-ignore
-import { SmartTransferSetTicketExternalId } from '../models';
+import type { SmartTransferSetTicketExternalId } from '../models';
 // @ts-ignore
-import { SmartTransferSetUserGroups } from '../models';
+import type { SmartTransferSetUserGroups } from '../models';
 // @ts-ignore
-import { SmartTransferStatistic } from '../models';
+import type { SmartTransferStatistic } from '../models';
 // @ts-ignore
-import { SmartTransferSubmitTicket } from '../models';
+import type { SmartTransferSubmitTicket } from '../models';
 // @ts-ignore
-import { SmartTransferTicketFilteredResponse } from '../models';
+import type { SmartTransferTicketFilteredResponse } from '../models';
 // @ts-ignore
-import { SmartTransferTicketResponse } from '../models';
+import type { SmartTransferTicketResponse } from '../models';
 // @ts-ignore
-import { SmartTransferTicketTermResponse } from '../models';
+import type { SmartTransferTicketTermResponse } from '../models';
 // @ts-ignore
-import { SmartTransferUpdateTicketTerm } from '../models';
+import type { SmartTransferUpdateTicketTerm } from '../models';
 // @ts-ignore
-import { SmartTransferUserGroupsResponse } from '../models';
+import type { SmartTransferUserGroupsResponse } from '../models';
 /**
  * SmartTransferApi - axios parameter creator
- * @export
  */
 export const SmartTransferApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
@@ -87,8 +86,8 @@ export const SmartTransferApiAxiosParamCreator = function (configuration?: Confi
             assertParamExistsAndNotEmpty('approveDvPTicketTerm', 'ticketId', ticketId)
             assertParamExistsAndNotEmpty('approveDvPTicketTerm', 'termId', termId)
             const localVarPath = `/smart_transfers/{ticketId}/terms/{termId}/dvp/approve`
-                .replace(`{${"ticketId"}}`, encodeURIComponent(String(ticketId)))
-                .replace(`{${"termId"}}`, encodeURIComponent(String(termId)));
+                .replace('{ticketId}', encodeURIComponent(String(ticketId)))
+                .replace('{termId}', encodeURIComponent(String(termId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -104,14 +103,12 @@ export const SmartTransferApiAxiosParamCreator = function (configuration?: Confi
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -133,7 +130,7 @@ export const SmartTransferApiAxiosParamCreator = function (configuration?: Confi
         cancelTicket: async (ticketId: string, idempotencyKey?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             assertParamExistsAndNotEmpty('cancelTicket', 'ticketId', ticketId)
             const localVarPath = `/smart-transfers/{ticketId}/cancel`
-                .replace(`{${"ticketId"}}`, encodeURIComponent(String(ticketId)));
+                .replace('{ticketId}', encodeURIComponent(String(ticketId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -149,12 +146,11 @@ export const SmartTransferApiAxiosParamCreator = function (configuration?: Confi
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -190,14 +186,12 @@ export const SmartTransferApiAxiosParamCreator = function (configuration?: Confi
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -221,7 +215,7 @@ export const SmartTransferApiAxiosParamCreator = function (configuration?: Confi
             assertParamExists('createTicketTerm', 'smartTransferCreateTicketTerm', smartTransferCreateTicketTerm)
             assertParamExistsAndNotEmpty('createTicketTerm', 'ticketId', ticketId)
             const localVarPath = `/smart-transfers/{ticketId}/terms`
-                .replace(`{${"ticketId"}}`, encodeURIComponent(String(ticketId)));
+                .replace('{ticketId}', encodeURIComponent(String(ticketId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -237,14 +231,12 @@ export const SmartTransferApiAxiosParamCreator = function (configuration?: Confi
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -265,7 +257,7 @@ export const SmartTransferApiAxiosParamCreator = function (configuration?: Confi
         findTicketById: async (ticketId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             assertParamExistsAndNotEmpty('findTicketById', 'ticketId', ticketId)
             const localVarPath = `/smart-transfers/{ticketId}`
-                .replace(`{${"ticketId"}}`, encodeURIComponent(String(ticketId)));
+                .replace('{ticketId}', encodeURIComponent(String(ticketId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -281,8 +273,8 @@ export const SmartTransferApiAxiosParamCreator = function (configuration?: Confi
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -304,8 +296,8 @@ export const SmartTransferApiAxiosParamCreator = function (configuration?: Confi
             assertParamExistsAndNotEmpty('findTicketTermById', 'ticketId', ticketId)
             assertParamExistsAndNotEmpty('findTicketTermById', 'termId', termId)
             const localVarPath = `/smart-transfers/{ticketId}/terms/{termId}`
-                .replace(`{${"ticketId"}}`, encodeURIComponent(String(ticketId)))
-                .replace(`{${"termId"}}`, encodeURIComponent(String(termId)));
+                .replace('{ticketId}', encodeURIComponent(String(ticketId)))
+                .replace('{termId}', encodeURIComponent(String(termId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -321,8 +313,8 @@ export const SmartTransferApiAxiosParamCreator = function (configuration?: Confi
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -343,7 +335,7 @@ export const SmartTransferApiAxiosParamCreator = function (configuration?: Confi
         fulfillTicket: async (ticketId: string, idempotencyKey?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             assertParamExistsAndNotEmpty('fulfillTicket', 'ticketId', ticketId)
             const localVarPath = `/smart-transfers/{ticketId}/fulfill`
-                .replace(`{${"ticketId"}}`, encodeURIComponent(String(ticketId)));
+                .replace('{ticketId}', encodeURIComponent(String(ticketId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -359,12 +351,11 @@ export const SmartTransferApiAxiosParamCreator = function (configuration?: Confi
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -387,7 +378,7 @@ export const SmartTransferApiAxiosParamCreator = function (configuration?: Confi
             assertParamExists('fundDvpTicket', 'smartTransferFundDvpTicket', smartTransferFundDvpTicket)
             assertParamExistsAndNotEmpty('fundDvpTicket', 'ticketId', ticketId)
             const localVarPath = `/smart_transfers/{ticketId}/dvp/fund`
-                .replace(`{${"ticketId"}}`, encodeURIComponent(String(ticketId)));
+                .replace('{ticketId}', encodeURIComponent(String(ticketId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -403,14 +394,12 @@ export const SmartTransferApiAxiosParamCreator = function (configuration?: Confi
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -436,8 +425,8 @@ export const SmartTransferApiAxiosParamCreator = function (configuration?: Confi
             assertParamExistsAndNotEmpty('fundTicketTerm', 'ticketId', ticketId)
             assertParamExistsAndNotEmpty('fundTicketTerm', 'termId', termId)
             const localVarPath = `/smart-transfers/{ticketId}/terms/{termId}/fund`
-                .replace(`{${"ticketId"}}`, encodeURIComponent(String(ticketId)))
-                .replace(`{${"termId"}}`, encodeURIComponent(String(termId)));
+                .replace('{ticketId}', encodeURIComponent(String(ticketId)))
+                .replace('{termId}', encodeURIComponent(String(termId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -453,14 +442,12 @@ export const SmartTransferApiAxiosParamCreator = function (configuration?: Confi
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -494,8 +481,8 @@ export const SmartTransferApiAxiosParamCreator = function (configuration?: Confi
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -528,8 +515,8 @@ export const SmartTransferApiAxiosParamCreator = function (configuration?: Confi
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -554,8 +541,8 @@ export const SmartTransferApiAxiosParamCreator = function (configuration?: Confi
             assertParamExistsAndNotEmpty('manuallyFundTicketTerm', 'ticketId', ticketId)
             assertParamExistsAndNotEmpty('manuallyFundTicketTerm', 'termId', termId)
             const localVarPath = `/smart-transfers/{ticketId}/terms/{termId}/manually-fund`
-                .replace(`{${"ticketId"}}`, encodeURIComponent(String(ticketId)))
-                .replace(`{${"termId"}}`, encodeURIComponent(String(termId)));
+                .replace('{ticketId}', encodeURIComponent(String(ticketId)))
+                .replace('{termId}', encodeURIComponent(String(termId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -571,14 +558,12 @@ export const SmartTransferApiAxiosParamCreator = function (configuration?: Confi
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -601,8 +586,8 @@ export const SmartTransferApiAxiosParamCreator = function (configuration?: Confi
             assertParamExistsAndNotEmpty('removeTicketTerm', 'ticketId', ticketId)
             assertParamExistsAndNotEmpty('removeTicketTerm', 'termId', termId)
             const localVarPath = `/smart-transfers/{ticketId}/terms/{termId}`
-                .replace(`{${"ticketId"}}`, encodeURIComponent(String(ticketId)))
-                .replace(`{${"termId"}}`, encodeURIComponent(String(termId)));
+                .replace('{ticketId}', encodeURIComponent(String(ticketId)))
+                .replace('{termId}', encodeURIComponent(String(termId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -618,8 +603,8 @@ export const SmartTransferApiAxiosParamCreator = function (configuration?: Confi
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -716,8 +701,8 @@ export const SmartTransferApiAxiosParamCreator = function (configuration?: Confi
                 localVarQueryParameter['order'] = order;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -740,7 +725,7 @@ export const SmartTransferApiAxiosParamCreator = function (configuration?: Confi
             assertParamExists('setExternalRefId', 'smartTransferSetTicketExternalId', smartTransferSetTicketExternalId)
             assertParamExistsAndNotEmpty('setExternalRefId', 'ticketId', ticketId)
             const localVarPath = `/smart-transfers/{ticketId}/external-id`
-                .replace(`{${"ticketId"}}`, encodeURIComponent(String(ticketId)));
+                .replace('{ticketId}', encodeURIComponent(String(ticketId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -756,14 +741,12 @@ export const SmartTransferApiAxiosParamCreator = function (configuration?: Confi
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -787,7 +770,7 @@ export const SmartTransferApiAxiosParamCreator = function (configuration?: Confi
             assertParamExists('setTicketExpiration', 'smartTransferSetTicketExpiration', smartTransferSetTicketExpiration)
             assertParamExistsAndNotEmpty('setTicketExpiration', 'ticketId', ticketId)
             const localVarPath = `/smart-transfers/{ticketId}/expires-in`
-                .replace(`{${"ticketId"}}`, encodeURIComponent(String(ticketId)));
+                .replace('{ticketId}', encodeURIComponent(String(ticketId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -803,14 +786,12 @@ export const SmartTransferApiAxiosParamCreator = function (configuration?: Confi
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -847,14 +828,12 @@ export const SmartTransferApiAxiosParamCreator = function (configuration?: Confi
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -878,7 +857,7 @@ export const SmartTransferApiAxiosParamCreator = function (configuration?: Confi
             assertParamExists('submitTicket', 'smartTransferSubmitTicket', smartTransferSubmitTicket)
             assertParamExistsAndNotEmpty('submitTicket', 'ticketId', ticketId)
             const localVarPath = `/smart-transfers/{ticketId}/submit`
-                .replace(`{${"ticketId"}}`, encodeURIComponent(String(ticketId)));
+                .replace('{ticketId}', encodeURIComponent(String(ticketId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -894,14 +873,12 @@ export const SmartTransferApiAxiosParamCreator = function (configuration?: Confi
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -927,8 +904,8 @@ export const SmartTransferApiAxiosParamCreator = function (configuration?: Confi
             assertParamExistsAndNotEmpty('updateTicketTerm', 'ticketId', ticketId)
             assertParamExistsAndNotEmpty('updateTicketTerm', 'termId', termId)
             const localVarPath = `/smart-transfers/{ticketId}/terms/{termId}`
-                .replace(`{${"ticketId"}}`, encodeURIComponent(String(ticketId)))
-                .replace(`{${"termId"}}`, encodeURIComponent(String(termId)));
+                .replace('{ticketId}', encodeURIComponent(String(ticketId)))
+                .replace('{termId}', encodeURIComponent(String(termId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -944,14 +921,12 @@ export const SmartTransferApiAxiosParamCreator = function (configuration?: Confi
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -967,7 +942,6 @@ export const SmartTransferApiAxiosParamCreator = function (configuration?: Confi
 
 /**
  * SmartTransferApi - functional programming interface
- * @export
  */
 export const SmartTransferApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = SmartTransferApiAxiosParamCreator(configuration)
@@ -1261,7 +1235,6 @@ export const SmartTransferApiFp = function(configuration?: Configuration) {
 
 /**
  * SmartTransferApi - factory interface
- * @export
  */
 export const SmartTransferApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = SmartTransferApiFp(configuration)
@@ -1459,520 +1432,278 @@ export const SmartTransferApiFactory = function (configuration?: Configuration, 
 
 /**
  * Request parameters for approveDvPTicketTerm operation in SmartTransferApi.
- * @export
- * @interface SmartTransferApiApproveDvPTicketTermRequest
  */
 export interface SmartTransferApiApproveDvPTicketTermRequest {
-    /**
-     * 
-     * @type {SmartTransferApproveTerm}
-     * @memberof SmartTransferApiApproveDvPTicketTerm
-     */
     readonly smartTransferApproveTerm: SmartTransferApproveTerm
 
-    /**
-     * 
-     * @type {string}
-     * @memberof SmartTransferApiApproveDvPTicketTerm
-     */
     readonly ticketId: string
 
-    /**
-     * 
-     * @type {string}
-     * @memberof SmartTransferApiApproveDvPTicketTerm
-     */
     readonly termId: string
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof SmartTransferApiApproveDvPTicketTerm
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for cancelTicket operation in SmartTransferApi.
- * @export
- * @interface SmartTransferApiCancelTicketRequest
  */
 export interface SmartTransferApiCancelTicketRequest {
-    /**
-     * 
-     * @type {string}
-     * @memberof SmartTransferApiCancelTicket
-     */
     readonly ticketId: string
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof SmartTransferApiCancelTicket
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for createTicket operation in SmartTransferApi.
- * @export
- * @interface SmartTransferApiCreateTicketRequest
  */
 export interface SmartTransferApiCreateTicketRequest {
-    /**
-     * 
-     * @type {SmartTransferCreateTicket}
-     * @memberof SmartTransferApiCreateTicket
-     */
     readonly smartTransferCreateTicket: SmartTransferCreateTicket
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof SmartTransferApiCreateTicket
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for createTicketTerm operation in SmartTransferApi.
- * @export
- * @interface SmartTransferApiCreateTicketTermRequest
  */
 export interface SmartTransferApiCreateTicketTermRequest {
-    /**
-     * 
-     * @type {SmartTransferCreateTicketTerm}
-     * @memberof SmartTransferApiCreateTicketTerm
-     */
     readonly smartTransferCreateTicketTerm: SmartTransferCreateTicketTerm
 
-    /**
-     * 
-     * @type {string}
-     * @memberof SmartTransferApiCreateTicketTerm
-     */
     readonly ticketId: string
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof SmartTransferApiCreateTicketTerm
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for findTicketById operation in SmartTransferApi.
- * @export
- * @interface SmartTransferApiFindTicketByIdRequest
  */
 export interface SmartTransferApiFindTicketByIdRequest {
-    /**
-     * 
-     * @type {string}
-     * @memberof SmartTransferApiFindTicketById
-     */
     readonly ticketId: string
 }
 
 /**
  * Request parameters for findTicketTermById operation in SmartTransferApi.
- * @export
- * @interface SmartTransferApiFindTicketTermByIdRequest
  */
 export interface SmartTransferApiFindTicketTermByIdRequest {
-    /**
-     * 
-     * @type {string}
-     * @memberof SmartTransferApiFindTicketTermById
-     */
     readonly ticketId: string
 
-    /**
-     * 
-     * @type {string}
-     * @memberof SmartTransferApiFindTicketTermById
-     */
     readonly termId: string
 }
 
 /**
  * Request parameters for fulfillTicket operation in SmartTransferApi.
- * @export
- * @interface SmartTransferApiFulfillTicketRequest
  */
 export interface SmartTransferApiFulfillTicketRequest {
-    /**
-     * 
-     * @type {string}
-     * @memberof SmartTransferApiFulfillTicket
-     */
     readonly ticketId: string
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof SmartTransferApiFulfillTicket
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for fundDvpTicket operation in SmartTransferApi.
- * @export
- * @interface SmartTransferApiFundDvpTicketRequest
  */
 export interface SmartTransferApiFundDvpTicketRequest {
-    /**
-     * 
-     * @type {SmartTransferFundDvpTicket}
-     * @memberof SmartTransferApiFundDvpTicket
-     */
     readonly smartTransferFundDvpTicket: SmartTransferFundDvpTicket
 
-    /**
-     * 
-     * @type {string}
-     * @memberof SmartTransferApiFundDvpTicket
-     */
     readonly ticketId: string
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof SmartTransferApiFundDvpTicket
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for fundTicketTerm operation in SmartTransferApi.
- * @export
- * @interface SmartTransferApiFundTicketTermRequest
  */
 export interface SmartTransferApiFundTicketTermRequest {
-    /**
-     * 
-     * @type {SmartTransferFundTerm}
-     * @memberof SmartTransferApiFundTicketTerm
-     */
     readonly smartTransferFundTerm: SmartTransferFundTerm
 
-    /**
-     * 
-     * @type {string}
-     * @memberof SmartTransferApiFundTicketTerm
-     */
     readonly ticketId: string
 
-    /**
-     * 
-     * @type {string}
-     * @memberof SmartTransferApiFundTicketTerm
-     */
     readonly termId: string
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof SmartTransferApiFundTicketTerm
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for manuallyFundTicketTerm operation in SmartTransferApi.
- * @export
- * @interface SmartTransferApiManuallyFundTicketTermRequest
  */
 export interface SmartTransferApiManuallyFundTicketTermRequest {
-    /**
-     * 
-     * @type {SmartTransferManuallyFundTerm}
-     * @memberof SmartTransferApiManuallyFundTicketTerm
-     */
     readonly smartTransferManuallyFundTerm: SmartTransferManuallyFundTerm
 
-    /**
-     * 
-     * @type {string}
-     * @memberof SmartTransferApiManuallyFundTicketTerm
-     */
     readonly ticketId: string
 
-    /**
-     * 
-     * @type {string}
-     * @memberof SmartTransferApiManuallyFundTicketTerm
-     */
     readonly termId: string
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof SmartTransferApiManuallyFundTicketTerm
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for removeTicketTerm operation in SmartTransferApi.
- * @export
- * @interface SmartTransferApiRemoveTicketTermRequest
  */
 export interface SmartTransferApiRemoveTicketTermRequest {
-    /**
-     * 
-     * @type {string}
-     * @memberof SmartTransferApiRemoveTicketTerm
-     */
     readonly ticketId: string
 
-    /**
-     * 
-     * @type {string}
-     * @memberof SmartTransferApiRemoveTicketTerm
-     */
     readonly termId: string
 }
 
 /**
  * Request parameters for searchTickets operation in SmartTransferApi.
- * @export
- * @interface SmartTransferApiSearchTicketsRequest
  */
 export interface SmartTransferApiSearchTicketsRequest {
     /**
      * Search string - counterparty name or asset or ticketId. Optional
-     * @type {string}
-     * @memberof SmartTransferApiSearchTickets
      */
     readonly q?: string
 
     /**
      * Ticket statuses for Smart Transfer tickets. Optional
-     * @type {Array<'DRAFT' | 'PENDING_APPROVAL' | 'OPEN' | 'IN_SETTLEMENT' | 'FULFILLED' | 'EXPIRED' | 'CANCELED'>}
-     * @memberof SmartTransferApiSearchTickets
      */
     readonly statuses?: Array<SearchTicketsStatusesEnum>
 
     /**
      * NetworkId that is used in the ticket . Optional
-     * @type {string}
-     * @memberof SmartTransferApiSearchTickets
      */
     readonly networkId?: string
 
     /**
      * Filter created tickets by created by self or by others. Optional
-     * @type {boolean}
-     * @memberof SmartTransferApiSearchTickets
      */
     readonly createdByMe?: boolean
 
     /**
      * Lower bound of search range. Optional
-     * @type {string}
-     * @memberof SmartTransferApiSearchTickets
      */
     readonly expiresAfter?: string
 
     /**
      * Upper bound of search range. Optional
-     * @type {string}
-     * @memberof SmartTransferApiSearchTickets
      */
     readonly expiresBefore?: string
 
     /**
      * Type of transfer. ASYNC executes transfers as they are funded, DVP executes all terms (legs) as one dvp transfer
-     * @type {'ASYNC' | 'DVP'}
-     * @memberof SmartTransferApiSearchTickets
      */
     readonly type?: SearchTicketsTypeEnum
 
     /**
      * External ref. ID that workspace can use to identify ticket outside of Fireblocks system.
-     * @type {string}
-     * @memberof SmartTransferApiSearchTickets
      */
     readonly externalRefId?: string
 
     /**
      * ID of the record after which to fetch $limit records
-     * @type {string}
-     * @memberof SmartTransferApiSearchTickets
      */
     readonly after?: string
 
     /**
      * Number of records to fetch. By default, it is 100
-     * @type {number}
-     * @memberof SmartTransferApiSearchTickets
      */
     readonly limit?: number
 
     /**
      * Sort by field
-     * @type {'createdAt' | 'updatedAt' | 'submittedAt'}
-     * @memberof SmartTransferApiSearchTickets
      */
     readonly sortBy?: SearchTicketsSortByEnum
 
     /**
      * ASC / DESC ordering (default DESC)
-     * @type {'ASC' | 'DESC'}
-     * @memberof SmartTransferApiSearchTickets
      */
     readonly order?: SearchTicketsOrderEnum
 }
 
 /**
  * Request parameters for setExternalRefId operation in SmartTransferApi.
- * @export
- * @interface SmartTransferApiSetExternalRefIdRequest
  */
 export interface SmartTransferApiSetExternalRefIdRequest {
-    /**
-     * 
-     * @type {SmartTransferSetTicketExternalId}
-     * @memberof SmartTransferApiSetExternalRefId
-     */
     readonly smartTransferSetTicketExternalId: SmartTransferSetTicketExternalId
 
-    /**
-     * 
-     * @type {string}
-     * @memberof SmartTransferApiSetExternalRefId
-     */
     readonly ticketId: string
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof SmartTransferApiSetExternalRefId
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for setTicketExpiration operation in SmartTransferApi.
- * @export
- * @interface SmartTransferApiSetTicketExpirationRequest
  */
 export interface SmartTransferApiSetTicketExpirationRequest {
-    /**
-     * 
-     * @type {SmartTransferSetTicketExpiration}
-     * @memberof SmartTransferApiSetTicketExpiration
-     */
     readonly smartTransferSetTicketExpiration: SmartTransferSetTicketExpiration
 
-    /**
-     * 
-     * @type {string}
-     * @memberof SmartTransferApiSetTicketExpiration
-     */
     readonly ticketId: string
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof SmartTransferApiSetTicketExpiration
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for setUserGroups operation in SmartTransferApi.
- * @export
- * @interface SmartTransferApiSetUserGroupsRequest
  */
 export interface SmartTransferApiSetUserGroupsRequest {
-    /**
-     * 
-     * @type {SmartTransferSetUserGroups}
-     * @memberof SmartTransferApiSetUserGroups
-     */
     readonly smartTransferSetUserGroups: SmartTransferSetUserGroups
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof SmartTransferApiSetUserGroups
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for submitTicket operation in SmartTransferApi.
- * @export
- * @interface SmartTransferApiSubmitTicketRequest
  */
 export interface SmartTransferApiSubmitTicketRequest {
-    /**
-     * 
-     * @type {SmartTransferSubmitTicket}
-     * @memberof SmartTransferApiSubmitTicket
-     */
     readonly smartTransferSubmitTicket: SmartTransferSubmitTicket
 
-    /**
-     * 
-     * @type {string}
-     * @memberof SmartTransferApiSubmitTicket
-     */
     readonly ticketId: string
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof SmartTransferApiSubmitTicket
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for updateTicketTerm operation in SmartTransferApi.
- * @export
- * @interface SmartTransferApiUpdateTicketTermRequest
  */
 export interface SmartTransferApiUpdateTicketTermRequest {
-    /**
-     * 
-     * @type {SmartTransferUpdateTicketTerm}
-     * @memberof SmartTransferApiUpdateTicketTerm
-     */
     readonly smartTransferUpdateTicketTerm: SmartTransferUpdateTicketTerm
 
-    /**
-     * 
-     * @type {string}
-     * @memberof SmartTransferApiUpdateTicketTerm
-     */
     readonly ticketId: string
 
-    /**
-     * 
-     * @type {string}
-     * @memberof SmartTransferApiUpdateTicketTerm
-     */
     readonly termId: string
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof SmartTransferApiUpdateTicketTerm
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * SmartTransferApi - object-oriented interface
- * @export
- * @class SmartTransferApi
- * @extends {BaseAPI}
  */
 export class SmartTransferApi extends BaseAPI {
     /**
@@ -1981,7 +1712,6 @@ export class SmartTransferApi extends BaseAPI {
      * @param {SmartTransferApiApproveDvPTicketTermRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof SmartTransferApi
      */
     public approveDvPTicketTerm(requestParameters: SmartTransferApiApproveDvPTicketTermRequest) {
         return SmartTransferApiFp(this.configuration).approveDvPTicketTerm(requestParameters.smartTransferApproveTerm, requestParameters.ticketId, requestParameters.termId, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -1993,7 +1723,6 @@ export class SmartTransferApi extends BaseAPI {
      * @param {SmartTransferApiCancelTicketRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof SmartTransferApi
      */
     public cancelTicket(requestParameters: SmartTransferApiCancelTicketRequest) {
         return SmartTransferApiFp(this.configuration).cancelTicket(requestParameters.ticketId, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -2005,7 +1734,6 @@ export class SmartTransferApi extends BaseAPI {
      * @param {SmartTransferApiCreateTicketRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof SmartTransferApi
      */
     public createTicket(requestParameters: SmartTransferApiCreateTicketRequest) {
         return SmartTransferApiFp(this.configuration).createTicket(requestParameters.smartTransferCreateTicket, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -2017,7 +1745,6 @@ export class SmartTransferApi extends BaseAPI {
      * @param {SmartTransferApiCreateTicketTermRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof SmartTransferApi
      */
     public createTicketTerm(requestParameters: SmartTransferApiCreateTicketTermRequest) {
         return SmartTransferApiFp(this.configuration).createTicketTerm(requestParameters.smartTransferCreateTicketTerm, requestParameters.ticketId, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -2029,7 +1756,6 @@ export class SmartTransferApi extends BaseAPI {
      * @param {SmartTransferApiFindTicketByIdRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof SmartTransferApi
      */
     public findTicketById(requestParameters: SmartTransferApiFindTicketByIdRequest) {
         return SmartTransferApiFp(this.configuration).findTicketById(requestParameters.ticketId).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -2041,7 +1767,6 @@ export class SmartTransferApi extends BaseAPI {
      * @param {SmartTransferApiFindTicketTermByIdRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof SmartTransferApi
      */
     public findTicketTermById(requestParameters: SmartTransferApiFindTicketTermByIdRequest) {
         return SmartTransferApiFp(this.configuration).findTicketTermById(requestParameters.ticketId, requestParameters.termId).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -2053,7 +1778,6 @@ export class SmartTransferApi extends BaseAPI {
      * @param {SmartTransferApiFulfillTicketRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof SmartTransferApi
      */
     public fulfillTicket(requestParameters: SmartTransferApiFulfillTicketRequest) {
         return SmartTransferApiFp(this.configuration).fulfillTicket(requestParameters.ticketId, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -2065,7 +1789,6 @@ export class SmartTransferApi extends BaseAPI {
      * @param {SmartTransferApiFundDvpTicketRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof SmartTransferApi
      */
     public fundDvpTicket(requestParameters: SmartTransferApiFundDvpTicketRequest) {
         return SmartTransferApiFp(this.configuration).fundDvpTicket(requestParameters.smartTransferFundDvpTicket, requestParameters.ticketId, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -2077,7 +1800,6 @@ export class SmartTransferApi extends BaseAPI {
      * @param {SmartTransferApiFundTicketTermRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof SmartTransferApi
      */
     public fundTicketTerm(requestParameters: SmartTransferApiFundTicketTermRequest) {
         return SmartTransferApiFp(this.configuration).fundTicketTerm(requestParameters.smartTransferFundTerm, requestParameters.ticketId, requestParameters.termId, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -2088,7 +1810,6 @@ export class SmartTransferApi extends BaseAPI {
      * @summary Get smart transfers statistic
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof SmartTransferApi
      */
     public getSmartTransferStatistic() {
         return SmartTransferApiFp(this.configuration).getSmartTransferStatistic().then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -2099,7 +1820,6 @@ export class SmartTransferApi extends BaseAPI {
      * @summary Get user group
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof SmartTransferApi
      */
     public getSmartTransferUserGroups() {
         return SmartTransferApiFp(this.configuration).getSmartTransferUserGroups().then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -2111,7 +1831,6 @@ export class SmartTransferApi extends BaseAPI {
      * @param {SmartTransferApiManuallyFundTicketTermRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof SmartTransferApi
      */
     public manuallyFundTicketTerm(requestParameters: SmartTransferApiManuallyFundTicketTermRequest) {
         return SmartTransferApiFp(this.configuration).manuallyFundTicketTerm(requestParameters.smartTransferManuallyFundTerm, requestParameters.ticketId, requestParameters.termId, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -2123,7 +1842,6 @@ export class SmartTransferApi extends BaseAPI {
      * @param {SmartTransferApiRemoveTicketTermRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof SmartTransferApi
      */
     public removeTicketTerm(requestParameters: SmartTransferApiRemoveTicketTermRequest) {
         return SmartTransferApiFp(this.configuration).removeTicketTerm(requestParameters.ticketId, requestParameters.termId).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -2135,7 +1853,6 @@ export class SmartTransferApi extends BaseAPI {
      * @param {SmartTransferApiSearchTicketsRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof SmartTransferApi
      */
     public searchTickets(requestParameters: SmartTransferApiSearchTicketsRequest = {}) {
         return SmartTransferApiFp(this.configuration).searchTickets(requestParameters.q, requestParameters.statuses, requestParameters.networkId, requestParameters.createdByMe, requestParameters.expiresAfter, requestParameters.expiresBefore, requestParameters.type, requestParameters.externalRefId, requestParameters.after, requestParameters.limit, requestParameters.sortBy, requestParameters.order).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -2147,7 +1864,6 @@ export class SmartTransferApi extends BaseAPI {
      * @param {SmartTransferApiSetExternalRefIdRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof SmartTransferApi
      */
     public setExternalRefId(requestParameters: SmartTransferApiSetExternalRefIdRequest) {
         return SmartTransferApiFp(this.configuration).setExternalRefId(requestParameters.smartTransferSetTicketExternalId, requestParameters.ticketId, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -2159,7 +1875,6 @@ export class SmartTransferApi extends BaseAPI {
      * @param {SmartTransferApiSetTicketExpirationRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof SmartTransferApi
      */
     public setTicketExpiration(requestParameters: SmartTransferApiSetTicketExpirationRequest) {
         return SmartTransferApiFp(this.configuration).setTicketExpiration(requestParameters.smartTransferSetTicketExpiration, requestParameters.ticketId, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -2171,7 +1886,6 @@ export class SmartTransferApi extends BaseAPI {
      * @param {SmartTransferApiSetUserGroupsRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof SmartTransferApi
      */
     public setUserGroups(requestParameters: SmartTransferApiSetUserGroupsRequest) {
         return SmartTransferApiFp(this.configuration).setUserGroups(requestParameters.smartTransferSetUserGroups, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -2183,7 +1897,6 @@ export class SmartTransferApi extends BaseAPI {
      * @param {SmartTransferApiSubmitTicketRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof SmartTransferApi
      */
     public submitTicket(requestParameters: SmartTransferApiSubmitTicketRequest) {
         return SmartTransferApiFp(this.configuration).submitTicket(requestParameters.smartTransferSubmitTicket, requestParameters.ticketId, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -2195,16 +1908,12 @@ export class SmartTransferApi extends BaseAPI {
      * @param {SmartTransferApiUpdateTicketTermRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof SmartTransferApi
      */
     public updateTicketTerm(requestParameters: SmartTransferApiUpdateTicketTermRequest) {
         return SmartTransferApiFp(this.configuration).updateTicketTerm(requestParameters.smartTransferUpdateTicketTerm, requestParameters.ticketId, requestParameters.termId, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
     }
 }
 
-/**
- * @export
- */
 export const SearchTicketsStatusesEnum = {
     Draft: 'DRAFT',
     PendingApproval: 'PENDING_APPROVAL',
@@ -2212,31 +1921,22 @@ export const SearchTicketsStatusesEnum = {
     InSettlement: 'IN_SETTLEMENT',
     Fulfilled: 'FULFILLED',
     Expired: 'EXPIRED',
-    Canceled: 'CANCELED'
+    Canceled: 'CANCELED',
 } as const;
 export type SearchTicketsStatusesEnum = typeof SearchTicketsStatusesEnum[keyof typeof SearchTicketsStatusesEnum];
-/**
- * @export
- */
 export const SearchTicketsTypeEnum = {
     Async: 'ASYNC',
-    Dvp: 'DVP'
+    Dvp: 'DVP',
 } as const;
 export type SearchTicketsTypeEnum = typeof SearchTicketsTypeEnum[keyof typeof SearchTicketsTypeEnum];
-/**
- * @export
- */
 export const SearchTicketsSortByEnum = {
     CreatedAt: 'createdAt',
     UpdatedAt: 'updatedAt',
-    SubmittedAt: 'submittedAt'
+    SubmittedAt: 'submittedAt',
 } as const;
 export type SearchTicketsSortByEnum = typeof SearchTicketsSortByEnum[keyof typeof SearchTicketsSortByEnum];
-/**
- * @export
- */
 export const SearchTicketsOrderEnum = {
     Asc: 'ASC',
-    Desc: 'DESC'
+    Desc: 'DESC',
 } as const;
 export type SearchTicketsOrderEnum = typeof SearchTicketsOrderEnum[keyof typeof SearchTicketsOrderEnum];

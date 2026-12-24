@@ -16,12 +16,10 @@
 
 /**
  * The type of amount for the fee, indicating a fixed amount.
- * @export
- * @enum {string}
  */
 
 export const FixedAmountTypeEnum = {
-    Fixed: 'FIXED'
+    Fixed: 'FIXED',
 } as const;
 
 export type FixedAmountTypeEnum = typeof FixedAmountTypeEnum[keyof typeof FixedAmountTypeEnum];

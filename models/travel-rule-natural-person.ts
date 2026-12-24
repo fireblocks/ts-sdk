@@ -15,63 +15,38 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { TravelRuleDateAndPlaceOfBirth } from './travel-rule-date-and-place-of-birth';
+import type { TravelRuleDateAndPlaceOfBirth } from './travel-rule-date-and-place-of-birth';
 // May contain unused imports in some cases
 // @ts-ignore
-import { TravelRuleGeographicAddress } from './travel-rule-geographic-address';
+import type { TravelRuleGeographicAddress } from './travel-rule-geographic-address';
 // May contain unused imports in some cases
 // @ts-ignore
-import { TravelRuleNationalIdentification } from './travel-rule-national-identification';
+import type { TravelRuleNationalIdentification } from './travel-rule-national-identification';
 // May contain unused imports in some cases
 // @ts-ignore
-import { TravelRuleNaturalPersonNameIdentifier } from './travel-rule-natural-person-name-identifier';
+import type { TravelRuleNaturalPersonNameIdentifier } from './travel-rule-natural-person-name-identifier';
 
-/**
- * 
- * @export
- * @interface TravelRuleNaturalPerson
- */
 export interface TravelRuleNaturalPerson {
     /**
      * An array of structured name identifiers for the natural person, referencing the TravelRuleNaturalPersonNameIdentifier schema.
-     * @type {Array<TravelRuleNaturalPersonNameIdentifier>}
-     * @memberof TravelRuleNaturalPerson
      */
     'name'?: Array<TravelRuleNaturalPersonNameIdentifier>;
     /**
      * An array of geographic addresses associated with the natural person, referencing the TravelRuleGeographicAddress schema.
-     * @type {Array<TravelRuleGeographicAddress>}
-     * @memberof TravelRuleNaturalPerson
      */
     'geographicAddress'?: Array<TravelRuleGeographicAddress>;
-    /**
-     * 
-     * @type {TravelRuleNationalIdentification}
-     * @memberof TravelRuleNaturalPerson
-     */
     'nationalIdentification'?: TravelRuleNationalIdentification;
-    /**
-     * 
-     * @type {TravelRuleDateAndPlaceOfBirth}
-     * @memberof TravelRuleNaturalPerson
-     */
     'dateAndPlaceOfBirth'?: TravelRuleDateAndPlaceOfBirth;
     /**
      * A unique identifier for the customer within the organization\'s context. The value must be encrypted.
-     * @type {string}
-     * @memberof TravelRuleNaturalPerson
      */
     'customerIdentification'?: string;
     /**
      * The ISO-3166 Alpha-2 country code of the natural person\'s residence. The value must be encrypted.
-     * @type {string}
-     * @memberof TravelRuleNaturalPerson
      */
     'countryOfResidence'?: string;
     /**
      * A distinct identifier that uniquely identifies the customer within the organization. The value must be encrypted.
-     * @type {string}
-     * @memberof TravelRuleNaturalPerson
      */
     'customerNumber'?: string;
 }

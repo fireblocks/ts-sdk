@@ -15,31 +15,11 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { TravelRuleValidateNaturalNameIdentifier } from './travel-rule-validate-natural-name-identifier';
+import type { TravelRuleValidateNaturalNameIdentifier } from './travel-rule-validate-natural-name-identifier';
 
-/**
- * 
- * @export
- * @interface TravelRuleValidateNaturalPersonNameIdentifier
- */
 export interface TravelRuleValidateNaturalPersonNameIdentifier {
-    /**
-     * 
-     * @type {Array<TravelRuleValidateNaturalNameIdentifier>}
-     * @memberof TravelRuleValidateNaturalPersonNameIdentifier
-     */
     'nameIdentifier'?: Array<TravelRuleValidateNaturalNameIdentifier>;
-    /**
-     * 
-     * @type {Array<TravelRuleValidateNaturalNameIdentifier>}
-     * @memberof TravelRuleValidateNaturalPersonNameIdentifier
-     */
     'localNameIdentifier'?: Array<TravelRuleValidateNaturalNameIdentifier>;
-    /**
-     * 
-     * @type {Array<TravelRuleValidateNaturalNameIdentifier>}
-     * @memberof TravelRuleValidateNaturalPersonNameIdentifier
-     */
     'phoneticNameIdentifier'?: Array<TravelRuleValidateNaturalNameIdentifier>;
 }
 

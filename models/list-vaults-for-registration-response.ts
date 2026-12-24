@@ -16,26 +16,18 @@
 
 /**
  * Response containing vault account IDs assigned to a legal entity registration
- * @export
- * @interface ListVaultsForRegistrationResponse
  */
 export interface ListVaultsForRegistrationResponse {
     /**
      * List of vault account IDs assigned to the legal entity registration
-     * @type {Array<string>}
-     * @memberof ListVaultsForRegistrationResponse
      */
     'data': Array<string>;
     /**
      * Total number of legal entity registrations (optional)
-     * @type {number}
-     * @memberof ListVaultsForRegistrationResponse
      */
     'total'?: number;
     /**
      * Cursor to pass as `pageCursor` to retrieve the next page
-     * @type {string}
-     * @memberof ListVaultsForRegistrationResponse
      */
     'next'?: string;
 }

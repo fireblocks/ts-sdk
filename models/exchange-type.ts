@@ -16,8 +16,6 @@
 
 /**
  * Exchange account\'s type
- * @export
- * @enum {string}
  */
 
 export const ExchangeType = {
@@ -62,7 +60,7 @@ export const ExchangeType = {
     Bitget: 'BITGET',
     Luno: 'LUNO',
     BitGenera: 'BIT_GENERA',
-    Transfero: 'TRANSFERO'
+    Transfero: 'TRANSFERO',
 } as const;
 
 export type ExchangeType = typeof ExchangeType[keyof typeof ExchangeType];

@@ -15,72 +15,74 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { AchDestination } from './ach-destination';
+import type { AchDestination } from './ach-destination';
 // May contain unused imports in some cases
 // @ts-ignore
-import { ChapsDestination } from './chaps-destination';
+import type { ChapsDestination } from './chaps-destination';
 // May contain unused imports in some cases
 // @ts-ignore
-import { CipsDestination } from './cips-destination';
+import type { CipsDestination } from './cips-destination';
 // May contain unused imports in some cases
 // @ts-ignore
-import { EuropeanSEPADestination } from './european-sepadestination';
+import type { EuropeanSEPADestination } from './european-sepadestination';
 // May contain unused imports in some cases
 // @ts-ignore
-import { FpsHkDestination } from './fps-hk-destination';
+import type { FedwireAddress } from './fedwire-address';
 // May contain unused imports in some cases
 // @ts-ignore
-import { FpsUkDestination } from './fps-uk-destination';
+import type { FedwireDestination } from './fedwire-destination';
 // May contain unused imports in some cases
 // @ts-ignore
-import { IbanDestination } from './iban-destination';
+import type { FpsHkDestination } from './fps-hk-destination';
 // May contain unused imports in some cases
 // @ts-ignore
-import { InstaPayDestination } from './insta-pay-destination';
+import type { FpsUkDestination } from './fps-uk-destination';
 // May contain unused imports in some cases
 // @ts-ignore
-import { InteracDestination } from './interac-destination';
+import type { IbanDestination } from './iban-destination';
 // May contain unused imports in some cases
 // @ts-ignore
-import { InternalTransferDestination } from './internal-transfer-destination';
+import type { InstaPayDestination } from './insta-pay-destination';
 // May contain unused imports in some cases
 // @ts-ignore
-import { LocalBankTransferAfricaDestination } from './local-bank-transfer-africa-destination';
+import type { InteracDestination } from './interac-destination';
 // May contain unused imports in some cases
 // @ts-ignore
-import { MobileMoneyDestination } from './mobile-money-destination';
+import type { InternalTransferDestination } from './internal-transfer-destination';
 // May contain unused imports in some cases
 // @ts-ignore
-import { NequiDestination } from './nequi-destination';
+import type { LocalBankTransferAfricaDestination } from './local-bank-transfer-africa-destination';
 // May contain unused imports in some cases
 // @ts-ignore
-import { PayidDestination } from './payid-destination';
+import type { MobileMoneyDestination } from './mobile-money-destination';
 // May contain unused imports in some cases
 // @ts-ignore
-import { PesonetAddress } from './pesonet-address';
+import type { NequiDestination } from './nequi-destination';
 // May contain unused imports in some cases
 // @ts-ignore
-import { PesonetDestination } from './pesonet-destination';
+import type { PayidDestination } from './payid-destination';
 // May contain unused imports in some cases
 // @ts-ignore
-import { PixDestination } from './pix-destination';
+import type { PesonetDestination } from './pesonet-destination';
 // May contain unused imports in some cases
 // @ts-ignore
-import { SEPADestination } from './sepadestination';
+import type { PixDestination } from './pix-destination';
 // May contain unused imports in some cases
 // @ts-ignore
-import { SpeiDestination } from './spei-destination';
+import type { SEPADestination } from './sepadestination';
 // May contain unused imports in some cases
 // @ts-ignore
-import { SwiftDestination } from './swift-destination';
+import type { SpeiDestination } from './spei-destination';
 // May contain unused imports in some cases
 // @ts-ignore
-import { USWireDestination } from './uswire-destination';
+import type { SwiftDestination } from './swift-destination';
+// May contain unused imports in some cases
+// @ts-ignore
+import type { USWireDestination } from './uswire-destination';
 
 /**
  * @type FiatDestination
- * @export
  */
-export type FiatDestination = AchDestination | ChapsDestination | CipsDestination | EuropeanSEPADestination | FpsHkDestination | FpsUkDestination | IbanDestination | InstaPayDestination | InteracDestination | InternalTransferDestination | LocalBankTransferAfricaDestination | MobileMoneyDestination | NequiDestination | PayidDestination | PesonetDestination | PixDestination | SEPADestination | SpeiDestination | SwiftDestination | USWireDestination;
+export type FiatDestination = AchDestination | ChapsDestination | CipsDestination | EuropeanSEPADestination | FedwireDestination | FpsHkDestination | FpsUkDestination | IbanDestination | InstaPayDestination | InteracDestination | InternalTransferDestination | LocalBankTransferAfricaDestination | MobileMoneyDestination | NequiDestination | PayidDestination | PesonetDestination | PixDestination | SEPADestination | SpeiDestination | SwiftDestination | USWireDestination;
 
 

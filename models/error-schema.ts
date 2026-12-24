@@ -14,23 +14,8 @@
 
 
 
-/**
- * 
- * @export
- * @interface ErrorSchema
- */
 export interface ErrorSchema {
-    /**
-     * 
-     * @type {string}
-     * @memberof ErrorSchema
-     */
     'message'?: string;
-    /**
-     * 
-     * @type {number}
-     * @memberof ErrorSchema
-     */
     'code'?: number;
 }
 

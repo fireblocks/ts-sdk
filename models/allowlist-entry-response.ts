@@ -15,28 +15,16 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { AllowlistEntry } from './allowlist-entry';
+import type { AllowlistEntry } from './allowlist-entry';
 // May contain unused imports in some cases
 // @ts-ignore
-import { AllowlistMetadata } from './allowlist-metadata';
+import type { AllowlistMetadata } from './allowlist-metadata';
 
 /**
  * Single allowlist entry envelope, paired with the account-level allowlist sync metadata.
- * @export
- * @interface AllowlistEntryResponse
  */
 export interface AllowlistEntryResponse {
-    /**
-     * 
-     * @type {AllowlistEntry}
-     * @memberof AllowlistEntryResponse
-     */
     'data': AllowlistEntry;
-    /**
-     * 
-     * @type {AllowlistMetadata}
-     * @memberof AllowlistEntryResponse
-     */
     'metadata'?: AllowlistMetadata;
 }
 

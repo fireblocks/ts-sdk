@@ -16,20 +16,16 @@
 
 /**
  * Withdraw your own outgoing transfer offer. Carries no arguments — `offerId` in the path identifies the offer, and the vault account and blockchain are resolved from it.
- * @export
- * @interface OfferResponseTransferWithdraw
  */
 export interface OfferResponseTransferWithdraw {
     /**
      * How you are answering the offer — one of the offer transaction\'s `cantonDetails.offerResponse.availableResponses`. That list does not change after the offer arrives; check `expiresAt` and the transaction status to see whether it is still answerable.
-     * @type {string}
-     * @memberof OfferResponseTransferWithdraw
      */
     'responseType': OfferResponseTransferWithdrawResponseTypeEnum;
 }
 
 export const OfferResponseTransferWithdrawResponseTypeEnum = {
-    TransferWithdraw: 'TRANSFER_WITHDRAW'
+    TransferWithdraw: 'TRANSFER_WITHDRAW',
 } as const;
 
 export type OfferResponseTransferWithdrawResponseTypeEnum = typeof OfferResponseTransferWithdrawResponseTypeEnum[keyof typeof OfferResponseTransferWithdrawResponseTypeEnum];

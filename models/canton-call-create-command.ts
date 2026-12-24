@@ -16,20 +16,14 @@
 
 /**
  * Create a contract from a template.
- * @export
- * @interface CantonCallCreateCommand
  */
 export interface CantonCallCreateCommand {
     /**
      * The template to create, as `#package-name:Module:Entity` or `package-id:Module:Entity`.
-     * @type {string}
-     * @memberof CantonCallCreateCommand
      */
     'templateId': string;
     /**
      * The template\'s create arguments, forwarded to the ledger as sent. Any JSON value.
-     * @type {any}
-     * @memberof CantonCallCreateCommand
      */
     'createArguments': any;
 }

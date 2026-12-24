@@ -14,22 +14,13 @@
 
 
 
-/**
- * 
- * @export
- * @interface ContractDataDecodeError
- */
 export interface ContractDataDecodeError {
     /**
      * Bad request error message
-     * @type {string}
-     * @memberof ContractDataDecodeError
      */
     'message': string;
     /**
      * Error code
-     * @type {number}
-     * @memberof ContractDataDecodeError
      */
     'code': number;
 }

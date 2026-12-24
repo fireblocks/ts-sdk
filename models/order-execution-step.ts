@@ -15,58 +15,23 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { ExecutionStepError } from './execution-step-error';
+import type { ExecutionStepError } from './execution-step-error';
 // May contain unused imports in some cases
 // @ts-ignore
-import { ExecutionStepStatusEnum } from './execution-step-status-enum';
+import type { ExecutionStepStatusEnum } from './execution-step-status-enum';
 // May contain unused imports in some cases
 // @ts-ignore
-import { ExecutionStepType } from './execution-step-type';
+import type { ExecutionStepType } from './execution-step-type';
 // May contain unused imports in some cases
 // @ts-ignore
-import { Fee } from './fee';
+import type { Fee } from './fee';
 
-/**
- * 
- * @export
- * @interface OrderExecutionStep
- */
 export interface OrderExecutionStep {
-    /**
-     * 
-     * @type {ExecutionStepType}
-     * @memberof OrderExecutionStep
-     */
     'type': ExecutionStepType;
-    /**
-     * 
-     * @type {ExecutionStepStatusEnum}
-     * @memberof OrderExecutionStep
-     */
     'status': ExecutionStepStatusEnum;
-    /**
-     * 
-     * @type {Fee}
-     * @memberof OrderExecutionStep
-     */
     'fee'?: Fee;
-    /**
-     * 
-     * @type {string}
-     * @memberof OrderExecutionStep
-     */
     'txId'?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof OrderExecutionStep
-     */
     'txHash'?: string;
-    /**
-     * 
-     * @type {ExecutionStepError}
-     * @memberof OrderExecutionStep
-     */
     'error'?: ExecutionStepError;
 }
 

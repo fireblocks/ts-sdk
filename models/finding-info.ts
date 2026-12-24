@@ -16,8 +16,6 @@
 
 /**
  * Additional structured context about the finding. Shape varies by finding type.
- * @export
- * @interface FindingInfo
  */
 export interface FindingInfo {
     [key: string]: any;

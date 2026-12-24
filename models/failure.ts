@@ -15,19 +15,9 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { FailureReason } from './failure-reason';
+import type { FailureReason } from './failure-reason';
 
-/**
- * 
- * @export
- * @interface Failure
- */
 export interface Failure {
-    /**
-     * 
-     * @type {FailureReason}
-     * @memberof Failure
-     */
     'reason': FailureReason;
 }
 

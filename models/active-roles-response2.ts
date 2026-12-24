@@ -15,12 +15,10 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { RoleDetails2 } from './role-details2';
+import type { RoleDetails2 } from './role-details2';
 
 /**
  * A map of role names to their details
- * @export
- * @interface ActiveRolesResponse2
  */
 export interface ActiveRolesResponse2 {
     [key: string]: RoleDetails2;

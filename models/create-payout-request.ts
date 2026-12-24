@@ -15,28 +15,13 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { PaymentAccount } from './payment-account';
+import type { PaymentAccount } from './payment-account';
 // May contain unused imports in some cases
 // @ts-ignore
-import { PayoutInstruction } from './payout-instruction';
+import type { PayoutInstruction } from './payout-instruction';
 
-/**
- * 
- * @export
- * @interface CreatePayoutRequest
- */
 export interface CreatePayoutRequest {
-    /**
-     * 
-     * @type {PaymentAccount}
-     * @memberof CreatePayoutRequest
-     */
     'paymentAccount': PaymentAccount;
-    /**
-     * 
-     * @type {Array<PayoutInstruction>}
-     * @memberof CreatePayoutRequest
-     */
     'instructionSet': Array<PayoutInstruction>;
 }
 

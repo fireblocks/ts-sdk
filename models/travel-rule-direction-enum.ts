@@ -16,13 +16,11 @@
 
 /**
  * Travel rule direction
- * @export
- * @enum {string}
  */
 
 export const TravelRuleDirectionEnum = {
     Inbound: 'INBOUND',
-    Outbound: 'OUTBOUND'
+    Outbound: 'OUTBOUND',
 } as const;
 
 export type TravelRuleDirectionEnum = typeof TravelRuleDirectionEnum[keyof typeof TravelRuleDirectionEnum];

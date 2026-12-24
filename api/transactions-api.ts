@@ -22,49 +22,48 @@ import { convertToFireblocksResponse } from "../response/fireblocksResponse";
 import { URL, URLSearchParams } from 'url';
 // Some imports not used depending on template conditions
 // @ts-ignore
-import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction } from '../common';
+import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction, replaceWithSerializableTypeIfNeeded } from '../common';
 import { assertParamExistsAndNotEmpty } from '../utils/validation_utils';
 // @ts-ignore
-import { BASE_PATH, COLLECTION_FORMATS, RequestArgs, BaseAPI, RequiredError, operationServerMap } from '../base';
+import { BASE_PATH, COLLECTION_FORMATS, type RequestArgs, BaseAPI, RequiredError, operationServerMap } from '../base';
 // @ts-ignore
-import { CancelTransactionResponse } from '../models';
+import type { CancelTransactionResponse } from '../models';
 // @ts-ignore
-import { CreateTransactionResponse } from '../models';
+import type { CreateTransactionResponse } from '../models';
 // @ts-ignore
-import { DropTransactionRequest } from '../models';
+import type { DropTransactionRequest } from '../models';
 // @ts-ignore
-import { DropTransactionResponse } from '../models';
+import type { DropTransactionResponse } from '../models';
 // @ts-ignore
-import { ErrorSchema } from '../models';
+import type { ErrorSchema } from '../models';
 // @ts-ignore
-import { EstimatedNetworkFeeResponse } from '../models';
+import type { EstimatedNetworkFeeResponse } from '../models';
 // @ts-ignore
-import { EstimatedTransactionFeeResponse } from '../models';
+import type { EstimatedTransactionFeeResponse } from '../models';
 // @ts-ignore
-import { FreezeTransactionResponse } from '../models';
+import type { FreezeTransactionResponse } from '../models';
 // @ts-ignore
-import { GetTransactionsResponse } from '../models';
+import type { GetTransactionsResponse } from '../models';
 // @ts-ignore
-import { SetConfirmationsThresholdRequest } from '../models';
+import type { SetConfirmationsThresholdRequest } from '../models';
 // @ts-ignore
-import { SetConfirmationsThresholdResponse } from '../models';
+import type { SetConfirmationsThresholdResponse } from '../models';
 // @ts-ignore
-import { TransactionRequest } from '../models';
+import type { TransactionRequest } from '../models';
 // @ts-ignore
-import { TransactionResponse } from '../models';
+import type { TransactionResponse } from '../models';
 // @ts-ignore
-import { UnfreezeTransactionResponse } from '../models';
+import type { UnfreezeTransactionResponse } from '../models';
 // @ts-ignore
-import { UtxoBoostErrorResponse } from '../models';
+import type { UtxoBoostErrorResponse } from '../models';
 // @ts-ignore
-import { UtxoBoostTransactionRequest } from '../models';
+import type { UtxoBoostTransactionRequest } from '../models';
 // @ts-ignore
-import { UtxoBoostTransactionResponse } from '../models';
+import type { UtxoBoostTransactionResponse } from '../models';
 // @ts-ignore
-import { ValidateAddressResponse } from '../models';
+import type { ValidateAddressResponse } from '../models';
 /**
  * TransactionsApi - axios parameter creator
- * @export
  */
 export const TransactionsApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
@@ -80,7 +79,7 @@ export const TransactionsApiAxiosParamCreator = function (configuration?: Config
         cancelTransaction: async (txId: string, xEndUserWalletId?: string, idempotencyKey?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             assertParamExistsAndNotEmpty('cancelTransaction', 'txId', txId)
             const localVarPath = `/transactions/{txId}/cancel`
-                .replace(`{${"txId"}}`, encodeURIComponent(String(txId)));
+                .replace('{txId}', encodeURIComponent(String(txId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -96,16 +95,14 @@ export const TransactionsApiAxiosParamCreator = function (configuration?: Config
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (xEndUserWalletId != null) {
                 localVarHeaderParameter['X-End-User-Wallet-Id'] = String(xEndUserWalletId);
             }
-
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -141,18 +138,15 @@ export const TransactionsApiAxiosParamCreator = function (configuration?: Config
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (xEndUserWalletId != null) {
                 localVarHeaderParameter['X-End-User-Wallet-Id'] = String(xEndUserWalletId);
             }
-
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -176,7 +170,7 @@ export const TransactionsApiAxiosParamCreator = function (configuration?: Config
         dropTransaction: async (txId: string, dropTransactionRequest?: DropTransactionRequest, xEndUserWalletId?: string, idempotencyKey?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             assertParamExistsAndNotEmpty('dropTransaction', 'txId', txId)
             const localVarPath = `/transactions/{txId}/drop`
-                .replace(`{${"txId"}}`, encodeURIComponent(String(txId)));
+                .replace('{txId}', encodeURIComponent(String(txId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -192,18 +186,15 @@ export const TransactionsApiAxiosParamCreator = function (configuration?: Config
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (xEndUserWalletId != null) {
                 localVarHeaderParameter['X-End-User-Wallet-Id'] = String(xEndUserWalletId);
             }
-
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -243,8 +234,8 @@ export const TransactionsApiAxiosParamCreator = function (configuration?: Config
                 localVarQueryParameter['assetId'] = assetId;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -279,14 +270,12 @@ export const TransactionsApiAxiosParamCreator = function (configuration?: Config
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -309,7 +298,7 @@ export const TransactionsApiAxiosParamCreator = function (configuration?: Config
         freezeTransaction: async (txId: string, xEndUserWalletId?: string, idempotencyKey?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             assertParamExistsAndNotEmpty('freezeTransaction', 'txId', txId)
             const localVarPath = `/transactions/{txId}/freeze`
-                .replace(`{${"txId"}}`, encodeURIComponent(String(txId)));
+                .replace('{txId}', encodeURIComponent(String(txId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -325,16 +314,14 @@ export const TransactionsApiAxiosParamCreator = function (configuration?: Config
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (xEndUserWalletId != null) {
                 localVarHeaderParameter['X-End-User-Wallet-Id'] = String(xEndUserWalletId);
             }
-
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -354,7 +341,7 @@ export const TransactionsApiAxiosParamCreator = function (configuration?: Config
         getTransaction: async (txId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             assertParamExistsAndNotEmpty('getTransaction', 'txId', txId)
             const localVarPath = `/transactions/{txId}`
-                .replace(`{${"txId"}}`, encodeURIComponent(String(txId)));
+                .replace('{txId}', encodeURIComponent(String(txId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -370,8 +357,8 @@ export const TransactionsApiAxiosParamCreator = function (configuration?: Config
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -391,7 +378,7 @@ export const TransactionsApiAxiosParamCreator = function (configuration?: Config
         getTransactionByExternalId: async (externalTxId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             assertParamExistsAndNotEmpty('getTransactionByExternalId', 'externalTxId', externalTxId)
             const localVarPath = `/transactions/external_tx_id/{externalTxId}`
-                .replace(`{${"externalTxId"}}`, encodeURIComponent(String(externalTxId)));
+                .replace('{externalTxId}', encodeURIComponent(String(externalTxId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -407,8 +394,8 @@ export const TransactionsApiAxiosParamCreator = function (configuration?: Config
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -521,8 +508,8 @@ export const TransactionsApiAxiosParamCreator = function (configuration?: Config
                 localVarQueryParameter['destWalletId'] = destWalletId;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -544,7 +531,7 @@ export const TransactionsApiAxiosParamCreator = function (configuration?: Config
         setConfirmationThresholdByTransactionHash: async (txHash: string, setConfirmationsThresholdRequest?: SetConfirmationsThresholdRequest, idempotencyKey?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             assertParamExistsAndNotEmpty('setConfirmationThresholdByTransactionHash', 'txHash', txHash)
             const localVarPath = `/txHash/{txHash}/set_confirmation_threshold`
-                .replace(`{${"txHash"}}`, encodeURIComponent(String(txHash)));
+                .replace('{txHash}', encodeURIComponent(String(txHash)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -560,14 +547,12 @@ export const TransactionsApiAxiosParamCreator = function (configuration?: Config
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -590,7 +575,7 @@ export const TransactionsApiAxiosParamCreator = function (configuration?: Config
         setTransactionConfirmationThreshold: async (txId: string, setConfirmationsThresholdRequest?: SetConfirmationsThresholdRequest, idempotencyKey?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             assertParamExistsAndNotEmpty('setTransactionConfirmationThreshold', 'txId', txId)
             const localVarPath = `/transactions/{txId}/set_confirmation_threshold`
-                .replace(`{${"txId"}}`, encodeURIComponent(String(txId)));
+                .replace('{txId}', encodeURIComponent(String(txId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -606,14 +591,12 @@ export const TransactionsApiAxiosParamCreator = function (configuration?: Config
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -636,7 +619,7 @@ export const TransactionsApiAxiosParamCreator = function (configuration?: Config
         unfreezeTransaction: async (txId: string, xEndUserWalletId?: string, idempotencyKey?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             assertParamExistsAndNotEmpty('unfreezeTransaction', 'txId', txId)
             const localVarPath = `/transactions/{txId}/unfreeze`
-                .replace(`{${"txId"}}`, encodeURIComponent(String(txId)));
+                .replace('{txId}', encodeURIComponent(String(txId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -652,16 +635,14 @@ export const TransactionsApiAxiosParamCreator = function (configuration?: Config
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (xEndUserWalletId != null) {
                 localVarHeaderParameter['X-End-User-Wallet-Id'] = String(xEndUserWalletId);
             }
-
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -683,7 +664,7 @@ export const TransactionsApiAxiosParamCreator = function (configuration?: Config
         utxoBoostTransaction: async (txId: string, utxoBoostTransactionRequest?: UtxoBoostTransactionRequest, idempotencyKey?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             assertParamExistsAndNotEmpty('utxoBoostTransaction', 'txId', txId)
             const localVarPath = `/transactions/{txId}/utxo/boost`
-                .replace(`{${"txId"}}`, encodeURIComponent(String(txId)));
+                .replace('{txId}', encodeURIComponent(String(txId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -699,14 +680,12 @@ export const TransactionsApiAxiosParamCreator = function (configuration?: Config
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -729,8 +708,8 @@ export const TransactionsApiAxiosParamCreator = function (configuration?: Config
             assertParamExistsAndNotEmpty('validateAddress', 'assetId', assetId)
             assertParamExistsAndNotEmpty('validateAddress', 'address', address)
             const localVarPath = `/transactions/validate_address/{assetId}/{address}`
-                .replace(`{${"assetId"}}`, encodeURIComponent(String(assetId)))
-                .replace(`{${"address"}}`, encodeURIComponent(String(address)));
+                .replace('{assetId}', encodeURIComponent(String(assetId)))
+                .replace('{address}', encodeURIComponent(String(address)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -746,8 +725,8 @@ export const TransactionsApiAxiosParamCreator = function (configuration?: Config
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -762,7 +741,6 @@ export const TransactionsApiAxiosParamCreator = function (configuration?: Config
 
 /**
  * TransactionsApi - functional programming interface
- * @export
  */
 export const TransactionsApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = TransactionsApiAxiosParamCreator(configuration)
@@ -988,7 +966,6 @@ export const TransactionsApiFp = function(configuration?: Configuration) {
 
 /**
  * TransactionsApi - factory interface
- * @export
  */
 export const TransactionsApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = TransactionsApiFp(configuration)
@@ -1138,443 +1115,298 @@ export const TransactionsApiFactory = function (configuration?: Configuration, b
 
 /**
  * Request parameters for cancelTransaction operation in TransactionsApi.
- * @export
- * @interface TransactionsApiCancelTransactionRequest
  */
 export interface TransactionsApiCancelTransactionRequest {
     /**
      * The ID of the transaction to cancel
-     * @type {string}
-     * @memberof TransactionsApiCancelTransaction
      */
     readonly txId: string
 
     /**
      * Unique ID of the End-User wallet to the API request. Required for end-user wallet operations.
-     * @type {string}
-     * @memberof TransactionsApiCancelTransaction
      */
     readonly xEndUserWalletId?: string
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof TransactionsApiCancelTransaction
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for createTransaction operation in TransactionsApi.
- * @export
- * @interface TransactionsApiCreateTransactionRequest
  */
 export interface TransactionsApiCreateTransactionRequest {
-    /**
-     * 
-     * @type {TransactionRequest}
-     * @memberof TransactionsApiCreateTransaction
-     */
     readonly transactionRequest?: TransactionRequest
 
     /**
      * Unique ID of the End-User wallet to the API request. Required for end-user wallet operations.
-     * @type {string}
-     * @memberof TransactionsApiCreateTransaction
      */
     readonly xEndUserWalletId?: string
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof TransactionsApiCreateTransaction
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for dropTransaction operation in TransactionsApi.
- * @export
- * @interface TransactionsApiDropTransactionRequest
  */
 export interface TransactionsApiDropTransactionRequest {
     /**
      * The ID of the transaction
-     * @type {string}
-     * @memberof TransactionsApiDropTransaction
      */
     readonly txId: string
 
-    /**
-     * 
-     * @type {DropTransactionRequest}
-     * @memberof TransactionsApiDropTransaction
-     */
     readonly dropTransactionRequest?: DropTransactionRequest
 
     /**
      * Unique ID of the End-User wallet to the API request. Required for end-user wallet operations.
-     * @type {string}
-     * @memberof TransactionsApiDropTransaction
      */
     readonly xEndUserWalletId?: string
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof TransactionsApiDropTransaction
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for estimateNetworkFee operation in TransactionsApi.
- * @export
- * @interface TransactionsApiEstimateNetworkFeeRequest
  */
 export interface TransactionsApiEstimateNetworkFeeRequest {
     /**
      * The asset for which to estimate the fee
-     * @type {string}
-     * @memberof TransactionsApiEstimateNetworkFee
      */
     readonly assetId: string
 }
 
 /**
  * Request parameters for estimateTransactionFee operation in TransactionsApi.
- * @export
- * @interface TransactionsApiEstimateTransactionFeeRequest
  */
 export interface TransactionsApiEstimateTransactionFeeRequest {
-    /**
-     * 
-     * @type {TransactionRequest}
-     * @memberof TransactionsApiEstimateTransactionFee
-     */
     readonly transactionRequest?: TransactionRequest
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof TransactionsApiEstimateTransactionFee
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for freezeTransaction operation in TransactionsApi.
- * @export
- * @interface TransactionsApiFreezeTransactionRequest
  */
 export interface TransactionsApiFreezeTransactionRequest {
     /**
      * The ID of the transaction to freeze
-     * @type {string}
-     * @memberof TransactionsApiFreezeTransaction
      */
     readonly txId: string
 
     /**
      * Unique ID of the End-User wallet to the API request. Required for end-user wallet operations.
-     * @type {string}
-     * @memberof TransactionsApiFreezeTransaction
      */
     readonly xEndUserWalletId?: string
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof TransactionsApiFreezeTransaction
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for getTransaction operation in TransactionsApi.
- * @export
- * @interface TransactionsApiGetTransactionRequest
  */
 export interface TransactionsApiGetTransactionRequest {
     /**
      * The ID of the transaction to return
-     * @type {string}
-     * @memberof TransactionsApiGetTransaction
      */
     readonly txId: string
 }
 
 /**
  * Request parameters for getTransactionByExternalId operation in TransactionsApi.
- * @export
- * @interface TransactionsApiGetTransactionByExternalIdRequest
  */
 export interface TransactionsApiGetTransactionByExternalIdRequest {
     /**
      * The external ID of the transaction to return
-     * @type {string}
-     * @memberof TransactionsApiGetTransactionByExternalId
      */
     readonly externalTxId: string
 }
 
 /**
  * Request parameters for getTransactions operation in TransactionsApi.
- * @export
- * @interface TransactionsApiGetTransactionsRequest
  */
 export interface TransactionsApiGetTransactionsRequest {
     /**
      * Cursor returned in next-page header that can be used to fetch the next page of results
-     * @type {string}
-     * @memberof TransactionsApiGetTransactions
      */
     readonly next?: string
 
     /**
      * Cursor returned in prev-page header that can be used to fetch the previous page of results
-     * @type {string}
-     * @memberof TransactionsApiGetTransactions
      */
     readonly prev?: string
 
     /**
      * Unix timestamp in milliseconds. Returns only transactions created before the specified date. Provides an explicit end time. If not provided, default value will be applied, and may change over time.  The current default value is the past 90 days. 
-     * @type {string}
-     * @memberof TransactionsApiGetTransactions
      */
     readonly before?: string
 
     /**
      * Unix timestamp in milliseconds. Returns only transactions created after the specified date. Provides an explicit start time. If not provided, default value will be applied, and may change over time.  The current default value is the past 90 days. 
-     * @type {string}
-     * @memberof TransactionsApiGetTransactions
      */
     readonly after?: string
 
     /**
      * You can filter by one of the statuses.
-     * @type {string}
-     * @memberof TransactionsApiGetTransactions
      */
     readonly status?: string
 
     /**
      * The field to order the results by.  **Note:** Ordering by a field that is not &#x60;createdAt&#x60; may result in transactions that receive updates as you request the next or previous pages of results, resulting in missing those transactions. 
-     * @type {'createdAt' | 'lastUpdated'}
-     * @memberof TransactionsApiGetTransactions
      */
     readonly orderBy?: GetTransactionsOrderByEnum
 
     /**
      * The direction to order the results by
-     * @type {'ASC' | 'DESC'}
-     * @memberof TransactionsApiGetTransactions
      */
     readonly sort?: GetTransactionsSortEnum
 
     /**
      * Limits the number of results. If not provided, a limit of 200 will be used. The maximum allowed limit is 500
-     * @type {number}
-     * @memberof TransactionsApiGetTransactions
      */
     readonly limit?: number
 
     /**
      * The source type of the transaction
-     * @type {'VAULT_ACCOUNT' | 'EXCHANGE_ACCOUNT' | 'INTERNAL_WALLET' | 'EXTERNAL_WALLET' | 'CONTRACT' | 'FIAT_ACCOUNT' | 'NETWORK_CONNECTION' | 'COMPOUND' | 'UNKNOWN' | 'GAS_STATION' | 'END_USER_WALLET' | 'WALLET_POOL'}
-     * @memberof TransactionsApiGetTransactions
      */
     readonly sourceType?: GetTransactionsSourceTypeEnum
 
     /**
      * The source ID of the transaction
-     * @type {string}
-     * @memberof TransactionsApiGetTransactions
      */
     readonly sourceId?: string
 
     /**
      * The destination type of the transaction
-     * @type {'VAULT_ACCOUNT' | 'EXCHANGE_ACCOUNT' | 'INTERNAL_WALLET' | 'EXTERNAL_WALLET' | 'CONTRACT' | 'FIAT_ACCOUNT' | 'NETWORK_CONNECTION' | 'COMPOUND' | 'ONE_TIME_ADDRESS' | 'END_USER_WALLET'}
-     * @memberof TransactionsApiGetTransactions
      */
     readonly destType?: GetTransactionsDestTypeEnum
 
     /**
      * The destination ID of the transaction
-     * @type {string}
-     * @memberof TransactionsApiGetTransactions
      */
     readonly destId?: string
 
     /**
      * A list of assets to filter by, seperated by commas
-     * @type {string}
-     * @memberof TransactionsApiGetTransactions
      */
     readonly assets?: string
 
     /**
      * Returns only results with a specified txHash
-     * @type {string}
-     * @memberof TransactionsApiGetTransactions
      */
     readonly txHash?: string
 
     /**
      * Returns only results where the source is a specific end user wallet
-     * @type {string}
-     * @memberof TransactionsApiGetTransactions
      */
     readonly sourceWalletId?: string
 
     /**
      * Returns only results where the destination is a specific end user wallet
-     * @type {string}
-     * @memberof TransactionsApiGetTransactions
      */
     readonly destWalletId?: string
 }
 
 /**
  * Request parameters for setConfirmationThresholdByTransactionHash operation in TransactionsApi.
- * @export
- * @interface TransactionsApiSetConfirmationThresholdByTransactionHashRequest
  */
 export interface TransactionsApiSetConfirmationThresholdByTransactionHashRequest {
     /**
      * The TxHash
-     * @type {string}
-     * @memberof TransactionsApiSetConfirmationThresholdByTransactionHash
      */
     readonly txHash: string
 
-    /**
-     * 
-     * @type {SetConfirmationsThresholdRequest}
-     * @memberof TransactionsApiSetConfirmationThresholdByTransactionHash
-     */
     readonly setConfirmationsThresholdRequest?: SetConfirmationsThresholdRequest
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof TransactionsApiSetConfirmationThresholdByTransactionHash
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for setTransactionConfirmationThreshold operation in TransactionsApi.
- * @export
- * @interface TransactionsApiSetTransactionConfirmationThresholdRequest
  */
 export interface TransactionsApiSetTransactionConfirmationThresholdRequest {
     /**
      * The ID of the transaction
-     * @type {string}
-     * @memberof TransactionsApiSetTransactionConfirmationThreshold
      */
     readonly txId: string
 
-    /**
-     * 
-     * @type {SetConfirmationsThresholdRequest}
-     * @memberof TransactionsApiSetTransactionConfirmationThreshold
-     */
     readonly setConfirmationsThresholdRequest?: SetConfirmationsThresholdRequest
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof TransactionsApiSetTransactionConfirmationThreshold
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for unfreezeTransaction operation in TransactionsApi.
- * @export
- * @interface TransactionsApiUnfreezeTransactionRequest
  */
 export interface TransactionsApiUnfreezeTransactionRequest {
     /**
      * The ID of the transaction to unfreeze
-     * @type {string}
-     * @memberof TransactionsApiUnfreezeTransaction
      */
     readonly txId: string
 
     /**
      * Unique ID of the End-User wallet to the API request. Required for end-user wallet operations.
-     * @type {string}
-     * @memberof TransactionsApiUnfreezeTransaction
      */
     readonly xEndUserWalletId?: string
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof TransactionsApiUnfreezeTransaction
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for utxoBoostTransaction operation in TransactionsApi.
- * @export
- * @interface TransactionsApiUtxoBoostTransactionRequest
  */
 export interface TransactionsApiUtxoBoostTransactionRequest {
     /**
      * The ID of the transaction to boost
-     * @type {string}
-     * @memberof TransactionsApiUtxoBoostTransaction
      */
     readonly txId: string
 
-    /**
-     * 
-     * @type {UtxoBoostTransactionRequest}
-     * @memberof TransactionsApiUtxoBoostTransaction
-     */
     readonly utxoBoostTransactionRequest?: UtxoBoostTransactionRequest
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof TransactionsApiUtxoBoostTransaction
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for validateAddress operation in TransactionsApi.
- * @export
- * @interface TransactionsApiValidateAddressRequest
  */
 export interface TransactionsApiValidateAddressRequest {
     /**
      * The asset of the address
-     * @type {string}
-     * @memberof TransactionsApiValidateAddress
      */
     readonly assetId: string
 
     /**
      * The address to validate
-     * @type {string}
-     * @memberof TransactionsApiValidateAddress
      */
     readonly address: string
 }
 
 /**
  * TransactionsApi - object-oriented interface
- * @export
- * @class TransactionsApi
- * @extends {BaseAPI}
  */
 export class TransactionsApi extends BaseAPI {
     /**
@@ -1583,7 +1415,6 @@ export class TransactionsApi extends BaseAPI {
      * @param {TransactionsApiCancelTransactionRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof TransactionsApi
      */
     public cancelTransaction(requestParameters: TransactionsApiCancelTransactionRequest) {
         return TransactionsApiFp(this.configuration).cancelTransaction(requestParameters.txId, requestParameters.xEndUserWalletId, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -1595,7 +1426,6 @@ export class TransactionsApi extends BaseAPI {
      * @param {TransactionsApiCreateTransactionRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof TransactionsApi
      */
     public createTransaction(requestParameters: TransactionsApiCreateTransactionRequest = {}) {
         return TransactionsApiFp(this.configuration).createTransaction(requestParameters.transactionRequest, requestParameters.xEndUserWalletId, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -1607,7 +1437,6 @@ export class TransactionsApi extends BaseAPI {
      * @param {TransactionsApiDropTransactionRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof TransactionsApi
      */
     public dropTransaction(requestParameters: TransactionsApiDropTransactionRequest) {
         return TransactionsApiFp(this.configuration).dropTransaction(requestParameters.txId, requestParameters.dropTransactionRequest, requestParameters.xEndUserWalletId, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -1619,7 +1448,6 @@ export class TransactionsApi extends BaseAPI {
      * @param {TransactionsApiEstimateNetworkFeeRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof TransactionsApi
      */
     public estimateNetworkFee(requestParameters: TransactionsApiEstimateNetworkFeeRequest) {
         return TransactionsApiFp(this.configuration).estimateNetworkFee(requestParameters.assetId).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -1631,7 +1459,6 @@ export class TransactionsApi extends BaseAPI {
      * @param {TransactionsApiEstimateTransactionFeeRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof TransactionsApi
      */
     public estimateTransactionFee(requestParameters: TransactionsApiEstimateTransactionFeeRequest = {}) {
         return TransactionsApiFp(this.configuration).estimateTransactionFee(requestParameters.transactionRequest, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -1643,7 +1470,6 @@ export class TransactionsApi extends BaseAPI {
      * @param {TransactionsApiFreezeTransactionRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof TransactionsApi
      */
     public freezeTransaction(requestParameters: TransactionsApiFreezeTransactionRequest) {
         return TransactionsApiFp(this.configuration).freezeTransaction(requestParameters.txId, requestParameters.xEndUserWalletId, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -1655,7 +1481,6 @@ export class TransactionsApi extends BaseAPI {
      * @param {TransactionsApiGetTransactionRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof TransactionsApi
      */
     public getTransaction(requestParameters: TransactionsApiGetTransactionRequest) {
         return TransactionsApiFp(this.configuration).getTransaction(requestParameters.txId).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -1667,7 +1492,6 @@ export class TransactionsApi extends BaseAPI {
      * @param {TransactionsApiGetTransactionByExternalIdRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof TransactionsApi
      */
     public getTransactionByExternalId(requestParameters: TransactionsApiGetTransactionByExternalIdRequest) {
         return TransactionsApiFp(this.configuration).getTransactionByExternalId(requestParameters.externalTxId).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -1679,7 +1503,6 @@ export class TransactionsApi extends BaseAPI {
      * @param {TransactionsApiGetTransactionsRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof TransactionsApi
      */
     public getTransactions(requestParameters: TransactionsApiGetTransactionsRequest = {}) {
         return TransactionsApiFp(this.configuration).getTransactions(requestParameters.next, requestParameters.prev, requestParameters.before, requestParameters.after, requestParameters.status, requestParameters.orderBy, requestParameters.sort, requestParameters.limit, requestParameters.sourceType, requestParameters.sourceId, requestParameters.destType, requestParameters.destId, requestParameters.assets, requestParameters.txHash, requestParameters.sourceWalletId, requestParameters.destWalletId).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -1691,7 +1514,6 @@ export class TransactionsApi extends BaseAPI {
      * @param {TransactionsApiSetConfirmationThresholdByTransactionHashRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof TransactionsApi
      */
     public setConfirmationThresholdByTransactionHash(requestParameters: TransactionsApiSetConfirmationThresholdByTransactionHashRequest) {
         return TransactionsApiFp(this.configuration).setConfirmationThresholdByTransactionHash(requestParameters.txHash, requestParameters.setConfirmationsThresholdRequest, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -1703,7 +1525,6 @@ export class TransactionsApi extends BaseAPI {
      * @param {TransactionsApiSetTransactionConfirmationThresholdRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof TransactionsApi
      */
     public setTransactionConfirmationThreshold(requestParameters: TransactionsApiSetTransactionConfirmationThresholdRequest) {
         return TransactionsApiFp(this.configuration).setTransactionConfirmationThreshold(requestParameters.txId, requestParameters.setConfirmationsThresholdRequest, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -1715,7 +1536,6 @@ export class TransactionsApi extends BaseAPI {
      * @param {TransactionsApiUnfreezeTransactionRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof TransactionsApi
      */
     public unfreezeTransaction(requestParameters: TransactionsApiUnfreezeTransactionRequest) {
         return TransactionsApiFp(this.configuration).unfreezeTransaction(requestParameters.txId, requestParameters.xEndUserWalletId, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -1727,7 +1547,6 @@ export class TransactionsApi extends BaseAPI {
      * @param {TransactionsApiUtxoBoostTransactionRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof TransactionsApi
      */
     public utxoBoostTransaction(requestParameters: TransactionsApiUtxoBoostTransactionRequest) {
         return TransactionsApiFp(this.configuration).utxoBoostTransaction(requestParameters.txId, requestParameters.utxoBoostTransactionRequest, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -1739,32 +1558,22 @@ export class TransactionsApi extends BaseAPI {
      * @param {TransactionsApiValidateAddressRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof TransactionsApi
      */
     public validateAddress(requestParameters: TransactionsApiValidateAddressRequest) {
         return TransactionsApiFp(this.configuration).validateAddress(requestParameters.assetId, requestParameters.address).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
     }
 }
 
-/**
- * @export
- */
 export const GetTransactionsOrderByEnum = {
     CreatedAt: 'createdAt',
-    LastUpdated: 'lastUpdated'
+    LastUpdated: 'lastUpdated',
 } as const;
 export type GetTransactionsOrderByEnum = typeof GetTransactionsOrderByEnum[keyof typeof GetTransactionsOrderByEnum];
-/**
- * @export
- */
 export const GetTransactionsSortEnum = {
     Asc: 'ASC',
-    Desc: 'DESC'
+    Desc: 'DESC',
 } as const;
 export type GetTransactionsSortEnum = typeof GetTransactionsSortEnum[keyof typeof GetTransactionsSortEnum];
-/**
- * @export
- */
 export const GetTransactionsSourceTypeEnum = {
     VaultAccount: 'VAULT_ACCOUNT',
     ExchangeAccount: 'EXCHANGE_ACCOUNT',
@@ -1777,12 +1586,9 @@ export const GetTransactionsSourceTypeEnum = {
     Unknown: 'UNKNOWN',
     GasStation: 'GAS_STATION',
     EndUserWallet: 'END_USER_WALLET',
-    WalletPool: 'WALLET_POOL'
+    WalletPool: 'WALLET_POOL',
 } as const;
 export type GetTransactionsSourceTypeEnum = typeof GetTransactionsSourceTypeEnum[keyof typeof GetTransactionsSourceTypeEnum];
-/**
- * @export
- */
 export const GetTransactionsDestTypeEnum = {
     VaultAccount: 'VAULT_ACCOUNT',
     ExchangeAccount: 'EXCHANGE_ACCOUNT',
@@ -1793,6 +1599,6 @@ export const GetTransactionsDestTypeEnum = {
     NetworkConnection: 'NETWORK_CONNECTION',
     Compound: 'COMPOUND',
     OneTimeAddress: 'ONE_TIME_ADDRESS',
-    EndUserWallet: 'END_USER_WALLET'
+    EndUserWallet: 'END_USER_WALLET',
 } as const;
 export type GetTransactionsDestTypeEnum = typeof GetTransactionsDestTypeEnum[keyof typeof GetTransactionsDestTypeEnum];

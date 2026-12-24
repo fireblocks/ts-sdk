@@ -15,36 +15,23 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { AccountType2 } from './account-type2';
+import type { AccountType2 } from './account-type2';
 
 /**
  * Account identifier with type, ID, subtype, and address
- * @export
- * @interface AccountIdentifier
  */
 export interface AccountIdentifier {
-    /**
-     * 
-     * @type {AccountType2}
-     * @memberof AccountIdentifier
-     */
     'type': AccountType2;
     /**
      * Account ID
-     * @type {string}
-     * @memberof AccountIdentifier
      */
     'id'?: string;
     /**
      * Account subtype
-     * @type {string}
-     * @memberof AccountIdentifier
      */
     'subType'?: string;
     /**
      * Account address
-     * @type {string}
-     * @memberof AccountIdentifier
      */
     'address'?: string;
 }

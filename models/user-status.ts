@@ -16,15 +16,13 @@
 
 /**
  * The status of the user
- * @export
- * @enum {string}
  */
 
 export const UserStatus = {
     PendingActivation: 'PENDING_ACTIVATION',
     PendingDevicePairing: 'PENDING_DEVICE_PAIRING',
     PendingDeviceSetup: 'PENDING_DEVICE_SETUP',
-    Ready: 'READY'
+    Ready: 'READY',
 } as const;
 
 export type UserStatus = typeof UserStatus[keyof typeof UserStatus];

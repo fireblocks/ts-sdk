@@ -15,61 +15,33 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { UserRole } from './user-role';
+import type { UserRole } from './user-role';
 // May contain unused imports in some cases
 // @ts-ignore
-import { UserStatus } from './user-status';
+import type { UserStatus } from './user-status';
 // May contain unused imports in some cases
 // @ts-ignore
-import { UserType } from './user-type';
+import type { UserType } from './user-type';
 
-/**
- * 
- * @export
- * @interface IssueApiUserPairingTokenResponse
- */
 export interface IssueApiUserPairingTokenResponse {
     /**
      * The unique identifier of the user
-     * @type {string}
-     * @memberof IssueApiUserPairingTokenResponse
      */
     'id': string;
-    /**
-     * 
-     * @type {UserRole}
-     * @memberof IssueApiUserPairingTokenResponse
-     */
     'role': UserRole;
     /**
      * Whether the user is enabled
-     * @type {boolean}
-     * @memberof IssueApiUserPairingTokenResponse
      */
     'enabled': boolean;
     /**
      * The device pairing token issued for the given user
-     * @type {string}
-     * @memberof IssueApiUserPairingTokenResponse
      */
     'pairingToken': string;
     /**
      * The name of the user
-     * @type {string}
-     * @memberof IssueApiUserPairingTokenResponse
      */
     'name'?: string;
-    /**
-     * 
-     * @type {UserType}
-     * @memberof IssueApiUserPairingTokenResponse
-     */
     'userType'?: UserType;
-    /**
-     * 
-     * @type {UserStatus}
-     * @memberof IssueApiUserPairingTokenResponse
-     */
     'status'?: UserStatus;
 }
 

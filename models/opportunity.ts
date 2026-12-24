@@ -15,164 +15,119 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { Apy } from './apy';
+import type { Apy } from './apy';
 // May contain unused imports in some cases
 // @ts-ignore
-import { EarnAsset } from './earn-asset';
+import type { EarnAsset } from './earn-asset';
 // May contain unused imports in some cases
 // @ts-ignore
-import { EarnCurator } from './earn-curator';
+import type { EarnCurator } from './earn-curator';
 // May contain unused imports in some cases
 // @ts-ignore
-import { EarnMetadata } from './earn-metadata';
+import type { EarnMetadata } from './earn-metadata';
 // May contain unused imports in some cases
 // @ts-ignore
-import { Exposure } from './exposure';
+import type { Exposure } from './exposure';
 
-/**
- * 
- * @export
- * @interface Opportunity
- */
 export interface Opportunity {
     /**
      * Unique opportunity identifier.
-     * @type {string}
-     * @memberof Opportunity
      */
     'id'?: string;
     /**
      * Lending protocol (`MORPHO` or `AAVE`).
-     * @type {string}
-     * @memberof Opportunity
      */
     'providerId'?: OpportunityProviderIdEnum;
     /**
      * Opportunity kind — vault or market.
-     * @type {string}
-     * @memberof Opportunity
      */
     'type'?: OpportunityTypeEnum;
     /**
      * Chain identifier as a string (e.g. \"1\" for Ethereum mainnet).
-     * @type {string}
-     * @memberof Opportunity
      */
     'chainId'?: string;
     /**
      * Primary contract address for the vault or market.
-     * @type {string}
-     * @memberof Opportunity
      */
     'address'?: string;
     /**
      * Display name of the opportunity.
-     * @type {string}
-     * @memberof Opportunity
      */
     'name'?: string;
     /**
      * Symbol or share token ticker for the position asset.
-     * @type {string}
-     * @memberof Opportunity
      */
     'symbol'?: string;
     /**
      * Underlying token the user deposits (principal).
-     * @type {EarnAsset}
-     * @memberof Opportunity
      */
     'principalAsset'?: EarnAsset;
     /**
      * Token representing the user’s position in the protocol (e.g. vault share).
-     * @type {EarnAsset}
-     * @memberof Opportunity
      */
     'positionAsset'?: EarnAsset;
     /**
      * Human-readable total value locked / assets in the opportunity.
-     * @type {string}
-     * @memberof Opportunity
      */
     'totalAssets'?: string;
     /**
      * USD-denominated total assets / TVL.
-     * @type {string}
-     * @memberof Opportunity
      */
     'totalAssetsUsd'?: string;
     /**
      * Human-readable available liquidity.
-     * @type {string}
-     * @memberof Opportunity
      */
     'liquidity'?: string;
     /**
      * USD-denominated available liquidity.
-     * @type {string}
-     * @memberof Opportunity
      */
     'liquidityUsd'?: string;
     /**
      * APY breakdown; values are percentages (e.g. 4.25 means 4.25%).
-     * @type {Apy}
-     * @memberof Opportunity
      */
     'apy'?: Apy;
     /**
      * Performance fee as a human-readable decimal string.
-     * @type {string}
-     * @memberof Opportunity
      */
     'performanceFee'?: string;
     /**
      * Management fee as a human-readable decimal string.
-     * @type {string}
-     * @memberof Opportunity
      */
     'managementFee'?: string;
     /**
      * What the `exposure` rows represent; `UNSPECIFIED` when there is no exposure.
-     * @type {string}
-     * @memberof Opportunity
      */
     'exposureType'?: OpportunityExposureTypeEnum;
     /**
      * Per-asset exposure breakdown (vault allocation slices, top 20 by USD notional). Empty when not applicable.
-     * @type {Array<Exposure>}
-     * @memberof Opportunity
      */
     'exposure'?: Array<Exposure>;
     /**
      * Curator information for Morpho vaults.
-     * @type {EarnCurator}
-     * @memberof Opportunity
      */
     'curator'?: EarnCurator;
     /**
      * Protocol-level metadata (display name and logo).
-     * @type {EarnMetadata}
-     * @memberof Opportunity
      */
     'metadata'?: EarnMetadata;
 }
 
 export const OpportunityProviderIdEnum = {
     Morpho: 'MORPHO',
-    Aave: 'AAVE'
+    Aave: 'AAVE',
 } as const;
 
 export type OpportunityProviderIdEnum = typeof OpportunityProviderIdEnum[keyof typeof OpportunityProviderIdEnum];
 export const OpportunityTypeEnum = {
     Vault: 'VAULT',
-    Market: 'MARKET'
+    Market: 'MARKET',
 } as const;
 
 export type OpportunityTypeEnum = typeof OpportunityTypeEnum[keyof typeof OpportunityTypeEnum];
 export const OpportunityExposureTypeEnum = {
     Unspecified: 'UNSPECIFIED',
     VaultAllocation: 'VAULT_ALLOCATION',
-    MarketCollateral: 'MARKET_COLLATERAL'
+    MarketCollateral: 'MARKET_COLLATERAL',
 } as const;
 
 export type OpportunityExposureTypeEnum = typeof OpportunityExposureTypeEnum[keyof typeof OpportunityExposureTypeEnum];

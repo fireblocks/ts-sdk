@@ -14,58 +14,25 @@
 
 
 
-/**
- * 
- * @export
- * @interface TransactionFee
- */
 export interface TransactionFee {
-    /**
-     * 
-     * @type {string}
-     * @memberof TransactionFee
-     */
     'feePerByte'?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof TransactionFee
-     */
     'gasPrice'?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof TransactionFee
-     */
     'gasLimit'?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof TransactionFee
-     */
     'networkFee'?: string;
     /**
      * (optional) Base Fee according to EIP-1559 (ETH assets)
-     * @type {string}
-     * @memberof TransactionFee
      */
     'baseFee'?: string;
     /**
      * (optional) Priority Fee according to EIP-1559 (ETH assets)
-     * @type {string}
-     * @memberof TransactionFee
      */
     'priorityFee'?: string;
     /**
      * Max Fee Per Gas Delta added only for EIP-1559 (ETH assets)
-     * @type {string}
-     * @memberof TransactionFee
      */
     'maxFeePerGasDelta'?: string;
     /**
      * Layer 1 fee for Layer 2 chains
-     * @type {string}
-     * @memberof TransactionFee
      */
     'l1Fee'?: string;
 }

@@ -15,24 +15,15 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { MpcKey } from './mpc-key';
+import type { MpcKey } from './mpc-key';
 
-/**
- * 
- * @export
- * @interface GetMpcKeysResponse
- */
 export interface GetMpcKeysResponse {
     /**
      * The workspace id of the keys
-     * @type {string}
-     * @memberof GetMpcKeysResponse
      */
     'tenantId': string;
     /**
      * The keys that are associated with the workspace
-     * @type {Array<MpcKey>}
-     * @memberof GetMpcKeysResponse
      */
     'keys': Array<MpcKey>;
 }

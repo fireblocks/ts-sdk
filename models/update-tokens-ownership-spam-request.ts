@@ -15,13 +15,8 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { TokenOwnershipSpamUpdatePayload } from './token-ownership-spam-update-payload';
+import type { TokenOwnershipSpamUpdatePayload } from './token-ownership-spam-update-payload';
 
-/**
- * 
- * @export
- * @interface UpdateTokensOwnershipSpamRequest
- */
 export interface UpdateTokensOwnershipSpamRequest extends Array<TokenOwnershipSpamUpdatePayload> {
 }
 

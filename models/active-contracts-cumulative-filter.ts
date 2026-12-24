@@ -15,19 +15,12 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { ActiveContractsCumulativeFilterIdentifierFilter } from './active-contracts-cumulative-filter-identifier-filter';
+import type { ActiveContractsCumulativeFilterIdentifierFilter } from './active-contracts-cumulative-filter-identifier-filter';
 
 /**
  * One filter entry.
- * @export
- * @interface ActiveContractsCumulativeFilter
  */
 export interface ActiveContractsCumulativeFilter {
-    /**
-     * 
-     * @type {ActiveContractsCumulativeFilterIdentifierFilter}
-     * @memberof ActiveContractsCumulativeFilter
-     */
     'identifierFilter': ActiveContractsCumulativeFilterIdentifierFilter;
 }
 

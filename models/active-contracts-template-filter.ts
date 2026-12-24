@@ -15,19 +15,12 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { ActiveContractsTemplateFilterBody } from './active-contracts-template-filter-body';
+import type { ActiveContractsTemplateFilterBody } from './active-contracts-template-filter-body';
 
 /**
  * Match one template. The key is the Canton filter name.
- * @export
- * @interface ActiveContractsTemplateFilter
  */
 export interface ActiveContractsTemplateFilter {
-    /**
-     * 
-     * @type {ActiveContractsTemplateFilterBody}
-     * @memberof ActiveContractsTemplateFilter
-     */
     'TemplateFilter': ActiveContractsTemplateFilterBody;
 }
 

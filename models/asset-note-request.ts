@@ -14,16 +14,9 @@
 
 
 
-/**
- * 
- * @export
- * @interface AssetNoteRequest
- */
 export interface AssetNoteRequest {
     /**
      * Asset user note
-     * @type {string}
-     * @memberof AssetNoteRequest
      */
     'text'?: string;
 }

@@ -14,28 +14,17 @@
 
 
 
-/**
- * 
- * @export
- * @interface AssetAlreadyExistHttpError
- */
 export interface AssetAlreadyExistHttpError {
     /**
      * HTTP status code
-     * @type {number}
-     * @memberof AssetAlreadyExistHttpError
      */
     'statusCode'?: number;
     /**
      * Error message
-     * @type {string}
-     * @memberof AssetAlreadyExistHttpError
      */
     'message'?: string;
     /**
      * Short description of the HTTP error
-     * @type {string}
-     * @memberof AssetAlreadyExistHttpError
      */
     'error'?: string;
 }

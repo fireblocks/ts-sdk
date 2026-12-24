@@ -15,28 +15,13 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { TRLinkAssetData } from './trlink-asset-data';
+import type { TRLinkAssetData } from './trlink-asset-data';
 // May contain unused imports in some cases
 // @ts-ignore
-import { TRLinkAssetFormat } from './trlink-asset-format';
+import type { TRLinkAssetFormat } from './trlink-asset-format';
 
-/**
- * 
- * @export
- * @interface TRLinkAsset
- */
 export interface TRLinkAsset {
-    /**
-     * 
-     * @type {TRLinkAssetFormat}
-     * @memberof TRLinkAsset
-     */
     'format': TRLinkAssetFormat;
-    /**
-     * 
-     * @type {TRLinkAssetData}
-     * @memberof TRLinkAsset
-     */
     'data': TRLinkAssetData;
 }
 

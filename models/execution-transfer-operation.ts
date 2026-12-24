@@ -15,61 +15,26 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { ExecutionOperationStatus } from './execution-operation-status';
+import type { ExecutionOperationStatus } from './execution-operation-status';
 // May contain unused imports in some cases
 // @ts-ignore
-import { TransferOperationExecution } from './transfer-operation-execution';
+import type { TransferOperationExecution } from './transfer-operation-execution';
 // May contain unused imports in some cases
 // @ts-ignore
-import { TransferOperationPreview } from './transfer-operation-preview';
+import type { TransferOperationPreview } from './transfer-operation-preview';
 // May contain unused imports in some cases
 // @ts-ignore
-import { TransferOperationType } from './transfer-operation-type';
+import type { TransferOperationType } from './transfer-operation-type';
 // May contain unused imports in some cases
 // @ts-ignore
-import { TransferValidationFailure } from './transfer-validation-failure';
+import type { TransferValidationFailure } from './transfer-validation-failure';
 
-/**
- * 
- * @export
- * @interface ExecutionTransferOperation
- */
 export interface ExecutionTransferOperation {
-    /**
-     * 
-     * @type {string}
-     * @memberof ExecutionTransferOperation
-     */
     'operationId': string;
-    /**
-     * 
-     * @type {ExecutionOperationStatus}
-     * @memberof ExecutionTransferOperation
-     */
     'status': ExecutionOperationStatus;
-    /**
-     * 
-     * @type {TransferOperationType}
-     * @memberof ExecutionTransferOperation
-     */
     'operationType': TransferOperationType;
-    /**
-     * 
-     * @type {TransferValidationFailure}
-     * @memberof ExecutionTransferOperation
-     */
     'validationFailure'?: TransferValidationFailure;
-    /**
-     * 
-     * @type {TransferOperationPreview}
-     * @memberof ExecutionTransferOperation
-     */
     'preview'?: TransferOperationPreview;
-    /**
-     * 
-     * @type {TransferOperationExecution}
-     * @memberof ExecutionTransferOperation
-     */
     'execution'?: TransferOperationExecution;
 }
 

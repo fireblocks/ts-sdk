@@ -14,22 +14,13 @@
 
 
 
-/**
- * 
- * @export
- * @interface TokenInfoNotFoundErrorResponse
- */
 export interface TokenInfoNotFoundErrorResponse {
     /**
      * Not found error code
-     * @type {string}
-     * @memberof TokenInfoNotFoundErrorResponse
      */
     'message': string;
     /**
      * Error code
-     * @type {number}
-     * @memberof TokenInfoNotFoundErrorResponse
      */
     'code': number;
 }

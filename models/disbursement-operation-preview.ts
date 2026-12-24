@@ -15,37 +15,17 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { DisbursementOperationInput } from './disbursement-operation-input';
+import type { DisbursementOperationInput } from './disbursement-operation-input';
 // May contain unused imports in some cases
 // @ts-ignore
-import { DisbursementOperationPreviewOutput } from './disbursement-operation-preview-output';
+import type { DisbursementOperationPreviewOutput } from './disbursement-operation-preview-output';
 // May contain unused imports in some cases
 // @ts-ignore
-import { OperationExecutionFailure } from './operation-execution-failure';
+import type { OperationExecutionFailure } from './operation-execution-failure';
 
-/**
- * 
- * @export
- * @interface DisbursementOperationPreview
- */
 export interface DisbursementOperationPreview {
-    /**
-     * 
-     * @type {DisbursementOperationInput}
-     * @memberof DisbursementOperationPreview
-     */
     'input': DisbursementOperationInput;
-    /**
-     * 
-     * @type {DisbursementOperationPreviewOutput}
-     * @memberof DisbursementOperationPreview
-     */
     'output'?: DisbursementOperationPreviewOutput;
-    /**
-     * 
-     * @type {OperationExecutionFailure}
-     * @memberof DisbursementOperationPreview
-     */
     'failure'?: OperationExecutionFailure;
 }
 

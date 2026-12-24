@@ -15,23 +15,22 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { DVPSettlementType } from './dvpsettlement-type';
+import type { DVPSettlementType } from './dvpsettlement-type';
 // May contain unused imports in some cases
 // @ts-ignore
-import { ManifestBase } from './manifest-base';
+import type { ManifestBase } from './manifest-base';
 // May contain unused imports in some cases
 // @ts-ignore
-import { ManifestQuoteInfo } from './manifest-quote-info';
+import type { ManifestQuoteInfo } from './manifest-quote-info';
 // May contain unused imports in some cases
 // @ts-ignore
-import { ParticipantRelationshipType } from './participant-relationship-type';
+import type { ParticipantRelationshipType } from './participant-relationship-type';
 // May contain unused imports in some cases
 // @ts-ignore
-import { ParticipantsIdentificationPolicy } from './participants-identification-policy';
+import type { ParticipantsIdentificationPolicy } from './participants-identification-policy';
 
 /**
  * @type ManifestQuote
- * @export
  */
 export type ManifestQuote = ManifestBase & ManifestQuoteInfo;
 

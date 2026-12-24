@@ -15,72 +15,47 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { WebhookEvent } from './webhook-event';
+import type { WebhookEvent } from './webhook-event';
 
-/**
- * 
- * @export
- * @interface Webhook
- */
 export interface Webhook {
     /**
      * The id of the webhook
-     * @type {string}
-     * @memberof Webhook
      */
     'id': string;
     /**
      * The url of the webhook where notifications will be sent. Must be a valid URL and https.
-     * @type {string}
-     * @memberof Webhook
      */
     'url': string;
     /**
      * The events that the webhook will be subscribed to
-     * @type {Array<WebhookEvent>}
-     * @memberof Webhook
      */
     'events': Array<WebhookEvent>;
     /**
      * The status of the webhook
-     * @type {string}
-     * @memberof Webhook
      */
     'status': WebhookStatusEnum;
     /**
      * The date and time the webhook was created in milliseconds
-     * @type {number}
-     * @memberof Webhook
      */
     'createdAt': number;
     /**
      * The date and time the webhook was last updated in milliseconds
-     * @type {number}
-     * @memberof Webhook
      */
     'updatedAt': number;
     /**
      * description of the webhook of what it is used for
-     * @type {string}
-     * @memberof Webhook
      */
     'description'?: string;
     /**
      * The id of the mTLS configuration this webhook presents when delivering, from `/v1/webhooks_settings/mtls`. Absent when the webhook does not use mTLS.
-     * @type {string}
-     * @memberof Webhook
      */
     'webhookMtlsId'?: string;
     /**
      * The id of the OAuth credentials this webhook authenticates with. Absent when the webhook does not use OAuth. Read the credentials themselves from `/v1/webhooks_settings/oauth/{webhookOauthId}`.
-     * @type {string}
-     * @memberof Webhook
      */
     'webhookOauthId'?: string;
     /**
      * The id of the set of custom headers sent with this webhook\'s notifications. Absent when the webhook sends none. Read the set itself from `/v1/webhooks_settings/custom_headers/{webhookCustomHeadersId}`.
-     * @type {string}
-     * @memberof Webhook
      */
     'webhookCustomHeadersId'?: string;
 }
@@ -88,7 +63,7 @@ export interface Webhook {
 export const WebhookStatusEnum = {
     Disabled: 'DISABLED',
     Enabled: 'ENABLED',
-    Suspended: 'SUSPENDED'
+    Suspended: 'SUSPENDED',
 } as const;
 
 export type WebhookStatusEnum = typeof WebhookStatusEnum[keyof typeof WebhookStatusEnum];

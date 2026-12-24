@@ -16,13 +16,11 @@
 
 /**
  * The vendor whose flow this is. Present only where the flow is vendor-specific — absent on vendor-neutral Splice operations such as allocation withdraw.
- * @export
- * @enum {string}
  */
 
 export const CantonVendorEnum = {
     Dtcc: 'DTCC',
-    Tradeweb: 'TRADEWEB'
+    Tradeweb: 'TRADEWEB',
 } as const;
 
 export type CantonVendorEnum = typeof CantonVendorEnum[keyof typeof CantonVendorEnum];

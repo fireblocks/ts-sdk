@@ -15,21 +15,20 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { ExternalAccountLocalBankAfrica } from './external-account-local-bank-africa';
+import type { ExternalAccountLocalBankAfrica } from './external-account-local-bank-africa';
 // May contain unused imports in some cases
 // @ts-ignore
-import { ExternalAccountMobileMoney } from './external-account-mobile-money';
+import type { ExternalAccountMobileMoney } from './external-account-mobile-money';
 // May contain unused imports in some cases
 // @ts-ignore
-import { ExternalAccountMobileMoneyProvider } from './external-account-mobile-money-provider';
+import type { ExternalAccountMobileMoneyProvider } from './external-account-mobile-money-provider';
 // May contain unused imports in some cases
 // @ts-ignore
-import { ExternalAccountMobileMoneyType } from './external-account-mobile-money-type';
+import type { ExternalAccountMobileMoneyType } from './external-account-mobile-money-type';
 
 /**
  * @type ExternalAccountSenderInformation
  * Additional data for the external account, depending on the type used.
- * @export
  */
 export type ExternalAccountSenderInformation = ExternalAccountLocalBankAfrica | ExternalAccountMobileMoney;
 

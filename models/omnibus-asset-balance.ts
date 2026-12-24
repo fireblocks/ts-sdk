@@ -14,40 +14,25 @@
 
 
 
-/**
- * 
- * @export
- * @interface OmnibusAssetBalance
- */
 export interface OmnibusAssetBalance {
     /**
      * The ID of the asset
-     * @type {string}
-     * @memberof OmnibusAssetBalance
      */
     'id': string;
     /**
      * The total balance, as a decimal string
-     * @type {string}
-     * @memberof OmnibusAssetBalance
      */
     'total': string;
     /**
      * The balance of incoming and outgoing transactions in progress, as a decimal string
-     * @type {string}
-     * @memberof OmnibusAssetBalance
      */
     'pending': string;
     /**
      * The frozen balance, as a decimal string
-     * @type {string}
-     * @memberof OmnibusAssetBalance
      */
     'frozen': string;
     /**
      * The balance that can be swept (total minus pending and frozen), as a decimal string
-     * @type {string}
-     * @memberof OmnibusAssetBalance
      */
     'available': string;
 }

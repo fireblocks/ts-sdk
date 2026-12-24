@@ -16,26 +16,18 @@
 
 /**
  * The outgoing transaction that carries the response. Its on-chain outcome arrives by webhook as a status update on this transaction.
- * @export
- * @interface OfferResponseAccepted
  */
 export interface OfferResponseAccepted {
     /**
      * The outgoing response transaction.
-     * @type {string}
-     * @memberof OfferResponseAccepted
      */
     'transactionId': string;
     /**
      * The transaction\'s status at the time of this response — `SUBMITTED`.
-     * @type {string}
-     * @memberof OfferResponseAccepted
      */
     'status': string;
     /**
      * The response type you sent, echoed back so you can correlate without re-reading.
-     * @type {string}
-     * @memberof OfferResponseAccepted
      */
     'responseType': string;
 }

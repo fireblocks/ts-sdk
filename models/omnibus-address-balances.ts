@@ -15,42 +15,27 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { OmnibusAssetBalance } from './omnibus-asset-balance';
+import type { OmnibusAssetBalance } from './omnibus-asset-balance';
 
-/**
- * 
- * @export
- * @interface OmnibusAddressBalances
- */
 export interface OmnibusAddressBalances {
     /**
      * The deposit address
-     * @type {string}
-     * @memberof OmnibusAddressBalances
      */
     'address': string;
     /**
      * The index of the deposit address within the omnibus account
-     * @type {number}
-     * @memberof OmnibusAddressBalances
      */
     'index': number;
     /**
      * The balance of the requested asset at the address
-     * @type {Array<OmnibusAssetBalance>}
-     * @memberof OmnibusAddressBalances
      */
     'assets': Array<OmnibusAssetBalance>;
     /**
      * The caller-supplied label of the address. Absent when no label was set.
-     * @type {string}
-     * @memberof OmnibusAddressBalances
      */
     'description'?: string;
     /**
      * The time of the last recorded deposit of the asset at the address, in epoch milliseconds. Returned only when `sortBy` or `excludeZeroBalances` is set, and absent when no deposit was recorded.
-     * @type {number}
-     * @memberof OmnibusAddressBalances
      */
     'lastDepositAt'?: number;
 }

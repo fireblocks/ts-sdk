@@ -22,43 +22,42 @@ import { convertToFireblocksResponse } from "../response/fireblocksResponse";
 import { URL, URLSearchParams } from 'url';
 // Some imports not used depending on template conditions
 // @ts-ignore
-import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction } from '../common';
+import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction, replaceWithSerializableTypeIfNeeded } from '../common';
 import { assertParamExistsAndNotEmpty } from '../utils/validation_utils';
 // @ts-ignore
-import { BASE_PATH, COLLECTION_FORMATS, RequestArgs, BaseAPI, RequiredError, operationServerMap } from '../base';
+import { BASE_PATH, COLLECTION_FORMATS, type RequestArgs, BaseAPI, RequiredError, operationServerMap } from '../base';
 // @ts-ignore
-import { BulkSigningKeyJob } from '../models';
+import type { BulkSigningKeyJob } from '../models';
 // @ts-ignore
-import { CreateBulkSigningKeys } from '../models';
+import type { CreateBulkSigningKeys } from '../models';
 // @ts-ignore
-import { CreateBulkSigningKeysResponse } from '../models';
+import type { CreateBulkSigningKeysResponse } from '../models';
 // @ts-ignore
-import { CreateSigningKeyDto } from '../models';
+import type { CreateSigningKeyDto } from '../models';
 // @ts-ignore
-import { CreateValidationKeyDto } from '../models';
+import type { CreateValidationKeyDto } from '../models';
 // @ts-ignore
-import { CreateValidationKeyResponseDto } from '../models';
+import type { CreateValidationKeyResponseDto } from '../models';
 // @ts-ignore
-import { ErrorSchema } from '../models';
+import type { ErrorSchema } from '../models';
 // @ts-ignore
-import { GetBulkSigningKeysJobsResponse } from '../models';
+import type { GetBulkSigningKeysJobsResponse } from '../models';
 // @ts-ignore
-import { GetSigningKeyResponseDto } from '../models';
+import type { GetSigningKeyResponseDto } from '../models';
 // @ts-ignore
-import { GetValidationKeyResponseDto } from '../models';
+import type { GetValidationKeyResponseDto } from '../models';
 // @ts-ignore
-import { ModifySigningKeyAgentIdDto } from '../models';
+import type { ModifySigningKeyAgentIdDto } from '../models';
 // @ts-ignore
-import { ModifySigningKeyDto } from '../models';
+import type { ModifySigningKeyDto } from '../models';
 // @ts-ignore
-import { ModifyValidationKeyDto } from '../models';
+import type { ModifyValidationKeyDto } from '../models';
 // @ts-ignore
-import { SigningKeyDto } from '../models';
+import type { SigningKeyDto } from '../models';
 // @ts-ignore
-import { ValidationKeyDto } from '../models';
+import type { ValidationKeyDto } from '../models';
 /**
  * KeyLinkApi - axios parameter creator
- * @export
  */
 export const KeyLinkApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
@@ -88,14 +87,12 @@ export const KeyLinkApiAxiosParamCreator = function (configuration?: Configurati
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -132,14 +129,12 @@ export const KeyLinkApiAxiosParamCreator = function (configuration?: Configurati
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -176,14 +171,12 @@ export const KeyLinkApiAxiosParamCreator = function (configuration?: Configurati
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -207,7 +200,7 @@ export const KeyLinkApiAxiosParamCreator = function (configuration?: Configurati
             assertParamExists('disableValidationKey', 'modifyValidationKeyDto', modifyValidationKeyDto)
             assertParamExistsAndNotEmpty('disableValidationKey', 'keyId', keyId)
             const localVarPath = `/key_link/validation_keys/{keyId}`
-                .replace(`{${"keyId"}}`, encodeURIComponent(String(keyId)));
+                .replace('{keyId}', encodeURIComponent(String(keyId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -223,9 +216,8 @@ export const KeyLinkApiAxiosParamCreator = function (configuration?: Configurati
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
-
-    
             localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
@@ -247,7 +239,7 @@ export const KeyLinkApiAxiosParamCreator = function (configuration?: Configurati
         getBulkSigningKeysJob: async (jobId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             assertParamExistsAndNotEmpty('getBulkSigningKeysJob', 'jobId', jobId)
             const localVarPath = `/key_link/signing_keys/bulk/jobs/{jobId}`
-                .replace(`{${"jobId"}}`, encodeURIComponent(String(jobId)));
+                .replace('{jobId}', encodeURIComponent(String(jobId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -263,8 +255,8 @@ export const KeyLinkApiAxiosParamCreator = function (configuration?: Configurati
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -307,8 +299,8 @@ export const KeyLinkApiAxiosParamCreator = function (configuration?: Configurati
                 localVarQueryParameter['pageSize'] = pageSize;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -328,7 +320,7 @@ export const KeyLinkApiAxiosParamCreator = function (configuration?: Configurati
         getSigningKey: async (keyId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             assertParamExistsAndNotEmpty('getSigningKey', 'keyId', keyId)
             const localVarPath = `/key_link/signing_keys/{keyId}`
-                .replace(`{${"keyId"}}`, encodeURIComponent(String(keyId)));
+                .replace('{keyId}', encodeURIComponent(String(keyId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -344,8 +336,8 @@ export const KeyLinkApiAxiosParamCreator = function (configuration?: Configurati
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -433,8 +425,8 @@ export const KeyLinkApiAxiosParamCreator = function (configuration?: Configurati
                 localVarQueryParameter['keyPrefix'] = keyPrefix;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -454,7 +446,7 @@ export const KeyLinkApiAxiosParamCreator = function (configuration?: Configurati
         getValidationKey: async (keyId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             assertParamExistsAndNotEmpty('getValidationKey', 'keyId', keyId)
             const localVarPath = `/key_link/validation_keys/{keyId}`
-                .replace(`{${"keyId"}}`, encodeURIComponent(String(keyId)));
+                .replace('{keyId}', encodeURIComponent(String(keyId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -470,8 +462,8 @@ export const KeyLinkApiAxiosParamCreator = function (configuration?: Configurati
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -529,8 +521,8 @@ export const KeyLinkApiAxiosParamCreator = function (configuration?: Configurati
                 localVarQueryParameter['includeRevoked'] = includeRevoked;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -551,7 +543,7 @@ export const KeyLinkApiAxiosParamCreator = function (configuration?: Configurati
         revokeValidationKey: async (keyId: string, idempotencyKey?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             assertParamExistsAndNotEmpty('revokeValidationKey', 'keyId', keyId)
             const localVarPath = `/key_link/validation_keys/{keyId}/revoke`
-                .replace(`{${"keyId"}}`, encodeURIComponent(String(keyId)));
+                .replace('{keyId}', encodeURIComponent(String(keyId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -567,12 +559,11 @@ export const KeyLinkApiAxiosParamCreator = function (configuration?: Configurati
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -594,7 +585,7 @@ export const KeyLinkApiAxiosParamCreator = function (configuration?: Configurati
             assertParamExists('setAgentId', 'modifySigningKeyAgentIdDto', modifySigningKeyAgentIdDto)
             assertParamExistsAndNotEmpty('setAgentId', 'keyId', keyId)
             const localVarPath = `/key_link/signing_keys/{keyId}/agent_user_id`
-                .replace(`{${"keyId"}}`, encodeURIComponent(String(keyId)));
+                .replace('{keyId}', encodeURIComponent(String(keyId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -610,9 +601,8 @@ export const KeyLinkApiAxiosParamCreator = function (configuration?: Configurati
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
-
-    
             localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
@@ -636,7 +626,7 @@ export const KeyLinkApiAxiosParamCreator = function (configuration?: Configurati
             assertParamExists('updateSigningKey', 'modifySigningKeyDto', modifySigningKeyDto)
             assertParamExistsAndNotEmpty('updateSigningKey', 'keyId', keyId)
             const localVarPath = `/key_link/signing_keys/{keyId}`
-                .replace(`{${"keyId"}}`, encodeURIComponent(String(keyId)));
+                .replace('{keyId}', encodeURIComponent(String(keyId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -652,9 +642,8 @@ export const KeyLinkApiAxiosParamCreator = function (configuration?: Configurati
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
-
-    
             localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
@@ -671,7 +660,6 @@ export const KeyLinkApiAxiosParamCreator = function (configuration?: Configurati
 
 /**
  * KeyLinkApi - functional programming interface
- * @export
  */
 export const KeyLinkApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = KeyLinkApiAxiosParamCreator(configuration)
@@ -873,7 +861,6 @@ export const KeyLinkApiFp = function(configuration?: Configuration) {
 
 /**
  * KeyLinkApi - factory interface
- * @export
  */
 export const KeyLinkApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = KeyLinkApiFp(configuration)
@@ -1014,345 +1001,225 @@ export const KeyLinkApiFactory = function (configuration?: Configuration, basePa
 
 /**
  * Request parameters for createBulkSigningKeys operation in KeyLinkApi.
- * @export
- * @interface KeyLinkApiCreateBulkSigningKeysRequest
  */
 export interface KeyLinkApiCreateBulkSigningKeysRequest {
-    /**
-     * 
-     * @type {CreateBulkSigningKeys}
-     * @memberof KeyLinkApiCreateBulkSigningKeys
-     */
     readonly createBulkSigningKeys: CreateBulkSigningKeys
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof KeyLinkApiCreateBulkSigningKeys
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for createSigningKey operation in KeyLinkApi.
- * @export
- * @interface KeyLinkApiCreateSigningKeyRequest
  */
 export interface KeyLinkApiCreateSigningKeyRequest {
-    /**
-     * 
-     * @type {CreateSigningKeyDto}
-     * @memberof KeyLinkApiCreateSigningKey
-     */
     readonly createSigningKeyDto: CreateSigningKeyDto
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof KeyLinkApiCreateSigningKey
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for createValidationKey operation in KeyLinkApi.
- * @export
- * @interface KeyLinkApiCreateValidationKeyRequest
  */
 export interface KeyLinkApiCreateValidationKeyRequest {
-    /**
-     * 
-     * @type {CreateValidationKeyDto}
-     * @memberof KeyLinkApiCreateValidationKey
-     */
     readonly createValidationKeyDto: CreateValidationKeyDto
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof KeyLinkApiCreateValidationKey
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for disableValidationKey operation in KeyLinkApi.
- * @export
- * @interface KeyLinkApiDisableValidationKeyRequest
  */
 export interface KeyLinkApiDisableValidationKeyRequest {
-    /**
-     * 
-     * @type {ModifyValidationKeyDto}
-     * @memberof KeyLinkApiDisableValidationKey
-     */
     readonly modifyValidationKeyDto: ModifyValidationKeyDto
 
     /**
      * The unique identifier for the validation key provided by Fireblocks
-     * @type {string}
-     * @memberof KeyLinkApiDisableValidationKey
      */
     readonly keyId: string
 }
 
 /**
  * Request parameters for getBulkSigningKeysJob operation in KeyLinkApi.
- * @export
- * @interface KeyLinkApiGetBulkSigningKeysJobRequest
  */
 export interface KeyLinkApiGetBulkSigningKeysJobRequest {
     /**
      * The id of the bulk registration job
-     * @type {string}
-     * @memberof KeyLinkApiGetBulkSigningKeysJob
      */
     readonly jobId: string
 }
 
 /**
  * Request parameters for getBulkSigningKeysJobs operation in KeyLinkApi.
- * @export
- * @interface KeyLinkApiGetBulkSigningKeysJobsRequest
  */
 export interface KeyLinkApiGetBulkSigningKeysJobsRequest {
     /**
      * Cursor to the next page
-     * @type {string}
-     * @memberof KeyLinkApiGetBulkSigningKeysJobs
      */
     readonly pageCursor?: string
 
     /**
      * Amount of results to return in the next page
-     * @type {number}
-     * @memberof KeyLinkApiGetBulkSigningKeysJobs
      */
     readonly pageSize?: number
 }
 
 /**
  * Request parameters for getSigningKey operation in KeyLinkApi.
- * @export
- * @interface KeyLinkApiGetSigningKeyRequest
  */
 export interface KeyLinkApiGetSigningKeyRequest {
     /**
      * The unique identifier for the signing key provided by Fireblocks
-     * @type {string}
-     * @memberof KeyLinkApiGetSigningKey
      */
     readonly keyId: string
 }
 
 /**
  * Request parameters for getSigningKeysList operation in KeyLinkApi.
- * @export
- * @interface KeyLinkApiGetSigningKeysListRequest
  */
 export interface KeyLinkApiGetSigningKeysListRequest {
     /**
      * Cursor to the next page
-     * @type {string}
-     * @memberof KeyLinkApiGetSigningKeysList
      */
     readonly pageCursor?: string
 
     /**
      * Amount of results to return in the next page
-     * @type {number}
-     * @memberof KeyLinkApiGetSigningKeysList
      */
     readonly pageSize?: number
 
     /**
      * Field(s) to use for sorting
-     * @type {'createdAt'}
-     * @memberof KeyLinkApiGetSigningKeysList
      */
     readonly sortBy?: GetSigningKeysListSortByEnum
 
     /**
      * Is the order ascending or descending
-     * @type {'ASC' | 'DESC'}
-     * @memberof KeyLinkApiGetSigningKeysList
      */
     readonly order?: GetSigningKeysListOrderEnum
 
     /**
      * Return keys assigned to a specific vault
-     * @type {number}
-     * @memberof KeyLinkApiGetSigningKeysList
      */
     readonly vaultAccountId?: number
 
     /**
      * Return keys associated with a specific agent user
-     * @type {string}
-     * @memberof KeyLinkApiGetSigningKeysList
      */
     readonly agentUserId?: string
 
     /**
      * Return only keys with a specific algorithm
-     * @type {'ECDSA_SECP256K1' | 'EDDSA_ED25519'}
-     * @memberof KeyLinkApiGetSigningKeysList
      */
     readonly algorithm?: GetSigningKeysListAlgorithmEnum
 
     /**
      * Return keys that have been proof of ownership
-     * @type {boolean}
-     * @memberof KeyLinkApiGetSigningKeysList
      */
     readonly enabled?: boolean
 
     /**
      * Return keys that are proof of ownership but not assigned. Available filter can be used only when vaultAccountId and enabled filters are not set
-     * @type {boolean}
-     * @memberof KeyLinkApiGetSigningKeysList
      */
     readonly available?: boolean
 
     /**
      * Return keys that are assigned to a vault account
-     * @type {boolean}
-     * @memberof KeyLinkApiGetSigningKeysList
      */
     readonly isAssigned?: boolean | null
 
     /**
      * A case-insensitive prefix filter that matches records where either keyId or signingDeviceKeyID starts with the specified value.
-     * @type {string}
-     * @memberof KeyLinkApiGetSigningKeysList
      */
     readonly keyPrefix?: string
 }
 
 /**
  * Request parameters for getValidationKey operation in KeyLinkApi.
- * @export
- * @interface KeyLinkApiGetValidationKeyRequest
  */
 export interface KeyLinkApiGetValidationKeyRequest {
-    /**
-     * 
-     * @type {string}
-     * @memberof KeyLinkApiGetValidationKey
-     */
     readonly keyId: string
 }
 
 /**
  * Request parameters for getValidationKeysList operation in KeyLinkApi.
- * @export
- * @interface KeyLinkApiGetValidationKeysListRequest
  */
 export interface KeyLinkApiGetValidationKeysListRequest {
     /**
      * Cursor to the next page
-     * @type {string}
-     * @memberof KeyLinkApiGetValidationKeysList
      */
     readonly pageCursor?: string
 
     /**
      * Amount of results to return in the next page
-     * @type {number}
-     * @memberof KeyLinkApiGetValidationKeysList
      */
     readonly pageSize?: number
 
     /**
      * Field(s) to use for sorting
-     * @type {'createdAt'}
-     * @memberof KeyLinkApiGetValidationKeysList
      */
     readonly sortBy?: GetValidationKeysListSortByEnum
 
     /**
      * Is the order ascending or descending
-     * @type {'ASC' | 'DESC'}
-     * @memberof KeyLinkApiGetValidationKeysList
      */
     readonly order?: GetValidationKeysListOrderEnum
 
     /**
      * Include revoked validation keys in the response
-     * @type {boolean}
-     * @memberof KeyLinkApiGetValidationKeysList
      */
     readonly includeRevoked?: boolean
 }
 
 /**
  * Request parameters for revokeValidationKey operation in KeyLinkApi.
- * @export
- * @interface KeyLinkApiRevokeValidationKeyRequest
  */
 export interface KeyLinkApiRevokeValidationKeyRequest {
     /**
      * The unique identifier for the validation key provided by Fireblocks
-     * @type {string}
-     * @memberof KeyLinkApiRevokeValidationKey
      */
     readonly keyId: string
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof KeyLinkApiRevokeValidationKey
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for setAgentId operation in KeyLinkApi.
- * @export
- * @interface KeyLinkApiSetAgentIdRequest
  */
 export interface KeyLinkApiSetAgentIdRequest {
-    /**
-     * 
-     * @type {ModifySigningKeyAgentIdDto}
-     * @memberof KeyLinkApiSetAgentId
-     */
     readonly modifySigningKeyAgentIdDto: ModifySigningKeyAgentIdDto
 
     /**
      * The unique identifier for the signing key provided by Fireblocks
-     * @type {string}
-     * @memberof KeyLinkApiSetAgentId
      */
     readonly keyId: string
 }
 
 /**
  * Request parameters for updateSigningKey operation in KeyLinkApi.
- * @export
- * @interface KeyLinkApiUpdateSigningKeyRequest
  */
 export interface KeyLinkApiUpdateSigningKeyRequest {
-    /**
-     * 
-     * @type {ModifySigningKeyDto}
-     * @memberof KeyLinkApiUpdateSigningKey
-     */
     readonly modifySigningKeyDto: ModifySigningKeyDto
 
     /**
      * The unique identifier for the signing key provided by Fireblocks
-     * @type {string}
-     * @memberof KeyLinkApiUpdateSigningKey
      */
     readonly keyId: string
 }
 
 /**
  * KeyLinkApi - object-oriented interface
- * @export
- * @class KeyLinkApi
- * @extends {BaseAPI}
  */
 export class KeyLinkApi extends BaseAPI {
     /**
@@ -1361,7 +1228,6 @@ export class KeyLinkApi extends BaseAPI {
      * @param {KeyLinkApiCreateBulkSigningKeysRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof KeyLinkApi
      */
     public createBulkSigningKeys(requestParameters: KeyLinkApiCreateBulkSigningKeysRequest) {
         return KeyLinkApiFp(this.configuration).createBulkSigningKeys(requestParameters.createBulkSigningKeys, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -1373,7 +1239,6 @@ export class KeyLinkApi extends BaseAPI {
      * @param {KeyLinkApiCreateSigningKeyRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof KeyLinkApi
      */
     public createSigningKey(requestParameters: KeyLinkApiCreateSigningKeyRequest) {
         return KeyLinkApiFp(this.configuration).createSigningKey(requestParameters.createSigningKeyDto, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -1385,7 +1250,6 @@ export class KeyLinkApi extends BaseAPI {
      * @param {KeyLinkApiCreateValidationKeyRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof KeyLinkApi
      */
     public createValidationKey(requestParameters: KeyLinkApiCreateValidationKeyRequest) {
         return KeyLinkApiFp(this.configuration).createValidationKey(requestParameters.createValidationKeyDto, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -1398,7 +1262,6 @@ export class KeyLinkApi extends BaseAPI {
      * @param {*} [options] Override http request option.
      * @deprecated
      * @throws {RequiredError}
-     * @memberof KeyLinkApi
      */
     public disableValidationKey(requestParameters: KeyLinkApiDisableValidationKeyRequest) {
         return KeyLinkApiFp(this.configuration).disableValidationKey(requestParameters.modifyValidationKeyDto, requestParameters.keyId).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -1410,7 +1273,6 @@ export class KeyLinkApi extends BaseAPI {
      * @param {KeyLinkApiGetBulkSigningKeysJobRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof KeyLinkApi
      */
     public getBulkSigningKeysJob(requestParameters: KeyLinkApiGetBulkSigningKeysJobRequest) {
         return KeyLinkApiFp(this.configuration).getBulkSigningKeysJob(requestParameters.jobId).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -1422,7 +1284,6 @@ export class KeyLinkApi extends BaseAPI {
      * @param {KeyLinkApiGetBulkSigningKeysJobsRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof KeyLinkApi
      */
     public getBulkSigningKeysJobs(requestParameters: KeyLinkApiGetBulkSigningKeysJobsRequest = {}) {
         return KeyLinkApiFp(this.configuration).getBulkSigningKeysJobs(requestParameters.pageCursor, requestParameters.pageSize).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -1434,7 +1295,6 @@ export class KeyLinkApi extends BaseAPI {
      * @param {KeyLinkApiGetSigningKeyRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof KeyLinkApi
      */
     public getSigningKey(requestParameters: KeyLinkApiGetSigningKeyRequest) {
         return KeyLinkApiFp(this.configuration).getSigningKey(requestParameters.keyId).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -1446,7 +1306,6 @@ export class KeyLinkApi extends BaseAPI {
      * @param {KeyLinkApiGetSigningKeysListRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof KeyLinkApi
      */
     public getSigningKeysList(requestParameters: KeyLinkApiGetSigningKeysListRequest = {}) {
         return KeyLinkApiFp(this.configuration).getSigningKeysList(requestParameters.pageCursor, requestParameters.pageSize, requestParameters.sortBy, requestParameters.order, requestParameters.vaultAccountId, requestParameters.agentUserId, requestParameters.algorithm, requestParameters.enabled, requestParameters.available, requestParameters.isAssigned, requestParameters.keyPrefix).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -1458,7 +1317,6 @@ export class KeyLinkApi extends BaseAPI {
      * @param {KeyLinkApiGetValidationKeyRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof KeyLinkApi
      */
     public getValidationKey(requestParameters: KeyLinkApiGetValidationKeyRequest) {
         return KeyLinkApiFp(this.configuration).getValidationKey(requestParameters.keyId).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -1470,7 +1328,6 @@ export class KeyLinkApi extends BaseAPI {
      * @param {KeyLinkApiGetValidationKeysListRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof KeyLinkApi
      */
     public getValidationKeysList(requestParameters: KeyLinkApiGetValidationKeysListRequest = {}) {
         return KeyLinkApiFp(this.configuration).getValidationKeysList(requestParameters.pageCursor, requestParameters.pageSize, requestParameters.sortBy, requestParameters.order, requestParameters.includeRevoked).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -1482,7 +1339,6 @@ export class KeyLinkApi extends BaseAPI {
      * @param {KeyLinkApiRevokeValidationKeyRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof KeyLinkApi
      */
     public revokeValidationKey(requestParameters: KeyLinkApiRevokeValidationKeyRequest) {
         return KeyLinkApiFp(this.configuration).revokeValidationKey(requestParameters.keyId, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -1494,7 +1350,6 @@ export class KeyLinkApi extends BaseAPI {
      * @param {KeyLinkApiSetAgentIdRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof KeyLinkApi
      */
     public setAgentId(requestParameters: KeyLinkApiSetAgentIdRequest) {
         return KeyLinkApiFp(this.configuration).setAgentId(requestParameters.modifySigningKeyAgentIdDto, requestParameters.keyId).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -1506,48 +1361,32 @@ export class KeyLinkApi extends BaseAPI {
      * @param {KeyLinkApiUpdateSigningKeyRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof KeyLinkApi
      */
     public updateSigningKey(requestParameters: KeyLinkApiUpdateSigningKeyRequest) {
         return KeyLinkApiFp(this.configuration).updateSigningKey(requestParameters.modifySigningKeyDto, requestParameters.keyId).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
     }
 }
 
-/**
- * @export
- */
 export const GetSigningKeysListSortByEnum = {
-    CreatedAt: 'createdAt'
+    CreatedAt: 'createdAt',
 } as const;
 export type GetSigningKeysListSortByEnum = typeof GetSigningKeysListSortByEnum[keyof typeof GetSigningKeysListSortByEnum];
-/**
- * @export
- */
 export const GetSigningKeysListOrderEnum = {
     Asc: 'ASC',
-    Desc: 'DESC'
+    Desc: 'DESC',
 } as const;
 export type GetSigningKeysListOrderEnum = typeof GetSigningKeysListOrderEnum[keyof typeof GetSigningKeysListOrderEnum];
-/**
- * @export
- */
 export const GetSigningKeysListAlgorithmEnum = {
     EcdsaSecp256K1: 'ECDSA_SECP256K1',
-    EddsaEd25519: 'EDDSA_ED25519'
+    EddsaEd25519: 'EDDSA_ED25519',
 } as const;
 export type GetSigningKeysListAlgorithmEnum = typeof GetSigningKeysListAlgorithmEnum[keyof typeof GetSigningKeysListAlgorithmEnum];
-/**
- * @export
- */
 export const GetValidationKeysListSortByEnum = {
-    CreatedAt: 'createdAt'
+    CreatedAt: 'createdAt',
 } as const;
 export type GetValidationKeysListSortByEnum = typeof GetValidationKeysListSortByEnum[keyof typeof GetValidationKeysListSortByEnum];
-/**
- * @export
- */
 export const GetValidationKeysListOrderEnum = {
     Asc: 'ASC',
-    Desc: 'DESC'
+    Desc: 'DESC',
 } as const;
 export type GetValidationKeysListOrderEnum = typeof GetValidationKeysListOrderEnum[keyof typeof GetValidationKeysListOrderEnum];

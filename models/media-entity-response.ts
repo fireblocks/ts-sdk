@@ -14,22 +14,13 @@
 
 
 
-/**
- * 
- * @export
- * @interface MediaEntityResponse
- */
 export interface MediaEntityResponse {
     /**
      * Cached accessible URL
-     * @type {string}
-     * @memberof MediaEntityResponse
      */
     'url': string;
     /**
      * Media type
-     * @type {string}
-     * @memberof MediaEntityResponse
      */
     'contentType': MediaEntityResponseContentTypeEnum;
 }
@@ -43,7 +34,7 @@ export const MediaEntityResponseContentTypeEnum = {
     Gif: 'GIF',
     UnknownType: 'UNKNOWN_TYPE',
     Svg: 'SVG',
-    Audio: 'AUDIO'
+    Audio: 'AUDIO',
 } as const;
 
 export type MediaEntityResponseContentTypeEnum = typeof MediaEntityResponseContentTypeEnum[keyof typeof MediaEntityResponseContentTypeEnum];

@@ -14,41 +14,30 @@
 
 
 
-/**
- * 
- * @export
- * @interface CustomRoutingDest
- */
 export interface CustomRoutingDest {
     /**
      * The network routing logic.
-     * @type {string}
-     * @memberof CustomRoutingDest
      */
     'scheme': CustomRoutingDestSchemeEnum;
     /**
      * The account the funds are being sent to.
-     * @type {string}
-     * @memberof CustomRoutingDest
      */
     'dstType': CustomRoutingDestDstTypeEnum;
     /**
      * The ID of the account the funds are being sent to.
-     * @type {string}
-     * @memberof CustomRoutingDest
      */
     'dstId': string;
 }
 
 export const CustomRoutingDestSchemeEnum = {
-    Custom: 'CUSTOM'
+    Custom: 'CUSTOM',
 } as const;
 
 export type CustomRoutingDestSchemeEnum = typeof CustomRoutingDestSchemeEnum[keyof typeof CustomRoutingDestSchemeEnum];
 export const CustomRoutingDestDstTypeEnum = {
     FiatAccount: 'FIAT_ACCOUNT',
     Vault: 'VAULT',
-    Exchange: 'EXCHANGE'
+    Exchange: 'EXCHANGE',
 } as const;
 
 export type CustomRoutingDestDstTypeEnum = typeof CustomRoutingDestDstTypeEnum[keyof typeof CustomRoutingDestDstTypeEnum];

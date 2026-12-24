@@ -14,18 +14,13 @@
 
 
 
-/**
- * 
- * @export
- * @enum {string}
- */
 
 export const ConfigChangeRequestStatus = {
     WaitingForApproval: 'WAITING_FOR_APPROVAL',
     Approved: 'APPROVED',
     Cancelled: 'CANCELLED',
     Rejected: 'REJECTED',
-    Failed: 'FAILED'
+    Failed: 'FAILED',
 } as const;
 
 export type ConfigChangeRequestStatus = typeof ConfigChangeRequestStatus[keyof typeof ConfigChangeRequestStatus];

@@ -15,91 +15,53 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { AssetClass } from './asset-class';
+import type { AssetClass } from './asset-class';
 // May contain unused imports in some cases
 // @ts-ignore
-import { AssetDetailsMetadata } from './asset-details-metadata';
+import type { AssetDetailsMetadata } from './asset-details-metadata';
 // May contain unused imports in some cases
 // @ts-ignore
-import { AssetDetailsOnchain } from './asset-details-onchain';
+import type { AssetDetailsOnchain } from './asset-details-onchain';
 
-/**
- * 
- * @export
- * @interface Asset
- */
 export interface Asset {
     /**
      * The ID of the asset
-     * @type {string}
-     * @memberof Asset
      */
     'id': string;
     /**
      * The Legacy ID of the asset
-     * @type {string}
-     * @memberof Asset
      */
     'legacyId': string;
     /**
      * Asset\'s display name
-     * @type {string}
-     * @memberof Asset
      */
     'displayName': string;
     /**
      * Asset\'s display symbol
-     * @type {string}
-     * @memberof Asset
      */
     'displaySymbol': string;
-    /**
-     * 
-     * @type {AssetClass}
-     * @memberof Asset
-     */
     'assetClass': AssetClass;
-    /**
-     * 
-     * @type {AssetDetailsMetadata}
-     * @memberof Asset
-     */
     'metadata': AssetDetailsMetadata;
     /**
      * The ID of the asset\'s blockchain
-     * @type {string}
-     * @memberof Asset
      */
     'blockchainId'?: string;
     /**
      * The ID of the asset provider
-     * @type {string}
-     * @memberof Asset
      */
     'providerId'?: string;
     /**
      * The ID of the pegged asset
-     * @type {string}
-     * @memberof Asset
      */
     'peggedAssetId'?: string;
     /**
      * List of asset IDs for virtual assets
-     * @type {Array<string>}
-     * @memberof Asset
      */
     'assets'?: Array<string>;
     /**
      * Number of decimals for FIAT assets
-     * @type {number}
-     * @memberof Asset
      */
     'decimals'?: number;
-    /**
-     * 
-     * @type {AssetDetailsOnchain}
-     * @memberof Asset
-     */
     'onchain'?: AssetDetailsOnchain;
 }
 

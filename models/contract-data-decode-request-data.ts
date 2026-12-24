@@ -15,12 +15,11 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { ContractDataLogDataParam } from './contract-data-log-data-param';
+import type { ContractDataLogDataParam } from './contract-data-log-data-param';
 
 /**
  * @type ContractDataDecodeRequestData
  * The data to decode, which can be a string or an object containing the data and its type.
- * @export
  */
 export type ContractDataDecodeRequestData = ContractDataLogDataParam | string;
 

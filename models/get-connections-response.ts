@@ -15,28 +15,16 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { Paging } from './paging';
+import type { Paging } from './paging';
 // May contain unused imports in some cases
 // @ts-ignore
-import { SessionDTO } from './session-dto';
+import type { SessionDTO } from './session-dto';
 
-/**
- * 
- * @export
- * @interface GetConnectionsResponse
- */
 export interface GetConnectionsResponse {
     /**
      * Array with the requested Web3 connection\'s data
-     * @type {Array<SessionDTO>}
-     * @memberof GetConnectionsResponse
      */
     'data': Array<SessionDTO>;
-    /**
-     * 
-     * @type {Paging}
-     * @memberof GetConnectionsResponse
-     */
     'paging'?: Paging;
 }
 

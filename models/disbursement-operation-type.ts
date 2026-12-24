@@ -14,14 +14,9 @@
 
 
 
-/**
- * 
- * @export
- * @enum {string}
- */
 
 export const DisbursementOperationType = {
-    Disbursement: 'DISBURSEMENT'
+    Disbursement: 'DISBURSEMENT',
 } as const;
 
 export type DisbursementOperationType = typeof DisbursementOperationType[keyof typeof DisbursementOperationType];

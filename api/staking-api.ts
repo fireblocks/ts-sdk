@@ -22,57 +22,56 @@ import { convertToFireblocksResponse } from "../response/fireblocksResponse";
 import { URL, URLSearchParams } from 'url';
 // Some imports not used depending on template conditions
 // @ts-ignore
-import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction } from '../common';
+import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction, replaceWithSerializableTypeIfNeeded } from '../common';
 import { assertParamExistsAndNotEmpty } from '../utils/validation_utils';
 // @ts-ignore
-import { BASE_PATH, COLLECTION_FORMATS, RequestArgs, BaseAPI, RequiredError, operationServerMap } from '../base';
+import { BASE_PATH, COLLECTION_FORMATS, type RequestArgs, BaseAPI, RequiredError, operationServerMap } from '../base';
 // @ts-ignore
-import { ChainDescriptor } from '../models';
+import type { ChainDescriptor } from '../models';
 // @ts-ignore
-import { ChainInfoResponse } from '../models';
+import type { ChainInfoResponse } from '../models';
 // @ts-ignore
-import { ClaimRewardsRequest } from '../models';
+import type { ClaimRewardsRequest } from '../models';
 // @ts-ignore
-import { Delegation } from '../models';
+import type { Delegation } from '../models';
 // @ts-ignore
-import { DelegationSummary } from '../models';
+import type { DelegationSummary } from '../models';
 // @ts-ignore
-import { ErrorSchema } from '../models';
+import type { ErrorSchema } from '../models';
 // @ts-ignore
-import { MergeStakeAccountsRequest } from '../models';
+import type { MergeStakeAccountsRequest } from '../models';
 // @ts-ignore
-import { MergeStakeAccountsResponse } from '../models';
+import type { MergeStakeAccountsResponse } from '../models';
 // @ts-ignore
-import { SplitRequest } from '../models';
+import type { SplitRequest } from '../models';
 // @ts-ignore
-import { SplitResponse } from '../models';
+import type { SplitResponse } from '../models';
 // @ts-ignore
-import { StakeRequest } from '../models';
+import type { StakeRequest } from '../models';
 // @ts-ignore
-import { StakeResponse } from '../models';
+import type { StakeResponse } from '../models';
 // @ts-ignore
-import { StakingErrorSchema } from '../models';
+import type { StakingErrorSchema } from '../models';
 // @ts-ignore
-import { StakingGetAllDelegationsResponse } from '../models';
+import type { StakingGetAllDelegationsResponse } from '../models';
 // @ts-ignore
-import { StakingGetChainsResponse } from '../models';
+import type { StakingGetChainsResponse } from '../models';
 // @ts-ignore
-import { StakingGetProvidersResponse } from '../models';
+import type { StakingGetProvidersResponse } from '../models';
 // @ts-ignore
-import { StakingGetSummaryByVaultResponse } from '../models';
+import type { StakingGetSummaryByVaultResponse } from '../models';
 // @ts-ignore
-import { StakingPositionRelatedTransactionsPaginatedResponse } from '../models';
+import type { StakingPositionRelatedTransactionsPaginatedResponse } from '../models';
 // @ts-ignore
-import { StakingPositionsPaginatedResponse } from '../models';
+import type { StakingPositionsPaginatedResponse } from '../models';
 // @ts-ignore
-import { StakingProvider } from '../models';
+import type { StakingProvider } from '../models';
 // @ts-ignore
-import { UnstakeRequest } from '../models';
+import type { UnstakeRequest } from '../models';
 // @ts-ignore
-import { WithdrawRequest } from '../models';
+import type { WithdrawRequest } from '../models';
 /**
  * StakingApi - axios parameter creator
- * @export
  */
 export const StakingApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
@@ -87,7 +86,7 @@ export const StakingApiAxiosParamCreator = function (configuration?: Configurati
         approveTermsOfServiceByProviderId: async (providerId: StakingProvider, idempotencyKey?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             assertParamExists('approveTermsOfServiceByProviderId', 'providerId', providerId)
             const localVarPath = `/staking/providers/{providerId}/approveTermsOfService`
-                .replace(`{${"providerId"}}`, encodeURIComponent(String(providerId)));
+                .replace('{providerId}', encodeURIComponent(String(providerId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -103,12 +102,11 @@ export const StakingApiAxiosParamCreator = function (configuration?: Configurati
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -131,7 +129,7 @@ export const StakingApiAxiosParamCreator = function (configuration?: Configurati
             assertParamExists('claimRewards', 'claimRewardsRequest', claimRewardsRequest)
             assertParamExistsAndNotEmpty('claimRewards', 'chainDescriptor', chainDescriptor)
             const localVarPath = `/staking/chains/{chainDescriptor}/claim_rewards`
-                .replace(`{${"chainDescriptor"}}`, encodeURIComponent(String(chainDescriptor)));
+                .replace('{chainDescriptor}', encodeURIComponent(String(chainDescriptor)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -147,14 +145,12 @@ export const StakingApiAxiosParamCreator = function (configuration?: Configurati
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -178,7 +174,7 @@ export const StakingApiAxiosParamCreator = function (configuration?: Configurati
             assertParamExists('consolidate', 'mergeStakeAccountsRequest', mergeStakeAccountsRequest)
             assertParamExistsAndNotEmpty('consolidate', 'chainDescriptor', chainDescriptor)
             const localVarPath = `/staking/chains/{chainDescriptor}/consolidate`
-                .replace(`{${"chainDescriptor"}}`, encodeURIComponent(String(chainDescriptor)));
+                .replace('{chainDescriptor}', encodeURIComponent(String(chainDescriptor)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -194,14 +190,12 @@ export const StakingApiAxiosParamCreator = function (configuration?: Configurati
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -245,8 +239,8 @@ export const StakingApiAxiosParamCreator = function (configuration?: Configurati
                 localVarQueryParameter['vaultAccountId'] = vaultAccountId;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -266,7 +260,7 @@ export const StakingApiAxiosParamCreator = function (configuration?: Configurati
         getChainInfo: async (chainDescriptor: ChainDescriptor, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             assertParamExists('getChainInfo', 'chainDescriptor', chainDescriptor)
             const localVarPath = `/staking/chains/{chainDescriptor}/chainInfo`
-                .replace(`{${"chainDescriptor"}}`, encodeURIComponent(String(chainDescriptor)));
+                .replace('{chainDescriptor}', encodeURIComponent(String(chainDescriptor)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -282,8 +276,8 @@ export const StakingApiAxiosParamCreator = function (configuration?: Configurati
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -316,8 +310,8 @@ export const StakingApiAxiosParamCreator = function (configuration?: Configurati
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -337,7 +331,7 @@ export const StakingApiAxiosParamCreator = function (configuration?: Configurati
         getDelegationById: async (id: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             assertParamExistsAndNotEmpty('getDelegationById', 'id', id)
             const localVarPath = `/staking/positions/{id}`
-                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+                .replace('{id}', encodeURIComponent(String(id)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -353,8 +347,8 @@ export const StakingApiAxiosParamCreator = function (configuration?: Configurati
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -378,7 +372,7 @@ export const StakingApiAxiosParamCreator = function (configuration?: Configurati
             assertParamExistsAndNotEmpty('getPositionRelatedTransactions', 'id', id)
             assertParamExists('getPositionRelatedTransactions', 'pageSize', pageSize)
             const localVarPath = `/staking/positions/{id}/related_transactions`
-                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+                .replace('{id}', encodeURIComponent(String(id)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -406,8 +400,8 @@ export const StakingApiAxiosParamCreator = function (configuration?: Configurati
                 localVarQueryParameter['order'] = order;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -466,8 +460,8 @@ export const StakingApiAxiosParamCreator = function (configuration?: Configurati
                 localVarQueryParameter['order'] = order;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -500,8 +494,8 @@ export const StakingApiAxiosParamCreator = function (configuration?: Configurati
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -534,8 +528,8 @@ export const StakingApiAxiosParamCreator = function (configuration?: Configurati
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -568,8 +562,8 @@ export const StakingApiAxiosParamCreator = function (configuration?: Configurati
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -592,7 +586,7 @@ export const StakingApiAxiosParamCreator = function (configuration?: Configurati
             assertParamExists('mergeStakeAccounts', 'mergeStakeAccountsRequest', mergeStakeAccountsRequest)
             assertParamExistsAndNotEmpty('mergeStakeAccounts', 'chainDescriptor', chainDescriptor)
             const localVarPath = `/staking/chains/{chainDescriptor}/merge`
-                .replace(`{${"chainDescriptor"}}`, encodeURIComponent(String(chainDescriptor)));
+                .replace('{chainDescriptor}', encodeURIComponent(String(chainDescriptor)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -608,14 +602,12 @@ export const StakingApiAxiosParamCreator = function (configuration?: Configurati
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -639,7 +631,7 @@ export const StakingApiAxiosParamCreator = function (configuration?: Configurati
             assertParamExists('split', 'splitRequest', splitRequest)
             assertParamExistsAndNotEmpty('split', 'chainDescriptor', chainDescriptor)
             const localVarPath = `/staking/chains/{chainDescriptor}/split`
-                .replace(`{${"chainDescriptor"}}`, encodeURIComponent(String(chainDescriptor)));
+                .replace('{chainDescriptor}', encodeURIComponent(String(chainDescriptor)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -655,14 +647,12 @@ export const StakingApiAxiosParamCreator = function (configuration?: Configurati
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -686,7 +676,7 @@ export const StakingApiAxiosParamCreator = function (configuration?: Configurati
             assertParamExists('stake', 'stakeRequest', stakeRequest)
             assertParamExists('stake', 'chainDescriptor', chainDescriptor)
             const localVarPath = `/staking/chains/{chainDescriptor}/stake`
-                .replace(`{${"chainDescriptor"}}`, encodeURIComponent(String(chainDescriptor)));
+                .replace('{chainDescriptor}', encodeURIComponent(String(chainDescriptor)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -702,14 +692,12 @@ export const StakingApiAxiosParamCreator = function (configuration?: Configurati
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -733,7 +721,7 @@ export const StakingApiAxiosParamCreator = function (configuration?: Configurati
             assertParamExists('unstake', 'unstakeRequest', unstakeRequest)
             assertParamExists('unstake', 'chainDescriptor', chainDescriptor)
             const localVarPath = `/staking/chains/{chainDescriptor}/unstake`
-                .replace(`{${"chainDescriptor"}}`, encodeURIComponent(String(chainDescriptor)));
+                .replace('{chainDescriptor}', encodeURIComponent(String(chainDescriptor)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -749,14 +737,12 @@ export const StakingApiAxiosParamCreator = function (configuration?: Configurati
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -780,7 +766,7 @@ export const StakingApiAxiosParamCreator = function (configuration?: Configurati
             assertParamExists('withdraw', 'withdrawRequest', withdrawRequest)
             assertParamExists('withdraw', 'chainDescriptor', chainDescriptor)
             const localVarPath = `/staking/chains/{chainDescriptor}/withdraw`
-                .replace(`{${"chainDescriptor"}}`, encodeURIComponent(String(chainDescriptor)));
+                .replace('{chainDescriptor}', encodeURIComponent(String(chainDescriptor)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -796,14 +782,12 @@ export const StakingApiAxiosParamCreator = function (configuration?: Configurati
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -819,7 +803,6 @@ export const StakingApiAxiosParamCreator = function (configuration?: Configurati
 
 /**
  * StakingApi - functional programming interface
- * @export
  */
 export const StakingApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = StakingApiAxiosParamCreator(configuration)
@@ -1069,7 +1052,6 @@ export const StakingApiFp = function(configuration?: Configuration) {
 
 /**
  * StakingApi - factory interface
- * @export
  */
 export const StakingApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = StakingApiFp(configuration)
@@ -1245,352 +1227,230 @@ export const StakingApiFactory = function (configuration?: Configuration, basePa
 
 /**
  * Request parameters for approveTermsOfServiceByProviderId operation in StakingApi.
- * @export
- * @interface StakingApiApproveTermsOfServiceByProviderIdRequest
  */
 export interface StakingApiApproveTermsOfServiceByProviderIdRequest {
     /**
      * Unique identifier of the staking provider.
-     * @type {StakingProvider}
-     * @memberof StakingApiApproveTermsOfServiceByProviderId
      */
     readonly providerId: StakingProvider
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof StakingApiApproveTermsOfServiceByProviderId
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for claimRewards operation in StakingApi.
- * @export
- * @interface StakingApiClaimRewardsRequest
  */
 export interface StakingApiClaimRewardsRequest {
-    /**
-     * 
-     * @type {ClaimRewardsRequest}
-     * @memberof StakingApiClaimRewards
-     */
     readonly claimRewardsRequest: ClaimRewardsRequest
 
     /**
      * Protocol identifier for the claim rewards staking operation (e.g., POL/MATIC/SOL/CELESTIA).
-     * @type {'SOL' | 'SOL_TEST' | 'MATIC' | 'POL' | 'POL_TEST' | 'CELESTIA'}
-     * @memberof StakingApiClaimRewards
      */
     readonly chainDescriptor: ClaimRewardsChainDescriptorEnum
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof StakingApiClaimRewards
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for consolidate operation in StakingApi.
- * @export
- * @interface StakingApiConsolidateRequest
  */
 export interface StakingApiConsolidateRequest {
-    /**
-     * 
-     * @type {MergeStakeAccountsRequest}
-     * @memberof StakingApiConsolidate
-     */
     readonly mergeStakeAccountsRequest: MergeStakeAccountsRequest
 
     /**
      * Protocol identifier for the staking operation (e.g., ETH).
-     * @type {'ETH' | 'ETH_TEST6' | 'ETH_TEST_HOODI'}
-     * @memberof StakingApiConsolidate
      */
     readonly chainDescriptor: ConsolidateChainDescriptorEnum
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof StakingApiConsolidate
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for getAllDelegations operation in StakingApi.
- * @export
- * @interface StakingApiGetAllDelegationsRequest
  */
 export interface StakingApiGetAllDelegationsRequest {
     /**
      * Protocol identifier to filter positions (e.g., ATOM_COS/AXL/CELESTIA). If omitted, positions across all supported chains are returned.
-     * @type {ChainDescriptor}
-     * @memberof StakingApiGetAllDelegations
      */
     readonly chainDescriptor?: ChainDescriptor
 
     /**
      * Filter positions by vault account ID.
-     * @type {string}
-     * @memberof StakingApiGetAllDelegations
      */
     readonly vaultAccountId?: string
 }
 
 /**
  * Request parameters for getChainInfo operation in StakingApi.
- * @export
- * @interface StakingApiGetChainInfoRequest
  */
 export interface StakingApiGetChainInfoRequest {
     /**
      * Protocol identifier for the chain info staking operation (e.g., ETH/MATIC/SOL).
-     * @type {ChainDescriptor}
-     * @memberof StakingApiGetChainInfo
      */
     readonly chainDescriptor: ChainDescriptor
 }
 
 /**
  * Request parameters for getDelegationById operation in StakingApi.
- * @export
- * @interface StakingApiGetDelegationByIdRequest
  */
 export interface StakingApiGetDelegationByIdRequest {
     /**
      * Unique identifier of the staking position.
-     * @type {string}
-     * @memberof StakingApiGetDelegationById
      */
     readonly id: string
 }
 
 /**
  * Request parameters for getPositionRelatedTransactions operation in StakingApi.
- * @export
- * @interface StakingApiGetPositionRelatedTransactionsRequest
  */
 export interface StakingApiGetPositionRelatedTransactionsRequest {
     /**
      * Unique identifier of the staking position.
-     * @type {string}
-     * @memberof StakingApiGetPositionRelatedTransactions
      */
     readonly id: string
 
     /**
      * Number of results per page (minimum: 1, maximum: 100).
-     * @type {number}
-     * @memberof StakingApiGetPositionRelatedTransactions
      */
     readonly pageSize: number
 
     /**
      * Cursor for the next page of results. Use the value from the \&#39;next\&#39; field in the previous response.
-     * @type {string}
-     * @memberof StakingApiGetPositionRelatedTransactions
      */
     readonly pageCursor?: string
 
     /**
      * ASC / DESC ordering for completed/failed history (default DESC). The in-flight transaction is always returned first.
-     * @type {'ASC' | 'DESC'}
-     * @memberof StakingApiGetPositionRelatedTransactions
      */
     readonly order?: GetPositionRelatedTransactionsOrderEnum
 }
 
 /**
  * Request parameters for getPositions operation in StakingApi.
- * @export
- * @interface StakingApiGetPositionsRequest
  */
 export interface StakingApiGetPositionsRequest {
     /**
      * Number of results per page. When provided, the response returns a paginated object with {data, next}. If omitted, all results are returned as an array.
-     * @type {number}
-     * @memberof StakingApiGetPositions
      */
     readonly pageSize: number
 
     /**
      * Protocol identifier to filter positions (e.g., ATOM_COS/AXL/CELESTIA). If omitted, positions across all supported chains are returned.
-     * @type {ChainDescriptor}
-     * @memberof StakingApiGetPositions
      */
     readonly chainDescriptor?: ChainDescriptor
 
     /**
      * Filter positions by Fireblocks vault account ID. If omitted, positions across all vault accounts are returned.
-     * @type {string}
-     * @memberof StakingApiGetPositions
      */
     readonly vaultAccountId?: string
 
     /**
      * Cursor for the next page of results. Use the value from the \&#39;next\&#39; field in the previous response.
-     * @type {string}
-     * @memberof StakingApiGetPositions
      */
     readonly pageCursor?: string
 
     /**
      * ASC / DESC ordering (default DESC)
-     * @type {'ASC' | 'DESC'}
-     * @memberof StakingApiGetPositions
      */
     readonly order?: GetPositionsOrderEnum
 }
 
 /**
  * Request parameters for mergeStakeAccounts operation in StakingApi.
- * @export
- * @interface StakingApiMergeStakeAccountsRequest
  */
 export interface StakingApiMergeStakeAccountsRequest {
-    /**
-     * 
-     * @type {MergeStakeAccountsRequest}
-     * @memberof StakingApiMergeStakeAccounts
-     */
     readonly mergeStakeAccountsRequest: MergeStakeAccountsRequest
 
     /**
      * Protocol identifier for the merge staking operation (e.g., SOL).
-     * @type {'SOL' | 'SOL_TEST'}
-     * @memberof StakingApiMergeStakeAccounts
      */
     readonly chainDescriptor: MergeStakeAccountsChainDescriptorEnum
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof StakingApiMergeStakeAccounts
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for split operation in StakingApi.
- * @export
- * @interface StakingApiSplitRequest
  */
 export interface StakingApiSplitRequest {
-    /**
-     * 
-     * @type {SplitRequest}
-     * @memberof StakingApiSplit
-     */
     readonly splitRequest: SplitRequest
 
     /**
      * Protocol identifier for the staking operation (e.g., SOL).
-     * @type {'SOL' | 'SOL_TEST'}
-     * @memberof StakingApiSplit
      */
     readonly chainDescriptor: SplitChainDescriptorEnum
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof StakingApiSplit
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for stake operation in StakingApi.
- * @export
- * @interface StakingApiStakeRequest
  */
 export interface StakingApiStakeRequest {
-    /**
-     * 
-     * @type {StakeRequest}
-     * @memberof StakingApiStake
-     */
     readonly stakeRequest: StakeRequest
 
     /**
      * Protocol identifier for the stake staking operation (e.g., ATOM_COS/AXL/CELESTIA).
-     * @type {ChainDescriptor}
-     * @memberof StakingApiStake
      */
     readonly chainDescriptor: ChainDescriptor
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof StakingApiStake
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for unstake operation in StakingApi.
- * @export
- * @interface StakingApiUnstakeRequest
  */
 export interface StakingApiUnstakeRequest {
-    /**
-     * 
-     * @type {UnstakeRequest}
-     * @memberof StakingApiUnstake
-     */
     readonly unstakeRequest: UnstakeRequest
 
     /**
      * Protocol identifier for the unstake staking operation (e.g., SOL/SOL_TEST/MATIC).
-     * @type {ChainDescriptor}
-     * @memberof StakingApiUnstake
      */
     readonly chainDescriptor: ChainDescriptor
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof StakingApiUnstake
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for withdraw operation in StakingApi.
- * @export
- * @interface StakingApiWithdrawRequest
  */
 export interface StakingApiWithdrawRequest {
-    /**
-     * 
-     * @type {WithdrawRequest}
-     * @memberof StakingApiWithdraw
-     */
     readonly withdrawRequest: WithdrawRequest
 
     /**
      * Protocol identifier for the withdraw staking operation (e.g., ATOM_COS/ETH/STETH_ETH).
-     * @type {ChainDescriptor}
-     * @memberof StakingApiWithdraw
      */
     readonly chainDescriptor: ChainDescriptor
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof StakingApiWithdraw
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * StakingApi - object-oriented interface
- * @export
- * @class StakingApi
- * @extends {BaseAPI}
  */
 export class StakingApi extends BaseAPI {
     /**
@@ -1599,7 +1459,6 @@ export class StakingApi extends BaseAPI {
      * @param {StakingApiApproveTermsOfServiceByProviderIdRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof StakingApi
      */
     public approveTermsOfServiceByProviderId(requestParameters: StakingApiApproveTermsOfServiceByProviderIdRequest) {
         return StakingApiFp(this.configuration).approveTermsOfServiceByProviderId(requestParameters.providerId, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -1611,7 +1470,6 @@ export class StakingApi extends BaseAPI {
      * @param {StakingApiClaimRewardsRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof StakingApi
      */
     public claimRewards(requestParameters: StakingApiClaimRewardsRequest) {
         return StakingApiFp(this.configuration).claimRewards(requestParameters.claimRewardsRequest, requestParameters.chainDescriptor, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -1623,7 +1481,6 @@ export class StakingApi extends BaseAPI {
      * @param {StakingApiConsolidateRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof StakingApi
      */
     public consolidate(requestParameters: StakingApiConsolidateRequest) {
         return StakingApiFp(this.configuration).consolidate(requestParameters.mergeStakeAccountsRequest, requestParameters.chainDescriptor, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -1635,7 +1492,6 @@ export class StakingApi extends BaseAPI {
      * @param {StakingApiGetAllDelegationsRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof StakingApi
      */
     public getAllDelegations(requestParameters: StakingApiGetAllDelegationsRequest = {}) {
         return StakingApiFp(this.configuration).getAllDelegations(requestParameters.chainDescriptor, requestParameters.vaultAccountId).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -1647,7 +1503,6 @@ export class StakingApi extends BaseAPI {
      * @param {StakingApiGetChainInfoRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof StakingApi
      */
     public getChainInfo(requestParameters: StakingApiGetChainInfoRequest) {
         return StakingApiFp(this.configuration).getChainInfo(requestParameters.chainDescriptor).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -1658,7 +1513,6 @@ export class StakingApi extends BaseAPI {
      * @summary List supported staking chains
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof StakingApi
      */
     public getChains() {
         return StakingApiFp(this.configuration).getChains().then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -1670,7 +1524,6 @@ export class StakingApi extends BaseAPI {
      * @param {StakingApiGetDelegationByIdRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof StakingApi
      */
     public getDelegationById(requestParameters: StakingApiGetDelegationByIdRequest) {
         return StakingApiFp(this.configuration).getDelegationById(requestParameters.id).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -1682,7 +1535,6 @@ export class StakingApi extends BaseAPI {
      * @param {StakingApiGetPositionRelatedTransactionsRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof StakingApi
      */
     public getPositionRelatedTransactions(requestParameters: StakingApiGetPositionRelatedTransactionsRequest) {
         return StakingApiFp(this.configuration).getPositionRelatedTransactions(requestParameters.id, requestParameters.pageSize, requestParameters.pageCursor, requestParameters.order).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -1694,7 +1546,6 @@ export class StakingApi extends BaseAPI {
      * @param {StakingApiGetPositionsRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof StakingApi
      */
     public getPositions(requestParameters: StakingApiGetPositionsRequest) {
         return StakingApiFp(this.configuration).getPositions(requestParameters.pageSize, requestParameters.chainDescriptor, requestParameters.vaultAccountId, requestParameters.pageCursor, requestParameters.order).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -1705,7 +1556,6 @@ export class StakingApi extends BaseAPI {
      * @summary List staking providers
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof StakingApi
      */
     public getProviders() {
         return StakingApiFp(this.configuration).getProviders().then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -1716,7 +1566,6 @@ export class StakingApi extends BaseAPI {
      * @summary Get positions summary
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof StakingApi
      */
     public getSummary() {
         return StakingApiFp(this.configuration).getSummary().then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -1727,7 +1576,6 @@ export class StakingApi extends BaseAPI {
      * @summary Get positions summary by vault
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof StakingApi
      */
     public getSummaryByVault() {
         return StakingApiFp(this.configuration).getSummaryByVault().then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -1739,7 +1587,6 @@ export class StakingApi extends BaseAPI {
      * @param {StakingApiMergeStakeAccountsRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof StakingApi
      */
     public mergeStakeAccounts(requestParameters: StakingApiMergeStakeAccountsRequest) {
         return StakingApiFp(this.configuration).mergeStakeAccounts(requestParameters.mergeStakeAccountsRequest, requestParameters.chainDescriptor, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -1751,7 +1598,6 @@ export class StakingApi extends BaseAPI {
      * @param {StakingApiSplitRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof StakingApi
      */
     public split(requestParameters: StakingApiSplitRequest) {
         return StakingApiFp(this.configuration).split(requestParameters.splitRequest, requestParameters.chainDescriptor, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -1763,7 +1609,6 @@ export class StakingApi extends BaseAPI {
      * @param {StakingApiStakeRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof StakingApi
      */
     public stake(requestParameters: StakingApiStakeRequest) {
         return StakingApiFp(this.configuration).stake(requestParameters.stakeRequest, requestParameters.chainDescriptor, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -1775,7 +1620,6 @@ export class StakingApi extends BaseAPI {
      * @param {StakingApiUnstakeRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof StakingApi
      */
     public unstake(requestParameters: StakingApiUnstakeRequest) {
         return StakingApiFp(this.configuration).unstake(requestParameters.unstakeRequest, requestParameters.chainDescriptor, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -1787,63 +1631,44 @@ export class StakingApi extends BaseAPI {
      * @param {StakingApiWithdrawRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof StakingApi
      */
     public withdraw(requestParameters: StakingApiWithdrawRequest) {
         return StakingApiFp(this.configuration).withdraw(requestParameters.withdrawRequest, requestParameters.chainDescriptor, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
     }
 }
 
-/**
- * @export
- */
 export const ClaimRewardsChainDescriptorEnum = {
     Sol: 'SOL',
     SolTest: 'SOL_TEST',
     Matic: 'MATIC',
     Pol: 'POL',
     PolTest: 'POL_TEST',
-    Celestia: 'CELESTIA'
+    Celestia: 'CELESTIA',
 } as const;
 export type ClaimRewardsChainDescriptorEnum = typeof ClaimRewardsChainDescriptorEnum[keyof typeof ClaimRewardsChainDescriptorEnum];
-/**
- * @export
- */
 export const ConsolidateChainDescriptorEnum = {
     Eth: 'ETH',
     EthTest6: 'ETH_TEST6',
-    EthTestHoodi: 'ETH_TEST_HOODI'
+    EthTestHoodi: 'ETH_TEST_HOODI',
 } as const;
 export type ConsolidateChainDescriptorEnum = typeof ConsolidateChainDescriptorEnum[keyof typeof ConsolidateChainDescriptorEnum];
-/**
- * @export
- */
 export const GetPositionRelatedTransactionsOrderEnum = {
     Asc: 'ASC',
-    Desc: 'DESC'
+    Desc: 'DESC',
 } as const;
 export type GetPositionRelatedTransactionsOrderEnum = typeof GetPositionRelatedTransactionsOrderEnum[keyof typeof GetPositionRelatedTransactionsOrderEnum];
-/**
- * @export
- */
 export const GetPositionsOrderEnum = {
     Asc: 'ASC',
-    Desc: 'DESC'
+    Desc: 'DESC',
 } as const;
 export type GetPositionsOrderEnum = typeof GetPositionsOrderEnum[keyof typeof GetPositionsOrderEnum];
-/**
- * @export
- */
 export const MergeStakeAccountsChainDescriptorEnum = {
     Sol: 'SOL',
-    SolTest: 'SOL_TEST'
+    SolTest: 'SOL_TEST',
 } as const;
 export type MergeStakeAccountsChainDescriptorEnum = typeof MergeStakeAccountsChainDescriptorEnum[keyof typeof MergeStakeAccountsChainDescriptorEnum];
-/**
- * @export
- */
 export const SplitChainDescriptorEnum = {
     Sol: 'SOL',
-    SolTest: 'SOL_TEST'
+    SolTest: 'SOL_TEST',
 } as const;
 export type SplitChainDescriptorEnum = typeof SplitChainDescriptorEnum[keyof typeof SplitChainDescriptorEnum];

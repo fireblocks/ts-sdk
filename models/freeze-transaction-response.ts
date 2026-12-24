@@ -14,17 +14,7 @@
 
 
 
-/**
- * 
- * @export
- * @interface FreezeTransactionResponse
- */
 export interface FreezeTransactionResponse {
-    /**
-     * 
-     * @type {boolean}
-     * @memberof FreezeTransactionResponse
-     */
     'success'?: boolean;
 }
 

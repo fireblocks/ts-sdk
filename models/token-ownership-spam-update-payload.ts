@@ -14,22 +14,13 @@
 
 
 
-/**
- * 
- * @export
- * @interface TokenOwnershipSpamUpdatePayload
- */
 export interface TokenOwnershipSpamUpdatePayload {
     /**
      * Token\'s asset id
-     * @type {string}
-     * @memberof TokenOwnershipSpamUpdatePayload
      */
     'assetId': string;
     /**
      * Token\'s ownership new spam value
-     * @type {boolean}
-     * @memberof TokenOwnershipSpamUpdatePayload
      */
     'spam': boolean;
 }

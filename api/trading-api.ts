@@ -22,55 +22,54 @@ import { convertToFireblocksResponse } from "../response/fireblocksResponse";
 import { URL, URLSearchParams } from 'url';
 // Some imports not used depending on template conditions
 // @ts-ignore
-import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction } from '../common';
+import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction, replaceWithSerializableTypeIfNeeded } from '../common';
 import { assertParamExistsAndNotEmpty } from '../utils/validation_utils';
 // @ts-ignore
-import { BASE_PATH, COLLECTION_FORMATS, RequestArgs, BaseAPI, RequiredError, operationServerMap } from '../base';
+import { BASE_PATH, COLLECTION_FORMATS, type RequestArgs, BaseAPI, RequiredError, operationServerMap } from '../base';
 // @ts-ignore
-import { CreateOffersRequest } from '../models';
+import type { CreateOffersRequest } from '../models';
 // @ts-ignore
-import { CreateOrderRequest } from '../models';
+import type { CreateOrderRequest } from '../models';
 // @ts-ignore
-import { CreateQuote } from '../models';
+import type { CreateQuote } from '../models';
 // @ts-ignore
-import { ErrorSchema } from '../models';
+import type { ErrorSchema } from '../models';
 // @ts-ignore
-import { GetOrdersResponse } from '../models';
+import type { GetOrdersResponse } from '../models';
 // @ts-ignore
-import { OffersResponse } from '../models';
+import type { OffersResponse } from '../models';
 // @ts-ignore
-import { OrderDetails } from '../models';
+import type { OrderDetails } from '../models';
 // @ts-ignore
-import { OrderRequirementDetails } from '../models';
+import type { OrderRequirementDetails } from '../models';
 // @ts-ignore
-import { OrderStatus } from '../models';
+import type { OrderStatus } from '../models';
 // @ts-ignore
-import { ProvidersListResponse } from '../models';
+import type { ProvidersListResponse } from '../models';
 // @ts-ignore
-import { QuotesResponse } from '../models';
+import type { QuotesResponse } from '../models';
 // @ts-ignore
-import { RatesRequest } from '../models';
+import type { RatesRequest } from '../models';
 // @ts-ignore
-import { RatesResponse } from '../models';
+import type { RatesResponse } from '../models';
 // @ts-ignore
-import { SubmitOrderRequirementRequest } from '../models';
+import type { SubmitOrderRequirementRequest } from '../models';
 // @ts-ignore
-import { TradeClass } from '../models';
+import type { TradeClass } from '../models';
 // @ts-ignore
-import { TradingErrorSchema } from '../models';
+import type { TradingErrorSchema } from '../models';
 // @ts-ignore
-import { TradingPairAggregation } from '../models';
+import type { TradingPairAggregation } from '../models';
 // @ts-ignore
-import { TradingPairSide } from '../models';
+import type { TradingPairSide } from '../models';
 // @ts-ignore
-import { TradingPairsListPage } from '../models';
+import type { TradingPairsListPage } from '../models';
 // @ts-ignore
-import { TradingProvider } from '../models';
+import type { TradingProvider } from '../models';
 // @ts-ignore
-import { TransferRail } from '../models';
+import type { TransferRail } from '../models';
 /**
  * TradingApi - axios parameter creator
- * @export
  */
 export const TradingApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
@@ -100,14 +99,12 @@ export const TradingApiAxiosParamCreator = function (configuration?: Configurati
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -144,14 +141,12 @@ export const TradingApiAxiosParamCreator = function (configuration?: Configurati
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -188,14 +183,12 @@ export const TradingApiAxiosParamCreator = function (configuration?: Configurati
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -232,14 +225,12 @@ export const TradingApiAxiosParamCreator = function (configuration?: Configurati
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -260,7 +251,7 @@ export const TradingApiAxiosParamCreator = function (configuration?: Configurati
         getOrder: async (orderId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             assertParamExistsAndNotEmpty('getOrder', 'orderId', orderId)
             const localVarPath = `/trading/orders/{orderId}`
-                .replace(`{${"orderId"}}`, encodeURIComponent(String(orderId)));
+                .replace('{orderId}', encodeURIComponent(String(orderId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -276,8 +267,8 @@ export const TradingApiAxiosParamCreator = function (configuration?: Configurati
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -297,7 +288,7 @@ export const TradingApiAxiosParamCreator = function (configuration?: Configurati
         getOrderRequirements: async (orderId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             assertParamExistsAndNotEmpty('getOrderRequirements', 'orderId', orderId)
             const localVarPath = `/trading/orders/{orderId}/requirement`
-                .replace(`{${"orderId"}}`, encodeURIComponent(String(orderId)));
+                .replace('{orderId}', encodeURIComponent(String(orderId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -313,8 +304,8 @@ export const TradingApiAxiosParamCreator = function (configuration?: Configurati
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -393,8 +384,8 @@ export const TradingApiAxiosParamCreator = function (configuration?: Configurati
                 localVarQueryParameter['assetConversionType'] = assetConversionType;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -517,8 +508,8 @@ export const TradingApiAxiosParamCreator = function (configuration?: Configurati
                 localVarQueryParameter['pageCursor'] = pageCursor;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -538,7 +529,7 @@ export const TradingApiAxiosParamCreator = function (configuration?: Configurati
         getTradingProviderById: async (providerId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             assertParamExistsAndNotEmpty('getTradingProviderById', 'providerId', providerId)
             const localVarPath = `/trading/providers/{providerId}`
-                .replace(`{${"providerId"}}`, encodeURIComponent(String(providerId)));
+                .replace('{providerId}', encodeURIComponent(String(providerId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -554,8 +545,8 @@ export const TradingApiAxiosParamCreator = function (configuration?: Configurati
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -598,8 +589,8 @@ export const TradingApiAxiosParamCreator = function (configuration?: Configurati
                 localVarQueryParameter['pageCursor'] = pageCursor;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -622,7 +613,7 @@ export const TradingApiAxiosParamCreator = function (configuration?: Configurati
             assertParamExists('submitOrderRequirements', 'submitOrderRequirementRequest', submitOrderRequirementRequest)
             assertParamExistsAndNotEmpty('submitOrderRequirements', 'orderId', orderId)
             const localVarPath = `/trading/orders/{orderId}/requirement/data`
-                .replace(`{${"orderId"}}`, encodeURIComponent(String(orderId)));
+                .replace('{orderId}', encodeURIComponent(String(orderId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -638,14 +629,12 @@ export const TradingApiAxiosParamCreator = function (configuration?: Configurati
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -671,7 +660,7 @@ export const TradingApiAxiosParamCreator = function (configuration?: Configurati
             assertParamExists('uploadOrderRequirementFile', 'file', file)
             assertParamExistsAndNotEmpty('uploadOrderRequirementFile', 'orderId', orderId)
             const localVarPath = `/trading/orders/{orderId}/requirement/file`
-                .replace(`{${"orderId"}}`, encodeURIComponent(String(orderId)));
+                .replace('{orderId}', encodeURIComponent(String(orderId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -688,22 +677,20 @@ export const TradingApiAxiosParamCreator = function (configuration?: Configurati
             const localVarQueryParameter = {} as any;
             const localVarFormParams = new ((configuration && configuration.formDataCtor) || FormData)();
 
-            if (idempotencyKey != null) {
-                localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
-            }
-
 
             if (fileKey !== undefined) { 
                 localVarFormParams.append('fileKey', fileKey as any);
             }
-    
+
             if (file !== undefined) { 
                 localVarFormParams.append('file', file as any);
             }
-    
-    
             localVarHeaderParameter['Content-Type'] = 'multipart/form-data';
-    
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            if (idempotencyKey != null) {
+                localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
+            }
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -719,7 +706,6 @@ export const TradingApiAxiosParamCreator = function (configuration?: Configurati
 
 /**
  * TradingApi - functional programming interface
- * @export
  */
 export const TradingApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = TradingApiAxiosParamCreator(configuration)
@@ -920,7 +906,6 @@ export const TradingApiFp = function(configuration?: Configuration) {
 
 /**
  * TradingApi - factory interface
- * @export
  */
 export const TradingApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = TradingApiFp(configuration)
@@ -1050,422 +1035,274 @@ export const TradingApiFactory = function (configuration?: Configuration, basePa
 
 /**
  * Request parameters for createOrder operation in TradingApi.
- * @export
- * @interface TradingApiCreateOrderRequest
  */
 export interface TradingApiCreateOrderRequest {
-    /**
-     * 
-     * @type {CreateOrderRequest}
-     * @memberof TradingApiCreateOrder
-     */
     readonly createOrderRequest: CreateOrderRequest
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof TradingApiCreateOrder
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for createQuote operation in TradingApi.
- * @export
- * @interface TradingApiCreateQuoteRequest
  */
 export interface TradingApiCreateQuoteRequest {
-    /**
-     * 
-     * @type {CreateQuote}
-     * @memberof TradingApiCreateQuote
-     */
     readonly createQuote: CreateQuote
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof TradingApiCreateQuote
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for fetchAllOffers operation in TradingApi.
- * @export
- * @interface TradingApiFetchAllOffersRequest
  */
 export interface TradingApiFetchAllOffersRequest {
-    /**
-     * 
-     * @type {CreateOffersRequest}
-     * @memberof TradingApiFetchAllOffers
-     */
     readonly createOffersRequest: CreateOffersRequest
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof TradingApiFetchAllOffers
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for fetchRates operation in TradingApi.
- * @export
- * @interface TradingApiFetchRatesRequest
  */
 export interface TradingApiFetchRatesRequest {
-    /**
-     * 
-     * @type {RatesRequest}
-     * @memberof TradingApiFetchRates
-     */
     readonly ratesRequest: RatesRequest
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof TradingApiFetchRates
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for getOrder operation in TradingApi.
- * @export
- * @interface TradingApiGetOrderRequest
  */
 export interface TradingApiGetOrderRequest {
     /**
      * The ID of the order to fetch.
-     * @type {string}
-     * @memberof TradingApiGetOrder
      */
     readonly orderId: string
 }
 
 /**
  * Request parameters for getOrderRequirements operation in TradingApi.
- * @export
- * @interface TradingApiGetOrderRequirementsRequest
  */
 export interface TradingApiGetOrderRequirementsRequest {
     /**
      * The ID of the order for which the order requirement is issued.
-     * @type {string}
-     * @memberof TradingApiGetOrderRequirements
      */
     readonly orderId: string
 }
 
 /**
  * Request parameters for getOrders operation in TradingApi.
- * @export
- * @interface TradingApiGetOrdersRequest
  */
 export interface TradingApiGetOrdersRequest {
     /**
      * pageSize for pagination.
-     * @type {number}
-     * @memberof TradingApiGetOrders
      */
     readonly pageSize: number
 
-    /**
-     * 
-     * @type {string}
-     * @memberof TradingApiGetOrders
-     */
     readonly pageCursor?: string
 
     /**
      * ASC / DESC ordering (default DESC)
-     * @type {'ASC' | 'DESC'}
-     * @memberof TradingApiGetOrders
      */
     readonly order?: GetOrdersOrderEnum
 
     /**
      * Filter by accountId.
-     * @type {Array<string>}
-     * @memberof TradingApiGetOrders
      */
     readonly accountId?: Array<string>
 
     /**
      * Filter by providerId.
-     * @type {Array<string>}
-     * @memberof TradingApiGetOrders
      */
     readonly providerId?: Array<string>
 
     /**
      * Filter by order status.
-     * @type {Array<OrderStatus>}
-     * @memberof TradingApiGetOrders
      */
     readonly statuses?: Array<OrderStatus>
 
-    /**
-     * 
-     * @type {number}
-     * @memberof TradingApiGetOrders
-     */
     readonly startTime?: number
 
-    /**
-     * 
-     * @type {number}
-     * @memberof TradingApiGetOrders
-     */
     readonly endTime?: number
 
-    /**
-     * 
-     * @type {'DIGITAL_ONLY' | 'FIAT'}
-     * @memberof TradingApiGetOrders
-     */
     readonly assetConversionType?: GetOrdersAssetConversionTypeEnum
 }
 
 /**
  * Request parameters for getTradingPairs operation in TradingApi.
- * @export
- * @interface TradingApiGetTradingPairsRequest
  */
 export interface TradingApiGetTradingPairsRequest {
     /**
      * Filter by base asset ID. Also matches &#x60;*&#x60; rows on the chain of this asset.
-     * @type {string}
-     * @memberof TradingApiGetTradingPairs
      */
     readonly baseAsset?: string
 
     /**
      * Filter by quote asset ID. Also matches &#x60;*&#x60; rows on the chain of this asset.
-     * @type {string}
-     * @memberof TradingApiGetTradingPairs
      */
     readonly quoteAsset?: string
 
     /**
      * Filter by base asset blockchain &#x60;legacyId&#x60; (e.g. &#x60;ETH&#x60;, &#x60;BASECHAIN_ETH&#x60;, &#x60;SOL&#x60;). Matches both concrete-asset rows and &#x60;*&#x60; rows on that chain.
-     * @type {string}
-     * @memberof TradingApiGetTradingPairs
      */
     readonly baseChain?: string
 
     /**
      * Filter by quote asset blockchain &#x60;legacyId&#x60; (e.g. &#x60;ETH&#x60;, &#x60;BASECHAIN_ETH&#x60;, &#x60;SOL&#x60;). Matches both concrete-asset rows and &#x60;*&#x60; rows on that chain.
-     * @type {string}
-     * @memberof TradingApiGetTradingPairs
      */
     readonly quoteChain?: string
 
     /**
      * Filter by base asset display symbol (exact match, case-sensitive). &#x60;~&#x60; and &#x60;*&#x60; are not valid filter values.
-     * @type {string}
-     * @memberof TradingApiGetTradingPairs
      */
     readonly baseSymbol?: string
 
     /**
      * Filter by quote asset display symbol (exact match, case-sensitive). &#x60;~&#x60; and &#x60;*&#x60; are not valid filter values.
-     * @type {string}
-     * @memberof TradingApiGetTradingPairs
      */
     readonly quoteSymbol?: string
 
     /**
      * Filter by base asset transfer rail.
-     * @type {TransferRail}
-     * @memberof TradingApiGetTradingPairs
      */
     readonly baseRail?: TransferRail
 
     /**
      * Filter by quote asset transfer rail.
-     * @type {TransferRail}
-     * @memberof TradingApiGetTradingPairs
      */
     readonly quoteRail?: TransferRail
 
     /**
      * Filter by trading side. &#x60;BUY&#x60; or &#x60;SELL&#x60; also matches rows whose side is &#x60;BOTH&#x60;; &#x60;BOTH&#x60; matches rows of any side.
-     * @type {TradingPairSide}
-     * @memberof TradingApiGetTradingPairs
      */
     readonly side?: TradingPairSide
 
     /**
      * Filter by trade class.
-     * @type {TradeClass}
-     * @memberof TradingApiGetTradingPairs
      */
     readonly tradeClass?: TradeClass
 
     /**
      * Filter by provider ID. Repeat the parameter to match any of several providers, up to 50.
-     * @type {Array<string>}
-     * @memberof TradingApiGetTradingPairs
      */
     readonly providerId?: Array<string>
 
     /**
      * Filter by connected account ID. Repeat the parameter to match any of several accounts, up to 50.
-     * @type {Array<string>}
-     * @memberof TradingApiGetTradingPairs
      */
     readonly accountId?: Array<string>
 
     /**
      * Filter by whether the pair requires prefunding.
-     * @type {boolean}
-     * @memberof TradingApiGetTradingPairs
      */
     readonly prefunded?: boolean
 
     /**
      * An order-size filter, not a bound on the result. Only returns pairs whose own &#x60;min&#x60; field (the smallest base-asset amount the pair accepts) is at most this value, i.e. pairs that can serve an order of this size. For example, &#x60;min&#x3D;10&#x60; returns pairs with a &#x60;min&#x60; of 10 or less.
-     * @type {string}
-     * @memberof TradingApiGetTradingPairs
      */
     readonly min?: string
 
     /**
      * An order-size filter, not a bound on the result. Only returns pairs whose own &#x60;max&#x60; field (the largest base-asset amount the pair accepts) is at least this value. For example, &#x60;max&#x3D;1000&#x60; returns pairs with a &#x60;max&#x60; of 1000 or more.
-     * @type {string}
-     * @memberof TradingApiGetTradingPairs
      */
     readonly max?: string
 
     /**
      * Collapse results into one entry per distinct pair along the given dimensions. Repeat the parameter to combine dimensions. See &#x60;TradingPairAggregation&#x60;. The returned cursor is bound to the aggregation mode; a cursor used with a different &#x60;aggregateBy&#x60; is rejected.
-     * @type {Array<TradingPairAggregation>}
-     * @memberof TradingApiGetTradingPairs
      */
     readonly aggregateBy?: Array<TradingPairAggregation>
 
     /**
      * Page size for pagination.
-     * @type {number}
-     * @memberof TradingApiGetTradingPairs
      */
     readonly pageSize?: number
 
     /**
      * Page cursor for pagination.
-     * @type {string}
-     * @memberof TradingApiGetTradingPairs
      */
     readonly pageCursor?: string
 }
 
 /**
  * Request parameters for getTradingProviderById operation in TradingApi.
- * @export
- * @interface TradingApiGetTradingProviderByIdRequest
  */
 export interface TradingApiGetTradingProviderByIdRequest {
     /**
      * The unique identifier of the provider.
-     * @type {string}
-     * @memberof TradingApiGetTradingProviderById
      */
     readonly providerId: string
 }
 
 /**
  * Request parameters for getTradingProviders operation in TradingApi.
- * @export
- * @interface TradingApiGetTradingProvidersRequest
  */
 export interface TradingApiGetTradingProvidersRequest {
     /**
      * Page size for pagination.
-     * @type {number}
-     * @memberof TradingApiGetTradingProviders
      */
     readonly pageSize?: number
 
     /**
      * Page cursor for pagination.
-     * @type {string}
-     * @memberof TradingApiGetTradingProviders
      */
     readonly pageCursor?: string
 }
 
 /**
  * Request parameters for submitOrderRequirements operation in TradingApi.
- * @export
- * @interface TradingApiSubmitOrderRequirementsRequest
  */
 export interface TradingApiSubmitOrderRequirementsRequest {
-    /**
-     * 
-     * @type {SubmitOrderRequirementRequest}
-     * @memberof TradingApiSubmitOrderRequirements
-     */
     readonly submitOrderRequirementRequest: SubmitOrderRequirementRequest
 
     /**
      * The ID of the order to submit the order requirement response for.
-     * @type {string}
-     * @memberof TradingApiSubmitOrderRequirements
      */
     readonly orderId: string
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof TradingApiSubmitOrderRequirements
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for uploadOrderRequirementFile operation in TradingApi.
- * @export
- * @interface TradingApiUploadOrderRequirementFileRequest
  */
 export interface TradingApiUploadOrderRequirementFileRequest {
     /**
      * Identifier of the required file this upload satisfies. Must match a &#x60;fileKey&#x60; from &#x60;requiredFiles&#x60; on the GET response.
-     * @type {string}
-     * @memberof TradingApiUploadOrderRequirementFile
      */
     readonly fileKey: string
 
     /**
      * The binary file content. The file\\\&#39;s type must be one of the supported OrderRequirementAllowedFileType values; the file name and type are derived from the uploaded part.
-     * @type {File}
-     * @memberof TradingApiUploadOrderRequirementFile
      */
     readonly file: File
 
     /**
      * The ID of the order to upload the order requirement file for.
-     * @type {string}
-     * @memberof TradingApiUploadOrderRequirementFile
      */
     readonly orderId: string
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof TradingApiUploadOrderRequirementFile
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * TradingApi - object-oriented interface
- * @export
- * @class TradingApi
- * @extends {BaseAPI}
  */
 export class TradingApi extends BaseAPI {
     /**
@@ -1474,7 +1311,6 @@ export class TradingApi extends BaseAPI {
      * @param {TradingApiCreateOrderRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof TradingApi
      */
     public createOrder(requestParameters: TradingApiCreateOrderRequest) {
         return TradingApiFp(this.configuration).createOrder(requestParameters.createOrderRequest, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -1486,7 +1322,6 @@ export class TradingApi extends BaseAPI {
      * @param {TradingApiCreateQuoteRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof TradingApi
      */
     public createQuote(requestParameters: TradingApiCreateQuoteRequest) {
         return TradingApiFp(this.configuration).createQuote(requestParameters.createQuote, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -1498,7 +1333,6 @@ export class TradingApi extends BaseAPI {
      * @param {TradingApiFetchAllOffersRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof TradingApi
      */
     public fetchAllOffers(requestParameters: TradingApiFetchAllOffersRequest) {
         return TradingApiFp(this.configuration).fetchAllOffers(requestParameters.createOffersRequest, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -1510,7 +1344,6 @@ export class TradingApi extends BaseAPI {
      * @param {TradingApiFetchRatesRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof TradingApi
      */
     public fetchRates(requestParameters: TradingApiFetchRatesRequest) {
         return TradingApiFp(this.configuration).fetchRates(requestParameters.ratesRequest, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -1522,7 +1355,6 @@ export class TradingApi extends BaseAPI {
      * @param {TradingApiGetOrderRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof TradingApi
      */
     public getOrder(requestParameters: TradingApiGetOrderRequest) {
         return TradingApiFp(this.configuration).getOrder(requestParameters.orderId).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -1534,7 +1366,6 @@ export class TradingApi extends BaseAPI {
      * @param {TradingApiGetOrderRequirementsRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof TradingApi
      */
     public getOrderRequirements(requestParameters: TradingApiGetOrderRequirementsRequest) {
         return TradingApiFp(this.configuration).getOrderRequirements(requestParameters.orderId).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -1546,7 +1377,6 @@ export class TradingApi extends BaseAPI {
      * @param {TradingApiGetOrdersRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof TradingApi
      */
     public getOrders(requestParameters: TradingApiGetOrdersRequest) {
         return TradingApiFp(this.configuration).getOrders(requestParameters.pageSize, requestParameters.pageCursor, requestParameters.order, requestParameters.accountId, requestParameters.providerId, requestParameters.statuses, requestParameters.startTime, requestParameters.endTime, requestParameters.assetConversionType).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -1558,7 +1388,6 @@ export class TradingApi extends BaseAPI {
      * @param {TradingApiGetTradingPairsRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof TradingApi
      */
     public getTradingPairs(requestParameters: TradingApiGetTradingPairsRequest = {}) {
         return TradingApiFp(this.configuration).getTradingPairs(requestParameters.baseAsset, requestParameters.quoteAsset, requestParameters.baseChain, requestParameters.quoteChain, requestParameters.baseSymbol, requestParameters.quoteSymbol, requestParameters.baseRail, requestParameters.quoteRail, requestParameters.side, requestParameters.tradeClass, requestParameters.providerId, requestParameters.accountId, requestParameters.prefunded, requestParameters.min, requestParameters.max, requestParameters.aggregateBy, requestParameters.pageSize, requestParameters.pageCursor).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -1570,7 +1399,6 @@ export class TradingApi extends BaseAPI {
      * @param {TradingApiGetTradingProviderByIdRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof TradingApi
      */
     public getTradingProviderById(requestParameters: TradingApiGetTradingProviderByIdRequest) {
         return TradingApiFp(this.configuration).getTradingProviderById(requestParameters.providerId).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -1582,7 +1410,6 @@ export class TradingApi extends BaseAPI {
      * @param {TradingApiGetTradingProvidersRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof TradingApi
      */
     public getTradingProviders(requestParameters: TradingApiGetTradingProvidersRequest = {}) {
         return TradingApiFp(this.configuration).getTradingProviders(requestParameters.pageSize, requestParameters.pageCursor).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -1594,7 +1421,6 @@ export class TradingApi extends BaseAPI {
      * @param {TradingApiSubmitOrderRequirementsRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof TradingApi
      */
     public submitOrderRequirements(requestParameters: TradingApiSubmitOrderRequirementsRequest) {
         return TradingApiFp(this.configuration).submitOrderRequirements(requestParameters.submitOrderRequirementRequest, requestParameters.orderId, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -1606,26 +1432,19 @@ export class TradingApi extends BaseAPI {
      * @param {TradingApiUploadOrderRequirementFileRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof TradingApi
      */
     public uploadOrderRequirementFile(requestParameters: TradingApiUploadOrderRequirementFileRequest) {
         return TradingApiFp(this.configuration).uploadOrderRequirementFile(requestParameters.fileKey, requestParameters.file, requestParameters.orderId, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
     }
 }
 
-/**
- * @export
- */
 export const GetOrdersOrderEnum = {
     Asc: 'ASC',
-    Desc: 'DESC'
+    Desc: 'DESC',
 } as const;
 export type GetOrdersOrderEnum = typeof GetOrdersOrderEnum[keyof typeof GetOrdersOrderEnum];
-/**
- * @export
- */
 export const GetOrdersAssetConversionTypeEnum = {
     DigitalOnly: 'DIGITAL_ONLY',
-    Fiat: 'FIAT'
+    Fiat: 'FIAT',
 } as const;
 export type GetOrdersAssetConversionTypeEnum = typeof GetOrdersAssetConversionTypeEnum[keyof typeof GetOrdersAssetConversionTypeEnum];

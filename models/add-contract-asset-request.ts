@@ -14,22 +14,13 @@
 
 
 
-/**
- * 
- * @export
- * @interface AddContractAssetRequest
- */
 export interface AddContractAssetRequest {
     /**
      * The contract\'s address (or xpub) of the wallet
-     * @type {string}
-     * @memberof AddContractAssetRequest
      */
     'address': string;
     /**
      * The destination tag, for XRP wallets
-     * @type {string}
-     * @memberof AddContractAssetRequest
      */
     'tag'?: string;
 }

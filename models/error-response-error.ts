@@ -14,23 +14,8 @@
 
 
 
-/**
- * 
- * @export
- * @interface ErrorResponseError
- */
 export interface ErrorResponseError {
-    /**
-     * 
-     * @type {string}
-     * @memberof ErrorResponseError
-     */
     'type': ErrorResponseErrorTypeEnum;
-    /**
-     * 
-     * @type {string}
-     * @memberof ErrorResponseError
-     */
     'message': string;
 }
 
@@ -41,7 +26,7 @@ export const ErrorResponseErrorTypeEnum = {
     Validation: 'VALIDATION',
     NotFound: 'NOT_FOUND',
     UnprocessableEntity: 'UNPROCESSABLE_ENTITY',
-    Forbidden: 'FORBIDDEN'
+    Forbidden: 'FORBIDDEN',
 } as const;
 
 export type ErrorResponseErrorTypeEnum = typeof ErrorResponseErrorTypeEnum[keyof typeof ErrorResponseErrorTypeEnum];

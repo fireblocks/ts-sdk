@@ -15,30 +15,19 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { RuleConditionOperatorEnum } from './rule-condition-operator-enum';
+import type { RuleConditionOperatorEnum } from './rule-condition-operator-enum';
 
 /**
  * A single condition within a rule. Conditions within a rule are AND-ed together.
- * @export
- * @interface RuleCondition
  */
 export interface RuleCondition {
     /**
      * The input context field this condition tests. Allowed values depend on the rule set type (trigger vs. outcome) and the step\'s connector/operation.
-     * @type {string}
-     * @memberof RuleCondition
      */
     'field': string;
-    /**
-     * 
-     * @type {RuleConditionOperatorEnum}
-     * @memberof RuleCondition
-     */
     'operator': RuleConditionOperatorEnum;
     /**
      * The value `field` is compared against, using `operator`.
-     * @type {string}
-     * @memberof RuleCondition
      */
     'value': string;
 }

@@ -22,57 +22,56 @@ import { convertToFireblocksResponse } from "../response/fireblocksResponse";
 import { URL, URLSearchParams } from 'url';
 // Some imports not used depending on template conditions
 // @ts-ignore
-import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction } from '../common';
+import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction, replaceWithSerializableTypeIfNeeded } from '../common';
 import { assertParamExistsAndNotEmpty } from '../utils/validation_utils';
 // @ts-ignore
-import { BASE_PATH, COLLECTION_FORMATS, RequestArgs, BaseAPI, RequiredError, operationServerMap } from '../base';
+import { BASE_PATH, COLLECTION_FORMATS, type RequestArgs, BaseAPI, RequiredError, operationServerMap } from '../base';
 // @ts-ignore
-import { Asset } from '../models';
+import type { Asset } from '../models';
 // @ts-ignore
-import { AssetBadRequestErrorResponse } from '../models';
+import type { AssetBadRequestErrorResponse } from '../models';
 // @ts-ignore
-import { AssetClass } from '../models';
+import type { AssetClass } from '../models';
 // @ts-ignore
-import { AssetConflictErrorResponse } from '../models';
+import type { AssetConflictErrorResponse } from '../models';
 // @ts-ignore
-import { AssetForbiddenErrorResponse } from '../models';
+import type { AssetForbiddenErrorResponse } from '../models';
 // @ts-ignore
-import { AssetInternalServerErrorResponse } from '../models';
+import type { AssetInternalServerErrorResponse } from '../models';
 // @ts-ignore
-import { AssetNotFoundErrorResponse } from '../models';
+import type { AssetNotFoundErrorResponse } from '../models';
 // @ts-ignore
-import { AssetPriceForbiddenErrorResponse } from '../models';
+import type { AssetPriceForbiddenErrorResponse } from '../models';
 // @ts-ignore
-import { AssetPriceNotFoundErrorResponse } from '../models';
+import type { AssetPriceNotFoundErrorResponse } from '../models';
 // @ts-ignore
-import { AssetPriceResponse } from '../models';
+import type { AssetPriceResponse } from '../models';
 // @ts-ignore
-import { AssetResponse } from '../models';
+import type { AssetResponse } from '../models';
 // @ts-ignore
-import { AssetScope } from '../models';
+import type { AssetScope } from '../models';
 // @ts-ignore
-import { BlockchainNotFoundErrorResponse } from '../models';
+import type { BlockchainNotFoundErrorResponse } from '../models';
 // @ts-ignore
-import { BlockchainResponse } from '../models';
+import type { BlockchainResponse } from '../models';
 // @ts-ignore
-import { ErrorSchema } from '../models';
+import type { ErrorSchema } from '../models';
 // @ts-ignore
-import { GetSupportedAssetsResponse } from '../models';
+import type { GetSupportedAssetsResponse } from '../models';
 // @ts-ignore
-import { ListAssetsResponse } from '../models';
+import type { ListAssetsResponse } from '../models';
 // @ts-ignore
-import { ListBlockchainsResponse } from '../models';
+import type { ListBlockchainsResponse } from '../models';
 // @ts-ignore
-import { RegisterNewAssetRequest } from '../models';
+import type { RegisterNewAssetRequest } from '../models';
 // @ts-ignore
-import { SetAssetPriceRequest } from '../models';
+import type { SetAssetPriceRequest } from '../models';
 // @ts-ignore
-import { TokenInfoNotFoundErrorResponse } from '../models';
+import type { TokenInfoNotFoundErrorResponse } from '../models';
 // @ts-ignore
-import { UpdateAssetUserMetadataRequest } from '../models';
+import type { UpdateAssetUserMetadataRequest } from '../models';
 /**
  * BlockchainsAssetsApi - axios parameter creator
- * @export
  */
 export const BlockchainsAssetsApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
@@ -87,7 +86,7 @@ export const BlockchainsAssetsApiAxiosParamCreator = function (configuration?: C
         getAsset: async (id: string, idempotencyKey?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             assertParamExistsAndNotEmpty('getAsset', 'id', id)
             const localVarPath = `/assets/{id}`
-                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+                .replace('{id}', encodeURIComponent(String(id)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -103,12 +102,11 @@ export const BlockchainsAssetsApiAxiosParamCreator = function (configuration?: C
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -128,7 +126,7 @@ export const BlockchainsAssetsApiAxiosParamCreator = function (configuration?: C
         getBlockchain: async (id: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             assertParamExistsAndNotEmpty('getBlockchain', 'id', id)
             const localVarPath = `/blockchains/{id}`
-                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+                .replace('{id}', encodeURIComponent(String(id)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -144,8 +142,8 @@ export const BlockchainsAssetsApiAxiosParamCreator = function (configuration?: C
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -178,8 +176,8 @@ export const BlockchainsAssetsApiAxiosParamCreator = function (configuration?: C
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -253,12 +251,11 @@ export const BlockchainsAssetsApiAxiosParamCreator = function (configuration?: C
                 localVarQueryParameter['pageSize'] = pageSize;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -326,8 +323,8 @@ export const BlockchainsAssetsApiAxiosParamCreator = function (configuration?: C
                 localVarQueryParameter['pageSize'] = pageSize;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -362,14 +359,12 @@ export const BlockchainsAssetsApiAxiosParamCreator = function (configuration?: C
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -392,7 +387,7 @@ export const BlockchainsAssetsApiAxiosParamCreator = function (configuration?: C
         setAssetPrice: async (id: string, setAssetPriceRequest?: SetAssetPriceRequest, idempotencyKey?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             assertParamExistsAndNotEmpty('setAssetPrice', 'id', id)
             const localVarPath = `/assets/prices/{id}`
-                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+                .replace('{id}', encodeURIComponent(String(id)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -408,14 +403,12 @@ export const BlockchainsAssetsApiAxiosParamCreator = function (configuration?: C
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -438,7 +431,7 @@ export const BlockchainsAssetsApiAxiosParamCreator = function (configuration?: C
         updateAssetUserMetadata: async (id: string, updateAssetUserMetadataRequest?: UpdateAssetUserMetadataRequest, idempotencyKey?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             assertParamExistsAndNotEmpty('updateAssetUserMetadata', 'id', id)
             const localVarPath = `/assets/{id}`
-                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+                .replace('{id}', encodeURIComponent(String(id)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -454,14 +447,12 @@ export const BlockchainsAssetsApiAxiosParamCreator = function (configuration?: C
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -477,7 +468,6 @@ export const BlockchainsAssetsApiAxiosParamCreator = function (configuration?: C
 
 /**
  * BlockchainsAssetsApi - functional programming interface
- * @export
  */
 export const BlockchainsAssetsApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = BlockchainsAssetsApiAxiosParamCreator(configuration)
@@ -610,7 +600,6 @@ export const BlockchainsAssetsApiFp = function(configuration?: Configuration) {
 
 /**
  * BlockchainsAssetsApi - factory interface
- * @export
  */
 export const BlockchainsAssetsApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = BlockchainsAssetsApiFp(configuration)
@@ -699,247 +688,167 @@ export const BlockchainsAssetsApiFactory = function (configuration?: Configurati
 
 /**
  * Request parameters for getAsset operation in BlockchainsAssetsApi.
- * @export
- * @interface BlockchainsAssetsApiGetAssetRequest
  */
 export interface BlockchainsAssetsApiGetAssetRequest {
     /**
      * The ID or legacyId of the asset
-     * @type {string}
-     * @memberof BlockchainsAssetsApiGetAsset
      */
     readonly id: string
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof BlockchainsAssetsApiGetAsset
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for getBlockchain operation in BlockchainsAssetsApi.
- * @export
- * @interface BlockchainsAssetsApiGetBlockchainRequest
  */
 export interface BlockchainsAssetsApiGetBlockchainRequest {
     /**
      * The ID or legacyId of the blockchain
-     * @type {string}
-     * @memberof BlockchainsAssetsApiGetBlockchain
      */
     readonly id: string
 }
 
 /**
  * Request parameters for listAssets operation in BlockchainsAssetsApi.
- * @export
- * @interface BlockchainsAssetsApiListAssetsRequest
  */
 export interface BlockchainsAssetsApiListAssetsRequest {
     /**
      * Blockchain id of the assets
-     * @type {string}
-     * @memberof BlockchainsAssetsApiListAssets
      */
     readonly blockchainId?: string
 
     /**
      * Assets class
-     * @type {AssetClass}
-     * @memberof BlockchainsAssetsApiListAssets
      */
     readonly assetClass?: AssetClass
 
     /**
      * Assets onchain symbol
-     * @type {string}
-     * @memberof BlockchainsAssetsApiListAssets
      */
     readonly symbol?: string
 
     /**
      * Scope of the assets
-     * @type {AssetScope}
-     * @memberof BlockchainsAssetsApiListAssets
      */
     readonly scope?: AssetScope
 
     /**
      * Are assets deprecated
-     * @type {boolean}
-     * @memberof BlockchainsAssetsApiListAssets
      */
     readonly deprecated?: boolean
 
     /**
      * A list of asset IDs (max 100)
-     * @type {Array<string>}
-     * @memberof BlockchainsAssetsApiListAssets
      */
     readonly ids?: Array<string>
 
     /**
      * Next page cursor to fetch
-     * @type {string}
-     * @memberof BlockchainsAssetsApiListAssets
      */
     readonly pageCursor?: string
 
     /**
      * Items per page
-     * @type {number}
-     * @memberof BlockchainsAssetsApiListAssets
      */
     readonly pageSize?: number
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof BlockchainsAssetsApiListAssets
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for listBlockchains operation in BlockchainsAssetsApi.
- * @export
- * @interface BlockchainsAssetsApiListBlockchainsRequest
  */
 export interface BlockchainsAssetsApiListBlockchainsRequest {
     /**
      * Blockchain protocol
-     * @type {string}
-     * @memberof BlockchainsAssetsApiListBlockchains
      */
     readonly protocol?: string
 
     /**
      * Is blockchain deprecated
-     * @type {boolean}
-     * @memberof BlockchainsAssetsApiListBlockchains
      */
     readonly deprecated?: boolean
 
     /**
      * Is test blockchain
-     * @type {boolean}
-     * @memberof BlockchainsAssetsApiListBlockchains
      */
     readonly test?: boolean
 
     /**
      * A list of blockchain IDs (max 100)
-     * @type {Array<string>}
-     * @memberof BlockchainsAssetsApiListBlockchains
      */
     readonly ids?: Array<string>
 
     /**
      * Only blockchains with this SLA level. Applied only for workspaces with the Blockchain SLA feature enabled; otherwise ignored. 
-     * @type {'BASIC' | 'STANDARD'}
-     * @memberof BlockchainsAssetsApiListBlockchains
      */
     readonly slaLevel?: ListBlockchainsSlaLevelEnum
 
     /**
      * Page cursor to fetch
-     * @type {string}
-     * @memberof BlockchainsAssetsApiListBlockchains
      */
     readonly pageCursor?: string
 
     /**
      * Items per page (max 500)
-     * @type {number}
-     * @memberof BlockchainsAssetsApiListBlockchains
      */
     readonly pageSize?: number
 }
 
 /**
  * Request parameters for registerNewAsset operation in BlockchainsAssetsApi.
- * @export
- * @interface BlockchainsAssetsApiRegisterNewAssetRequest
  */
 export interface BlockchainsAssetsApiRegisterNewAssetRequest {
-    /**
-     * 
-     * @type {RegisterNewAssetRequest}
-     * @memberof BlockchainsAssetsApiRegisterNewAsset
-     */
     readonly registerNewAssetRequest?: RegisterNewAssetRequest
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof BlockchainsAssetsApiRegisterNewAsset
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for setAssetPrice operation in BlockchainsAssetsApi.
- * @export
- * @interface BlockchainsAssetsApiSetAssetPriceRequest
  */
 export interface BlockchainsAssetsApiSetAssetPriceRequest {
     /**
      * The ID of the asset
-     * @type {string}
-     * @memberof BlockchainsAssetsApiSetAssetPrice
      */
     readonly id: string
 
-    /**
-     * 
-     * @type {SetAssetPriceRequest}
-     * @memberof BlockchainsAssetsApiSetAssetPrice
-     */
     readonly setAssetPriceRequest?: SetAssetPriceRequest
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof BlockchainsAssetsApiSetAssetPrice
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for updateAssetUserMetadata operation in BlockchainsAssetsApi.
- * @export
- * @interface BlockchainsAssetsApiUpdateAssetUserMetadataRequest
  */
 export interface BlockchainsAssetsApiUpdateAssetUserMetadataRequest {
     /**
      * The ID or legacyId of the asset
-     * @type {string}
-     * @memberof BlockchainsAssetsApiUpdateAssetUserMetadata
      */
     readonly id: string
 
-    /**
-     * 
-     * @type {UpdateAssetUserMetadataRequest}
-     * @memberof BlockchainsAssetsApiUpdateAssetUserMetadata
-     */
     readonly updateAssetUserMetadataRequest?: UpdateAssetUserMetadataRequest
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof BlockchainsAssetsApiUpdateAssetUserMetadata
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * BlockchainsAssetsApi - object-oriented interface
- * @export
- * @class BlockchainsAssetsApi
- * @extends {BaseAPI}
  */
 export class BlockchainsAssetsApi extends BaseAPI {
     /**
@@ -948,7 +857,6 @@ export class BlockchainsAssetsApi extends BaseAPI {
      * @param {BlockchainsAssetsApiGetAssetRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof BlockchainsAssetsApi
      */
     public getAsset(requestParameters: BlockchainsAssetsApiGetAssetRequest) {
         return BlockchainsAssetsApiFp(this.configuration).getAsset(requestParameters.id, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -960,7 +868,6 @@ export class BlockchainsAssetsApi extends BaseAPI {
      * @param {BlockchainsAssetsApiGetBlockchainRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof BlockchainsAssetsApi
      */
     public getBlockchain(requestParameters: BlockchainsAssetsApiGetBlockchainRequest) {
         return BlockchainsAssetsApiFp(this.configuration).getBlockchain(requestParameters.id).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -971,7 +878,6 @@ export class BlockchainsAssetsApi extends BaseAPI {
      * @summary List assets (Legacy)
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof BlockchainsAssetsApi
      */
     public getSupportedAssets() {
         return BlockchainsAssetsApiFp(this.configuration).getSupportedAssets().then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -983,7 +889,6 @@ export class BlockchainsAssetsApi extends BaseAPI {
      * @param {BlockchainsAssetsApiListAssetsRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof BlockchainsAssetsApi
      */
     public listAssets(requestParameters: BlockchainsAssetsApiListAssetsRequest = {}) {
         return BlockchainsAssetsApiFp(this.configuration).listAssets(requestParameters.blockchainId, requestParameters.assetClass, requestParameters.symbol, requestParameters.scope, requestParameters.deprecated, requestParameters.ids, requestParameters.pageCursor, requestParameters.pageSize, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -995,7 +900,6 @@ export class BlockchainsAssetsApi extends BaseAPI {
      * @param {BlockchainsAssetsApiListBlockchainsRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof BlockchainsAssetsApi
      */
     public listBlockchains(requestParameters: BlockchainsAssetsApiListBlockchainsRequest = {}) {
         return BlockchainsAssetsApiFp(this.configuration).listBlockchains(requestParameters.protocol, requestParameters.deprecated, requestParameters.test, requestParameters.ids, requestParameters.slaLevel, requestParameters.pageCursor, requestParameters.pageSize).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -1007,7 +911,6 @@ export class BlockchainsAssetsApi extends BaseAPI {
      * @param {BlockchainsAssetsApiRegisterNewAssetRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof BlockchainsAssetsApi
      */
     public registerNewAsset(requestParameters: BlockchainsAssetsApiRegisterNewAssetRequest = {}) {
         return BlockchainsAssetsApiFp(this.configuration).registerNewAsset(requestParameters.registerNewAssetRequest, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -1019,7 +922,6 @@ export class BlockchainsAssetsApi extends BaseAPI {
      * @param {BlockchainsAssetsApiSetAssetPriceRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof BlockchainsAssetsApi
      */
     public setAssetPrice(requestParameters: BlockchainsAssetsApiSetAssetPriceRequest) {
         return BlockchainsAssetsApiFp(this.configuration).setAssetPrice(requestParameters.id, requestParameters.setAssetPriceRequest, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -1031,18 +933,14 @@ export class BlockchainsAssetsApi extends BaseAPI {
      * @param {BlockchainsAssetsApiUpdateAssetUserMetadataRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof BlockchainsAssetsApi
      */
     public updateAssetUserMetadata(requestParameters: BlockchainsAssetsApiUpdateAssetUserMetadataRequest) {
         return BlockchainsAssetsApiFp(this.configuration).updateAssetUserMetadata(requestParameters.id, requestParameters.updateAssetUserMetadataRequest, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
     }
 }
 
-/**
- * @export
- */
 export const ListBlockchainsSlaLevelEnum = {
     Basic: 'BASIC',
-    Standard: 'STANDARD'
+    Standard: 'STANDARD',
 } as const;
 export type ListBlockchainsSlaLevelEnum = typeof ListBlockchainsSlaLevelEnum[keyof typeof ListBlockchainsSlaLevelEnum];

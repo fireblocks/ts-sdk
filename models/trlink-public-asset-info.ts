@@ -16,50 +16,34 @@
 
 /**
  * Public asset information with limited properties for API consumption
- * @export
- * @interface TRLinkPublicAssetInfo
  */
 export interface TRLinkPublicAssetInfo {
     /**
      * The unique ID of the asset (e.g., Fireblocks asset ID)
-     * @type {string}
-     * @memberof TRLinkPublicAssetInfo
      */
     'id': string;
     /**
      * The name of the asset
-     * @type {string}
-     * @memberof TRLinkPublicAssetInfo
      */
     'name': string;
     /**
      * The type of the asset (e.g., BASE_ASSET, ERC20)
-     * @type {string}
-     * @memberof TRLinkPublicAssetInfo
      */
     'type': string;
     /**
      * The contract address of the asset (for tokenized assets)
-     * @type {string}
-     * @memberof TRLinkPublicAssetInfo
      */
     'contractAddress': string;
     /**
      * The native asset of the network (e.g., ETH for ERC20 tokens)
-     * @type {string}
-     * @memberof TRLinkPublicAssetInfo
      */
     'nativeAsset': string;
     /**
      * The number of decimal places for the asset
-     * @type {number}
-     * @memberof TRLinkPublicAssetInfo
      */
     'decimals': number;
     /**
      * The issuer address of the asset (optional)
-     * @type {string}
-     * @memberof TRLinkPublicAssetInfo
      */
     'issuerAddress'?: string | null;
 }

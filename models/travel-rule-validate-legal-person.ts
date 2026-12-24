@@ -15,54 +15,31 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { TravelRuleValidateGeographicAddress } from './travel-rule-validate-geographic-address';
+import type { TravelRuleValidateGeographicAddress } from './travel-rule-validate-geographic-address';
 // May contain unused imports in some cases
 // @ts-ignore
-import { TravelRuleValidateLegalPersonNameIdentifier } from './travel-rule-validate-legal-person-name-identifier';
+import type { TravelRuleValidateLegalPersonNameIdentifier } from './travel-rule-validate-legal-person-name-identifier';
 // May contain unused imports in some cases
 // @ts-ignore
-import { TravelRuleValidateNationalIdentification } from './travel-rule-validate-national-identification';
+import type { TravelRuleValidateNationalIdentification } from './travel-rule-validate-national-identification';
 
-/**
- * 
- * @export
- * @interface TravelRuleValidateLegalPerson
- */
 export interface TravelRuleValidateLegalPerson {
-    /**
-     * 
-     * @type {TravelRuleValidateLegalPersonNameIdentifier}
-     * @memberof TravelRuleValidateLegalPerson
-     */
     'name': TravelRuleValidateLegalPersonNameIdentifier;
     /**
      * The array of geographic addresses associated with the legal person.
-     * @type {Array<TravelRuleValidateGeographicAddress>}
-     * @memberof TravelRuleValidateLegalPerson
      */
     'geographicAddress'?: Array<TravelRuleValidateGeographicAddress>;
-    /**
-     * 
-     * @type {TravelRuleValidateNationalIdentification}
-     * @memberof TravelRuleValidateLegalPerson
-     */
     'nationalIdentification'?: TravelRuleValidateNationalIdentification;
     /**
      * A unique identifier that identifies the customer in the organization\'s context.
-     * @type {string}
-     * @memberof TravelRuleValidateLegalPerson
      */
     'customerIdentification'?: string;
     /**
      * A distinct identifier that uniquely identifies the customer within the organization.
-     * @type {string}
-     * @memberof TravelRuleValidateLegalPerson
      */
     'customerNumber'?: string;
     /**
      * The ISO-3166 Alpha-2 country code where the legal person is registered.
-     * @type {string}
-     * @memberof TravelRuleValidateLegalPerson
      */
     'countryOfRegistration'?: string;
 }

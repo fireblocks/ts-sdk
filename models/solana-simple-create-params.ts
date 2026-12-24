@@ -14,28 +14,17 @@
 
 
 
-/**
- * 
- * @export
- * @interface SolanaSimpleCreateParams
- */
 export interface SolanaSimpleCreateParams {
     /**
      * The name of the token or asset being created.
-     * @type {string}
-     * @memberof SolanaSimpleCreateParams
      */
     'name': string;
     /**
      * The symbol for the token, typically an abbreviated representation.
-     * @type {string}
-     * @memberof SolanaSimpleCreateParams
      */
     'symbol': string;
     /**
      * The number of decimal places the token supports (e.g., 9 for typical Solana tokens).
-     * @type {number}
-     * @memberof SolanaSimpleCreateParams
      */
     'decimals': number;
 }

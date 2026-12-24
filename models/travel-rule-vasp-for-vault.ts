@@ -14,16 +14,9 @@
 
 
 
-/**
- * 
- * @export
- * @interface TravelRuleVaspForVault
- */
 export interface TravelRuleVaspForVault {
     /**
      * VASP DID
-     * @type {string}
-     * @memberof TravelRuleVaspForVault
      */
     'vaspDid'?: string;
 }

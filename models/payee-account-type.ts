@@ -16,8 +16,6 @@
 
 /**
  * - VAULT_ACCOUNT   a native Fireblocks vault account - EXCHANGE_ACCOUNT  a third-party exchange account - INTERNAL_WALLET  a whitelisted address marked as internal to the workspace/organization - EXTERNAL_WALLET a whitelisted address marked as external - NETWORK_CONNECTION a member of the Fireblocks network - FIAT_ACCOUNT a third-party account of a fiat bank (Signature, BCB, etc) 
- * @export
- * @enum {string}
  */
 
 export const PayeeAccountType = {
@@ -26,7 +24,7 @@ export const PayeeAccountType = {
     InternalWallet: 'INTERNAL_WALLET',
     ExternalWallet: 'EXTERNAL_WALLET',
     NetworkConnection: 'NETWORK_CONNECTION',
-    FiatAccount: 'FIAT_ACCOUNT'
+    FiatAccount: 'FIAT_ACCOUNT',
 } as const;
 
 export type PayeeAccountType = typeof PayeeAccountType[keyof typeof PayeeAccountType];

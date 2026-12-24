@@ -14,28 +14,17 @@
 
 
 
-/**
- * 
- * @export
- * @interface CallbackHandlerRequest
- */
 export interface CallbackHandlerRequest {
     /**
      * The callback handler\'s URL
-     * @type {string}
-     * @memberof CallbackHandlerRequest
      */
     'url': string;
     /**
      * The callback handler\'s public key
-     * @type {string}
-     * @memberof CallbackHandlerRequest
      */
     'publicKey'?: string;
     /**
      * The callback handler\'s certificate
-     * @type {string}
-     * @memberof CallbackHandlerRequest
      */
     'cert'?: string;
 }

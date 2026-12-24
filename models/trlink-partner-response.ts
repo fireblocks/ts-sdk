@@ -14,52 +14,29 @@
 
 
 
-/**
- * 
- * @export
- * @interface TRLinkPartnerResponse
- */
 export interface TRLinkPartnerResponse {
     /**
-     * Partner unique identifier
-     * @type {string}
-     * @memberof TRLinkPartnerResponse
-     */
-    'id': string;
-    /**
      * Partner identification code
-     * @type {string}
-     * @memberof TRLinkPartnerResponse
      */
     'ident': string;
     /**
      * Partner display name
-     * @type {string}
-     * @memberof TRLinkPartnerResponse
      */
     'name': string;
     /**
      * Partner API base URL
-     * @type {string}
-     * @memberof TRLinkPartnerResponse
      */
     'baseUrl': string;
     /**
      * Whether the partner is active
-     * @type {boolean}
-     * @memberof TRLinkPartnerResponse
      */
     'active': boolean;
     /**
      * Whether this is a test/sandbox partner
-     * @type {boolean}
-     * @memberof TRLinkPartnerResponse
      */
     'isTest': boolean;
     /**
      * Partner description
-     * @type {string}
-     * @memberof TRLinkPartnerResponse
      */
     'description'?: string | null;
 }

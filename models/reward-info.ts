@@ -16,21 +16,9 @@
 
 /**
  * This field is relevant only for Algorand transactions. Both `srcRewards` and `destRewards` will appear only for Vault to Vault transactions, otherwise you will receive only the Fireblocks’ side of the transaction.
- * @export
- * @interface RewardInfo
  */
 export interface RewardInfo {
-    /**
-     * 
-     * @type {string}
-     * @memberof RewardInfo
-     */
     'srcRewards'?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof RewardInfo
-     */
     'destRewards'?: string;
 }
 

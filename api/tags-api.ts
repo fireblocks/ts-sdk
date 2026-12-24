@@ -22,29 +22,28 @@ import { convertToFireblocksResponse } from "../response/fireblocksResponse";
 import { URL, URLSearchParams } from 'url';
 // Some imports not used depending on template conditions
 // @ts-ignore
-import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction } from '../common';
+import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction, replaceWithSerializableTypeIfNeeded } from '../common';
 import { assertParamExistsAndNotEmpty } from '../utils/validation_utils';
 // @ts-ignore
-import { BASE_PATH, COLLECTION_FORMATS, RequestArgs, BaseAPI, RequiredError, operationServerMap } from '../base';
+import { BASE_PATH, COLLECTION_FORMATS, type RequestArgs, BaseAPI, RequiredError, operationServerMap } from '../base';
 // @ts-ignore
-import { ApprovalRequest } from '../models';
+import type { ApprovalRequest } from '../models';
 // @ts-ignore
-import { CreateTagRequest } from '../models';
+import type { CreateTagRequest } from '../models';
 // @ts-ignore
-import { ErrorResponse } from '../models';
+import type { ErrorResponse } from '../models';
 // @ts-ignore
-import { ErrorSchema } from '../models';
+import type { ErrorSchema } from '../models';
 // @ts-ignore
-import { Tag } from '../models';
+import type { Tag } from '../models';
 // @ts-ignore
-import { TagType } from '../models';
+import type { TagType } from '../models';
 // @ts-ignore
-import { TagsPagedResponse } from '../models';
+import type { TagsPagedResponse } from '../models';
 // @ts-ignore
-import { UpdateTagRequest } from '../models';
+import type { UpdateTagRequest } from '../models';
 /**
  * TagsApi - axios parameter creator
- * @export
  */
 export const TagsApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
@@ -74,14 +73,12 @@ export const TagsApiAxiosParamCreator = function (configuration?: Configuration)
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -102,7 +99,7 @@ export const TagsApiAxiosParamCreator = function (configuration?: Configuration)
         deleteTag: async (tagId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             assertParamExistsAndNotEmpty('deleteTag', 'tagId', tagId)
             const localVarPath = `/tags/{tagId}`
-                .replace(`{${"tagId"}}`, encodeURIComponent(String(tagId)));
+                .replace('{tagId}', encodeURIComponent(String(tagId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -119,7 +116,6 @@ export const TagsApiAxiosParamCreator = function (configuration?: Configuration)
             const localVarQueryParameter = {} as any;
 
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -139,7 +135,7 @@ export const TagsApiAxiosParamCreator = function (configuration?: Configuration)
         getApprovalRequest: async (id: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             assertParamExistsAndNotEmpty('getApprovalRequest', 'id', id)
             const localVarPath = `/tags/approval_requests/{id}`
-                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+                .replace('{id}', encodeURIComponent(String(id)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -155,8 +151,8 @@ export const TagsApiAxiosParamCreator = function (configuration?: Configuration)
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -176,7 +172,7 @@ export const TagsApiAxiosParamCreator = function (configuration?: Configuration)
         getTag: async (tagId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             assertParamExistsAndNotEmpty('getTag', 'tagId', tagId)
             const localVarPath = `/tags/{tagId}`
-                .replace(`{${"tagId"}}`, encodeURIComponent(String(tagId)));
+                .replace('{tagId}', encodeURIComponent(String(tagId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -192,8 +188,8 @@ export const TagsApiAxiosParamCreator = function (configuration?: Configuration)
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -266,8 +262,8 @@ export const TagsApiAxiosParamCreator = function (configuration?: Configuration)
                 localVarQueryParameter['allowedEntityType'] = allowedEntityType;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -290,7 +286,7 @@ export const TagsApiAxiosParamCreator = function (configuration?: Configuration)
             assertParamExists('updateTag', 'updateTagRequest', updateTagRequest)
             assertParamExistsAndNotEmpty('updateTag', 'tagId', tagId)
             const localVarPath = `/tags/{tagId}`
-                .replace(`{${"tagId"}}`, encodeURIComponent(String(tagId)));
+                .replace('{tagId}', encodeURIComponent(String(tagId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -306,14 +302,12 @@ export const TagsApiAxiosParamCreator = function (configuration?: Configuration)
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -329,7 +323,6 @@ export const TagsApiAxiosParamCreator = function (configuration?: Configuration)
 
 /**
  * TagsApi - functional programming interface
- * @export
  */
 export const TagsApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = TagsApiAxiosParamCreator(configuration)
@@ -427,7 +420,6 @@ export const TagsApiFp = function(configuration?: Configuration) {
 
 /**
  * TagsApi - factory interface
- * @export
  */
 export const TagsApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = TagsApiFp(configuration)
@@ -497,163 +489,104 @@ export const TagsApiFactory = function (configuration?: Configuration, basePath?
 
 /**
  * Request parameters for createTag operation in TagsApi.
- * @export
- * @interface TagsApiCreateTagRequest
  */
 export interface TagsApiCreateTagRequest {
-    /**
-     * 
-     * @type {CreateTagRequest}
-     * @memberof TagsApiCreateTag
-     */
     readonly createTagRequest: CreateTagRequest
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof TagsApiCreateTag
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * Request parameters for deleteTag operation in TagsApi.
- * @export
- * @interface TagsApiDeleteTagRequest
  */
 export interface TagsApiDeleteTagRequest {
     /**
      * The ID of the tag to retrieve
-     * @type {string}
-     * @memberof TagsApiDeleteTag
      */
     readonly tagId: string
 }
 
 /**
  * Request parameters for getApprovalRequest operation in TagsApi.
- * @export
- * @interface TagsApiGetApprovalRequestRequest
  */
 export interface TagsApiGetApprovalRequestRequest {
-    /**
-     * 
-     * @type {string}
-     * @memberof TagsApiGetApprovalRequest
-     */
     readonly id: string
 }
 
 /**
  * Request parameters for getTag operation in TagsApi.
- * @export
- * @interface TagsApiGetTagRequest
  */
 export interface TagsApiGetTagRequest {
     /**
      * The ID of the tag to retrieve
-     * @type {string}
-     * @memberof TagsApiGetTag
      */
     readonly tagId: string
 }
 
 /**
  * Request parameters for getTags operation in TagsApi.
- * @export
- * @interface TagsApiGetTagsRequest
  */
 export interface TagsApiGetTagsRequest {
     /**
      * Page cursor to get the next page. Pass the &#x60;next&#x60; value of a page to get the page after it, or the &#x60;prev&#x60; value of a page to get the page before it, in the same order. A cursor only works with the same filters that returned it.
-     * @type {string}
-     * @memberof TagsApiGetTags
      */
     readonly pageCursor?: string
 
     /**
      * Maximum number of items in the page
-     * @type {number}
-     * @memberof TagsApiGetTags
      */
     readonly pageSize?: number
 
     /**
      * Label prefix to filter by.
-     * @type {string}
-     * @memberof TagsApiGetTags
      */
     readonly label?: string
 
     /**
      * List of tag IDs to filter by.
-     * @type {Array<string>}
-     * @memberof TagsApiGetTags
      */
     readonly tagIds?: Array<string>
 
     /**
      * Whether to include pending approval requests info.
-     * @type {boolean}
-     * @memberof TagsApiGetTags
      */
     readonly includePendingApprovalsInfo?: boolean
 
-    /**
-     * 
-     * @type {boolean}
-     * @memberof TagsApiGetTags
-     */
     readonly isProtected?: boolean
 
     /**
      * Filter by tag type
-     * @type {Array<TagType>}
-     * @memberof TagsApiGetTags
      */
     readonly type?: Array<TagType>
 
     /**
      * Filter tags whose allow-list contains this entity type. Known values: vault_account, contact.
-     * @type {string}
-     * @memberof TagsApiGetTags
      */
     readonly allowedEntityType?: string
 }
 
 /**
  * Request parameters for updateTag operation in TagsApi.
- * @export
- * @interface TagsApiUpdateTagRequest
  */
 export interface TagsApiUpdateTagRequest {
-    /**
-     * 
-     * @type {UpdateTagRequest}
-     * @memberof TagsApiUpdateTag
-     */
     readonly updateTagRequest: UpdateTagRequest
 
     /**
      * The ID of the tag to update
-     * @type {string}
-     * @memberof TagsApiUpdateTag
      */
     readonly tagId: string
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof TagsApiUpdateTag
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * TagsApi - object-oriented interface
- * @export
- * @class TagsApi
- * @extends {BaseAPI}
  */
 export class TagsApi extends BaseAPI {
     /**
@@ -662,7 +595,6 @@ export class TagsApi extends BaseAPI {
      * @param {TagsApiCreateTagRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof TagsApi
      */
     public createTag(requestParameters: TagsApiCreateTagRequest) {
         return TagsApiFp(this.configuration).createTag(requestParameters.createTagRequest, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -674,7 +606,6 @@ export class TagsApi extends BaseAPI {
      * @param {TagsApiDeleteTagRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof TagsApi
      */
     public deleteTag(requestParameters: TagsApiDeleteTagRequest) {
         return TagsApiFp(this.configuration).deleteTag(requestParameters.tagId).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -686,7 +617,6 @@ export class TagsApi extends BaseAPI {
      * @param {TagsApiGetApprovalRequestRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof TagsApi
      */
     public getApprovalRequest(requestParameters: TagsApiGetApprovalRequestRequest) {
         return TagsApiFp(this.configuration).getApprovalRequest(requestParameters.id).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -698,7 +628,6 @@ export class TagsApi extends BaseAPI {
      * @param {TagsApiGetTagRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof TagsApi
      */
     public getTag(requestParameters: TagsApiGetTagRequest) {
         return TagsApiFp(this.configuration).getTag(requestParameters.tagId).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -710,7 +639,6 @@ export class TagsApi extends BaseAPI {
      * @param {TagsApiGetTagsRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof TagsApi
      */
     public getTags(requestParameters: TagsApiGetTagsRequest = {}) {
         return TagsApiFp(this.configuration).getTags(requestParameters.pageCursor, requestParameters.pageSize, requestParameters.label, requestParameters.tagIds, requestParameters.includePendingApprovalsInfo, requestParameters.isProtected, requestParameters.type, requestParameters.allowedEntityType).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
@@ -722,7 +650,6 @@ export class TagsApi extends BaseAPI {
      * @param {TagsApiUpdateTagRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof TagsApi
      */
     public updateTag(requestParameters: TagsApiUpdateTagRequest) {
         return TagsApiFp(this.configuration).updateTag(requestParameters.updateTagRequest, requestParameters.tagId, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);

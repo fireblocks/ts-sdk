@@ -16,15 +16,13 @@
 
 /**
  * Alert level severity
- * @export
- * @enum {string}
  */
 
 export const AlertLevelEnum = {
     Severe: 'SEVERE',
     High: 'HIGH',
     Medium: 'MEDIUM',
-    Low: 'LOW'
+    Low: 'LOW',
 } as const;
 
 export type AlertLevelEnum = typeof AlertLevelEnum[keyof typeof AlertLevelEnum];

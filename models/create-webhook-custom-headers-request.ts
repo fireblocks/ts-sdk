@@ -15,25 +15,16 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { WebhookCustomHeadersMap } from './webhook-custom-headers-map';
+import type { WebhookCustomHeadersMap } from './webhook-custom-headers-map';
 
 /**
  * A new reusable set of custom HTTP headers. Attach it to a webhook by passing the returned id as that webhook\'s `webhookCustomHeadersId`, or to OAuth credentials as theirs. Several webhooks and OAuth credentials may share one set, so changing it covers all of them at once.
- * @export
- * @interface CreateWebhookCustomHeadersRequest
  */
 export interface CreateWebhookCustomHeadersRequest {
     /**
      * A label for this set, shown when listing them.
-     * @type {string}
-     * @memberof CreateWebhookCustomHeadersRequest
      */
     'name': string;
-    /**
-     * 
-     * @type {WebhookCustomHeadersMap}
-     * @memberof CreateWebhookCustomHeadersRequest
-     */
     'headers': WebhookCustomHeadersMap;
 }
 

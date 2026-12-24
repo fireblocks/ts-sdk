@@ -15,25 +15,10 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { AccountType } from './account-type';
+import type { AccountType } from './account-type';
 
-/**
- * 
- * @export
- * @interface Account
- */
 export interface Account {
-    /**
-     * 
-     * @type {string}
-     * @memberof Account
-     */
     'accountId': string;
-    /**
-     * 
-     * @type {AccountType}
-     * @memberof Account
-     */
     'accountType': AccountType;
 }
 

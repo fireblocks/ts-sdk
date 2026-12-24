@@ -15,126 +15,64 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { MediaEntityResponse } from './media-entity-response';
+import type { MediaEntityResponse } from './media-entity-response';
 // May contain unused imports in some cases
 // @ts-ignore
-import { SpamOwnershipResponse } from './spam-ownership-response';
+import type { SpamOwnershipResponse } from './spam-ownership-response';
 // May contain unused imports in some cases
 // @ts-ignore
-import { TokenCollectionResponse } from './token-collection-response';
+import type { TokenCollectionResponse } from './token-collection-response';
 
-/**
- * 
- * @export
- * @interface TokenOwnershipResponse
- */
 export interface TokenOwnershipResponse {
     /**
      * The Fireblocks NFT asset id
-     * @type {string}
-     * @memberof TokenOwnershipResponse
      */
     'id': string;
     /**
      * Token id within the contract/collection
-     * @type {string}
-     * @memberof TokenOwnershipResponse
      */
     'tokenId': string;
     /**
      * ERC721 / ERC1155
-     * @type {string}
-     * @memberof TokenOwnershipResponse
      */
     'standard': string;
-    /**
-     * 
-     * @type {string}
-     * @memberof TokenOwnershipResponse
-     */
     'balance': string;
-    /**
-     * 
-     * @type {number}
-     * @memberof TokenOwnershipResponse
-     */
     'ownershipStartTime': number;
-    /**
-     * 
-     * @type {number}
-     * @memberof TokenOwnershipResponse
-     */
     'ownershipLastUpdateTime': number;
-    /**
-     * 
-     * @type {string}
-     * @memberof TokenOwnershipResponse
-     */
     'blockchainDescriptor': TokenOwnershipResponseBlockchainDescriptorEnum;
     /**
      * Owned Token\'s status
-     * @type {string}
-     * @memberof TokenOwnershipResponse
      */
     'status': TokenOwnershipResponseStatusEnum;
     /**
      * URL of the original token JSON metadata
-     * @type {string}
-     * @memberof TokenOwnershipResponse
      */
     'metadataURI'?: string;
     /**
      * URL of the cached token JSON metadata
-     * @type {string}
-     * @memberof TokenOwnershipResponse
      */
     'cachedMetadataURI'?: string;
     /**
      * Media items extracted from metadata JSON
-     * @type {Array<MediaEntityResponse>}
-     * @memberof TokenOwnershipResponse
      */
     'media'?: Array<MediaEntityResponse>;
     /**
-     * Owned Token's Spam status
-     * @type {SpamOwnershipResponse}
-     * @memberof TokenOwnershipResponse
+     * Owned Token\'s Spam status
      */
     'spam'?: SpamOwnershipResponse;
     /**
      * Parent collection information
-     * @type {TokenCollectionResponse}
-     * @memberof TokenOwnershipResponse
      */
     'collection'?: TokenCollectionResponse;
-    /**
-     * 
-     * @type {string}
-     * @memberof TokenOwnershipResponse
-     */
     'vaultAccountId'?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof TokenOwnershipResponse
-     */
     'description'?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof TokenOwnershipResponse
-     */
     'name'?: string;
     /**
      * Ownership Non-Custodial Wallet ID
-     * @type {string}
-     * @memberof TokenOwnershipResponse
      */
     'ncwId'?: string;
     /**
      * Ownership Non-Custodial Wallet\'s account ID
-     * @type {string}
-     * @memberof TokenOwnershipResponse
      */
     'ncwAccountId'?: string;
 }
@@ -168,13 +106,13 @@ export const TokenOwnershipResponseBlockchainDescriptorEnum = {
     Cronos: 'CRONOS',
     CronosTest: 'CRONOS_TEST',
     RobinhoodChainTestnetTest: 'ROBINHOOD_CHAIN_TESTNET_TEST',
-    Arb: 'ARB'
+    Arb: 'ARB',
 } as const;
 
 export type TokenOwnershipResponseBlockchainDescriptorEnum = typeof TokenOwnershipResponseBlockchainDescriptorEnum[keyof typeof TokenOwnershipResponseBlockchainDescriptorEnum];
 export const TokenOwnershipResponseStatusEnum = {
     Listed: 'LISTED',
-    Archived: 'ARCHIVED'
+    Archived: 'ARCHIVED',
 } as const;
 
 export type TokenOwnershipResponseStatusEnum = typeof TokenOwnershipResponseStatusEnum[keyof typeof TokenOwnershipResponseStatusEnum];

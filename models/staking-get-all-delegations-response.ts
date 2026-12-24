@@ -15,13 +15,8 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { Delegation } from './delegation';
+import type { Delegation } from './delegation';
 
-/**
- * 
- * @export
- * @interface StakingGetAllDelegationsResponse
- */
 export interface StakingGetAllDelegationsResponse extends Array<Delegation> {
 }
 

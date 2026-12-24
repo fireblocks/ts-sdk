@@ -15,78 +15,51 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { TransferDirectionEnum } from './transfer-direction-enum';
+import type { TransferDirectionEnum } from './transfer-direction-enum';
 
 /**
  * The subject of the screening. Which fields are required depends on the operation and on the connectors configured on the workflow\'s step.
- * @export
- * @interface ScreeningPayload
  */
 export interface ScreeningPayload {
     /**
      * The blockchain network of the asset being screened.
-     * @type {string}
-     * @memberof ScreeningPayload
      */
     'blockchain'?: string;
     /**
      * The asset identifier being screened.
-     * @type {string}
-     * @memberof ScreeningPayload
      */
     'asset'?: string;
     /**
      * The amount of the asset involved in the transaction, as a string.
-     * @type {string}
-     * @memberof ScreeningPayload
      */
     'assetAmount'?: string;
     /**
      * The USD value of the transaction amount, as a string.
-     * @type {string}
-     * @memberof ScreeningPayload
      */
     'usdValue'?: string;
     /**
      * Customer-provided reference identifier for tracking.
-     * @type {string}
-     * @memberof ScreeningPayload
      */
     'customerRefId'?: string;
     /**
      * External identifier for the screening (provider-specific).
-     * @type {string}
-     * @memberof ScreeningPayload
      */
     'externalId'?: string;
     /**
      * The blockchain address to screen. Used for the `ADDRESS_SCREENING` operation.
-     * @type {string}
-     * @memberof ScreeningPayload
      */
     'address'?: string;
-    /**
-     * 
-     * @type {TransferDirectionEnum}
-     * @memberof ScreeningPayload
-     */
     'direction'?: TransferDirectionEnum;
     /**
      * The source blockchain address(es) of the transaction.
-     * @type {Array<string>}
-     * @memberof ScreeningPayload
      */
     'sourceAddress'?: Array<string>;
     /**
      * The destination blockchain address(es) of the transaction.
-     * @type {Array<string>}
-     * @memberof ScreeningPayload
      */
     'destinationAddress'?: Array<string>;
     /**
      * The transaction hash on the blockchain.
-     * @type {string}
-     * @memberof ScreeningPayload
      */
     'txHash'?: string;
 }

@@ -16,14 +16,10 @@
 
 /**
  * Response after assigning vault accounts to a legal entity
- * @export
- * @interface AssignVaultsToLegalEntityResponse
  */
 export interface AssignVaultsToLegalEntityResponse {
     /**
      * Number of vault accounts successfully assigned
-     * @type {number}
-     * @memberof AssignVaultsToLegalEntityResponse
      */
     'assignedCount': number;
 }

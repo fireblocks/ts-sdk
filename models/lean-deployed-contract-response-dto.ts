@@ -14,35 +14,19 @@
 
 
 
-/**
- * 
- * @export
- * @interface LeanDeployedContractResponseDto
- */
 export interface LeanDeployedContractResponseDto {
     /**
      * The deployed contract data identifier
-     * @type {string}
-     * @memberof LeanDeployedContractResponseDto
      */
     'id': string;
     /**
      * The contract\'s onchain address
-     * @type {string}
-     * @memberof LeanDeployedContractResponseDto
      */
     'contractAddress': string;
     /**
      * The contract template identifier
-     * @type {string}
-     * @memberof LeanDeployedContractResponseDto
      */
     'contractTemplateId': string;
-    /**
-     * 
-     * @type {string}
-     * @memberof LeanDeployedContractResponseDto
-     */
     'blockchainId': string;
 }
 

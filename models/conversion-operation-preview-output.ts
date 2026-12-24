@@ -15,37 +15,12 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { AssetAmount } from './asset-amount';
+import type { AssetAmount } from './asset-amount';
 
-/**
- * 
- * @export
- * @interface ConversionOperationPreviewOutput
- */
 export interface ConversionOperationPreviewOutput {
-    /**
-     * 
-     * @type {AssetAmount}
-     * @memberof ConversionOperationPreviewOutput
-     */
     'amount': AssetAmount;
-    /**
-     * 
-     * @type {AssetAmount}
-     * @memberof ConversionOperationPreviewOutput
-     */
     'fee': AssetAmount;
-    /**
-     * 
-     * @type {string}
-     * @memberof ConversionOperationPreviewOutput
-     */
     'conversionRate': string;
-    /**
-     * 
-     * @type {number}
-     * @memberof ConversionOperationPreviewOutput
-     */
     'timeSeconds': number;
 }
 

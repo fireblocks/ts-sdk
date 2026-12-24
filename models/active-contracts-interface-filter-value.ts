@@ -14,28 +14,17 @@
 
 
 
-/**
- * 
- * @export
- * @interface ActiveContractsInterfaceFilterValue
- */
 export interface ActiveContractsInterfaceFilterValue {
     /**
      * The interface, as `#package-name:Module:Entity`.
-     * @type {string}
-     * @memberof ActiveContractsInterfaceFilterValue
      */
     'interfaceId': string;
     /**
      * Return `interfaceViews` on each contract.
-     * @type {boolean}
-     * @memberof ActiveContractsInterfaceFilterValue
      */
     'includeInterfaceView'?: boolean;
     /**
      * Return `createdEventBlob` on each contract.
-     * @type {boolean}
-     * @memberof ActiveContractsInterfaceFilterValue
      */
     'includeCreatedEventBlob'?: boolean;
 }

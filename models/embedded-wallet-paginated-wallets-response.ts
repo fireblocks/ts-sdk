@@ -15,24 +15,15 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { EmbeddedWallet } from './embedded-wallet';
+import type { EmbeddedWallet } from './embedded-wallet';
 
-/**
- * 
- * @export
- * @interface EmbeddedWalletPaginatedWalletsResponse
- */
 export interface EmbeddedWalletPaginatedWalletsResponse {
     /**
      * The data of the current page
-     * @type {Array<EmbeddedWallet>}
-     * @memberof EmbeddedWalletPaginatedWalletsResponse
      */
     'data': Array<EmbeddedWallet>;
     /**
      * The ID of the next page
-     * @type {string}
-     * @memberof EmbeddedWalletPaginatedWalletsResponse
      */
     'next'?: string | null;
 }

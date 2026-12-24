@@ -15,40 +15,24 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { AmlAlert } from './aml-alert';
+import type { AmlAlert } from './aml-alert';
 // May contain unused imports in some cases
 // @ts-ignore
-import { AmlMatchedRule } from './aml-matched-rule';
+import type { AmlMatchedRule } from './aml-matched-rule';
 
 /**
  * Deprecated: This field is not currently returned in the API response. Detailed AML screening result information. Contains alerts, risk scores, and other AML-specific data from provider-specific responses. 
- * @export
- * @interface AmlResult
  */
 export interface AmlResult {
     /**
      * List of AML alerts triggered during screening
-     * @type {Array<AmlAlert>}
-     * @memberof AmlResult
      */
     'alerts'?: Array<AmlAlert>;
     /**
      * Complete response from the AML provider. This is a dynamic object that varies significantly between different AML providers (Chainalysis, Elliptic, etc.). Each provider has their own proprietary response format and schema.  Examples of provider-specific structures: - Chainalysis: Contains cluster info, risk scores, sanctions data - Elliptic: Includes risk assessment, entity types, compliance flags  The structure is provider-dependent and cannot be standardized as each vendor implements their own proprietary data models and response formats. 
-     * @type {{ [key: string]: any; }}
-     * @memberof AmlResult
      */
     'providerResponse'?: { [key: string]: any; };
-    /**
-     * 
-     * @type {AmlMatchedRule}
-     * @memberof AmlResult
-     */
     'matchedRule'?: AmlMatchedRule;
-    /**
-     * 
-     * @type {AmlAlert}
-     * @memberof AmlResult
-     */
     'matchedAlert'?: AmlAlert;
 }
 

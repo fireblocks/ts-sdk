@@ -14,40 +14,16 @@
 
 
 
-/**
- * 
- * @export
- * @interface ToCollateralTransaction
- */
 export interface ToCollateralTransaction {
-    /**
-     * 
-     * @type {string}
-     * @memberof ToCollateralTransaction
-     */
     'asset'?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof ToCollateralTransaction
-     */
     'amount'?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof ToCollateralTransaction
-     */
     'srcAddress'?: string;
     /**
      * optional
-     * @type {string}
-     * @memberof ToCollateralTransaction
      */
     'srcTag'?: string;
     /**
      * optional
-     * @type {string}
-     * @memberof ToCollateralTransaction
      */
     'fee'?: string;
 }

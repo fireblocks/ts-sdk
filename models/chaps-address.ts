@@ -15,48 +15,28 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { AccountHolderDetails } from './account-holder-details';
+import type { AccountHolderDetails } from './account-holder-details';
 
-/**
- * 
- * @export
- * @interface ChapsAddress
- */
 export interface ChapsAddress {
-    /**
-     * 
-     * @type {AccountHolderDetails}
-     * @memberof ChapsAddress
-     */
     'accountHolder': AccountHolderDetails;
     /**
      * UK bank sort code (format XX-XX-XX)
-     * @type {string}
-     * @memberof ChapsAddress
      */
     'sortCode': string;
     /**
      * UK bank account number
-     * @type {string}
-     * @memberof ChapsAddress
      */
     'accountNumber': string;
     /**
      * CHAPS bank account holder name
-     * @type {string}
-     * @memberof ChapsAddress
      */
     'bankAccountCountry': string;
     /**
      * CHAPS bank account holder name
-     * @type {string}
-     * @memberof ChapsAddress
      */
     'bankAccountHolderName': string;
     /**
      * Name of the bank
-     * @type {string}
-     * @memberof ChapsAddress
      */
     'bankName'?: string;
 }

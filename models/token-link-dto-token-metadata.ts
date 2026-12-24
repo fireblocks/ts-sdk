@@ -15,18 +15,17 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { AssetMetadataDto } from './asset-metadata-dto';
+import type { AssetMetadataDto } from './asset-metadata-dto';
 // May contain unused imports in some cases
 // @ts-ignore
-import { CollectionMetadataDto } from './collection-metadata-dto';
+import type { CollectionMetadataDto } from './collection-metadata-dto';
 // May contain unused imports in some cases
 // @ts-ignore
-import { ContractMetadataDto } from './contract-metadata-dto';
+import type { ContractMetadataDto } from './contract-metadata-dto';
 
 /**
  * @type TokenLinkDtoTokenMetadata
  * The token\'s metadata
- * @export
  */
 export type TokenLinkDtoTokenMetadata = AssetMetadataDto | CollectionMetadataDto | ContractMetadataDto;
 

@@ -14,41 +14,28 @@
 
 
 
-/**
- * 
- * @export
- * @interface NotificationAttempt
- */
 export interface NotificationAttempt {
     /**
      * The time when the attempt was sent in milliseconds.
-     * @type {number}
-     * @memberof NotificationAttempt
      */
     'sentTime': number;
     /**
      * The duration of the attempt in milliseconds.
-     * @type {number}
-     * @memberof NotificationAttempt
      */
     'duration': number;
     /**
      * The response code of the attempt, when missing refer to failureReason.
-     * @type {number}
-     * @memberof NotificationAttempt
      */
     'responseCode'?: number;
     /**
      * The request failure reason in case responseCode is missing.
-     * @type {string}
-     * @memberof NotificationAttempt
      */
     'failureReason'?: NotificationAttemptFailureReasonEnum;
 }
 
 export const NotificationAttemptFailureReasonEnum = {
     TimedOut: 'TIMED_OUT',
-    NoResponse: 'NO_RESPONSE'
+    NoResponse: 'NO_RESPONSE',
 } as const;
 
 export type NotificationAttemptFailureReasonEnum = typeof NotificationAttemptFailureReasonEnum[keyof typeof NotificationAttemptFailureReasonEnum];

@@ -14,22 +14,13 @@
 
 
 
-/**
- * 
- * @export
- * @interface GetPagedExchangeAccountsResponsePaging
- */
 export interface GetPagedExchangeAccountsResponsePaging {
     /**
      * Query value to the after page
-     * @type {string}
-     * @memberof GetPagedExchangeAccountsResponsePaging
      */
     'after'?: string;
     /**
      * Query value to the before page
-     * @type {string}
-     * @memberof GetPagedExchangeAccountsResponsePaging
      */
     'before'?: string;
 }

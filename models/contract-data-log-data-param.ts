@@ -14,22 +14,13 @@
 
 
 
-/**
- * 
- * @export
- * @interface ContractDataLogDataParam
- */
 export interface ContractDataLogDataParam {
     /**
      * The data to decode, which can be a string or an object containing the data and its type.
-     * @type {string}
-     * @memberof ContractDataLogDataParam
      */
     'data': string;
     /**
      * The topics of the log, which is an array of strings.
-     * @type {Array<string>}
-     * @memberof ContractDataLogDataParam
      */
     'topics': Array<string>;
 }

@@ -15,36 +15,23 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { AccessRegistryAddressItem } from './access-registry-address-item';
+import type { AccessRegistryAddressItem } from './access-registry-address-item';
 
-/**
- * 
- * @export
- * @interface AccessRegistryCurrentStateResponse
- */
 export interface AccessRegistryCurrentStateResponse {
     /**
      * Array of active addresses in the access registry
-     * @type {Array<AccessRegistryAddressItem>}
-     * @memberof AccessRegistryCurrentStateResponse
      */
     'data': Array<AccessRegistryAddressItem>;
     /**
      * Cursor for next page
-     * @type {string}
-     * @memberof AccessRegistryCurrentStateResponse
      */
     'next'?: string;
     /**
      * Cursor for previous page
-     * @type {string}
-     * @memberof AccessRegistryCurrentStateResponse
      */
     'prev'?: string;
     /**
      * Total count of active addresses in the access registry
-     * @type {number}
-     * @memberof AccessRegistryCurrentStateResponse
      */
     'total'?: number;
 }

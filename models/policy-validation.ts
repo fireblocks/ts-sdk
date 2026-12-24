@@ -15,25 +15,16 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { PolicyCheckResult } from './policy-check-result';
+import type { PolicyCheckResult } from './policy-check-result';
 
 /**
  * Policy validation object
- * @export
- * @interface PolicyValidation
  */
 export interface PolicyValidation {
     /**
      * Validation status
-     * @type {string}
-     * @memberof PolicyValidation
      */
     'status': string;
-    /**
-     * 
-     * @type {PolicyCheckResult}
-     * @memberof PolicyValidation
-     */
     'checkResult': PolicyCheckResult;
 }
 

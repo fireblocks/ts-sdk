@@ -15,54 +15,35 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { WebhookEvent } from './webhook-event';
+import type { WebhookEvent } from './webhook-event';
 
-/**
- * 
- * @export
- * @interface UpdateWebhookRequest
- */
 export interface UpdateWebhookRequest {
     /**
      * The url of the webhook where notifications will be sent. URL must be valid, unique and https.
-     * @type {string}
-     * @memberof UpdateWebhookRequest
      */
     'url'?: string;
     /**
      * description of the webhook of what it is used for.should not contain special characters.
-     * @type {string}
-     * @memberof UpdateWebhookRequest
      */
     'description'?: string;
     /**
      * The events that the webhook will be subscribed to
-     * @type {Array<WebhookEvent>}
-     * @memberof UpdateWebhookRequest
      */
     'events'?: Array<WebhookEvent>;
     /**
      * The status of the webhook
-     * @type {boolean}
-     * @memberof UpdateWebhookRequest
      */
     'enabled'?: boolean;
     /**
      * The id of the mTLS configuration this webhook presents when delivering, from `/v1/webhooks_settings/mtls`. Several webhooks may share one configuration, so replacing its certificate covers all of them at once. Send `null` to stop using mTLS for this webhook. Requires advanced webhook controls to be enabled for the workspace (`403` otherwise), except to detach. An unknown id, or one belonging to another workspace, is a `404`.
-     * @type {string}
-     * @memberof UpdateWebhookRequest
      */
     'webhookMtlsId'?: string | null;
     /**
      * The id of the OAuth credentials this webhook authenticates with, from `/v1/webhooks_settings/oauth`. Several webhooks may share one credential set, so rotating its client secret covers all of them at once. Send `null` to stop using OAuth for this webhook. When the webhook has OAuth credentials, Fireblocks sends its own `Authorization` header (the bearer token), and a custom `Authorization` header from the attached set is not sent. Requires advanced webhook controls to be enabled for the workspace (`403` otherwise), except to detach. An unknown id, or one belonging to another workspace, is a `404`.
-     * @type {string}
-     * @memberof UpdateWebhookRequest
      */
     'webhookOauthId'?: string | null;
     /**
      * The id of the set of custom HTTP headers sent with this webhook\'s notifications, from `/v1/webhooks_settings/custom_headers`. Several webhooks, and OAuth credentials, may share one set, so changing it covers all of them at once. Validated when the set is created or changed; attaching checks only that it exists in your workspace. Send `null` to stop sending custom headers with this webhook. Replaces the inline `customHeaders` field, which is now refused with a `400`, so use `webhookCustomHeadersId`. Requires advanced webhook controls to be enabled for the workspace (`403` otherwise), except to detach. An unknown id, or one belonging to another workspace, is a `404`.
-     * @type {string}
-     * @memberof UpdateWebhookRequest
      */
     'webhookCustomHeadersId'?: string | null;
 }

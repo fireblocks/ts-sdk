@@ -15,30 +15,19 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { TradingProvider } from './trading-provider';
+import type { TradingProvider } from './trading-provider';
 
-/**
- * 
- * @export
- * @interface ProvidersListResponse
- */
 export interface ProvidersListResponse {
     /**
      * List of available providers
-     * @type {Array<TradingProvider>}
-     * @memberof ProvidersListResponse
      */
     'data': Array<TradingProvider>;
     /**
      * Total number of providers matching the query.
-     * @type {number}
-     * @memberof ProvidersListResponse
      */
     'total': number;
     /**
      * A cursor for the next page of results, if available.
-     * @type {string}
-     * @memberof ProvidersListResponse
      */
     'next'?: string;
 }

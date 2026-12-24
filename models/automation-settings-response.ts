@@ -15,48 +15,30 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { TimeBasedTrigger } from './time-based-trigger';
+import type { TimeBasedTrigger } from './time-based-trigger';
 
-/**
- * 
- * @export
- * @interface AutomationSettingsResponse
- */
 export interface AutomationSettingsResponse {
     /**
      * The ID of this deposit automation.
-     * @type {string}
-     * @memberof AutomationSettingsResponse
      */
     'automationId': string;
     /**
      * The vault account this deposit automation applies to.
-     * @type {string}
-     * @memberof AutomationSettingsResponse
      */
     'vaultAccountId': string;
     /**
      * The type of this automation.
-     * @type {string}
-     * @memberof AutomationSettingsResponse
      */
     'automationType': AutomationSettingsResponseAutomationTypeEnum;
-    /**
-     * 
-     * @type {TimeBasedTrigger}
-     * @memberof AutomationSettingsResponse
-     */
     'timeBased': TimeBasedTrigger;
     /**
      * The Fireblocks asset ID this automation applies to, if scoped to one.
-     * @type {string}
-     * @memberof AutomationSettingsResponse
      */
     'assetId'?: string;
 }
 
 export const AutomationSettingsResponseAutomationTypeEnum = {
-    UsdcGatewayDeposit: 'USDC_GATEWAY_DEPOSIT'
+    UsdcGatewayDeposit: 'USDC_GATEWAY_DEPOSIT',
 } as const;
 
 export type AutomationSettingsResponseAutomationTypeEnum = typeof AutomationSettingsResponseAutomationTypeEnum[keyof typeof AutomationSettingsResponseAutomationTypeEnum];

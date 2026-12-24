@@ -14,17 +14,7 @@
 
 
 
-/**
- * 
- * @export
- * @interface Funds
- */
 export interface Funds {
-    /**
-     * 
-     * @type {number}
-     * @memberof Funds
-     */
     'amount'?: number;
 }
 

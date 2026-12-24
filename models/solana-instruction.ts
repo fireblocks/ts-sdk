@@ -15,40 +15,21 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { SOLAccount } from './solaccount';
+import type { SOLAccount } from './solaccount';
 // May contain unused imports in some cases
 // @ts-ignore
-import { SolParameter } from './sol-parameter';
+import type { SolParameter } from './sol-parameter';
 
-/**
- * 
- * @export
- * @interface SolanaInstruction
- */
 export interface SolanaInstruction {
     /**
      * The name of the instruction
-     * @type {string}
-     * @memberof SolanaInstruction
      */
     'name': string;
     /**
      * The discriminator for the instruction. Acts as a function selector
-     * @type {Array<number>}
-     * @memberof SolanaInstruction
      */
     'discriminator': Array<number>;
-    /**
-     * 
-     * @type {Array<SOLAccount>}
-     * @memberof SolanaInstruction
-     */
     'accounts': Array<SOLAccount>;
-    /**
-     * 
-     * @type {Array<SolParameter>}
-     * @memberof SolanaInstruction
-     */
     'args': Array<SolParameter>;
 }
 

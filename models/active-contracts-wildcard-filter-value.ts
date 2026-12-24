@@ -14,16 +14,9 @@
 
 
 
-/**
- * 
- * @export
- * @interface ActiveContractsWildcardFilterValue
- */
 export interface ActiveContractsWildcardFilterValue {
     /**
      * Return `createdEventBlob` on each contract.
-     * @type {boolean}
-     * @memberof ActiveContractsWildcardFilterValue
      */
     'includeCreatedEventBlob'?: boolean;
 }

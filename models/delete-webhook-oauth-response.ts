@@ -15,15 +15,14 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { WebhookOauthCredentials } from './webhook-oauth-credentials';
+import type { WebhookOauthCredentials } from './webhook-oauth-credentials';
 // May contain unused imports in some cases
 // @ts-ignore
-import { WebhookOauthSigningAlg } from './webhook-oauth-signing-alg';
+import type { WebhookOauthSigningAlg } from './webhook-oauth-signing-alg';
 
 /**
  * @type DeleteWebhookOauthResponse
  * The deleted OAuth credential set, plus the ids of any webhooks the delete detached from it. Webhooks are only detached by `forceDelete=true`; without it a delete is refused with `409` while anything still references the credentials.
- * @export
  */
 export type DeleteWebhookOauthResponse = WebhookOauthCredentials;
 

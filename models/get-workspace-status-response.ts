@@ -14,16 +14,9 @@
 
 
 
-/**
- * 
- * @export
- * @interface GetWorkspaceStatusResponse
- */
 export interface GetWorkspaceStatusResponse {
     /**
      * Current workspace status
-     * @type {string}
-     * @memberof GetWorkspaceStatusResponse
      */
     'status'?: string;
 }

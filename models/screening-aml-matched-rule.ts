@@ -15,31 +15,20 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { PolicyVerdictActionEnum2 } from './policy-verdict-action-enum2';
+import type { PolicyVerdictActionEnum2 } from './policy-verdict-action-enum2';
 
 /**
  * AML matched rule information
- * @export
- * @interface ScreeningAmlMatchedRule
  */
 export interface ScreeningAmlMatchedRule {
     /**
      * Identifier of the matched rule
-     * @type {string}
-     * @memberof ScreeningAmlMatchedRule
      */
     'ruleId'?: string;
     /**
      * Name of the matched rule
-     * @type {string}
-     * @memberof ScreeningAmlMatchedRule
      */
     'ruleName'?: string;
-    /**
-     * 
-     * @type {PolicyVerdictActionEnum2}
-     * @memberof ScreeningAmlMatchedRule
-     */
     'action'?: PolicyVerdictActionEnum2;
 }
 

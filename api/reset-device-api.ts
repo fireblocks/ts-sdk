@@ -22,17 +22,16 @@ import { convertToFireblocksResponse } from "../response/fireblocksResponse";
 import { URL, URLSearchParams } from 'url';
 // Some imports not used depending on template conditions
 // @ts-ignore
-import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction } from '../common';
+import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction, replaceWithSerializableTypeIfNeeded } from '../common';
 import { assertParamExistsAndNotEmpty } from '../utils/validation_utils';
 // @ts-ignore
-import { BASE_PATH, COLLECTION_FORMATS, RequestArgs, BaseAPI, RequiredError, operationServerMap } from '../base';
+import { BASE_PATH, COLLECTION_FORMATS, type RequestArgs, BaseAPI, RequiredError, operationServerMap } from '../base';
 // @ts-ignore
-import { ErrorResponse } from '../models';
+import type { ErrorResponse } from '../models';
 // @ts-ignore
-import { ErrorSchema } from '../models';
+import type { ErrorSchema } from '../models';
 /**
  * ResetDeviceApi - axios parameter creator
- * @export
  */
 export const ResetDeviceApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
@@ -47,7 +46,7 @@ export const ResetDeviceApiAxiosParamCreator = function (configuration?: Configu
         resetDevice: async (id: string, idempotencyKey?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             assertParamExistsAndNotEmpty('resetDevice', 'id', id)
             const localVarPath = `/management/users/{id}/reset_device`
-                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+                .replace('{id}', encodeURIComponent(String(id)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -63,12 +62,11 @@ export const ResetDeviceApiAxiosParamCreator = function (configuration?: Configu
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
             }
-
-
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -83,7 +81,6 @@ export const ResetDeviceApiAxiosParamCreator = function (configuration?: Configu
 
 /**
  * ResetDeviceApi - functional programming interface
- * @export
  */
 export const ResetDeviceApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = ResetDeviceApiAxiosParamCreator(configuration)
@@ -107,7 +104,6 @@ export const ResetDeviceApiFp = function(configuration?: Configuration) {
 
 /**
  * ResetDeviceApi - factory interface
- * @export
  */
 export const ResetDeviceApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = ResetDeviceApiFp(configuration)
@@ -127,30 +123,21 @@ export const ResetDeviceApiFactory = function (configuration?: Configuration, ba
 
 /**
  * Request parameters for resetDevice operation in ResetDeviceApi.
- * @export
- * @interface ResetDeviceApiResetDeviceRequest
  */
 export interface ResetDeviceApiResetDeviceRequest {
     /**
      * The ID of the console user
-     * @type {string}
-     * @memberof ResetDeviceApiResetDevice
      */
     readonly id: string
 
     /**
      * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
-     * @type {string}
-     * @memberof ResetDeviceApiResetDevice
      */
     readonly idempotencyKey?: string
 }
 
 /**
  * ResetDeviceApi - object-oriented interface
- * @export
- * @class ResetDeviceApi
- * @extends {BaseAPI}
  */
 export class ResetDeviceApi extends BaseAPI {
     /**
@@ -159,7 +146,6 @@ export class ResetDeviceApi extends BaseAPI {
      * @param {ResetDeviceApiResetDeviceRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof ResetDeviceApi
      */
     public resetDevice(requestParameters: ResetDeviceApiResetDeviceRequest) {
         return ResetDeviceApiFp(this.configuration).resetDevice(requestParameters.id, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);

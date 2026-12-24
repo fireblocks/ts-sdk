@@ -14,47 +14,32 @@
 
 
 
-/**
- * 
- * @export
- * @interface AssetPriceResponse
- */
 export interface AssetPriceResponse {
     /**
      * The ID of the asset
-     * @type {string}
-     * @memberof AssetPriceResponse
      */
     'legacyId': string;
     /**
      * Time of last price update
-     * @type {number}
-     * @memberof AssetPriceResponse
      */
     'lastUpdateAt': number;
     /**
      * Currency (according to ISO 4217 currency codes)
-     * @type {string}
-     * @memberof AssetPriceResponse
      */
     'currency': string;
     /**
      * Price in currency
-     * @type {number}
-     * @memberof AssetPriceResponse
      */
     'price': number;
     /**
      * Source of the price data
-     * @type {string}
-     * @memberof AssetPriceResponse
      */
     'source': AssetPriceResponseSourceEnum;
 }
 
 export const AssetPriceResponseSourceEnum = {
     Public: 'PUBLIC',
-    Private: 'PRIVATE'
+    Private: 'PRIVATE',
 } as const;
 
 export type AssetPriceResponseSourceEnum = typeof AssetPriceResponseSourceEnum[keyof typeof AssetPriceResponseSourceEnum];

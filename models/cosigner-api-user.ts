@@ -15,31 +15,17 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { CallbackHandler } from './callback-handler';
+import type { CallbackHandler } from './callback-handler';
 
-/**
- * 
- * @export
- * @interface CosignerApiUser
- */
 export interface CosignerApiUser {
     /**
      * The unique identifier of the API user
-     * @type {string}
-     * @memberof CosignerApiUser
      */
     'id': string;
     /**
      * The date the API user was last seen
-     * @type {string}
-     * @memberof CosignerApiUser
      */
     'lastSeen'?: string;
-    /**
-     * 
-     * @type {CallbackHandler}
-     * @memberof CosignerApiUser
-     */
     'callbackHandler'?: CallbackHandler;
 }
 

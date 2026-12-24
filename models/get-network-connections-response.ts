@@ -15,13 +15,8 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { NetworkConnectionResponse } from './network-connection-response';
+import type { NetworkConnectionResponse } from './network-connection-response';
 
-/**
- * 
- * @export
- * @interface GetNetworkConnectionsResponse
- */
 export interface GetNetworkConnectionsResponse extends Array<NetworkConnectionResponse> {
 }
 

@@ -15,31 +15,20 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { TRLinkRequiredActionData } from './trlink-required-action-data';
+import type { TRLinkRequiredActionData } from './trlink-required-action-data';
 
 /**
  * A required action for processing the TRM
- * @export
- * @interface TRLinkRequiredAction
  */
 export interface TRLinkRequiredAction {
     /**
      * The action type identifier as defined by the Travel Rule provider. Values are provider-specific and may vary across different TRP implementations, so this field is intentionally not restricted to a fixed set of values.
-     * @type {string}
-     * @memberof TRLinkRequiredAction
      */
     'type': string;
     /**
      * Human-readable description of the action
-     * @type {string}
-     * @memberof TRLinkRequiredAction
      */
     'description'?: string | null;
-    /**
-     * 
-     * @type {TRLinkRequiredActionData}
-     * @memberof TRLinkRequiredAction
-     */
     'data'?: TRLinkRequiredActionData | null;
 }
 

@@ -14,14 +14,9 @@
 
 
 
-/**
- * 
- * @export
- * @enum {string}
- */
 
 export const ExternalAccountMobileMoneyType = {
-    MobileMoneyRail: 'MOBILE_MONEY_RAIL'
+    MobileMoneyRail: 'MOBILE_MONEY_RAIL',
 } as const;
 
 export type ExternalAccountMobileMoneyType = typeof ExternalAccountMobileMoneyType[keyof typeof ExternalAccountMobileMoneyType];

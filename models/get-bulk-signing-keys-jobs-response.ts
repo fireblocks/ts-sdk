@@ -15,24 +15,15 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { BulkSigningKeyJob } from './bulk-signing-key-job';
+import type { BulkSigningKeyJob } from './bulk-signing-key-job';
 
-/**
- * 
- * @export
- * @interface GetBulkSigningKeysJobsResponse
- */
 export interface GetBulkSigningKeysJobsResponse {
     /**
      * Registration jobs for the workspace, newest first.
-     * @type {Array<BulkSigningKeyJob>}
-     * @memberof GetBulkSigningKeysJobsResponse
      */
     'data': Array<BulkSigningKeyJob>;
     /**
      * Cursor to the next page. Absent on the last page.
-     * @type {string}
-     * @memberof GetBulkSigningKeysJobsResponse
      */
     'next'?: string;
 }

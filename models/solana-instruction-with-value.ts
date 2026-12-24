@@ -15,39 +15,23 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { SOLAccountWithValue } from './solaccount-with-value';
+import type { SOLAccountWithValue } from './solaccount-with-value';
 // May contain unused imports in some cases
 // @ts-ignore
-import { SolParameterWithValue } from './sol-parameter-with-value';
+import type { SolParameterWithValue } from './sol-parameter-with-value';
 
-/**
- * 
- * @export
- * @interface SolanaInstructionWithValue
- */
 export interface SolanaInstructionWithValue {
     /**
      * The name of the instruction
-     * @type {string}
-     * @memberof SolanaInstructionWithValue
      */
     'name': string;
     /**
      * The discriminator for the instruction. Acts as a function selector
-     * @type {Array<number>}
-     * @memberof SolanaInstructionWithValue
      */
     'discriminator': Array<number>;
-    /**
-     * 
-     * @type {Array<SOLAccountWithValue>}
-     * @memberof SolanaInstructionWithValue
-     */
     'accounts': Array<SOLAccountWithValue>;
     /**
      * The arguments of the instruction
-     * @type {Array<SolParameterWithValue>}
-     * @memberof SolanaInstructionWithValue
      */
     'args': Array<SolParameterWithValue>;
 }

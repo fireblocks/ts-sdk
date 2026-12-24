@@ -16,20 +16,16 @@
 
 /**
  * Accept a DTCC end-investor onboarding offer. Carries no arguments.
- * @export
- * @interface OfferResponseDtccOnboardingAccept
  */
 export interface OfferResponseDtccOnboardingAccept {
     /**
      * How you are answering the offer — one of the offer transaction\'s `cantonDetails.offerResponse.availableResponses`. That list does not change after the offer arrives; check `expiresAt` and the transaction status to see whether it is still answerable.
-     * @type {string}
-     * @memberof OfferResponseDtccOnboardingAccept
      */
     'responseType': OfferResponseDtccOnboardingAcceptResponseTypeEnum;
 }
 
 export const OfferResponseDtccOnboardingAcceptResponseTypeEnum = {
-    DtccEndInvestorOnboardingAccept: 'DTCC_END_INVESTOR_ONBOARDING_ACCEPT'
+    DtccEndInvestorOnboardingAccept: 'DTCC_END_INVESTOR_ONBOARDING_ACCEPT',
 } as const;
 
 export type OfferResponseDtccOnboardingAcceptResponseTypeEnum = typeof OfferResponseDtccOnboardingAcceptResponseTypeEnum[keyof typeof OfferResponseDtccOnboardingAcceptResponseTypeEnum];

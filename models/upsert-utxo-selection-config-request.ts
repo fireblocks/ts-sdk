@@ -15,19 +15,9 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { UtxoSelectionStrategyEnum } from './utxo-selection-strategy-enum';
+import type { UtxoSelectionStrategyEnum } from './utxo-selection-strategy-enum';
 
-/**
- * 
- * @export
- * @interface UpsertUtxoSelectionConfigRequest
- */
 export interface UpsertUtxoSelectionConfigRequest {
-    /**
-     * 
-     * @type {UtxoSelectionStrategyEnum}
-     * @memberof UpsertUtxoSelectionConfigRequest
-     */
     'strategy': UtxoSelectionStrategyEnum;
 }
 

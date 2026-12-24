@@ -15,40 +15,27 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { TRLinkPaging } from './trlink-paging';
+import type { TRLinkPaging } from './trlink-paging';
 // May contain unused imports in some cases
 // @ts-ignore
-import { TRLinkPublicAssetInfo } from './trlink-public-asset-info';
+import type { TRLinkPublicAssetInfo } from './trlink-public-asset-info';
 
 /**
  * Paginated list of supported assets with partner capability flag
- * @export
- * @interface TRLinkAssetsListPagedResponse
  */
 export interface TRLinkAssetsListPagedResponse {
     /**
      * List of supported assets
-     * @type {Array<TRLinkPublicAssetInfo>}
-     * @memberof TRLinkAssetsListPagedResponse
      */
     'data': Array<TRLinkPublicAssetInfo>;
     /**
      * Whether partner can handle any asset (not just explicitly listed ones)
-     * @type {boolean}
-     * @memberof TRLinkAssetsListPagedResponse
      */
     'partnerCanHandleAnyAsset': boolean;
     /**
      * Note about asset support capabilities
-     * @type {string}
-     * @memberof TRLinkAssetsListPagedResponse
      */
     'note': string;
-    /**
-     * 
-     * @type {TRLinkPaging}
-     * @memberof TRLinkAssetsListPagedResponse
-     */
     'paging'?: TRLinkPaging;
 }
 

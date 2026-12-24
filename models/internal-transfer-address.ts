@@ -14,22 +14,13 @@
 
 
 
-/**
- * 
- * @export
- * @interface InternalTransferAddress
- */
 export interface InternalTransferAddress {
     /**
      * The Fireblocks account ID where the user should deposit the funds.
-     * @type {string}
-     * @memberof InternalTransferAddress
      */
     'accountId': string;
     /**
      * The provider\'s identifier for the external account. This enables the user to fund the account externally (outside of Fireblocks) if needed.
-     * @type {string}
-     * @memberof InternalTransferAddress
      */
     'externalAccountId'?: string;
 }

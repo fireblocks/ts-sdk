@@ -16,13 +16,11 @@
 
 /**
  * Verdict to apply (ACCEPT or REJECT).
- * @export
- * @enum {string}
  */
 
 export const ByorkSetVerdictEnum = {
     Accept: 'ACCEPT',
-    Reject: 'REJECT'
+    Reject: 'REJECT',
 } as const;
 
 export type ByorkSetVerdictEnum = typeof ByorkSetVerdictEnum[keyof typeof ByorkSetVerdictEnum];

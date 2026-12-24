@@ -14,22 +14,13 @@
 
 
 
-/**
- * 
- * @export
- * @interface CreateValidationKeyDto
- */
 export interface CreateValidationKeyDto {
     /**
      * The PEM encoded public key of the validation key being added
-     * @type {string}
-     * @memberof CreateValidationKeyDto
      */
     'publicKeyPem': string;
     /**
      * The number of days from the date the validation key was added until it expires
-     * @type {number}
-     * @memberof CreateValidationKeyDto
      */
     'daysTillExpired': number;
 }

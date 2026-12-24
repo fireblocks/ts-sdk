@@ -15,40 +15,29 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { QuorumApprovalState } from './quorum-approval-state';
+import type { QuorumApprovalState } from './quorum-approval-state';
 // May contain unused imports in some cases
 // @ts-ignore
-import { QuorumGroup } from './quorum-group';
+import type { QuorumGroup } from './quorum-group';
 
 /**
  * One sub-request of the approval criteria, made up of one or more tiers.
- * @export
- * @interface QuorumRuleset
  */
 export interface QuorumRuleset {
     /**
      * Whether every tier in `groups` must be satisfied (`ALL`) or any single one of them (`ANY`).
-     * @type {string}
-     * @memberof QuorumRuleset
      */
     'groupMatch': QuorumRulesetGroupMatchEnum;
-    /**
-     * 
-     * @type {QuorumApprovalState}
-     * @memberof QuorumRuleset
-     */
     'status': QuorumApprovalState;
     /**
      * The tiers of this sub-request, evaluated according to `groupMatch`.
-     * @type {Array<QuorumGroup>}
-     * @memberof QuorumRuleset
      */
     'groups': Array<QuorumGroup>;
 }
 
 export const QuorumRulesetGroupMatchEnum = {
     All: 'ALL',
-    Any: 'ANY'
+    Any: 'ANY',
 } as const;
 
 export type QuorumRulesetGroupMatchEnum = typeof QuorumRulesetGroupMatchEnum[keyof typeof QuorumRulesetGroupMatchEnum];

@@ -14,53 +14,13 @@
 
 
 
-/**
- * 
- * @export
- * @interface GetFilterParameter
- */
 export interface GetFilterParameter {
-    /**
-     * 
-     * @type {string}
-     * @memberof GetFilterParameter
-     */
     'id'?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof GetFilterParameter
-     */
     'userId'?: string;
-    /**
-     * 
-     * @type {number}
-     * @memberof GetFilterParameter
-     */
     'vaultAccountId'?: number;
-    /**
-     * 
-     * @type {string}
-     * @memberof GetFilterParameter
-     */
     'connectionMethod'?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof GetFilterParameter
-     */
     'feeLevel'?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof GetFilterParameter
-     */
     'appUrl'?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof GetFilterParameter
-     */
     'appName'?: string;
 }
 

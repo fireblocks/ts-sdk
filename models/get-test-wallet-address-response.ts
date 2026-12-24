@@ -14,16 +14,9 @@
 
 
 
-/**
- * 
- * @export
- * @interface GetTestWalletAddressResponse
- */
 export interface GetTestWalletAddressResponse {
     /**
      * Ethereum address derived from BLOCKCHAIN_LINK_EXTERNAL_WALLET_PRIVATE_KEY (for UI display).
-     * @type {string}
-     * @memberof GetTestWalletAddressResponse
      */
     'testWalletAddress'?: string;
 }

@@ -16,8 +16,6 @@
 
 /**
  * Policy type enumeration
- * @export
- * @enum {string}
  */
 
 export const PolicyType = {
@@ -40,7 +38,7 @@ export const PolicyType = {
     AmlEllipticHolisticScreening: 'AML_ELLIPTIC_HOLISTIC_SCREENING',
     AmlEllipticHolisticPostScreening: 'AML_ELLIPTIC_HOLISTIC_POST_SCREENING',
     TrNotabeneScreening: 'TR_NOTABENE_SCREENING',
-    TrNotabenePostScreening: 'TR_NOTABENE_POST_SCREENING'
+    TrNotabenePostScreening: 'TR_NOTABENE_POST_SCREENING',
 } as const;
 
 export type PolicyType = typeof PolicyType[keyof typeof PolicyType];

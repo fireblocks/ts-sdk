@@ -15,60 +15,26 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { OneTimeAddress } from './one-time-address';
+import type { OneTimeAddress } from './one-time-address';
 // May contain unused imports in some cases
 // @ts-ignore
-import { TransferPeerPathSubType } from './transfer-peer-path-sub-type';
+import type { TransferPeerPathSubType } from './transfer-peer-path-sub-type';
 // May contain unused imports in some cases
 // @ts-ignore
-import { TransferPeerPathType } from './transfer-peer-path-type';
+import type { TransferPeerPathType } from './transfer-peer-path-type';
 
 /**
  * The destination of the transaction.
- * @export
- * @interface DestinationTransferPeerPath
  */
 export interface DestinationTransferPeerPath {
-    /**
-     * 
-     * @type {TransferPeerPathType}
-     * @memberof DestinationTransferPeerPath
-     */
     'type': TransferPeerPathType;
-    /**
-     * 
-     * @type {TransferPeerPathSubType}
-     * @memberof DestinationTransferPeerPath
-     */
     'subType'?: TransferPeerPathSubType;
-    /**
-     * 
-     * @type {string}
-     * @memberof DestinationTransferPeerPath
-     */
     'id'?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof DestinationTransferPeerPath
-     */
     'name'?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof DestinationTransferPeerPath
-     */
     'walletId'?: string;
-    /**
-     * 
-     * @type {OneTimeAddress}
-     * @memberof DestinationTransferPeerPath
-     */
     'oneTimeAddress'?: OneTimeAddress;
     /**
      * indicate if the destination is collateral account
-     * @type {boolean}
-     * @memberof DestinationTransferPeerPath
      */
     'isCollateral'?: boolean;
 }

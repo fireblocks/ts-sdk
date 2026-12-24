@@ -15,13 +15,8 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { VaultWalletAddress } from './vault-wallet-address';
+import type { VaultWalletAddress } from './vault-wallet-address';
 
-/**
- * 
- * @export
- * @interface GetVaultAccountAssetAddressesResponse
- */
 export interface GetVaultAccountAssetAddressesResponse extends Array<VaultWalletAddress> {
 }
 

@@ -14,18 +14,13 @@
 
 
 
-/**
- * 
- * @export
- * @enum {string}
- */
 
 export const PeerType = {
     VaultAccount: 'VAULT_ACCOUNT',
     ExchangeAccount: 'EXCHANGE_ACCOUNT',
     UnmanagedWallet: 'UNMANAGED_WALLET',
     FiatAccount: 'FIAT_ACCOUNT',
-    ConnectedAccount: 'CONNECTED_ACCOUNT'
+    ConnectedAccount: 'CONNECTED_ACCOUNT',
 } as const;
 
 export type PeerType = typeof PeerType[keyof typeof PeerType];

@@ -15,24 +15,15 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { TokenLinkDto } from './token-link-dto';
+import type { TokenLinkDto } from './token-link-dto';
 
-/**
- * 
- * @export
- * @interface TokensPaginatedResponse
- */
 export interface TokensPaginatedResponse {
     /**
      * The data of the current page
-     * @type {Array<TokenLinkDto>}
-     * @memberof TokensPaginatedResponse
      */
     'data': Array<TokenLinkDto>;
     /**
      * The ID of the next page
-     * @type {string}
-     * @memberof TokensPaginatedResponse
      */
     'next'?: string | null;
 }

@@ -16,21 +16,17 @@
 
 /**
  * embedded wallet setup status
- * @export
- * @interface EmbeddedWalletSetUpStatus
  */
 export interface EmbeddedWalletSetUpStatus {
     /**
      * status
-     * @type {string}
-     * @memberof EmbeddedWalletSetUpStatus
      */
     'status': EmbeddedWalletSetUpStatusStatusEnum;
 }
 
 export const EmbeddedWalletSetUpStatusStatusEnum = {
     Complete: 'COMPLETE',
-    Incomplete: 'INCOMPLETE'
+    Incomplete: 'INCOMPLETE',
 } as const;
 
 export type EmbeddedWalletSetUpStatusStatusEnum = typeof EmbeddedWalletSetUpStatusStatusEnum[keyof typeof EmbeddedWalletSetUpStatusStatusEnum];

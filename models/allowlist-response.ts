@@ -15,39 +15,23 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { AllowlistEntry } from './allowlist-entry';
+import type { AllowlistEntry } from './allowlist-entry';
 // May contain unused imports in some cases
 // @ts-ignore
-import { AllowlistMetadata } from './allowlist-metadata';
+import type { AllowlistMetadata } from './allowlist-metadata';
 
-/**
- * 
- * @export
- * @interface AllowlistResponse
- */
 export interface AllowlistResponse {
     /**
      * Array of allowlist entries
-     * @type {Array<AllowlistEntry>}
-     * @memberof AllowlistResponse
      */
     'data': Array<AllowlistEntry>;
     /**
      * Total number of allowlist entries
-     * @type {number}
-     * @memberof AllowlistResponse
      */
     'total': number;
-    /**
-     * 
-     * @type {AllowlistMetadata}
-     * @memberof AllowlistResponse
-     */
     'metadata'?: AllowlistMetadata;
     /**
      * Cursor for the next page of results, if available
-     * @type {string}
-     * @memberof AllowlistResponse
      */
     'next'?: string;
 }

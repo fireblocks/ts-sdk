@@ -14,34 +14,12 @@
 
 
 
-/**
- * 
- * @export
- * @interface ToExchangeTransaction
- */
 export interface ToExchangeTransaction {
-    /**
-     * 
-     * @type {string}
-     * @memberof ToExchangeTransaction
-     */
     'assetId'?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof ToExchangeTransaction
-     */
     'amount'?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof ToExchangeTransaction
-     */
     'dstAddress'?: string;
     /**
      * optional
-     * @type {string}
-     * @memberof ToExchangeTransaction
      */
     'dstTag'?: string;
 }

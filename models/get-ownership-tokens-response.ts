@@ -15,28 +15,13 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { Paging } from './paging';
+import type { Paging } from './paging';
 // May contain unused imports in some cases
 // @ts-ignore
-import { TokenOwnershipResponse } from './token-ownership-response';
+import type { TokenOwnershipResponse } from './token-ownership-response';
 
-/**
- * 
- * @export
- * @interface GetOwnershipTokensResponse
- */
 export interface GetOwnershipTokensResponse {
-    /**
-     * 
-     * @type {Paging}
-     * @memberof GetOwnershipTokensResponse
-     */
     'paging'?: Paging;
-    /**
-     * 
-     * @type {Array<TokenOwnershipResponse>}
-     * @memberof GetOwnershipTokensResponse
-     */
     'data'?: Array<TokenOwnershipResponse>;
 }
 

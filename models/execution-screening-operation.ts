@@ -15,52 +15,22 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { ExecutionOperationStatus } from './execution-operation-status';
+import type { ExecutionOperationStatus } from './execution-operation-status';
 // May contain unused imports in some cases
 // @ts-ignore
-import { ScreeningOperationExecution } from './screening-operation-execution';
+import type { ScreeningOperationExecution } from './screening-operation-execution';
 // May contain unused imports in some cases
 // @ts-ignore
-import { ScreeningOperationType } from './screening-operation-type';
+import type { ScreeningOperationType } from './screening-operation-type';
 // May contain unused imports in some cases
 // @ts-ignore
-import { ScreeningValidationFailure } from './screening-validation-failure';
+import type { ScreeningValidationFailure } from './screening-validation-failure';
 
-/**
- * 
- * @export
- * @interface ExecutionScreeningOperation
- */
 export interface ExecutionScreeningOperation {
-    /**
-     * 
-     * @type {string}
-     * @memberof ExecutionScreeningOperation
-     */
     'operationId': string;
-    /**
-     * 
-     * @type {ExecutionOperationStatus}
-     * @memberof ExecutionScreeningOperation
-     */
     'status': ExecutionOperationStatus;
-    /**
-     * 
-     * @type {ScreeningOperationType}
-     * @memberof ExecutionScreeningOperation
-     */
     'operationType': ScreeningOperationType;
-    /**
-     * 
-     * @type {ScreeningValidationFailure}
-     * @memberof ExecutionScreeningOperation
-     */
     'validationFailure'?: ScreeningValidationFailure;
-    /**
-     * 
-     * @type {ScreeningOperationExecution}
-     * @memberof ExecutionScreeningOperation
-     */
     'execution'?: ScreeningOperationExecution;
 }
 

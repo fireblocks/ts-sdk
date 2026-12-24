@@ -16,32 +16,22 @@
 
 /**
  * Fee breakdown details for a transaction estimate
- * @export
- * @interface FeeBreakdown
  */
 export interface FeeBreakdown {
     /**
      * Base fee component
-     * @type {string}
-     * @memberof FeeBreakdown
      */
     'baseFee'?: string;
     /**
      * Priority fee component
-     * @type {string}
-     * @memberof FeeBreakdown
      */
     'priorityFee'?: string;
     /**
      * Rent fee for account creation/storage (Solana-specific, optional)
-     * @type {string}
-     * @memberof FeeBreakdown
      */
     'rent'?: string;
     /**
      * Total fee amount
-     * @type {string}
-     * @memberof FeeBreakdown
      */
     'totalFee'?: string;
 }

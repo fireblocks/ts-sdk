@@ -15,30 +15,16 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { RetryRequoteTypeEnum } from './retry-requote-type-enum';
+import type { RetryRequoteTypeEnum } from './retry-requote-type-enum';
 
-/**
- * 
- * @export
- * @interface RetryRequoteRequestDetails
- */
 export interface RetryRequoteRequestDetails {
-    /**
-     * 
-     * @type {RetryRequoteTypeEnum}
-     * @memberof RetryRequoteRequestDetails
-     */
     'type': RetryRequoteTypeEnum;
     /**
      * If quote is expired, how many times to re-generate new quotes to try having the order executed as in the original quote.
-     * @type {number}
-     * @memberof RetryRequoteRequestDetails
      */
     'count': number;
     /**
      * Slippage tolerance in basis points (bps) for quote orders - 1 is 0.01% and 10000 is 100%
-     * @type {number}
-     * @memberof RetryRequoteRequestDetails
      */
     'slippageBps'?: number;
 }

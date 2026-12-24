@@ -16,15 +16,13 @@
 
 /**
  * Approval status of a legal entity registration
- * @export
- * @enum {string}
  */
 
 export const LeiStatus = {
     Pending: 'PENDING',
     Approved: 'APPROVED',
     Denied: 'DENIED',
-    Revoked: 'REVOKED'
+    Revoked: 'REVOKED',
 } as const;
 
 export type LeiStatus = typeof LeiStatus[keyof typeof LeiStatus];

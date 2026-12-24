@@ -15,52 +15,34 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { CollectionMetadataDto } from './collection-metadata-dto';
+import type { CollectionMetadataDto } from './collection-metadata-dto';
 // May contain unused imports in some cases
 // @ts-ignore
-import { CollectionType } from './collection-type';
+import type { CollectionType } from './collection-type';
 
-/**
- * 
- * @export
- * @interface CollectionLinkDto
- */
 export interface CollectionLinkDto {
     /**
      * The collection id
-     * @type {string}
-     * @memberof CollectionLinkDto
      */
     'id': string;
     /**
      * The collection status
-     * @type {string}
-     * @memberof CollectionLinkDto
      */
     'status': CollectionLinkDtoStatusEnum;
-    /**
-     * 
-     * @type {CollectionType}
-     * @memberof CollectionLinkDto
-     */
     'type': CollectionType;
     /**
      * The display name of the collection. If was not provided, would be taken from the contract template
-     * @type {string}
-     * @memberof CollectionLinkDto
      */
     'displayName'?: string;
     /**
-     * The collection's metadata
-     * @type {CollectionMetadataDto}
-     * @memberof CollectionLinkDto
+     * The collection\'s metadata
      */
     'collectionMetadata'?: CollectionMetadataDto;
 }
 
 export const CollectionLinkDtoStatusEnum = {
     Pending: 'PENDING',
-    Completed: 'COMPLETED'
+    Completed: 'COMPLETED',
 } as const;
 
 export type CollectionLinkDtoStatusEnum = typeof CollectionLinkDtoStatusEnum[keyof typeof CollectionLinkDtoStatusEnum];

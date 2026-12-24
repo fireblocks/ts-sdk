@@ -15,37 +15,18 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { TimePeriodMatchType } from './time-period-match-type';
+import type { TimePeriodMatchType } from './time-period-match-type';
 
 /**
  * Time period configuration
- * @export
- * @interface TimePeriodConfig
  */
 export interface TimePeriodConfig {
     /**
      * Time period in seconds
-     * @type {string}
-     * @memberof TimePeriodConfig
      */
     'seconds': string;
-    /**
-     * 
-     * @type {TimePeriodMatchType}
-     * @memberof TimePeriodConfig
-     */
     'initiator': TimePeriodMatchType;
-    /**
-     * 
-     * @type {TimePeriodMatchType}
-     * @memberof TimePeriodConfig
-     */
     'source': TimePeriodMatchType;
-    /**
-     * 
-     * @type {TimePeriodMatchType}
-     * @memberof TimePeriodConfig
-     */
     'destination': TimePeriodMatchType;
 }
 

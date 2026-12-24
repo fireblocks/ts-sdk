@@ -14,34 +14,21 @@
 
 
 
-/**
- * 
- * @export
- * @interface SetLayerZeroPeersRequest
- */
 export interface SetLayerZeroPeersRequest {
     /**
      * The id of the vault account that will be used to inititate transactions ot set peers
-     * @type {string}
-     * @memberof SetLayerZeroPeersRequest
      */
     'vaultAccountId': string;
     /**
      * `token_link` ID of the source adapter contract
-     * @type {string}
-     * @memberof SetLayerZeroPeersRequest
      */
     'sourceAdapterTokenLinkId': string;
     /**
      * Array of `token_link` IDs for destination adapter contracts
-     * @type {Array<string>}
-     * @memberof SetLayerZeroPeersRequest
      */
     'destinationAdapterTokenLinkIds': Array<string>;
     /**
      * If true, also sets peers from destination(s) back to source
-     * @type {boolean}
-     * @memberof SetLayerZeroPeersRequest
      */
     'bidirectional': boolean;
 }

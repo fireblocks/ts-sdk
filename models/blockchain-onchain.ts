@@ -14,41 +14,28 @@
 
 
 
-/**
- * 
- * @export
- * @interface BlockchainOnchain
- */
 export interface BlockchainOnchain {
     /**
      * The protocol of the blockchain
-     * @type {string}
-     * @memberof BlockchainOnchain
      */
     'protocol': string;
     /**
      * Is test blockchain
-     * @type {boolean}
-     * @memberof BlockchainOnchain
      */
     'test': boolean;
     /**
      * Signing alghorithm
-     * @type {string}
-     * @memberof BlockchainOnchain
      */
     'signingAlgo': BlockchainOnchainSigningAlgoEnum;
     /**
      * Network/chain ID
-     * @type {string}
-     * @memberof BlockchainOnchain
      */
     'chainId'?: string;
 }
 
 export const BlockchainOnchainSigningAlgoEnum = {
     EcdsaSecp256K1: 'ECDSA_SECP256K1',
-    EddsaEd25519: 'EDDSA_ED25519'
+    EddsaEd25519: 'EDDSA_ED25519',
 } as const;
 
 export type BlockchainOnchainSigningAlgoEnum = typeof BlockchainOnchainSigningAlgoEnum[keyof typeof BlockchainOnchainSigningAlgoEnum];

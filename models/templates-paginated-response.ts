@@ -15,24 +15,15 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { LeanContractDto } from './lean-contract-dto';
+import type { LeanContractDto } from './lean-contract-dto';
 
-/**
- * 
- * @export
- * @interface TemplatesPaginatedResponse
- */
 export interface TemplatesPaginatedResponse {
     /**
      * The data of the current page
-     * @type {Array<LeanContractDto>}
-     * @memberof TemplatesPaginatedResponse
      */
     'data': Array<LeanContractDto>;
     /**
      * The ID of the next page
-     * @type {string}
-     * @memberof TemplatesPaginatedResponse
      */
     'next'?: string | null;
 }

@@ -14,16 +14,9 @@
 
 
 
-/**
- * 
- * @export
- * @interface CollectionBurnResponseDto
- */
 export interface CollectionBurnResponseDto {
     /**
      * Transaction Id for the burn operation
-     * @type {string}
-     * @memberof CollectionBurnResponseDto
      */
     'txId': string;
 }

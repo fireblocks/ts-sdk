@@ -15,34 +15,14 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { AssetAmount } from './asset-amount';
+import type { AssetAmount } from './asset-amount';
 // May contain unused imports in some cases
 // @ts-ignore
-import { Destination } from './destination';
+import type { Destination } from './destination';
 
-/**
- * 
- * @export
- * @interface DisbursementInstructionOutput
- */
 export interface DisbursementInstructionOutput {
-    /**
-     * 
-     * @type {AssetAmount}
-     * @memberof DisbursementInstructionOutput
-     */
     'amount': AssetAmount;
-    /**
-     * 
-     * @type {AssetAmount}
-     * @memberof DisbursementInstructionOutput
-     */
     'fee': AssetAmount;
-    /**
-     * 
-     * @type {Destination}
-     * @memberof DisbursementInstructionOutput
-     */
     'payeeAccount': Destination;
 }
 

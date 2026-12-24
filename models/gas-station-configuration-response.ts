@@ -14,29 +14,9 @@
 
 
 
-/**
- * 
- * @export
- * @interface GasStationConfigurationResponse
- */
 export interface GasStationConfigurationResponse {
-    /**
-     * 
-     * @type {string}
-     * @memberof GasStationConfigurationResponse
-     */
     'gasThreshold'?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof GasStationConfigurationResponse
-     */
     'gasCap'?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof GasStationConfigurationResponse
-     */
     'maxGasPrice'?: string | null;
 }
 
