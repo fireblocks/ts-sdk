@@ -57,6 +57,7 @@ TempoApi,
 TokenizationApi, 
 TradingApi, 
 TransactionsApi, 
+TransferOrchestratorApi, 
 TravelRuleApi, 
 UTXOManagementApi, 
 UserGroupsApi, 
@@ -120,6 +121,7 @@ let mockTempoApi: jest.Mock;
 let mockTokenizationApi: jest.Mock;
 let mockTradingApi: jest.Mock;
 let mockTransactionsApi: jest.Mock;
+let mockTransferOrchestratorApi: jest.Mock;
 let mockTravelRuleApi: jest.Mock;
 let mockUTXOManagementApi: jest.Mock;
 let mockUserGroupsApi: jest.Mock;
@@ -179,6 +181,7 @@ jest.mock('../api', () => {
     mockTokenizationApi = jest.fn();
     mockTradingApi = jest.fn();
     mockTransactionsApi = jest.fn();
+    mockTransferOrchestratorApi = jest.fn();
     mockTravelRuleApi = jest.fn();
     mockUTXOManagementApi = jest.fn();
     mockUserGroupsApi = jest.fn();
@@ -239,6 +242,7 @@ jest.mock('../api', () => {
         TokenizationApi: mockTokenizationApi,
         TradingApi: mockTradingApi,
         TransactionsApi: mockTransactionsApi,
+        TransferOrchestratorApi: mockTransferOrchestratorApi,
         TravelRuleApi: mockTravelRuleApi,
         UTXOManagementApi: mockUTXOManagementApi,
         UserGroupsApi: mockUserGroupsApi,
@@ -571,6 +575,10 @@ describe("Fireblocks Client Tests", () => {
         it('Should return TransactionsApi', async () => {
             expect(fireblocks.transactions).toBeInstanceOf(TransactionsApi);
             expect(mockTransactionsApi).toHaveBeenCalledWith(expectedConfig, undefined, mockAxios);
+        });
+        it('Should return TransferOrchestratorApi', async () => {
+            expect(fireblocks.transferOrchestrator).toBeInstanceOf(TransferOrchestratorApi);
+            expect(mockTransferOrchestratorApi).toHaveBeenCalledWith(expectedConfig, undefined, mockAxios);
         });
         it('Should return TravelRuleApi', async () => {
             expect(fireblocks.travelRule).toBeInstanceOf(TravelRuleApi);

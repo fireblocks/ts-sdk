@@ -75,6 +75,7 @@ export const WebhookEvent = {
     OrderUpdated: 'order.updated',
     AutomationExecutionUpdate: 'automation_execution.update',
     LedgerCantonDevelopmentFundCouponReceived: 'ledger.canton.development_fund_coupon_received',
+    BulkTransferStatusUpdate: 'bulk_transfer.status.update',
 } as const;
 
 export type WebhookEvent = typeof WebhookEvent[keyof typeof WebhookEvent];

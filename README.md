@@ -321,6 +321,7 @@ Class | Method | HTTP request | Description
 *CosignersApi* | [**getCosignerApiUser**](docs/apis/CosignersApi.md#getCosignerApiUser) | **GET** /cosigners/{cosignerId}/api_users/{apiUserId} | Get API user
 *CosignersApi* | [**getCosignerApiUserRequestStatus**](docs/apis/CosignersApi.md#getCosignerApiUserRequestStatus) | **GET** /cosigners/{cosignerId}/api_users/{apiUserId}/{requestId} | Get API user request status
 *CosignersApi* | [**getCosignerApiUsers**](docs/apis/CosignersApi.md#getCosignerApiUsers) | **GET** /cosigners/{cosignerId}/api_users | Get all API users
+*CosignersApi* | [**getCosignerVersion**](docs/apis/CosignersApi.md#getCosignerVersion) | **GET** /cosigners/{cosignerId}/version | Get cosigner version
 *CosignersApi* | [**getCosigners**](docs/apis/CosignersApi.md#getCosigners) | **GET** /cosigners | Get all cosigners
 *CosignersApi* | [**pairCosignerApiUser**](docs/apis/CosignersApi.md#pairCosignerApiUser) | **PUT** /cosigners/{cosignerId}/api_users/{apiUserId} | Pair API user
 *CosignersApi* | [**renameCosigner**](docs/apis/CosignersApi.md#renameCosigner) | **PATCH** /cosigners/{cosignerId} | Rename cosigner
@@ -543,6 +544,8 @@ Class | Method | HTTP request | Description
 *TagsApi* | [**getApprovalRequest**](docs/apis/TagsApi.md#getApprovalRequest) | **GET** /tags/approval_requests/{id} | Get an approval request by id
 *TagsApi* | [**getTag**](docs/apis/TagsApi.md#getTag) | **GET** /tags/{tagId} | Get a tag
 *TagsApi* | [**getTags**](docs/apis/TagsApi.md#getTags) | **GET** /tags | Get list of tags
+*TagsApi* | [**getTagsSettings**](docs/apis/TagsApi.md#getTagsSettings) | **GET** /tags_settings | Get workspace tag settings
+*TagsApi* | [**updateAutoApproveProtectedTagsOnVaultCreation**](docs/apis/TagsApi.md#updateAutoApproveProtectedTagsOnVaultCreation) | **PUT** /tags_settings/auto_approve_protected_tags_on_vault_creation | Update automatic approval of protected tags
 *TagsApi* | [**updateTag**](docs/apis/TagsApi.md#updateTag) | **PATCH** /tags/{tagId} | Update a tag
 *TempoApi* | [**createTempoTransfer**](docs/apis/TempoApi.md#createTempoTransfer) | **POST** /operations/tempo/transfer | Create a Tempo transfer transaction
 *TokenizationApi* | [**burnCollectionToken**](docs/apis/TokenizationApi.md#burnCollectionToken) | **POST** /tokenization/collections/{id}/tokens/burn | Burn tokens
@@ -606,6 +609,22 @@ Class | Method | HTTP request | Description
 *TransactionsApi* | [**unfreezeTransaction**](docs/apis/TransactionsApi.md#unfreezeTransaction) | **POST** /transactions/{txId}/unfreeze | Unfreeze a transaction
 *TransactionsApi* | [**utxoBoostTransaction**](docs/apis/TransactionsApi.md#utxoBoostTransaction) | **POST** /transactions/{txId}/utxo/boost | Boost a stuck UTXO transaction
 *TransactionsApi* | [**validateAddress**](docs/apis/TransactionsApi.md#validateAddress) | **GET** /transactions/validate_address/{assetId}/{address} | Validate destination address
+*TransferOrchestratorApi* | [**cancelBulkTransfer**](docs/apis/TransferOrchestratorApi.md#cancelBulkTransfer) | **POST** /transfer_orchestrator/bulk_transfers/{bulkTransferId}/cancel | Cancel a bulk transfer
+*TransferOrchestratorApi* | [**createBulkTransfer**](docs/apis/TransferOrchestratorApi.md#createBulkTransfer) | **POST** /transfer_orchestrator/bulk_transfers | Create a bulk transfer
+*TransferOrchestratorApi* | [**deleteBulkTransfer**](docs/apis/TransferOrchestratorApi.md#deleteBulkTransfer) | **DELETE** /transfer_orchestrator/bulk_transfers/{bulkTransferId} | Delete a draft bulk transfer
+*TransferOrchestratorApi* | [**deleteInvalidTransferRequest**](docs/apis/TransferOrchestratorApi.md#deleteInvalidTransferRequest) | **DELETE** /transfer_orchestrator/invalid_transfer_requests/{transferRequestId} | Delete an invalid transfer request
+*TransferOrchestratorApi* | [**deleteTransferRequest**](docs/apis/TransferOrchestratorApi.md#deleteTransferRequest) | **DELETE** /transfer_orchestrator/transfer_requests/{transferRequestId} | Delete a transfer request from a draft bulk transfer
+*TransferOrchestratorApi* | [**getBulkTransfer**](docs/apis/TransferOrchestratorApi.md#getBulkTransfer) | **GET** /transfer_orchestrator/bulk_transfers/{bulkTransferId} | Get a bulk transfer
+*TransferOrchestratorApi* | [**getBulkTransferAssets**](docs/apis/TransferOrchestratorApi.md#getBulkTransferAssets) | **GET** /transfer_orchestrator/bulk_transfers/{bulkTransferId}/assets | List the assets of a bulk transfer
+*TransferOrchestratorApi* | [**getBulkTransferBatches**](docs/apis/TransferOrchestratorApi.md#getBulkTransferBatches) | **GET** /transfer_orchestrator/bulk_transfers/{bulkTransferId}/batches | List the batches of a bulk transfer
+*TransferOrchestratorApi* | [**getBulkTransferRequests**](docs/apis/TransferOrchestratorApi.md#getBulkTransferRequests) | **GET** /transfer_orchestrator/bulk_transfers/{bulkTransferId}/transfer_requests | List the transfer requests of a bulk transfer
+*TransferOrchestratorApi* | [**getBulkTransfers**](docs/apis/TransferOrchestratorApi.md#getBulkTransfers) | **GET** /transfer_orchestrator/bulk_transfers | List bulk transfers
+*TransferOrchestratorApi* | [**getInvalidBulkTransferRequests**](docs/apis/TransferOrchestratorApi.md#getInvalidBulkTransferRequests) | **GET** /transfer_orchestrator/bulk_transfers/{bulkTransferId}/invalid_transfer_requests | List invalid transfer requests of a bulk transfer
+*TransferOrchestratorApi* | [**submitBulkTransfer**](docs/apis/TransferOrchestratorApi.md#submitBulkTransfer) | **POST** /transfer_orchestrator/bulk_transfers/{bulkTransferId}/submit | Submit a bulk transfer
+*TransferOrchestratorApi* | [**updateBulkTransfer**](docs/apis/TransferOrchestratorApi.md#updateBulkTransfer) | **PATCH** /transfer_orchestrator/bulk_transfers/{bulkTransferId} | Change the source of a draft bulk transfer
+*TransferOrchestratorApi* | [**updateInvalidTransferRequest**](docs/apis/TransferOrchestratorApi.md#updateInvalidTransferRequest) | **PATCH** /transfer_orchestrator/invalid_transfer_requests/{transferRequestId} | Fix an invalid transfer request
+*TransferOrchestratorApi* | [**updateTransferRequest**](docs/apis/TransferOrchestratorApi.md#updateTransferRequest) | **PATCH** /transfer_orchestrator/transfer_requests/{transferRequestId} | Update a transfer request
+*TransferOrchestratorApi* | [**validateBulkTransfer**](docs/apis/TransferOrchestratorApi.md#validateBulkTransfer) | **POST** /transfer_orchestrator/bulk_transfers/{bulkTransferId}/validate | Validate a bulk transfer
 *TravelRuleApi* | [**createTrustProofOfAddress**](docs/apis/TravelRuleApi.md#createTrustProofOfAddress) | **POST** /screening/travel_rule/providers/trust/proof_of_address | Create Trust Network Proof of Address
 *TravelRuleApi* | [**getTrustProofOfAddress**](docs/apis/TravelRuleApi.md#getTrustProofOfAddress) | **GET** /screening/travel_rule/providers/trust/proof_of_address/{transactionId} | Retrieve Trust Network Proof of Address Signature
 *TravelRuleApi* | [**getVASPByDID**](docs/apis/TravelRuleApi.md#getVASPByDID) | **GET** /screening/travel_rule/vasp/{did} | Get VASP details
@@ -888,6 +907,7 @@ Class | Method | HTTP request | Description
  - [AuditorData](docs/models/AuditorData.md)
  - [AuthorizationGroups](docs/models/AuthorizationGroups.md)
  - [AuthorizationInfo](docs/models/AuthorizationInfo.md)
+ - [AutoApproveProtectedTagsOnVaultCreation](docs/models/AutoApproveProtectedTagsOnVaultCreation.md)
  - [AutomationSettingsRequest](docs/models/AutomationSettingsRequest.md)
  - [AutomationSettingsResponse](docs/models/AutomationSettingsResponse.md)
  - [BalanceHistoryItemDto](docs/models/BalanceHistoryItemDto.md)
@@ -916,6 +936,23 @@ Class | Method | HTTP request | Description
  - [BulkProofOfOwnership](docs/models/BulkProofOfOwnership.md)
  - [BulkSigningKey](docs/models/BulkSigningKey.md)
  - [BulkSigningKeyJob](docs/models/BulkSigningKeyJob.md)
+ - [BulkTransfer](docs/models/BulkTransfer.md)
+ - [BulkTransferAsset](docs/models/BulkTransferAsset.md)
+ - [BulkTransferBase](docs/models/BulkTransferBase.md)
+ - [BulkTransferBatch](docs/models/BulkTransferBatch.md)
+ - [BulkTransferBatchesPagedResponse](docs/models/BulkTransferBatchesPagedResponse.md)
+ - [BulkTransferDetails](docs/models/BulkTransferDetails.md)
+ - [BulkTransferListItem](docs/models/BulkTransferListItem.md)
+ - [BulkTransferListItemDetails](docs/models/BulkTransferListItemDetails.md)
+ - [BulkTransferListSimulation](docs/models/BulkTransferListSimulation.md)
+ - [BulkTransferListSimulationDetails](docs/models/BulkTransferListSimulationDetails.md)
+ - [BulkTransferListStatus](docs/models/BulkTransferListStatus.md)
+ - [BulkTransferListStatusFilter](docs/models/BulkTransferListStatusFilter.md)
+ - [BulkTransferSimulation](docs/models/BulkTransferSimulation.md)
+ - [BulkTransferSimulationBase](docs/models/BulkTransferSimulationBase.md)
+ - [BulkTransferSimulationDetails](docs/models/BulkTransferSimulationDetails.md)
+ - [BulkTransferValidationSummary](docs/models/BulkTransferValidationSummary.md)
+ - [BulkTransfersPagedResponse](docs/models/BulkTransfersPagedResponse.md)
  - [BusinessEntityTypeEnum](docs/models/BusinessEntityTypeEnum.md)
  - [BusinessIdentification](docs/models/BusinessIdentification.md)
  - [ByorkConfigResponse](docs/models/ByorkConfigResponse.md)
@@ -1051,6 +1088,8 @@ Class | Method | HTTP request | Description
  - [ConvertAssetsResponse](docs/models/ConvertAssetsResponse.md)
  - [Cosigner](docs/models/Cosigner.md)
  - [CosignerApiUser](docs/models/CosignerApiUser.md)
+ - [CosignerVersion](docs/models/CosignerVersion.md)
+ - [CosignerVersionInstaller](docs/models/CosignerVersionInstaller.md)
  - [CosignersPaginatedResponse](docs/models/CosignersPaginatedResponse.md)
  - [CounterpartyGroup](docs/models/CounterpartyGroup.md)
  - [CounterpartyGroupsPaginatedResponse](docs/models/CounterpartyGroupsPaginatedResponse.md)
@@ -1063,6 +1102,7 @@ Class | Method | HTTP request | Description
  - [CreateBlockchainResponse](docs/models/CreateBlockchainResponse.md)
  - [CreateBulkSigningKeys](docs/models/CreateBulkSigningKeys.md)
  - [CreateBulkSigningKeysResponse](docs/models/CreateBulkSigningKeysResponse.md)
+ - [CreateBulkTransferRequest](docs/models/CreateBulkTransferRequest.md)
  - [CreateConfigOperationRequest](docs/models/CreateConfigOperationRequest.md)
  - [CreateConnectionRequest](docs/models/CreateConnectionRequest.md)
  - [CreateConnectionResponse](docs/models/CreateConnectionResponse.md)
@@ -1113,6 +1153,7 @@ Class | Method | HTTP request | Description
  - [CreateWebhookOauthRequest](docs/models/CreateWebhookOauthRequest.md)
  - [CreateWebhookRequest](docs/models/CreateWebhookRequest.md)
  - [CreateWorkflowExecutionRequestParamsInner](docs/models/CreateWorkflowExecutionRequestParamsInner.md)
+ - [CurrentCosignerVersion](docs/models/CurrentCosignerVersion.md)
  - [CustomRoutingDest](docs/models/CustomRoutingDest.md)
  - [DAppAddressConfig](docs/models/DAppAddressConfig.md)
  - [DVPSettlement](docs/models/DVPSettlement.md)
@@ -1142,6 +1183,7 @@ Class | Method | HTTP request | Description
  - [DestinationConfig](docs/models/DestinationConfig.md)
  - [DestinationTransferPeerPath](docs/models/DestinationTransferPeerPath.md)
  - [DestinationTransferPeerPathResponse](docs/models/DestinationTransferPeerPathResponse.md)
+ - [DestinationType](docs/models/DestinationType.md)
  - [DirectAccess](docs/models/DirectAccess.md)
  - [DirectAccessProvider](docs/models/DirectAccessProvider.md)
  - [DirectAccessProviderInfo](docs/models/DirectAccessProviderInfo.md)
@@ -1270,6 +1312,12 @@ Class | Method | HTTP request | Description
  - [FreezeTransactionResponse](docs/models/FreezeTransactionResponse.md)
  - [FunctionDoc](docs/models/FunctionDoc.md)
  - [Funds](docs/models/Funds.md)
+ - [FundsAssessment](docs/models/FundsAssessment.md)
+ - [FundsAssessmentStatus](docs/models/FundsAssessmentStatus.md)
+ - [FundsAssessmentSummary](docs/models/FundsAssessmentSummary.md)
+ - [FundsBalance](docs/models/FundsBalance.md)
+ - [FundsFeeCheck](docs/models/FundsFeeCheck.md)
+ - [FundsIssue](docs/models/FundsIssue.md)
  - [GasStationConfiguration](docs/models/GasStationConfiguration.md)
  - [GasStationConfigurationResponse](docs/models/GasStationConfigurationResponse.md)
  - [GasStationPropertiesResponse](docs/models/GasStationPropertiesResponse.md)
@@ -1356,6 +1404,8 @@ Class | Method | HTTP request | Description
  - [InternalTransferDestination](docs/models/InternalTransferDestination.md)
  - [InternalTransferResponse](docs/models/InternalTransferResponse.md)
  - [InvalidParamaterValueError](docs/models/InvalidParamaterValueError.md)
+ - [InvalidTransferRequest](docs/models/InvalidTransferRequest.md)
+ - [InvalidTransferRequestsPagedResponse](docs/models/InvalidTransferRequestsPagedResponse.md)
  - [InvestAssetClass](docs/models/InvestAssetClass.md)
  - [InvestAverageAnnualTotalReturns](docs/models/InvestAverageAnnualTotalReturns.md)
  - [InvestBpsFee](docs/models/InvestBpsFee.md)
@@ -1394,6 +1444,7 @@ Class | Method | HTTP request | Description
  - [IssueTokenMultichainResponse](docs/models/IssueTokenMultichainResponse.md)
  - [JobCreated](docs/models/JobCreated.md)
  - [JsActiveContract](docs/models/JsActiveContract.md)
+ - [LatestCosignerVersion](docs/models/LatestCosignerVersion.md)
  - [LayerZeroAdapterCreateParams](docs/models/LayerZeroAdapterCreateParams.md)
  - [LbtPaymentInfo](docs/models/LbtPaymentInfo.md)
  - [LeanAbiFunction](docs/models/LeanAbiFunction.md)
@@ -1411,6 +1462,7 @@ Class | Method | HTTP request | Description
  - [ListAssetsResponse](docs/models/ListAssetsResponse.md)
  - [ListBlockchainsResponse](docs/models/ListBlockchainsResponse.md)
  - [ListBlockchainsResponse2](docs/models/ListBlockchainsResponse2.md)
+ - [ListBulkTransferAssetsResponse](docs/models/ListBulkTransferAssetsResponse.md)
  - [ListLegalEntitiesResponse](docs/models/ListLegalEntitiesResponse.md)
  - [ListOmnibusAddressesResponse](docs/models/ListOmnibusAddressesResponse.md)
  - [ListOwnedCollectionsResponse](docs/models/ListOwnedCollectionsResponse.md)
@@ -1564,6 +1616,7 @@ Class | Method | HTTP request | Description
  - [PolicyMetadataEntry](docs/models/PolicyMetadataEntry.md)
  - [PolicyOperator](docs/models/PolicyOperator.md)
  - [PolicyResponse](docs/models/PolicyResponse.md)
+ - [PolicyReview](docs/models/PolicyReview.md)
  - [PolicyRule](docs/models/PolicyRule.md)
  - [PolicyRuleCheckResult](docs/models/PolicyRuleCheckResult.md)
  - [PolicyRuleError](docs/models/PolicyRuleError.md)
@@ -1825,6 +1878,7 @@ Class | Method | HTTP request | Description
  - [StepOperationConfig](docs/models/StepOperationConfig.md)
  - [StepResult](docs/models/StepResult.md)
  - [StepResultMetadata](docs/models/StepResultMetadata.md)
+ - [SubmitBulkTransferRequest](docs/models/SubmitBulkTransferRequest.md)
  - [SubmitOrderRequirementRequest](docs/models/SubmitOrderRequirementRequest.md)
  - [SupportedBlockChainsResponse](docs/models/SupportedBlockChainsResponse.md)
  - [SupportedBlockchain](docs/models/SupportedBlockchain.md)
@@ -1929,6 +1983,8 @@ Class | Method | HTTP request | Description
  - [TagAttachmentOperationAction](docs/models/TagAttachmentOperationAction.md)
  - [TagType](docs/models/TagType.md)
  - [TagsPagedResponse](docs/models/TagsPagedResponse.md)
+ - [TagsSettingApprovalRequest](docs/models/TagsSettingApprovalRequest.md)
+ - [TagsSettings](docs/models/TagsSettings.md)
  - [TemplatesPaginatedResponse](docs/models/TemplatesPaginatedResponse.md)
  - [TempoTransferDestination](docs/models/TempoTransferDestination.md)
  - [TempoTransferDestinationItem](docs/models/TempoTransferDestinationItem.md)
@@ -2003,6 +2059,13 @@ Class | Method | HTTP request | Description
  - [TransferPeerTypeEnum2](docs/models/TransferPeerTypeEnum2.md)
  - [TransferRail](docs/models/TransferRail.md)
  - [TransferReceipt](docs/models/TransferReceipt.md)
+ - [TransferRequest](docs/models/TransferRequest.md)
+ - [TransferRequestCounts](docs/models/TransferRequestCounts.md)
+ - [TransferRequestRow](docs/models/TransferRequestRow.md)
+ - [TransferRequestState](docs/models/TransferRequestState.md)
+ - [TransferRequestStateFilter](docs/models/TransferRequestStateFilter.md)
+ - [TransferRequestStatusSummary](docs/models/TransferRequestStatusSummary.md)
+ - [TransferRequestsPagedResponse](docs/models/TransferRequestsPagedResponse.md)
  - [TransferValidationFailure](docs/models/TransferValidationFailure.md)
  - [TravelRuleActionEnum](docs/models/TravelRuleActionEnum.md)
  - [TravelRuleAddress](docs/models/TravelRuleAddress.md)
@@ -2075,6 +2138,7 @@ Class | Method | HTTP request | Description
  - [UpdateAssetUserMetadataRequest](docs/models/UpdateAssetUserMetadataRequest.md)
  - [UpdateAutomationSettingsRequest](docs/models/UpdateAutomationSettingsRequest.md)
  - [UpdateBlockchainResponse](docs/models/UpdateBlockchainResponse.md)
+ - [UpdateBulkTransferRequest](docs/models/UpdateBulkTransferRequest.md)
  - [UpdateCallbackHandlerRequest](docs/models/UpdateCallbackHandlerRequest.md)
  - [UpdateCallbackHandlerResponse](docs/models/UpdateCallbackHandlerResponse.md)
  - [UpdateConnectedAccountCredentialsRequest](docs/models/UpdateConnectedAccountCredentialsRequest.md)
@@ -2088,6 +2152,8 @@ Class | Method | HTTP request | Description
  - [UpdateTokenOwnershipStatusDto](docs/models/UpdateTokenOwnershipStatusDto.md)
  - [UpdateTokensOwnershipSpamRequest](docs/models/UpdateTokensOwnershipSpamRequest.md)
  - [UpdateTokensOwnershipStatusRequest](docs/models/UpdateTokensOwnershipStatusRequest.md)
+ - [UpdateTransferRequestRequest](docs/models/UpdateTransferRequestRequest.md)
+ - [UpdateTransferRequestResponse](docs/models/UpdateTransferRequestResponse.md)
  - [UpdateVaultAccountAssetAddressRequest](docs/models/UpdateVaultAccountAssetAddressRequest.md)
  - [UpdateVaultAccountRequest](docs/models/UpdateVaultAccountRequest.md)
  - [UpdateWebhookCustomHeadersRequest](docs/models/UpdateWebhookCustomHeadersRequest.md)
@@ -2098,6 +2164,7 @@ Class | Method | HTTP request | Description
  - [UpdateWorkflowStatusResponse](docs/models/UpdateWorkflowStatusResponse.md)
  - [UpsertUtxoSelectionConfigRequest](docs/models/UpsertUtxoSelectionConfigRequest.md)
  - [UsWirePaymentInfo](docs/models/UsWirePaymentInfo.md)
+ - [UsdValuation](docs/models/UsdValuation.md)
  - [UsdcGatewayWalletAsset](docs/models/UsdcGatewayWalletAsset.md)
  - [UsdcGatewayWalletInfoResponse](docs/models/UsdcGatewayWalletInfoResponse.md)
  - [UsdcGatewayWalletStatusResponse](docs/models/UsdcGatewayWalletStatusResponse.md)
@@ -2128,6 +2195,7 @@ Class | Method | HTTP request | Description
  - [UtxoSelectionParams](docs/models/UtxoSelectionParams.md)
  - [UtxoSelectionStrategyEnum](docs/models/UtxoSelectionStrategyEnum.md)
  - [ValidateAddressResponse](docs/models/ValidateAddressResponse.md)
+ - [ValidateBulkTransferRequest](docs/models/ValidateBulkTransferRequest.md)
  - [ValidateLayerZeroChannelResponse](docs/models/ValidateLayerZeroChannelResponse.md)
  - [ValidationKeyDto](docs/models/ValidationKeyDto.md)
  - [Validator](docs/models/Validator.md)

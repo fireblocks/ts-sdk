@@ -9,6 +9,7 @@ Method | HTTP request | Description
 [**getCosignerApiUser**](#getCosignerApiUser) | **GET** /cosigners/{cosignerId}/api_users/{apiUserId} | Get API user
 [**getCosignerApiUserRequestStatus**](#getCosignerApiUserRequestStatus) | **GET** /cosigners/{cosignerId}/api_users/{apiUserId}/{requestId} | Get API user request status
 [**getCosignerApiUsers**](#getCosignerApiUsers) | **GET** /cosigners/{cosignerId}/api_users | Get all API users
+[**getCosignerVersion**](#getCosignerVersion) | **GET** /cosigners/{cosignerId}/version | Get cosigner version
 [**getCosigners**](#getCosigners) | **GET** /cosigners | Get all cosigners
 [**pairCosignerApiUser**](#pairCosignerApiUser) | **PUT** /cosigners/{cosignerId}/api_users/{apiUserId} | Pair API user
 [**renameCosigner**](#renameCosigner) | **PATCH** /cosigners/{cosignerId} | Rename cosigner
@@ -333,6 +334,67 @@ No authorization required
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | A paginated response containing CosignerApiUser objects |  * X-Request-ID -  <br>  |
+**0** | Error Response |  * X-Request-ID -  <br>  |
+
+[[Back to top]](#) [[Back to API list]](../../README.md#documentation-for-api-endpoints) [[Back to Model list]](../../README.md#documentation-for-models) [[Back to README]](../../README.md)
+
+# **getCosignerVersion**
+> CosignerVersion getCosignerVersion()
+
+Get the version a cosigner runs, whether a newer version is available, and the installer of the newest version. `current` is `null` when the version the cosigner runs is not known, for example when it has not reported one yet. To find out whether a cosigner is up to date, check that `upgradeAvailable` is `false`; `null` means that it cannot be told. Versions are compared by name, as numbers: `2026.10.31` is newer than `2026.9.16`, and any date-named version is newer than a plain version number such as `3.7.1`. `upgradeAvailable` is `true` only when the name of `latest` is newer than the name of `current`. Endpoint Permission: Owner, Admin, Non-Signing Admin.
+
+### Example
+
+
+```typescript
+import { readFileSync } from 'fs';
+import { Fireblocks, BasePath } from '@fireblocks/ts-sdk';
+import type { FireblocksResponse, CosignersApiGetCosignerVersionRequest, CosignerVersion } from '@fireblocks/ts-sdk';
+
+// Set the environment variables for authentication
+process.env.FIREBLOCKS_BASE_PATH = BasePath.Sandbox; // or assign directly to "https://sandbox-api.fireblocks.io/v1"
+process.env.FIREBLOCKS_API_KEY = "my-api-key";
+process.env.FIREBLOCKS_SECRET_KEY = readFileSync("./fireblocks_secret.key", "utf8");
+
+const fireblocks = new Fireblocks();
+
+let body: CosignersApiGetCosignerVersionRequest = {
+  // string | The unique identifier of the cosigner
+  cosignerId: 44fcead0-7053-4831-a53a-df7fb90d440f,
+};
+
+fireblocks.cosigners.getCosignerVersion(body).then((res: FireblocksResponse<CosignerVersion>) => {
+  console.log('API called successfully. Returned data: ' + JSON.stringify(res, null, 2));
+}).catch((error:any) => console.error(error));
+```
+
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **cosignerId** | [**string**] | The unique identifier of the cosigner | defaults to undefined
+
+
+### Return type
+
+**[CosignerVersion](../models/CosignerVersion.md)**
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | The version of the cosigner |  * X-Request-ID -  <br>  |
+**404** | No cosigner with the given ID exists. |  -  |
 **0** | Error Response |  * X-Request-ID -  <br>  |
 
 [[Back to top]](#) [[Back to API list]](../../README.md#documentation-for-api-endpoints) [[Back to Model list]](../../README.md#documentation-for-models) [[Back to README]](../../README.md)

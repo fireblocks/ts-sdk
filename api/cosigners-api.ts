@@ -37,7 +37,11 @@ import type { Cosigner } from '../models';
 // @ts-ignore
 import type { CosignerApiUser } from '../models';
 // @ts-ignore
+import type { CosignerVersion } from '../models';
+// @ts-ignore
 import type { CosignersPaginatedResponse } from '../models';
+// @ts-ignore
+import type { ErrorResponse } from '../models';
 // @ts-ignore
 import type { ErrorSchema } from '../models';
 // @ts-ignore
@@ -259,6 +263,43 @@ export const CosignersApiAxiosParamCreator = function (configuration?: Configura
             if (pageSize !== undefined) {
                 localVarQueryParameter['pageSize'] = pageSize;
             }
+
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Get the version a cosigner runs, whether a newer version is available, and the installer of the newest version. `current` is `null` when the version the cosigner runs is not known, for example when it has not reported one yet. To find out whether a cosigner is up to date, check that `upgradeAvailable` is `false`; `null` means that it cannot be told. Versions are compared by name, as numbers: `2026.10.31` is newer than `2026.9.16`, and any date-named version is newer than a plain version number such as `3.7.1`. `upgradeAvailable` is `true` only when the name of `latest` is newer than the name of `current`. Endpoint Permission: Owner, Admin, Non-Signing Admin.
+         * @summary Get cosigner version
+         * @param {string} cosignerId The unique identifier of the cosigner
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getCosignerVersion: async (cosignerId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            assertParamExistsAndNotEmpty('getCosignerVersion', 'cosignerId', cosignerId)
+            const localVarPath = `/cosigners/{cosignerId}/version`
+                .replace('{cosignerId}', encodeURIComponent(String(cosignerId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            // Stamped onto the request config (not the headers, so it never goes on
+            // the wire) so the response interceptor can name the operation in the
+            // lifecycle warning. Key must match OPERATION_ID_CONFIG_KEY in utils/lifecycleWarning.
+            (localVarRequestOptions as any).fireblocksOperationId = 'getCosignerVersion';
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
 
             localVarHeaderParameter['Accept'] = 'application/json';
 
@@ -575,6 +616,19 @@ export const CosignersApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, operationBasePath || basePath);
         },
         /**
+         * Get the version a cosigner runs, whether a newer version is available, and the installer of the newest version. `current` is `null` when the version the cosigner runs is not known, for example when it has not reported one yet. To find out whether a cosigner is up to date, check that `upgradeAvailable` is `false`; `null` means that it cannot be told. Versions are compared by name, as numbers: `2026.10.31` is newer than `2026.9.16`, and any date-named version is newer than a plain version number such as `3.7.1`. `upgradeAvailable` is `true` only when the name of `latest` is newer than the name of `current`. Endpoint Permission: Owner, Admin, Non-Signing Admin.
+         * @summary Get cosigner version
+         * @param {string} cosignerId The unique identifier of the cosigner
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getCosignerVersion(cosignerId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CosignerVersion>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getCosignerVersion(cosignerId, options);
+            const index = configuration?.serverIndex ?? 0;
+            const operationBasePath = operationServerMap['CosignersApi.getCosignerVersion']?.[index]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, operationBasePath || basePath);
+        },
+        /**
          * Get all workspace cosigners (paginated). Endpoint Permission: Admin and Non-Signing Admin.
          * @summary Get all cosigners
          * @param {GetCosignersOrderEnum} [order] ASC / DESC ordering (default DESC)
@@ -708,6 +762,16 @@ export const CosignersApiFactory = function (configuration?: Configuration, base
             return localVarFp.getCosignerApiUsers(requestParameters.cosignerId, requestParameters.order, requestParameters.pageCursor, requestParameters.pageSize, options).then((request) => request(axios, basePath));
         },
         /**
+         * Get the version a cosigner runs, whether a newer version is available, and the installer of the newest version. `current` is `null` when the version the cosigner runs is not known, for example when it has not reported one yet. To find out whether a cosigner is up to date, check that `upgradeAvailable` is `false`; `null` means that it cannot be told. Versions are compared by name, as numbers: `2026.10.31` is newer than `2026.9.16`, and any date-named version is newer than a plain version number such as `3.7.1`. `upgradeAvailable` is `true` only when the name of `latest` is newer than the name of `current`. Endpoint Permission: Owner, Admin, Non-Signing Admin.
+         * @summary Get cosigner version
+         * @param {CosignersApiGetCosignerVersionRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getCosignerVersion(requestParameters: CosignersApiGetCosignerVersionRequest, options?: RawAxiosRequestConfig): AxiosPromise<CosignerVersion> {
+            return localVarFp.getCosignerVersion(requestParameters.cosignerId, options).then((request) => request(axios, basePath));
+        },
+        /**
          * Get all workspace cosigners (paginated). Endpoint Permission: Admin and Non-Signing Admin.
          * @summary Get all cosigners
          * @param {CosignersApiGetCosignersRequest} requestParameters Request parameters.
@@ -837,6 +901,16 @@ export interface CosignersApiGetCosignerApiUsersRequest {
      * Maximum number of items in the page
      */
     readonly pageSize?: number
+}
+
+/**
+ * Request parameters for getCosignerVersion operation in CosignersApi.
+ */
+export interface CosignersApiGetCosignerVersionRequest {
+    /**
+     * The unique identifier of the cosigner
+     */
+    readonly cosignerId: string
 }
 
 /**
@@ -982,6 +1056,17 @@ export class CosignersApi extends BaseAPI {
      */
     public getCosignerApiUsers(requestParameters: CosignersApiGetCosignerApiUsersRequest) {
         return CosignersApiFp(this.configuration).getCosignerApiUsers(requestParameters.cosignerId, requestParameters.order, requestParameters.pageCursor, requestParameters.pageSize).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
+    }
+
+    /**
+     * Get the version a cosigner runs, whether a newer version is available, and the installer of the newest version. `current` is `null` when the version the cosigner runs is not known, for example when it has not reported one yet. To find out whether a cosigner is up to date, check that `upgradeAvailable` is `false`; `null` means that it cannot be told. Versions are compared by name, as numbers: `2026.10.31` is newer than `2026.9.16`, and any date-named version is newer than a plain version number such as `3.7.1`. `upgradeAvailable` is `true` only when the name of `latest` is newer than the name of `current`. Endpoint Permission: Owner, Admin, Non-Signing Admin.
+     * @summary Get cosigner version
+     * @param {CosignersApiGetCosignerVersionRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public getCosignerVersion(requestParameters: CosignersApiGetCosignerVersionRequest) {
+        return CosignersApiFp(this.configuration).getCosignerVersion(requestParameters.cosignerId).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
     }
 
     /**

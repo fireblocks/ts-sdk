@@ -9,6 +9,8 @@ Method | HTTP request | Description
 [**getApprovalRequest**](#getApprovalRequest) | **GET** /tags/approval_requests/{id} | Get an approval request by id
 [**getTag**](#getTag) | **GET** /tags/{tagId} | Get a tag
 [**getTags**](#getTags) | **GET** /tags | Get list of tags
+[**getTagsSettings**](#getTagsSettings) | **GET** /tags_settings | Get workspace tag settings
+[**updateAutoApproveProtectedTagsOnVaultCreation**](#updateAutoApproveProtectedTagsOnVaultCreation) | **PUT** /tags_settings/auto_approve_protected_tags_on_vault_creation | Update automatic approval of protected tags
 [**updateTag**](#updateTag) | **PATCH** /tags/{tagId} | Update a tag
 
 
@@ -331,6 +333,129 @@ No authorization required
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | Tags fetched successfully |  * X-Request-ID -  <br>  |
+
+[[Back to top]](#) [[Back to API list]](../../README.md#documentation-for-api-endpoints) [[Back to Model list]](../../README.md#documentation-for-models) [[Back to README]](../../README.md)
+
+# **getTagsSettings**
+> TagsSettings getTagsSettings()
+
+Returns the effective workspace tag settings. A pending enable request does not change the effective setting. Available to all user roles, including viewers.
+
+### Example
+
+
+```typescript
+import { readFileSync } from 'fs';
+import { Fireblocks, BasePath } from '@fireblocks/ts-sdk';
+import type { FireblocksResponse, TagsSettings } from '@fireblocks/ts-sdk';
+
+// Set the environment variables for authentication
+process.env.FIREBLOCKS_BASE_PATH = BasePath.Sandbox; // or assign directly to "https://sandbox-api.fireblocks.io/v1"
+process.env.FIREBLOCKS_API_KEY = "my-api-key";
+process.env.FIREBLOCKS_SECRET_KEY = readFileSync("./fireblocks_secret.key", "utf8");
+
+const fireblocks = new Fireblocks();
+
+let body:any = {};
+
+fireblocks.tags.getTagsSettings(body).then((res: FireblocksResponse<TagsSettings>) => {
+  console.log('API called successfully. Returned data: ' + JSON.stringify(res, null, 2));
+}).catch((error:any) => console.error(error));
+```
+
+
+### Parameters
+This endpoint does not need any parameter.
+
+
+### Return type
+
+**[TagsSettings](../models/TagsSettings.md)**
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Current workspace tag settings |  -  |
+**401** | The credentials are invalid |  -  |
+**0** | Error response |  -  |
+
+[[Back to top]](#) [[Back to API list]](../../README.md#documentation-for-api-endpoints) [[Back to Model list]](../../README.md#documentation-for-models) [[Back to README]](../../README.md)
+
+# **updateAutoApproveProtectedTagsOnVaultCreation**
+> AutoApproveProtectedTagsOnVaultCreation updateAutoApproveProtectedTagsOnVaultCreation(autoApproveProtectedTagsOnVaultCreation)
+
+Sets whether protected tags attached during vault account creation are approved automatically. Enabling is a workspace configuration change, so it triggers a configuration change approval request, and the setting stays disabled until the quorum approves that request. Disabling applies immediately and cancels a pending enable request. Requires an admin user.
+
+### Example
+
+
+```typescript
+import { readFileSync } from 'fs';
+import { Fireblocks, BasePath } from '@fireblocks/ts-sdk';
+import type { FireblocksResponse, TagsApiUpdateAutoApproveProtectedTagsOnVaultCreationRequest, AutoApproveProtectedTagsOnVaultCreation } from '@fireblocks/ts-sdk';
+
+// Set the environment variables for authentication
+process.env.FIREBLOCKS_BASE_PATH = BasePath.Sandbox; // or assign directly to "https://sandbox-api.fireblocks.io/v1"
+process.env.FIREBLOCKS_API_KEY = "my-api-key";
+process.env.FIREBLOCKS_SECRET_KEY = readFileSync("./fireblocks_secret.key", "utf8");
+
+const fireblocks = new Fireblocks();
+
+let body: TagsApiUpdateAutoApproveProtectedTagsOnVaultCreationRequest = {
+  // AutoApproveProtectedTagsOnVaultCreation
+  autoApproveProtectedTagsOnVaultCreation: param_value,
+  // string | A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours. (optional)
+  idempotencyKey: idempotencyKey_example,
+};
+
+fireblocks.tags.updateAutoApproveProtectedTagsOnVaultCreation(body).then((res: FireblocksResponse<AutoApproveProtectedTagsOnVaultCreation>) => {
+  console.log('API called successfully. Returned data: ' + JSON.stringify(res, null, 2));
+}).catch((error:any) => console.error(error));
+```
+
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **autoApproveProtectedTagsOnVaultCreation** | **[AutoApproveProtectedTagsOnVaultCreation](../models/AutoApproveProtectedTagsOnVaultCreation.md)**|  |
+ **idempotencyKey** | [**string**] | A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours. | (optional) defaults to undefined
+
+
+### Return type
+
+**[AutoApproveProtectedTagsOnVaultCreation](../models/AutoApproveProtectedTagsOnVaultCreation.md)**
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | The setting has the requested value. When disabling, a pending enable request is cancelled. |  -  |
+**202** | A configuration change approval request was triggered. The setting is enabled only after the quorum approves it. |  * Location - URL of the configuration change approval request, &#x60;/v1/approvals/{requestId}&#x60; <br>  |
+**400** | The request body is invalid |  -  |
+**401** | The credentials are invalid |  -  |
+**403** | Operation is only allowed to admin users |  -  |
+**409** | An approval for this setting is already pending |  -  |
+**0** | Error response |  -  |
 
 [[Back to top]](#) [[Back to API list]](../../README.md#documentation-for-api-endpoints) [[Back to Model list]](../../README.md#documentation-for-models) [[Back to README]](../../README.md)
 

@@ -58,6 +58,7 @@ import { ApiUserApi,
          TokenizationApi, 
          TradingApi, 
          TransactionsApi, 
+         TransferOrchestratorApi, 
          TravelRuleApi, 
          UTXOManagementApi, 
          UserGroupsApi, 
@@ -122,6 +123,7 @@ export class Fireblocks {
     private _tokenization?: TokenizationApi;
     private _trading?: TradingApi;
     private _transactions?: TransactionsApi;
+    private _transferOrchestrator?: TransferOrchestratorApi;
     private _travelRule?: TravelRuleApi;
     private _utxoManagement?: UTXOManagementApi;
     private _userGroups?: UserGroupsApi;
@@ -299,6 +301,9 @@ export class Fireblocks {
     }
     get transactions(): TransactionsApi {
         return this._transactions ?? new TransactionsApi(this.config, undefined, this.axiosManager.axios);
+    }
+    get transferOrchestrator(): TransferOrchestratorApi {
+        return this._transferOrchestrator ?? new TransferOrchestratorApi(this.config, undefined, this.axiosManager.axios);
     }
     get travelRule(): TravelRuleApi {
         return this._travelRule ?? new TravelRuleApi(this.config, undefined, this.axiosManager.axios);

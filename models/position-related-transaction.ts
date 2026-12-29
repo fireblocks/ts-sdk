@@ -24,7 +24,7 @@ export interface PositionRelatedTransaction {
      */
     'timestamp': string;
     /**
-     * Transaction outcome.
+     * Transaction outcome. SUPERSEDED: another transaction on the same nonce (a speed-up or replacement) landed in its place.
      */
     'status': PositionRelatedTransactionStatusEnum;
     /**
@@ -53,6 +53,7 @@ export const PositionRelatedTransactionStatusEnum = {
     Pending: 'PENDING',
     Completed: 'COMPLETED',
     Failed: 'FAILED',
+    Superseded: 'SUPERSEDED',
 } as const;
 
 export type PositionRelatedTransactionStatusEnum = typeof PositionRelatedTransactionStatusEnum[keyof typeof PositionRelatedTransactionStatusEnum];
