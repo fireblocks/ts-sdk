@@ -6,7 +6,7 @@
 |------------ | ------------- | ------------- | -------------|
 |**txId** | **string** | The transaction ID. | [default to undefined]|
 |**timestamp** | **string** | ISO timestamp when the transaction was initiated (send time). | [default to undefined]|
-|**status** | **string** | Transaction outcome. | [default to undefined]|
+|**status** | **string** | Transaction outcome. SUPERSEDED: another transaction on the same nonce (a speed-up or replacement) landed in its place. | [default to undefined]|
 |**txHash** | **string** | On-chain transaction hash. Absent while the transaction is pending. | [optional] [default to undefined]|
 |**stakingOperation** | **string** | Staking operation type. One of APPROVE, STAKE, UNSTAKE, WITHDRAW, CLAIM_REWARDS, SPLIT, CONSOLIDATE, MERGE, TRANSFER, AUTHORIZE, ADD_TO_STAKE. Absent on legacy persisted rows. | [optional] [default to undefined]|
 |**amount** | **string** | Portion of position amount this transaction moved (native units). Absent on legacy rows. | [optional] [default to undefined]|
@@ -22,6 +22,8 @@
 * `Completed` (value: `'COMPLETED'`)
 
 * `Failed` (value: `'FAILED'`)
+
+* `Superseded` (value: `'SUPERSEDED'`)
 
 
 

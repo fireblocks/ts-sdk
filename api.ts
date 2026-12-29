@@ -60,6 +60,7 @@ export * from './api/tempo-api';
 export * from './api/tokenization-api';
 export * from './api/trading-api';
 export * from './api/transactions-api';
+export * from './api/transfer-orchestrator-api';
 export * from './api/travel-rule-api';
 export * from './api/utxomanagement-api';
 export * from './api/user-groups-api';

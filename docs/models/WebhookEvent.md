@@ -121,6 +121,8 @@
 
 * `LedgerCantonDevelopmentFundCouponReceived` (value: `'ledger.canton.development_fund_coupon_received'`)
 
+* `BulkTransferStatusUpdate` (value: `'bulk_transfer.status.update'`)
+
 
 
 [[Back to top]](#) [[Back to API list]](../../README.md#documentation-for-api-endpoints) [[Back to Model list]](../../README.md#documentation-for-models) [[Back to README]](../../README.md)

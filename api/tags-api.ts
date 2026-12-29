@@ -29,6 +29,8 @@ import { BASE_PATH, COLLECTION_FORMATS, type RequestArgs, BaseAPI, RequiredError
 // @ts-ignore
 import type { ApprovalRequest } from '../models';
 // @ts-ignore
+import type { AutoApproveProtectedTagsOnVaultCreation } from '../models';
+// @ts-ignore
 import type { CreateTagRequest } from '../models';
 // @ts-ignore
 import type { ErrorResponse } from '../models';
@@ -40,6 +42,10 @@ import type { Tag } from '../models';
 import type { TagType } from '../models';
 // @ts-ignore
 import type { TagsPagedResponse } from '../models';
+// @ts-ignore
+import type { TagsSettingApprovalRequest } from '../models';
+// @ts-ignore
+import type { TagsSettings } from '../models';
 // @ts-ignore
 import type { UpdateTagRequest } from '../models';
 /**
@@ -274,6 +280,82 @@ export const TagsApiAxiosParamCreator = function (configuration?: Configuration)
             };
         },
         /**
+         * Returns the effective workspace tag settings. A pending enable request does not change the effective setting. Available to all user roles, including viewers.
+         * @summary Get workspace tag settings
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getTagsSettings: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/tags_settings`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            // Stamped onto the request config (not the headers, so it never goes on
+            // the wire) so the response interceptor can name the operation in the
+            // lifecycle warning. Key must match OPERATION_ID_CONFIG_KEY in utils/lifecycleWarning.
+            (localVarRequestOptions as any).fireblocksOperationId = 'getTagsSettings';
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Sets whether protected tags attached during vault account creation are approved automatically. Enabling is a workspace configuration change, so it triggers a configuration change approval request, and the setting stays disabled until the quorum approves that request. Disabling applies immediately and cancels a pending enable request. Requires an admin user.
+         * @summary Update automatic approval of protected tags
+         * @param {AutoApproveProtectedTagsOnVaultCreation} autoApproveProtectedTagsOnVaultCreation 
+         * @param {string} [idempotencyKey] A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        updateAutoApproveProtectedTagsOnVaultCreation: async (autoApproveProtectedTagsOnVaultCreation: AutoApproveProtectedTagsOnVaultCreation, idempotencyKey?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            assertParamExists('updateAutoApproveProtectedTagsOnVaultCreation', 'autoApproveProtectedTagsOnVaultCreation', autoApproveProtectedTagsOnVaultCreation)
+            const localVarPath = `/tags_settings/auto_approve_protected_tags_on_vault_creation`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'PUT', ...baseOptions, ...options};
+            // Stamped onto the request config (not the headers, so it never goes on
+            // the wire) so the response interceptor can name the operation in the
+            // lifecycle warning. Key must match OPERATION_ID_CONFIG_KEY in utils/lifecycleWarning.
+            (localVarRequestOptions as any).fireblocksOperationId = 'updateAutoApproveProtectedTagsOnVaultCreation';
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            if (idempotencyKey != null) {
+                localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
+            }
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(autoApproveProtectedTagsOnVaultCreation, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
          * Update an existing specified tag. Endpoint Permission: For protected tags: Owner, Admin, Non-Signing Admin. For non protected tags: Owner, Admin, Non-Signing Admin, Signer, Editor, Approver.
          * @summary Update a tag
          * @param {UpdateTagRequest} updateTagRequest 
@@ -401,6 +483,32 @@ export const TagsApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, operationBasePath || basePath);
         },
         /**
+         * Returns the effective workspace tag settings. A pending enable request does not change the effective setting. Available to all user roles, including viewers.
+         * @summary Get workspace tag settings
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getTagsSettings(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<TagsSettings>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getTagsSettings(options);
+            const index = configuration?.serverIndex ?? 0;
+            const operationBasePath = operationServerMap['TagsApi.getTagsSettings']?.[index]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, operationBasePath || basePath);
+        },
+        /**
+         * Sets whether protected tags attached during vault account creation are approved automatically. Enabling is a workspace configuration change, so it triggers a configuration change approval request, and the setting stays disabled until the quorum approves that request. Disabling applies immediately and cancels a pending enable request. Requires an admin user.
+         * @summary Update automatic approval of protected tags
+         * @param {AutoApproveProtectedTagsOnVaultCreation} autoApproveProtectedTagsOnVaultCreation 
+         * @param {string} [idempotencyKey] A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async updateAutoApproveProtectedTagsOnVaultCreation(autoApproveProtectedTagsOnVaultCreation: AutoApproveProtectedTagsOnVaultCreation, idempotencyKey?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AutoApproveProtectedTagsOnVaultCreation>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.updateAutoApproveProtectedTagsOnVaultCreation(autoApproveProtectedTagsOnVaultCreation, idempotencyKey, options);
+            const index = configuration?.serverIndex ?? 0;
+            const operationBasePath = operationServerMap['TagsApi.updateAutoApproveProtectedTagsOnVaultCreation']?.[index]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, operationBasePath || basePath);
+        },
+        /**
          * Update an existing specified tag. Endpoint Permission: For protected tags: Owner, Admin, Non-Signing Admin. For non protected tags: Owner, Admin, Non-Signing Admin, Signer, Editor, Approver.
          * @summary Update a tag
          * @param {UpdateTagRequest} updateTagRequest 
@@ -473,6 +581,25 @@ export const TagsApiFactory = function (configuration?: Configuration, basePath?
          */
         getTags(requestParameters: TagsApiGetTagsRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<TagsPagedResponse> {
             return localVarFp.getTags(requestParameters.pageCursor, requestParameters.pageSize, requestParameters.label, requestParameters.tagIds, requestParameters.includePendingApprovalsInfo, requestParameters.isProtected, requestParameters.type, requestParameters.allowedEntityType, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Returns the effective workspace tag settings. A pending enable request does not change the effective setting. Available to all user roles, including viewers.
+         * @summary Get workspace tag settings
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getTagsSettings(options?: RawAxiosRequestConfig): AxiosPromise<TagsSettings> {
+            return localVarFp.getTagsSettings(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Sets whether protected tags attached during vault account creation are approved automatically. Enabling is a workspace configuration change, so it triggers a configuration change approval request, and the setting stays disabled until the quorum approves that request. Disabling applies immediately and cancels a pending enable request. Requires an admin user.
+         * @summary Update automatic approval of protected tags
+         * @param {TagsApiUpdateAutoApproveProtectedTagsOnVaultCreationRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        updateAutoApproveProtectedTagsOnVaultCreation(requestParameters: TagsApiUpdateAutoApproveProtectedTagsOnVaultCreationRequest, options?: RawAxiosRequestConfig): AxiosPromise<AutoApproveProtectedTagsOnVaultCreation> {
+            return localVarFp.updateAutoApproveProtectedTagsOnVaultCreation(requestParameters.autoApproveProtectedTagsOnVaultCreation, requestParameters.idempotencyKey, options).then((request) => request(axios, basePath));
         },
         /**
          * Update an existing specified tag. Endpoint Permission: For protected tags: Owner, Admin, Non-Signing Admin. For non protected tags: Owner, Admin, Non-Signing Admin, Signer, Editor, Approver.
@@ -569,6 +696,18 @@ export interface TagsApiGetTagsRequest {
 }
 
 /**
+ * Request parameters for updateAutoApproveProtectedTagsOnVaultCreation operation in TagsApi.
+ */
+export interface TagsApiUpdateAutoApproveProtectedTagsOnVaultCreationRequest {
+    readonly autoApproveProtectedTagsOnVaultCreation: AutoApproveProtectedTagsOnVaultCreation
+
+    /**
+     * A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
+     */
+    readonly idempotencyKey?: string
+}
+
+/**
  * Request parameters for updateTag operation in TagsApi.
  */
 export interface TagsApiUpdateTagRequest {
@@ -642,6 +781,27 @@ export class TagsApi extends BaseAPI {
      */
     public getTags(requestParameters: TagsApiGetTagsRequest = {}) {
         return TagsApiFp(this.configuration).getTags(requestParameters.pageCursor, requestParameters.pageSize, requestParameters.label, requestParameters.tagIds, requestParameters.includePendingApprovalsInfo, requestParameters.isProtected, requestParameters.type, requestParameters.allowedEntityType).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
+    }
+
+    /**
+     * Returns the effective workspace tag settings. A pending enable request does not change the effective setting. Available to all user roles, including viewers.
+     * @summary Get workspace tag settings
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public getTagsSettings() {
+        return TagsApiFp(this.configuration).getTagsSettings().then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
+    }
+
+    /**
+     * Sets whether protected tags attached during vault account creation are approved automatically. Enabling is a workspace configuration change, so it triggers a configuration change approval request, and the setting stays disabled until the quorum approves that request. Disabling applies immediately and cancels a pending enable request. Requires an admin user.
+     * @summary Update automatic approval of protected tags
+     * @param {TagsApiUpdateAutoApproveProtectedTagsOnVaultCreationRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public updateAutoApproveProtectedTagsOnVaultCreation(requestParameters: TagsApiUpdateAutoApproveProtectedTagsOnVaultCreationRequest) {
+        return TagsApiFp(this.configuration).updateAutoApproveProtectedTagsOnVaultCreation(requestParameters.autoApproveProtectedTagsOnVaultCreation, requestParameters.idempotencyKey).then((request) => request(this.axios, this.basePath)).then(convertToFireblocksResponse);
     }
 
     /**
